@@ -8,7 +8,9 @@ Sections `site`, `rooms`, `compensation`, `earthing`, `lightning` are reserved
 **Top level:** `project`, `supply`, `limits` (optional), `panel_templates` (optional map name -> template), `panels` (list).
 
 **limits** (until rule profiles exist, phase 2): `phase_imbalance_pct: {value, source, verified}` for check
-AG-BAL-001. A check whose limit is missing is listed as "not checked". Run: `ampergate check spec.yaml --lang tr`.
+AG-BAL-001; `cable_breaker_coordination: {source, verified}` enables cable/breaker selection (AG-SEL-*);
+`min_cross_section_mm2: {feeder|lighting|socket|fixed-load|motor: {value, source, verified}}`.
+A check whose limit is missing is listed as "not checked". Run: `ampergate check spec.yaml --lang tr`.
 
 | project | | supply | |
 | --- | --- | --- | --- |
@@ -17,6 +19,7 @@ AG-BAL-001. A check whose limit is missing is listed as "not checked". Run: `amp
 | profile | rule profile name | system | `TN-C`, `TN-S`, `TN-C-S`, `TT`, `IT` |
 | power_factor | 0 < pf <= 1, default for circuits | | |
 | data_pack | data pack name (data/README.md), optional | | |
+| defaults | `cable_type_1ph`, `cable_type_3ph`, `breaker_series` (list, searched in order), `installation` (pack keys) | | |
 
 **Panel** (concrete): `id`, `name`, `parent` (omit only on the one root panel), `feeder`,
 and either `declared_power_w` (enough for a riser diagram) or `circuits`, never both.
@@ -34,13 +37,14 @@ Demand = f x installed power of the panel's subtree. Without it demand = own cir
 | --- | --- | --- | --- |
 | length_m | number > 0, required | id | local id; full id `<panel-id>-<id>` |
 | phases | 1 or 3; default 1 behind a single-phase meter, else supply | | |
-| cable | text (free key for now) | kind | `lighting`, `socket`, `fixed-load`, `motor`, `spare` |
-| breaker | text (free key for now) | power_w | total W, or ... |
+| cable | `{type, mm2}` pack keys; omit to select | kind | `lighting`, `socket`, `fixed-load`, `motor`, `spare` |
+| breaker | `{series, rated_a}` pack keys; omit to select | power_w | total W, or ... |
 | meter | `{kind: none / single-phase / three-phase, id}` | count, unit_power_w | ... count x W (together) |
 | installation | installation method key from the data pack | phase | `L1`, `L2`, `L3`, `L123` |
 | | | length_m | number > 0, optional |
 | | | power_factor | overrides project default |
 | | | installation | installation method key from the data pack |
+| | | cable, breaker | as for feeder; omit to select |
 
 A `spare` circuit needs no power. In a single-phase panel circuits give no `phase`; circuits
 without a phase are assigned by the calculation to balance the phases. Errors print one line each:

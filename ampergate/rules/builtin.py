@@ -5,6 +5,9 @@
 - AG-SPEC-001 (warning): a panel with no circuits, no declared power and no child panels.
 - AG-BAL-001 (warning): three-phase panel imbalance above `limits.phase_imbalance_pct`
   (imbalance as defined in ampergate/calc/load.py). Not checked when the limit is absent.
+- AG-SEL-001..005 (error): cable/breaker selection problems (ampergate/calc/select.py), with the
+  source of `limits.cable_breaker_coordination`; AG-SEL-004 cites the minimum cross-section limit.
+  Not checked without a data pack or without the cited rule.
 """
 
 from __future__ import annotations
@@ -44,6 +47,55 @@ def _empty_panels(spec: Spec) -> list[Finding]:
     ]
 
 
+SEL_RULES = {
+    "breaker-below-design-current": "AG-SEL-001",
+    "cable-below-breaker": "AG-SEL-002",
+    "no-breaker": "AG-SEL-003",
+    "cable-below-min": "AG-SEL-004",
+    "no-cable": "AG-SEL-005",
+}
+
+
+def _selection(spec: Spec, calc: CalcResult, skipped: list[Skipped]) -> list[Finding]:
+    sel = calc.selection
+    if sel is None:
+        reason = "no-data-pack" if spec.project.data_pack is None else "no-rule"
+        skipped.append(Skipped(rule_id="AG-SEL", reason=reason))
+        return []
+    out: list[Finding] = []
+    for item in sel.items.values():
+        for problem in item.problems:
+            value: float | None = None
+            limit: float | None = None
+            unit = "A"
+            source, verified = sel.rule_source, sel.rule_verified
+            if problem == "breaker-below-design-current" and item.breaker is not None:
+                value, limit = item.breaker.rated_a, round(item.design_current_a, 2)
+            elif problem == "cable-below-breaker" and item.cable is not None and item.breaker is not None:
+                value, limit = item.cable.ampacity_a, item.breaker.rated_a
+            elif problem == "no-breaker":
+                value = round(item.design_current_a, 2)
+            elif problem == "cable-below-min" and item.cable is not None:
+                value, limit, unit = item.cable.mm2, item.min_mm2, "mm2"
+                lim = spec.limits.min_cross_section_mm2[item.kind]
+                source, verified = lim.source, lim.verified
+            elif problem == "no-cable" and item.breaker is not None:
+                value = item.breaker.rated_a
+            out.append(
+                Finding(
+                    rule_id=SEL_RULES[problem],
+                    severity="error",
+                    element_id=item.id,
+                    value=value,
+                    limit=limit,
+                    unit=unit,
+                    source=source,
+                    verified=verified and sel.pack_status == "verified",
+                )
+            )
+    return out
+
+
 def run_checks(spec: Spec, calc: CalcResult) -> Report:
     findings = _empty_panels(spec)
     skipped: list[Skipped] = []
@@ -65,6 +117,8 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
                         verified=limit.verified,
                     )
                 )
+    findings += _selection(spec, calc, skipped)
+    findings = sort_findings(findings)
     pack_ref = None
     if spec.project.data_pack is not None:
         pack = load_pack(spec.project.data_pack)
@@ -74,6 +128,6 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
         spec_hash=spec_hash(spec),
         project=spec.project.name,
         profile=spec.project.profile,
-        findings=sort_findings(findings),
+        findings=findings,
         skipped=skipped,
     )

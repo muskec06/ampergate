@@ -30,6 +30,8 @@ def _circuits(panel_id: str, entries: list[CircuitEntry]) -> list[Circuit]:
             length_m=c.length_m,
             power_factor=c.power_factor,
             installation=c.installation,
+            cable=c.cable,
+            breaker=c.breaker,
         )
         for c in entries
     ]

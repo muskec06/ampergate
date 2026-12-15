@@ -12,7 +12,7 @@ from pydantic import ValidationError
 
 from ampergate.data import DataPackError, load_pack
 from ampergate.spec.expand import SpecError, expand
-from ampergate.spec.model import Spec, SpecFile
+from ampergate.spec.model import BreakerSpec, CableSpec, Spec, SpecFile
 
 RESERVED_SECTIONS = ("site", "rooms", "compensation", "earthing", "lightning")
 
@@ -71,19 +71,55 @@ def parse_spec(data: Any) -> Spec:
 
 
 def check_pack(spec: Spec, name: str) -> None:
-    """The data pack loads and every installation key exists in it."""
+    """The data pack loads and every key the spec uses (installation, cable, breaker) exists in it."""
     try:
         pack = load_pack(name)
     except DataPackError as err:
         raise SpecError([f"project.data_pack: {line}" for line in err.lines]) from None
-    known = pack.installation_methods
     errors: list[str] = []
+
+    def installation(where: str, key: str | None) -> None:
+        if key is not None and key not in pack.installation_methods:
+            errors.append(f"{where}.installation: '{key}' not in pack {name}")
+
+    def cable(where: str, c: CableSpec | None) -> None:
+        if c is None:
+            return
+        ct = pack.cable_types.get(c.type)
+        if ct is None:
+            errors.append(f"{where}.cable.type: '{c.type}' not in pack {name}")
+        elif c.mm2 not in [s.mm2 for s in ct.sizes]:
+            errors.append(f"{where}.cable.mm2: {c.mm2:g} not in cable type {c.type}")
+
+    def breaker(where: str, b: BreakerSpec | None) -> None:
+        if b is None:
+            return
+        bs = pack.breaker_series.get(b.series)
+        if bs is None:
+            errors.append(f"{where}.breaker.series: '{b.series}' not in pack {name}")
+        elif b.rated_a not in bs.rated_a:
+            errors.append(f"{where}.breaker.rated_a: {b.rated_a:g} not in series {b.series}")
+
+    d = spec.project.defaults
+    if d is not None:
+        for key in (d.cable_type_1ph, d.cable_type_3ph):
+            if key not in pack.cable_types:
+                errors.append(f"project.defaults: cable type '{key}' not in pack {name}")
+        for key in d.breaker_series:
+            if key not in pack.breaker_series:
+                errors.append(f"project.defaults: breaker series '{key}' not in pack {name}")
+        installation("project.defaults", d.installation)
     for p in spec.panels:
-        if p.feeder is not None and p.feeder.installation is not None and p.feeder.installation not in known:
-            errors.append(f"panels[{p.id}].feeder.installation: '{p.feeder.installation}' not in pack {name}")
+        if p.feeder is not None:
+            where = f"panels[{p.id}].feeder"
+            installation(where, p.feeder.installation)
+            cable(where, p.feeder.cable)
+            breaker(where, p.feeder.breaker)
         for c in p.circuits:
-            if c.installation is not None and c.installation not in known:
-                errors.append(f"circuits[{c.id}].installation: '{c.installation}' not in pack {name}")
+            where = f"circuits[{c.id}]"
+            installation(where, c.installation)
+            cable(where, c.cable)
+            breaker(where, c.breaker)
     if errors:
         raise SpecError(errors)
 

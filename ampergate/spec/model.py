@@ -31,12 +31,36 @@ CircuitKind = Literal["lighting", "socket", "fixed-load", "motor", "spare"]
 Phase = Literal["L1", "L2", "L3", "L123"]
 
 
+class SelectionDefaults(_Strict):
+    """Data pack keys used when a feeder or circuit does not give its own cable or breaker."""
+
+    cable_type_1ph: ElementId
+    cable_type_3ph: ElementId
+    breaker_series: Annotated[list[ElementId], Field(min_length=1)]
+    installation: ElementId
+
+
 class Project(_Strict):
     name: Annotated[str, Field(min_length=1)]
     language: Language = "en"
     profile: Annotated[str, Field(min_length=1)]
     power_factor: PowerFactor
     data_pack: ElementId | None = None
+    defaults: SelectionDefaults | None = None
+
+
+class CableSpec(_Strict):
+    """A given cable: data pack cable type and cross-section."""
+
+    type: ElementId
+    mm2: PositiveFloat
+
+
+class BreakerSpec(_Strict):
+    """A given breaker: data pack series and rated current."""
+
+    series: ElementId
+    rated_a: PositiveFloat
 
 
 class Supply(_Strict):
@@ -53,8 +77,8 @@ class Meter(_Strict):
 class Feeder(_Strict):
     length_m: PositiveFloat
     phases: Literal[1, 3] | None = None
-    cable: str | None = None
-    breaker: str | None = None
+    cable: CableSpec | None = None
+    breaker: BreakerSpec | None = None
     meter: Meter | None = None
     installation: str | None = None
 
@@ -75,10 +99,19 @@ class Limit(_Strict):
     verified: bool = False
 
 
+class RuleRef(_Strict):
+    """A rule without a numeric limit (e.g. a selection inequality): its source and verified flag."""
+
+    source: Annotated[str, Field(min_length=1)]
+    verified: bool = False
+
+
 class Limits(_Strict):
     """Limits for the built-in checks; a check without its limit is reported as not checked."""
 
     phase_imbalance_pct: Limit | None = None
+    cable_breaker_coordination: RuleRef | None = None
+    min_cross_section_mm2: dict[Literal["feeder", "lighting", "socket", "fixed-load", "motor"], Limit] = {}
 
 
 class CircuitEntry(_Strict):
@@ -93,6 +126,8 @@ class CircuitEntry(_Strict):
     length_m: PositiveFloat | None = None
     power_factor: PowerFactor | None = None
     installation: str | None = None
+    cable: CableSpec | None = None
+    breaker: BreakerSpec | None = None
 
     @model_validator(mode="after")
     def _power(self) -> Self:
@@ -180,6 +215,8 @@ class Circuit(_Strict):
     length_m: float | None = None
     power_factor: float | None = None
     installation: str | None = None
+    cable: CableSpec | None = None
+    breaker: BreakerSpec | None = None
 
 
 class Panel(_Strict):

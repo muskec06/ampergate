@@ -48,7 +48,7 @@ def finding(rule: str, sev: Any, element: str) -> Finding:
 def test_empty_panel_and_skip() -> None:
     r = report(None)
     assert [(f.rule_id, f.element_id) for f in r.findings] == [("AG-SPEC-001", "empty")]
-    assert [s.rule_id for s in r.skipped] == ["AG-BAL-001"]
+    assert [s.rule_id for s in r.skipped] == ["AG-BAL-001", "AG-SEL"]
     assert "not checked: AG-BAL-001 (no limit in spec)" in summary_text(r, "en")
 
 

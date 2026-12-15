@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-1/02-cable-breaker-selection](steps/phase-1/02-cable-breaker-selection.md)
-**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-1/03-voltage-drop](steps/phase-1/03-voltage-drop.md)
+**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-15 phase 0 phase end](reports/2026-12-15-phase-0-phase-end.md)
 **Finished phases:** 0 (history: [phase-0](history/phase-0.md))
 
@@ -27,7 +27,7 @@ Rules: CLAUDE.md -> "Session routine".
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-data-packs](steps/phase-1/01-data-packs.md) | done | 24f083c |
-| [02-cable-breaker-selection](steps/phase-1/02-cable-breaker-selection.md) | pending | |
+| [02-cable-breaker-selection](steps/phase-1/02-cable-breaker-selection.md) | done | (see note) |
 | [03-voltage-drop](steps/phase-1/03-voltage-drop.md) | pending | |
 | [04-riser-layout](steps/phase-1/04-riser-layout.md) | pending | |
 | [05-dxf-renderer](steps/phase-1/05-dxf-renderer.md) | pending | |
@@ -50,6 +50,13 @@ States: pending · partial · done · skipped · deferred
 - none
 
 ## Handoff notes (last 3)
+
+### 02-cable-breaker-selection — done (see git log)
+- What exists: ampergate/calc/select.py (`select`, Selection, SelectionResult; inequalities in docstring), CalcResult.selection, spec `project.defaults`, structured `cable`/`breaker`, `limits.cable_breaker_coordination` and `min_cross_section_mm2`, rules AG-SEL-001..005
+- Next step will use: `calc.selection.items[id].cable` (type, mm2) -> `pack.cable_types[type].sizes` r/x ohm/km; feeder/circuit length_m; CalcResult currents
+- Run: uv run ampergate check examples/apartment-block.yaml --out out/
+- Decision: D-034
+- Open/problem: the coordination rule source in the example is illustrative; owner to name the document (e.g. the regulation article) to cite
 
 ### 01-data-packs — done (24f083c)
 - What exists: ampergate/data (model.py DataPack/CableType/CableSize/BreakerSeries, load.py `load_pack`, `list_packs`, search path), data/illustrative (invented), spec `project.data_pack` + circuit `installation` with key checks, Report.data_pack shown in summary, CLI `data list|show`

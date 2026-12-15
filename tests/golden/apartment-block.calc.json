@@ -939,6 +939,1534 @@
     }
   },
   "phase_voltage_v": 230.94,
+  "selection": {
+    "items": {
+      "common": {
+        "breaker": {
+          "given": false,
+          "rated_a": 25.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 26.0,
+          "given": false,
+          "method": "demo-a",
+          "mm2": 4.0,
+          "type": "cu-demo-5c"
+        },
+        "design_current_a": 22.39,
+        "id": "common",
+        "kind": "feeder",
+        "min_mm2": null,
+        "phases": 3,
+        "problems": []
+      },
+      "common-l1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 1.92,
+        "id": "common-l1",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "common-l2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 1.15,
+        "id": "common-l2",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "common-pump": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-5c"
+        },
+        "design_current_a": 2.71,
+        "id": "common-pump",
+        "kind": "motor",
+        "min_mm2": null,
+        "phases": 3,
+        "problems": []
+      },
+      "common-s1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 5.77,
+        "id": "common-s1",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor1-1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 40.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 50.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 16.0,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 39.68,
+        "id": "floor1-1",
+        "kind": "feeder",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor1-1-k1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor1-1-k1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor1-1-l1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.89,
+        "id": "floor1-1-l1",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor1-1-l2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.31,
+        "id": "floor1-1-l2",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor1-1-s1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor1-1-s1",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor1-1-s2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor1-1-s2",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor1-1-w1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 9.53,
+        "id": "floor1-1-w1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor1-2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 40.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 50.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 16.0,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 39.68,
+        "id": "floor1-2",
+        "kind": "feeder",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor1-2-k1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor1-2-k1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor1-2-l1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.89,
+        "id": "floor1-2-l1",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor1-2-l2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.31,
+        "id": "floor1-2-l2",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor1-2-s1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor1-2-s1",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor1-2-s2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor1-2-s2",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor1-2-w1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 9.53,
+        "id": "floor1-2-w1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor2-1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 40.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 50.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 16.0,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 39.68,
+        "id": "floor2-1",
+        "kind": "feeder",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor2-1-k1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor2-1-k1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor2-1-l1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.89,
+        "id": "floor2-1-l1",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor2-1-l2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.31,
+        "id": "floor2-1-l2",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor2-1-s1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor2-1-s1",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor2-1-s2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor2-1-s2",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor2-1-w1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 9.53,
+        "id": "floor2-1-w1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor2-2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 40.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 50.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 16.0,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 39.68,
+        "id": "floor2-2",
+        "kind": "feeder",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor2-2-k1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor2-2-k1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor2-2-l1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.89,
+        "id": "floor2-2-l1",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor2-2-l2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.31,
+        "id": "floor2-2-l2",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor2-2-s1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor2-2-s1",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor2-2-s2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor2-2-s2",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor2-2-w1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 9.53,
+        "id": "floor2-2-w1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor3-1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 40.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 50.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 16.0,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 39.68,
+        "id": "floor3-1",
+        "kind": "feeder",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor3-1-k1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor3-1-k1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor3-1-l1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.89,
+        "id": "floor3-1-l1",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor3-1-l2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.31,
+        "id": "floor3-1-l2",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor3-1-s1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor3-1-s1",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor3-1-s2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor3-1-s2",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor3-1-w1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 9.53,
+        "id": "floor3-1-w1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor3-2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 40.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 50.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 16.0,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 39.68,
+        "id": "floor3-2",
+        "kind": "feeder",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor3-2-k1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor3-2-k1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor3-2-l1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.89,
+        "id": "floor3-2-l1",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor3-2-l2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.31,
+        "id": "floor3-2-l2",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor3-2-s1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor3-2-s1",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor3-2-s2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor3-2-s2",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor3-2-w1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 9.53,
+        "id": "floor3-2-w1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor4-1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 40.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 50.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 16.0,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 39.68,
+        "id": "floor4-1",
+        "kind": "feeder",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor4-1-k1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor4-1-k1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor4-1-l1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.89,
+        "id": "floor4-1-l1",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor4-1-l2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.31,
+        "id": "floor4-1-l2",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor4-1-s1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor4-1-s1",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor4-1-s2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor4-1-s2",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor4-1-w1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 9.53,
+        "id": "floor4-1-w1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor4-2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 40.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 50.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 16.0,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 39.68,
+        "id": "floor4-2",
+        "kind": "feeder",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor4-2-k1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor4-2-k1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor4-2-l1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.89,
+        "id": "floor4-2-l1",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor4-2-l2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.31,
+        "id": "floor4-2-l2",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor4-2-s1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor4-2-s1",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor4-2-s2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor4-2-s2",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor4-2-w1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 9.53,
+        "id": "floor4-2-w1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor5-1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 40.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 50.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 16.0,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 39.68,
+        "id": "floor5-1",
+        "kind": "feeder",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor5-1-k1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor5-1-k1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor5-1-l1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.89,
+        "id": "floor5-1-l1",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor5-1-l2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.31,
+        "id": "floor5-1-l2",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor5-1-s1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor5-1-s1",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor5-1-s2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor5-1-s2",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor5-1-w1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 9.53,
+        "id": "floor5-1-w1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor5-2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 40.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 50.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 16.0,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 39.68,
+        "id": "floor5-2",
+        "kind": "feeder",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor5-2-k1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor5-2-k1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor5-2-l1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.89,
+        "id": "floor5-2-l1",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor5-2-l2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 6.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 2.31,
+        "id": "floor5-2-l2",
+        "kind": "lighting",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor5-2-s1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor5-2-s1",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor5-2-s2": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 8.66,
+        "id": "floor5-2-s2",
+        "kind": "socket",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "floor5-2-w1": {
+        "breaker": {
+          "given": false,
+          "rated_a": 10.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 11.0,
+          "given": false,
+          "method": "demo-b",
+          "mm2": 1.5,
+          "type": "cu-demo-3c"
+        },
+        "design_current_a": 9.53,
+        "id": "floor5-2-w1",
+        "kind": "fixed-load",
+        "min_mm2": null,
+        "phases": 1,
+        "problems": []
+      },
+      "lift": {
+        "breaker": {
+          "given": false,
+          "rated_a": 16.0,
+          "series": "mcb-demo-c"
+        },
+        "cable": {
+          "ampacity_a": 20.0,
+          "given": false,
+          "method": "demo-a",
+          "mm2": 2.5,
+          "type": "cu-demo-5c"
+        },
+        "design_current_a": 12.03,
+        "id": "lift",
+        "kind": "feeder",
+        "min_mm2": null,
+        "phases": 3,
+        "problems": []
+      }
+    },
+    "pack": "illustrative",
+    "pack_status": "illustrative",
+    "rule_source": "illustrative rule reference for tests, not a cited document",
+    "rule_verified": false
+  },
   "supply_phases": 3,
   "voltage_v": 400.0
 }

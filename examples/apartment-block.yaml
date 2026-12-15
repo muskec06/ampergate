@@ -7,6 +7,11 @@ project:
   profile: tr-default
   power_factor: 0.9
   data_pack: illustrative
+  defaults:
+    cable_type_1ph: cu-demo-3c
+    cable_type_3ph: cu-demo-5c
+    breaker_series: [mcb-demo-c, mccb-demo]
+    installation: demo-b
 
 supply:
   voltage_v: 400
@@ -14,6 +19,9 @@ supply:
   system: TN-C-S
 
 limits:
+  cable_breaker_coordination:
+    source: "illustrative rule reference for tests, not a cited document"
+    verified: false
   phase_imbalance_pct:
     value: 10
     source: "illustrative value for tests, not a design value"
