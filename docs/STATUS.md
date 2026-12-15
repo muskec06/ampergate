@@ -51,7 +51,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 07-phase1-gate — done (see git log)
+### 07-phase1-gate — done (cf9033c)
 - What exists: scripts/gate_phase1.py (25 items, in CI), evals/phase1_gate.json (PASS, reference project: synthetic only), docs/steps/phase-2/01..06, phase-end report
 - Next step will use: rules/builtin.py `run_checks`, spec `limits` (D-026), Finding fields, profile name in `project.profile`
 - Run: uv run python scripts/gate_phase1.py

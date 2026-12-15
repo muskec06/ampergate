@@ -11,7 +11,7 @@ approved project was supplied. All table data and limits are illustrative and un
 | --- | --- | --- |
 | 05-dxf-renderer | f8c57ad | DXF with layers, blocks, Turkish text and the spec as payload |
 | 06-tables | c273d07 | load schedule and voltage-drop tables, paged AGD + XLSX |
-| 07-phase1-gate | see STATUS | gate script in CI, phase 2 step files, this report |
+| 07-phase1-gate | cf9033c | gate script in CI, phase 2 step files, this report |
 
 ## Measurements
 | Metric | Value | Previous | Target |

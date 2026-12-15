@@ -39,4 +39,4 @@ Older handoff notes.
 | [04-riser-layout](steps/phase-1/04-riser-layout.md) | done | 2b236b0 |
 | [05-dxf-renderer](steps/phase-1/05-dxf-renderer.md) | done | f8c57ad |
 | [06-tables](steps/phase-1/06-tables.md) | done | c273d07 |
-| [07-phase1-gate](steps/phase-1/07-phase1-gate.md) | done | (see note) |
+| [07-phase1-gate](steps/phase-1/07-phase1-gate.md) | done | cf9033c |
