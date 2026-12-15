@@ -6,7 +6,10 @@
 
 ampergate generates and checks the electrical documents of a building from a
 short text spec: riser diagram (kolon şeması), load schedule (yükleme
-cetveli), voltage-drop table, then modular panel layouts.
+cetveli), voltage-drop table, the calculation set a project file needs
+(compensation, earthing, lighting, lightning protection) with their diagrams,
+then panel layouts. Every drawing that can be derived from the spec is part
+of the product; drawing on architectural floor plans is not.
 
 Thesis: these documents are topology plus arithmetic, not geometry. Reading
 existing DWG files is the hard, unreliable part; generating from a spec is
@@ -33,8 +36,9 @@ design made by someone else once it is expressed as a spec.
 | Vendor panel configurators | ABB, Schneider, Siemens, Hager, Legrand | Locked to one catalogue |
 
 Gap: agent-native, spec-first generation with a Turkish rule profile, DXF in
-local office conventions, and audit of third-party designs. Position it as a
-generation and audit engine, not as a drawing program.
+local office conventions, the full calculation set, and audit of third-party
+designs. Drawings are a core output, generated from the spec; ampergate does
+not compete as an interactive CAD editor.
 
 ## 4. Scope
 
@@ -42,10 +46,11 @@ generation and audit engine, not as a drawing program.
 | --- | --- |
 | Spec (YAML) for residential and small commercial LV installations | Floor-plan drawing, device placement on plans |
 | Load, demand, current, cable, breaker, voltage-drop, phase-balance calculations | Short-circuit and selectivity studies (later, if demanded) |
+| Compensation, earthing, lighting (lumen method per room) and lightning-protection calculations with tables and diagrams | Luminaire and device placement on floor plans; photometric simulation |
 | Rule profiles with cited limits; findings report | Any claim of compliance or approval |
 | AGD drawings rendered to SVG and DXF; tables to DXF and XLSX | DWG output or input; PDF sign/stamp workflows |
-| Modular panel layout (phase 3); main panel pre-design (phase 6) | IEC 61439 design verification (panel builder's duty) |
-| Assisted import of DXF/PDF into a draft spec with owner confirmation (phase 5) | Unattended parsing of third-party drawings |
+| Modular panel layout (phase 5); main panel pre-design (phase 8) | IEC 61439 design verification (panel builder's duty) |
+| Assisted import of DXF/PDF into a draft spec with owner confirmation (phase 7) | Unattended parsing of third-party drawings |
 
 ## 5. Pipeline and the AGD format
 
@@ -54,7 +59,7 @@ description ──agent──> spec.yaml ─> model ─> calc ─> findings.json
                                       │        └──> tables (load schedule, voltage drop)
                                       └─> layout ─> drawing.agd.json ─> SVG (preview, tests)
                                                                     └─> DXF (delivery)
-foreign DXF/PDF ──assisted import (phase 5)──> draft spec ──owner confirms──> same pipeline
+foreign DXF/PDF ──assisted import (phase 7)──> draft spec ──owner confirms──> same pipeline
 ```
 
 AGD ("ampergate drawing") is the project's own drawing format: a small JSON
@@ -83,7 +88,7 @@ Why a new format instead of drawing straight into DXF:
 - An agent can inspect a drawing cheaply (`ampergate describe`) without
   vision and without reading DXF.
 - One layout, many outputs (SVG, DXF, later PDF or web viewer).
-- Import (phase 5) normalises foreign drawings into the same item list
+- Import (phase 7) normalises foreign drawings into the same item list
   before extraction.
 
 Limits: AGD is an internal interchange format. Nobody else reads it, so DXF
@@ -101,9 +106,11 @@ and PDF stay the delivery formats, and agents never write AGD by hand.
 | ampergate/render | SVG (phase 0), DXF and XLSX (phase 1) | 0–1 |
 | ampergate/layout | riser diagram and table layout | 1 |
 | ampergate/rules | rule engine, profiles from rules/*.yaml | 2 |
-| ampergate/panel | module count, enclosure choice, panel layout | 3 |
-| ampergate/agent | describe/patch commands, skill and MCP server | 4 |
-| ampergate/importer | own-DXF round trip, assisted extraction | 5 |
+| ampergate/calc (compensation, earthing) | reactive power and capacitor steps; earth resistance by electrode type | 3 |
+| ampergate/calc (lighting, lightning) | lumen method per room; lightning protection inputs and calculation | 4 |
+| ampergate/panel | module count, enclosure choice, panel layout | 5 |
+| ampergate/agent | describe/patch commands, skill and MCP server | 6 |
+| ampergate/importer | own-DXF round trip, assisted extraction | 7 |
 
 ## 7. Phases and steps
 
@@ -115,18 +122,26 @@ files of the next phase from this list.
 | 0 | Foundation | spec schema; calc core; findings and i18n; AGD format; SVG renderer; gate |
 | 1 | Riser diagram | data packs (cable and breaker tables, schema with source and verified) plus one illustrative pack; cable and breaker selection; voltage drop; riser layout; DXF renderer (Turkish text, layers); load schedule and voltage-drop tables (DXF + XLSX); gate |
 | 2 | Rule profile TR | rule engine and rules/*.yaml schema; Turkish interior-installations profile with cited, owner-verified limits; distribution-company template fields; seeded-fault evaluation; first audit of a real project from a hand- or agent-written spec; gate |
-| 3 | Modular panel | module counting from poles; enclosure selection with spare ratio; row layout rules; panel front view AGD; BOM and label list; gate |
-| 4 | Agent interface | describe and patch by element id; natural language to spec skill; MCP server; fix loop on findings; gate |
-| 5 | Import and audit | own-DXF round trip; DXF text/block extraction into AGD; assisted draft spec with confidence flags; drawing-vs-calculation diff report; gate |
-| 6 | Main panel | vendor catalogue data model; MCCB dimensions; busbar and heat-loss estimate; main panel pre-design layout; gate |
+| 3 | Compensation and earthing | spec sections `site` and `compensation`; reactive power, target power factor and capacitor steps; compensation panel diagram; earth resistance for the electrode types in the profile; earthing diagram and table; gate |
+| 4 | Lighting and lightning protection | `rooms` in the spec and luminaire data pack; lumen-method calculation and lighting table; lightning-protection method chosen with the owner, inputs and calculation; protection scheme drawing; one calculation report holding every table; gate |
+| 5 | Modular panel | module counting from poles; enclosure selection with spare ratio; row layout rules; panel front view AGD; BOM and label list; gate |
+| 6 | Agent interface | describe and patch by element id; natural language to spec skill; MCP server; fix loop on findings; gate |
+| 7 | Import and audit | own-DXF round trip; DXF text/block extraction into AGD; assisted draft spec with confidence flags; drawing-vs-calculation diff report; gate |
+| 8 | Main panel | vendor catalogue data model; MCCB dimensions; busbar and heat-loss estimate; main panel pre-design layout; gate |
 
-Later candidates, not scheduled: earthing calculation, lightning protection,
-reactive power compensation, lighting calculation, short-circuit study,
-weak-current and plumbing riser diagrams, MV/transformer single-line diagram.
+Later candidates, not scheduled: short-circuit and selectivity study,
+weak-current and plumbing riser diagrams, MV/transformer single-line diagram,
+generator sizing.
 
-Audit does not wait for phase 5. From phase 2 a third-party design can be
+Each calculation of phases 3 and 4 follows the same pattern as phase 1:
+inputs in the spec, formula and limits from rule files with cited sources,
+table data from data packs, result table plus diagram as AGD. Which method a
+calculation uses (for example risk assessment or a simplified method for
+lightning protection) is a regulation-interpretation decision: stop and ask.
+
+Audit does not wait for phase 7. From phase 2 a third-party design can be
 audited by writing its spec by hand or by an agent that reads the drawing
-(the owner confirms the spec). Phase 5 only automates that extraction.
+(the owner confirms the spec). Phase 7 only automates that extraction.
 
 ## 8. Verification
 
@@ -145,7 +160,8 @@ audited by writing its spec by hand or by an agent that reads the drawing
 
 | Risk | Mitigation |
 | --- | --- |
-| Standards tables (cable ampacity etc.) are copyrighted | data packs with recorded source and redistribution right; illustrative pack marked as such; owner supplies or licenses real data |
+| Standards tables (cable ampacity etc.) are copyrighted | data packs with recorded source and redistribution right; owner supplies sample values during development (pack stays `verified: false` until confirmed) |
+| Four more calculation domains multiply the sources to verify | one domain per step, hand-calculated test per formula, unverified mark until the owner confirms |
 | Text width differs between SVG, DXF and CAD fonts | reserved text boxes in AGD; renderers fit text; one tested font per renderer |
 | Wrong or outdated regulation limit | cited source per limit, `verified` flag, owner or engineer confirmation |
 | Output mistaken for an approved design | scope guard wording, draft mark in title block |

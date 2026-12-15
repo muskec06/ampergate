@@ -13,12 +13,14 @@ Rules: CLAUDE.md -> "Session routine".
 | Phase | Name | Steps | State |
 | --- | --- | --- | --- |
 | 0 | Foundation | 6 | active |
-| 1 | Riser diagram | 6 | pending |
-| 2 | Rule profile TR | 5 | pending |
-| 3 | Modular panel | 6 | pending |
-| 4 | Agent interface | 5 | pending |
-| 5 | Import and audit | 5 | pending |
-| 6 | Main panel | 5 | pending |
+| 1 | Riser diagram | 7 | pending |
+| 2 | Rule profile TR | 6 | pending |
+| 3 | Compensation and earthing | 6 | pending |
+| 4 | Lighting and lightning protection | 6 | pending |
+| 5 | Modular panel | 6 | pending |
+| 6 | Agent interface | 5 | pending |
+| 7 | Import and audit | 5 | pending |
+| 8 | Main panel | 5 | pending |
 
 ## Phase 0 — Foundation
 
@@ -34,6 +36,8 @@ Rules: CLAUDE.md -> "Session routine".
 ## Open items
 
 - Owner to supply: one approved real project (riser diagram, load schedule, voltage-drop table) as a reference case; needed by phase 1 gate.
+- Owner to supply: sample cable ampacity values with their source (catalogue or document name); needed by phase 1 step 01.
+- Owner to decide: lightning-protection method and lighting input data source; needed by phase 4.
 - Owner to name: who confirms regulation limits (`verified` flag) and which distribution company's templates come first; needed by phase 2.
 
 States: pending · partial · done · skipped · deferred
@@ -48,5 +52,5 @@ States: pending · partial · done · skipped · deferred
 - What exists: pyproject.toml (uv, hatchling), ampergate/cli.py (typer app: `--version`, `validate` stub), tests/test_cli.py, scripts/setup.sh, scripts/check.sh, scripts/progress.py, .github/workflows/ci.yml
 - Next step will use: `ampergate.cli.app` (add real `validate`), package root `ampergate/`
 - Run: bash scripts/setup.sh && bash scripts/check.sh
-- Decision: D-001 to D-017 (D-013 to D-017 from the plan review: templates, data packs, text boxes, dev-tool licenses, early audit)
+- Decision: D-001 to D-020 (D-013 to D-020 from plan reviews: templates, data packs, text boxes, dev-tool licenses, early audit, calculation set in scope, drawings as core output)
 - Open/problem: see "Open items"

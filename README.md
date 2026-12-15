@@ -1,8 +1,8 @@
 # ampergate
 
 Electrical building documents from a text spec: riser diagram, load schedule,
-voltage-drop table and panel layouts, with every result checked against cited
-limits.
+voltage-drop table, compensation, earthing, lighting and lightning-protection
+calculations and panel layouts, with every result checked against cited limits.
 
 An agent (or a person) writes a short YAML spec of the installation.
 Deterministic code calculates, checks, lays out and draws. Drawings are kept

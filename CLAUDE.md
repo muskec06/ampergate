@@ -2,8 +2,9 @@
 
 ampergate turns a short text description (spec) of a building's low-voltage
 installation into calculations, checked findings and drawings: riser diagram
-(kolon şeması), load schedule (yükleme cetveli), voltage-drop table and,
-later, panel layouts. An agent writes the spec; deterministic code does
+(kolon şeması), load schedule (yükleme cetveli), voltage-drop table, then
+compensation, earthing, lighting and lightning-protection calculations with
+their diagrams, and panel layouts. An agent writes the spec; deterministic code does
 everything else. Goal: produce and review these documents in minutes, then
 turn it into a product. Detail: docs/PROJECT.md (never read top to bottom).
 
@@ -17,7 +18,9 @@ turn it into a product. Detail: docs/PROJECT.md (never read top to bottom).
   one cites its source (document, year, article/table). A value not yet
   confirmed by the owner carries `verified: false` and reports show it as
   unverified.
-- No DWG reading and no parsing of third-party drawings before phase 5.
+- No DWG reading and no parsing of third-party drawings before phase 7.
+- Drawings derived from the spec are core output. Drawing on architectural
+  floor plans (device or luminaire placement) is out of scope.
 - License hygiene (the owner keeps the right to sell commercial licenses):
   - Runtime dependencies must be MIT/BSD/Apache-2.0/PSF; anything else: stop
     and ask. No GPL/AGPL code imported, linked or copied.
