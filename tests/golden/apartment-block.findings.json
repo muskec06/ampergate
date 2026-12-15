@@ -1,0 +1,33 @@
+{
+  "counts": {
+    "error": 0,
+    "info": 0,
+    "warning": 2
+  },
+  "findings": [
+    {
+      "element_id": "common",
+      "limit": 10.0,
+      "rule_id": "AG-BAL-001",
+      "severity": "warning",
+      "source": "illustrative value for tests, not a design value",
+      "unit": "%",
+      "value": 27.31,
+      "verified": false
+    },
+    {
+      "element_id": "main",
+      "limit": 10.0,
+      "rule_id": "AG-BAL-001",
+      "severity": "warning",
+      "source": "illustrative value for tests, not a design value",
+      "unit": "%",
+      "value": 15.98,
+      "verified": false
+    }
+  ],
+  "profile": "tr-default",
+  "project": "Example apartment block",
+  "skipped": [],
+  "spec_hash": "495f7e7720a71d9339d72e2f6be607a20305c0daa2b7a3016db0a7d950d7897c"
+}

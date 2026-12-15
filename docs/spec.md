@@ -5,7 +5,10 @@ A spec is one YAML file. Units: power W, voltage V, length m. Ids: lowercase
 Sections `site`, `rooms`, `compensation`, `earthing`, `lightning` are reserved
 (rejected as "not supported yet"). Check a file: `ampergate validate spec.yaml`.
 
-**Top level:** `project`, `supply`, `panel_templates` (optional map name -> template), `panels` (list).
+**Top level:** `project`, `supply`, `limits` (optional), `panel_templates` (optional map name -> template), `panels` (list).
+
+**limits** (until rule profiles exist, phase 2): `phase_imbalance_pct: {value, source, verified}` for check
+AG-BAL-001. A check whose limit is missing is listed as "not checked". Run: `ampergate check spec.yaml --lang tr`.
 
 | project | | supply | |
 | --- | --- | --- | --- |

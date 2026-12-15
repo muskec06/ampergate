@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Flat keys; placeholders in {braces}. en.yaml must have the same keys and placeholders.
+cli.validate.ok: "tamam: {panels} pano, {circuits} linye"
+cli.wrote: "yazıldı: {path}"
+summary.title: "ampergate kontrol: {project}"
+summary.counts: "{errors} hata, {warnings} uyarı, {infos} bilgi"
+summary.none: "bulgu yok"
+summary.more: "... findings.json içinde {count} bulgu daha"
+summary.skipped: "kontrol edilmedi: {rule} ({reason})"
+summary.draft: "Yetkili mühendisin incelemesi için taslaktır; değerler hesaplanmıştır, onaylı değildir."
+summary.limit: "sınır {limit} {unit}"
+summary.source: "kaynak: {source}"
+summary.unverified: "(doğrulanmadı)"
+severity.error: "HATA"
+severity.warning: "UYARI"
+severity.info: "BİLGİ"
+skip.no-limit: "spec içinde sınır yok"
+calc.note.no-demand-factor: "talep faktörü uygulanmadı"
+rule.AG-SPEC-001: "{element} panosunda linye, beyan gücü veya alt pano yok"
+rule.AG-BAL-001: "{element} panosu: faz dengesizliği {value} {unit}, sınırın üzerinde"

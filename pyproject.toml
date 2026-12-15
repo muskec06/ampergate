@@ -46,6 +46,8 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+# Turkish letters in tests and example data.
+allowed-confusables = ["ı", "İ"]
 
 [tool.pyright]
 include = ["ampergate", "tests"]

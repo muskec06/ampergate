@@ -66,6 +66,20 @@ class DemandFactor(_Strict):
     verified: bool = False
 
 
+class Limit(_Strict):
+    """A limit given in the spec for a check; always cites its source."""
+
+    value: float
+    source: Annotated[str, Field(min_length=1)]
+    verified: bool = False
+
+
+class Limits(_Strict):
+    """Limits for the built-in checks; a check without its limit is reported as not checked."""
+
+    phase_imbalance_pct: Limit | None = None
+
+
 class CircuitEntry(_Strict):
     """A circuit as written in the file; `id` is local to its panel or template."""
 
@@ -146,6 +160,7 @@ class SpecFile(_Strict):
 
     project: Project
     supply: Supply
+    limits: Limits = Limits()
     panel_templates: dict[ElementId, PanelTemplate] = {}
     panels: list[PanelEntry]
 
@@ -183,6 +198,7 @@ class Spec(_Strict):
 
     project: Project
     supply: Supply
+    limits: Limits = Limits()
     panels: list[Panel]
 
     @property

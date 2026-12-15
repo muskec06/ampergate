@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Regenerate golden files from the example; review the git diff before committing.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+tmp=$(mktemp -d)
+uv run ampergate check examples/apartment-block.yaml --lang en --out "$tmp" >/dev/null || true
+cp "$tmp/calc.json" tests/golden/apartment-block.calc.json
+cp "$tmp/findings.json" tests/golden/apartment-block.findings.json
+cp "$tmp/summary.txt" tests/golden/apartment-block.summary.en.txt
+uv run ampergate check examples/apartment-block.yaml --lang tr --out "$tmp" >/dev/null || true
+cp "$tmp/summary.txt" tests/golden/apartment-block.summary.tr.txt
+rm -rf "$tmp"
+git status --short tests/golden

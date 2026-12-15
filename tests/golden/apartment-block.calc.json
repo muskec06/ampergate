@@ -912,7 +912,7 @@
     "main": {
       "current_a": 89.71,
       "demand_factor": {
-        "source": "illustrative value for tests; not a design value",
+        "source": "illustrative value for tests, not a design value",
         "value": 0.6,
         "verified": false
       },

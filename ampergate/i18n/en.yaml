@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Flat keys; placeholders in {braces}. tr.yaml must have the same keys and placeholders.
+cli.validate.ok: "ok: {panels} panels, {circuits} circuits"
+cli.wrote: "wrote {path}"
+summary.title: "ampergate check: {project}"
+summary.counts: "{errors} errors, {warnings} warnings, {infos} info"
+summary.none: "no findings"
+summary.more: "... {count} more findings in findings.json"
+summary.skipped: "not checked: {rule} ({reason})"
+summary.draft: "Draft for review by a licensed engineer; values are calculated, not approved."
+summary.limit: "limit {limit} {unit}"
+summary.source: "source: {source}"
+summary.unverified: "(unverified)"
+severity.error: "ERROR"
+severity.warning: "WARNING"
+severity.info: "INFO"
+skip.no-limit: "no limit in spec"
+calc.note.no-demand-factor: "no demand factor applied"
+rule.AG-SPEC-001: "panel {element} has no circuits, no declared power and no child panels"
+rule.AG-BAL-001: "panel {element}: phase imbalance {value} {unit} is above the limit"

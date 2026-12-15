@@ -12,6 +12,12 @@ supply:
   phases: 3
   system: TN-C-S
 
+limits:
+  phase_imbalance_pct:
+    value: 10
+    source: "illustrative value for tests, not a design value"
+    verified: false
+
 panel_templates:
   flat:
     name: Flat
@@ -32,7 +38,7 @@ panels:
     name: Main panel
     demand_factor:
       value: 0.6
-      source: "illustrative value for tests; not a design value"
+      source: "illustrative value for tests, not a design value"
       verified: false
   - id: floor1
     name: Floor 1 flat

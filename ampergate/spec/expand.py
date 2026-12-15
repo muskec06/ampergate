@@ -140,4 +140,4 @@ def expand(spec: SpecFile) -> Spec:
     _check_phases(spec, panels, errors)
     if errors:
         raise SpecError(errors)
-    return Spec(project=spec.project, supply=spec.supply, panels=panels)
+    return Spec(project=spec.project, supply=spec.supply, limits=spec.limits, panels=panels)

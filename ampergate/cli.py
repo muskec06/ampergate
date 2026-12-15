@@ -11,7 +11,10 @@ import typer
 
 from ampergate import __version__
 from ampergate.calc import calculate, to_json
-from ampergate.spec import SpecError, load_spec
+from ampergate.i18n import LANGUAGES, t
+from ampergate.report import findings_json, summary_text
+from ampergate.rules import run_checks
+from ampergate.spec import Spec, SpecError, load_spec
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help="Electrical documents from a text spec.")
 
@@ -31,16 +34,21 @@ def main(
     """Electrical documents from a text spec."""
 
 
-@app.command()
-def validate(spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")]) -> None:
-    """Validate a spec file and print a one-line summary or the errors."""
+def _load(path: Path) -> Spec:
+    """Load a spec or exit with code 2, printing one error per line."""
     try:
-        loaded = load_spec(spec)
+        return load_spec(path)
     except SpecError as err:
         for line in err.lines:
             typer.echo(line, err=True)
         raise typer.Exit(2) from None
-    typer.echo(f"ok: {len(loaded.panels)} panels, {len(loaded.circuits)} circuits")
+
+
+@app.command()
+def validate(spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")]) -> None:
+    """Validate a spec file and print a one-line summary or the errors."""
+    loaded = _load(spec)
+    typer.echo(t("cli.validate.ok", loaded.project.language, panels=len(loaded.panels), circuits=len(loaded.circuits)))
 
 
 @app.command()
@@ -49,13 +57,31 @@ def calc(
     out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
 ) -> None:
     """Calculate loads, demand, currents and phase balance; write calc.json."""
-    try:
-        loaded = load_spec(spec)
-    except SpecError as err:
-        for line in err.lines:
-            typer.echo(line, err=True)
-        raise typer.Exit(2) from None
+    loaded = _load(spec)
     out.mkdir(parents=True, exist_ok=True)
     target = out / "calc.json"
     target.write_text(to_json(calculate(loaded)), encoding="utf-8")
-    typer.echo(f"wrote {target}")
+    typer.echo(t("cli.wrote", loaded.project.language, path=target))
+
+
+@app.command()
+def check(
+    spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
+    lang: Annotated[str | None, typer.Option("--lang", help="en or tr (default: project.language).")] = None,
+    out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
+) -> None:
+    """Run calculations and checks; write findings.json and summary.txt. Exit 0 ok, 1 errors, 2 could not run."""
+    if lang is not None and lang not in LANGUAGES:
+        typer.echo(f"--lang: use one of {', '.join(LANGUAGES)}", err=True)
+        raise typer.Exit(2)
+    loaded = _load(spec)
+    language = lang or loaded.project.language
+    calc_result = calculate(loaded)
+    report = run_checks(loaded, calc_result)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "calc.json").write_text(to_json(calc_result), encoding="utf-8")
+    (out / "findings.json").write_text(findings_json(report), encoding="utf-8")
+    summary = summary_text(report, language)
+    (out / "summary.txt").write_text(summary, encoding="utf-8")
+    typer.echo(summary, nl=False)
+    raise typer.Exit(report.exit_code())

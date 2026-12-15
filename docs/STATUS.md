@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-0/03-findings-i18n](steps/phase-0/03-findings-i18n.md)
-**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-0/04-agd-format](steps/phase-0/04-agd-format.md)
+**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** none
 **Finished phases:** none
 
@@ -28,7 +28,7 @@ Rules: CLAUDE.md -> "Session routine".
 | --- | --- | --- |
 | [01-spec-schema](steps/phase-0/01-spec-schema.md) | done | 35623a2 |
 | [02-calc-core](steps/phase-0/02-calc-core.md) | done | 1a6707f |
-| [03-findings-i18n](steps/phase-0/03-findings-i18n.md) | pending | |
+| [03-findings-i18n](steps/phase-0/03-findings-i18n.md) | done | (see note) |
 | [04-agd-format](steps/phase-0/04-agd-format.md) | pending | |
 | [05-svg-renderer](steps/phase-0/05-svg-renderer.md) | pending | |
 | [06-phase0-gate](steps/phase-0/06-phase0-gate.md) | pending | |
@@ -48,6 +48,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 03-findings-i18n — done (see git log)
+- What exists: ampergate/i18n (`t(key, lang, **args)`, en.yaml/tr.yaml), report/model.py (Finding, Report, Skipped), report/write.py (`findings_json`, `summary_text`), rules/builtin.py (`run_checks`, `spec_hash`; AG-SPEC-001, AG-BAL-001), CLI `check --lang --out`
+- Next step will use: `t()` for drawing labels; `spec_hash(spec)` for the AGD header; scripts/golden.sh regenerates all golden files
+- Run: uv run ampergate check examples/apartment-block.yaml --lang tr --out out/
+- Decision: D-026 (findings/hash/limits), D-027 (pydantic messages stay English)
+
 ### 02-calc-core — done (1a6707f)
 - What exists: ampergate/calc/load.py (`calculate(spec) -> CalcResult`, `to_json`, formulas in module docstring), CLI `calc --out`, tests/golden/apartment-block.calc.json
 - Next step will use: CalcResult.panels[id] (demand_w, current_a, imbalance_pct, notes), CalcResult.circuits[id]; note code `no-demand-factor` needs an i18n key
@@ -61,10 +67,3 @@ States: pending · partial · done · skipped · deferred
 - Run: uv run ampergate validate examples/apartment-block.yaml
 - Decision: D-022 (ids, instance feeder override), D-023 (Literal enums, power_factor required)
 - Open/problem: CLI "ok: ..." line and validation messages are English literals; step 03 routes them through i18n
-
-### 00-skeleton — done (planning session)
-- What exists: pyproject.toml (uv, hatchling), ampergate/cli.py (typer app: `--version`, `validate` stub), tests/test_cli.py, scripts/setup.sh, scripts/check.sh, scripts/progress.py, .github/workflows/ci.yml
-- Next step will use: `ampergate.cli.app` (add real `validate`), package root `ampergate/`
-- Run: bash scripts/setup.sh && bash scripts/check.sh
-- Decision: D-001 to D-020 (D-013 to D-020 from plan reviews: templates, data packs, text boxes, dev-tool licenses, early audit, calculation set in scope, drawings as core output)
-- Open/problem: see "Open items"
