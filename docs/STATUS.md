@@ -28,7 +28,7 @@ Rules: CLAUDE.md -> "Session routine".
 | --- | --- | --- |
 | [01-data-packs](steps/phase-1/01-data-packs.md) | done | 24f083c |
 | [02-cable-breaker-selection](steps/phase-1/02-cable-breaker-selection.md) | done | 8b0e271 |
-| [03-voltage-drop](steps/phase-1/03-voltage-drop.md) | done | (see note) |
+| [03-voltage-drop](steps/phase-1/03-voltage-drop.md) | done | 1e43e9c |
 | [04-riser-layout](steps/phase-1/04-riser-layout.md) | pending | |
 | [05-dxf-renderer](steps/phase-1/05-dxf-renderer.md) | pending | |
 | [06-tables](steps/phase-1/06-tables.md) | pending | |
@@ -52,7 +52,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 03-voltage-drop — done (see git log)
+### 03-voltage-drop — done (1e43e9c)
 - What exists: ampergate/calc/vdrop.py (`voltage_drop`, VdItem, VdResult; formula + source in docstring, FORMULA_VERIFIED false), CalcResult.voltage_drop, spec `limits.voltage_drop_pct` (VdLimit with scope), rule AG-VD-001, Report.not_calculated + summary line
 - Next step will use: calc.selection.items[id] (breaker, cable) and calc.voltage_drop.items[id] for riser labels; calc.panels[id].demand_w/current_a
 - Run: uv run ampergate calc examples/apartment-block.yaml --out out/
