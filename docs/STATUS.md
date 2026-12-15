@@ -26,7 +26,7 @@ Rules: CLAUDE.md -> "Session routine".
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-spec-schema](steps/phase-0/01-spec-schema.md) | done | (see note) |
+| [01-spec-schema](steps/phase-0/01-spec-schema.md) | done | 35623a2 |
 | [02-calc-core](steps/phase-0/02-calc-core.md) | pending | |
 | [03-findings-i18n](steps/phase-0/03-findings-i18n.md) | pending | |
 | [04-agd-format](steps/phase-0/04-agd-format.md) | pending | |
@@ -48,7 +48,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 01-spec-schema — done (see git log)
+### 01-spec-schema — done (35623a2)
 - What exists: ampergate/spec/model.py (SpecFile input, Spec/Panel/Circuit expanded), spec/expand.py (`expand`, `SpecError.lines`), spec/load.py (`load_spec`, `parse_spec`), examples/apartment-block.yaml (13 panels, 75 circuits), docs/spec.md
 - Next step will use: `load_spec(path) -> Spec`; `spec.panels`, `spec.circuits`, `spec.panel(id)`; Circuit.power_w or count*unit_power_w; pf = circuit.power_factor or project.power_factor
 - Run: uv run ampergate validate examples/apartment-block.yaml
