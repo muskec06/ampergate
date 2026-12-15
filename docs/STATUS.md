@@ -3,17 +3,17 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-0/06-phase0-gate](steps/phase-0/06-phase0-gate.md)
-**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-15 phase 0 interim](reports/2026-12-15-phase-0-interim.md)
-**Finished phases:** none
+**Next step:** [phase-1/01-data-packs](steps/phase-1/01-data-packs.md)
+**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Last report:** [2026-12-15 phase 0 phase end](reports/2026-12-15-phase-0-phase-end.md)
+**Finished phases:** 0 (history: [phase-0](history/phase-0.md))
 
 ## Phases
 
 | Phase | Name | Steps | State |
 | --- | --- | --- | --- |
-| 0 | Foundation | 6 | active |
-| 1 | Riser diagram | 7 | pending |
+| 0 | Foundation | 6 | done |
+| 1 | Riser diagram | 7 | active |
 | 2 | Rule profile TR | 6 | pending |
 | 3 | Compensation and earthing | 6 | pending |
 | 4 | Lighting and lightning protection | 6 | pending |
@@ -22,19 +22,22 @@ Rules: CLAUDE.md -> "Session routine".
 | 7 | Import and audit | 5 | pending |
 | 8 | Main panel | 5 | pending |
 
-## Phase 0 — Foundation
+## Phase 1 — Riser diagram
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-spec-schema](steps/phase-0/01-spec-schema.md) | done | 35623a2 |
-| [02-calc-core](steps/phase-0/02-calc-core.md) | done | 1a6707f |
-| [03-findings-i18n](steps/phase-0/03-findings-i18n.md) | done | a2f386d |
-| [04-agd-format](steps/phase-0/04-agd-format.md) | done | b9307bd |
-| [05-svg-renderer](steps/phase-0/05-svg-renderer.md) | done | 90e2fd6 |
-| [06-phase0-gate](steps/phase-0/06-phase0-gate.md) | pending | |
+| [01-data-packs](steps/phase-1/01-data-packs.md) | pending | |
+| [02-cable-breaker-selection](steps/phase-1/02-cable-breaker-selection.md) | pending | |
+| [03-voltage-drop](steps/phase-1/03-voltage-drop.md) | pending | |
+| [04-riser-layout](steps/phase-1/04-riser-layout.md) | pending | |
+| [05-dxf-renderer](steps/phase-1/05-dxf-renderer.md) | pending | |
+| [06-tables](steps/phase-1/06-tables.md) | pending | |
+| [07-phase1-gate](steps/phase-1/07-phase1-gate.md) | pending | |
 
 ## Open items
 
+- Owner to confirm (phase 0 modelling choices): demand = factor x subtree installed power (D-024); phase imbalance = max deviation from mean / mean (D-025); phase voltage = U/sqrt(3) (D-025). Needed before phase 2 limits.
+- Owner to supply for phase 1: voltage-drop formula source document and limit values with their source (step 03); riser-diagram drawing conventions (sheet size, what each feeder label shows) or a sample approved riser drawing (step 04); preferred DXF layer names (step 05).
 - Owner to supply: one approved real project (riser diagram, load schedule, voltage-drop table) as a reference case; needed by phase 1 gate.
 - Owner to supply: sample cable ampacity values with their source (catalogue or document name); needed by phase 1 step 01.
 - Owner to decide: lightning-protection method and lighting input data source; needed by phase 4.
@@ -48,21 +51,9 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 05-svg-renderer — done (90e2fd6)
-- What exists: ampergate/render/style.py + style.yaml (role -> stroke), render/svg.py (`render_svg(drawing, lang, style)`), CLI `render --format svg --lang --out`, scripts/preview.sh (SVG -> /tmp/preview.png), golden tests/golden/sample.{en,tr}.svg
-- Next step will use: `render_svg`, scripts/golden.sh (regenerates every golden file), scripts/preview.sh for the gate's visual check
-- Run: uv run ampergate render tests/golden/sample.agd.json --lang tr --out out/ && bash scripts/preview.sh out/sample.tr.svg
-- Decision: D-030 (preview tool), D-031 (text placement and fitting)
-- Preview looked at (sample, tr): frame, title "Kolon şeması", panel box with P1 label, blue wires, two breakers with load arrows and "1000 W"/"2000 W", rotated Turkish label upright-reading bottom-to-top, 3-row table "Linye / Güç (W)"; y-flip and arc direction correct
-
-### 04-agd-format — done (b9307bd)
-- What exists: ampergate/drawing/model.py (Drawing, items, TextContent, SymbolDef), io.py (`dump_agd`, `read_agd`, `write_agd`, `symbols(*names)`), textwidth.py (`text_width`, `box_width`), describe.py, symbols.yaml (6 symbols), CLI `describe --spec`, docs/agd.md, tests/agd_sample.py + tests/golden/sample.agd.json
-- Next step will use: `read_agd(path)`, `item_box()`, Text.anchor/box_w for fitting, Drawing.symbols shapes, role -> style map in the renderer
-- Run: uv run ampergate describe tests/golden/sample.agd.json --spec examples/apartment-block.yaml
-- Decision: D-028 (coordinates, roles, embedded symbols), D-029 (width factors)
-
-### 03-findings-i18n — done (a2f386d)
-- What exists: ampergate/i18n (`t(key, lang, **args)`, en.yaml/tr.yaml), report/model.py (Finding, Report, Skipped), report/write.py (`findings_json`, `summary_text`), rules/builtin.py (`run_checks`, `spec_hash`; AG-SPEC-001, AG-BAL-001), CLI `check --lang --out`
-- Next step will use: `t()` for drawing labels; `spec_hash(spec)` for the AGD header; scripts/golden.sh regenerates all golden files
-- Run: uv run ampergate check examples/apartment-block.yaml --lang tr --out out/
-- Decision: D-026 (findings/hash/limits), D-027 (pydantic messages stay English)
+### 06-phase0-gate — done (see git log)
+- What exists: scripts/gate_phase0.py -> evals/phase0_gate.json (17 items, PASS), gate in CI, ampergate/__main__.py, docs/steps/phase-1/01..07, phase 0 report
+- Next step will use: data/README.md (pack format), `load_spec`, `calculate`; Feeder.installation and cable/breaker free-text keys become pack keys
+- Run: uv run python scripts/gate_phase0.py
+- Decision: none new
+- Open/problem: owner confirmations and phase 1 data listed under "Open items"; phase 1 continues with the illustrative pack until they arrive

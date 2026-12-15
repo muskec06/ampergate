@@ -1,0 +1,100 @@
+{
+  "gate": "phase-0",
+  "hashes": {
+    "calc.json": "e2a1540ccefc4112ca7107bdadb843378083a031480bbbd6e0825ea3fb601a09",
+    "findings.json": "3fb2fe024840338494514bd83b90f0d9ad521d0966f43a7a0f19d3d49834c40a",
+    "sample.en.svg": "173ac7e84034866e0c82bc2fd277f71d193f1a08a0b1bd46fe8d106623d5987f",
+    "sample.tr.svg": "fcb7ca8dd74cbbf88d6d97b988c291f9cdc407fda7589252c532a71e5a74b1bd",
+    "summary.en.txt": "19ec307a5438c3aa14fa403bd053622353a1a94c56a217bc5c01a57d329376b5",
+    "summary.tr.txt": "e3a662ed316085cb8264410e79bd0afbb76b5eda50a7016d8b26e8bab06d7807"
+  },
+  "items": [
+    {
+      "detail": "ok: 13 panels, 75 circuits",
+      "item": "validate example exits 0",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "validate broken spec exits 2",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "calc exits 0",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "check en exits 0",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "render sample en exits 0",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "check tr exits 0",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "render sample tr exits 0",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "describe sample exits 0 within 40 lines",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "calc.json equals golden",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "findings.json equals golden",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "summary.en.txt equals golden",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "summary.tr.txt equals golden",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "sample.en.svg equals golden",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "sample.tr.svg equals golden",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "outputs identical across two runs",
+      "pass": true
+    },
+    {
+      "detail": "23 keys",
+      "item": "i18n key sets and placeholders equal",
+      "pass": true
+    },
+    {
+      "detail": "last completed run on main: success 7cc8886",
+      "item": "CI green on main",
+      "pass": true
+    }
+  ],
+  "result": "PASS",
+  "run_time_s_two_passes": 3.0
+}
