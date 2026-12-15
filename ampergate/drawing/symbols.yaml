@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# ampergate symbol set, drawn for this project from basic shapes (not copied from any library).
+# Local mm coordinates, y up. Ports are connection points.
+breaker:
+  ports: {in: [0, 10], out: [0, 0]}
+  shapes:
+    - {type: line, x1: 0, y1: 0, x2: 0, y2: 3}
+    - {type: line, x1: 0, y1: 3, x2: -2.5, y2: 7.5}
+    - {type: line, x1: 0, y1: 7, x2: 0, y2: 10}
+    - {type: line, x1: -1, y1: 6, x2: 1, y2: 8}
+    - {type: line, x1: -1, y1: 8, x2: 1, y2: 6}
+rcd:
+  ports: {in: [0, 10], out: [0, 0]}
+  shapes:
+    - {type: line, x1: 0, y1: 0, x2: 0, y2: 3}
+    - {type: line, x1: 0, y1: 3, x2: -2.5, y2: 7.5}
+    - {type: line, x1: 0, y1: 7, x2: 0, y2: 10}
+    - {type: line, x1: -1.25, y1: 5.25, x2: 1.5, y2: 5.25}
+    - {type: circle, cx: 3, cy: 5.25, r: 1.5}
+meter:
+  ports: {in: [0, 10], out: [0, 0]}
+  shapes:
+    - {type: line, x1: 0, y1: 0, x2: 0, y2: 1}
+    - {type: rect, x: -4, y: 1, w: 8, h: 8}
+    - {type: line, x1: -4, y1: 6.5, x2: 4, y2: 6.5}
+    - {type: line, x1: 0, y1: 9, x2: 0, y2: 10}
+panel:
+  ports: {in: [0, 12], out: [0, 0]}
+  shapes:
+    - {type: rect, x: -10, y: 0, w: 20, h: 12}
+    - {type: line, x1: -10, y1: 0, x2: 10, y2: 12}
+earth:
+  ports: {in: [0, 0]}
+  shapes:
+    - {type: line, x1: 0, y1: 0, x2: 0, y2: -3}
+    - {type: line, x1: -3, y1: -3, x2: 3, y2: -3}
+    - {type: line, x1: -2, y1: -4, x2: 2, y2: -4}
+    - {type: line, x1: -1, y1: -5, x2: 1, y2: -5}
+load:
+  ports: {in: [0, 0]}
+  shapes:
+    - {type: line, x1: 0, y1: 0, x2: 0, y2: -4}
+    - {type: polyline, points: [[-1.5, -4], [1.5, -4], [0, -6.5]], closed: true}

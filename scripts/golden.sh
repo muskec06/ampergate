@@ -11,5 +11,6 @@ cp "$tmp/findings.json" tests/golden/apartment-block.findings.json
 cp "$tmp/summary.txt" tests/golden/apartment-block.summary.en.txt
 uv run ampergate check examples/apartment-block.yaml --lang tr --out "$tmp" >/dev/null || true
 cp "$tmp/summary.txt" tests/golden/apartment-block.summary.tr.txt
+uv run python -c "from tests.agd_sample import sample; from ampergate.drawing import dump_agd; open('tests/golden/sample.agd.json', 'w').write(dump_agd(sample()))"
 rm -rf "$tmp"
 git status --short tests/golden

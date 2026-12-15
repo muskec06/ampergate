@@ -11,6 +11,8 @@ import typer
 
 from ampergate import __version__
 from ampergate.calc import calculate, to_json
+from ampergate.drawing import describe as describe_drawing
+from ampergate.drawing import read_agd
 from ampergate.i18n import LANGUAGES, t
 from ampergate.report import findings_json, summary_text
 from ampergate.rules import run_checks
@@ -85,3 +87,21 @@ def check(
     (out / "summary.txt").write_text(summary, encoding="utf-8")
     typer.echo(summary, nl=False)
     raise typer.Exit(report.exit_code())
+
+
+@app.command()
+def describe(
+    drawing: Annotated[Path, typer.Argument(help="Drawing file (.agd.json).")],
+    spec: Annotated[Path | None, typer.Option("--spec", help="Spec file; list drawing refs not found in it.")] = None,
+) -> None:
+    """Describe an AGD drawing in at most 40 lines."""
+    try:
+        loaded = read_agd(drawing)
+    except (OSError, ValueError) as err:
+        typer.echo(f"{drawing}: {str(err).splitlines()[0]}", err=True)
+        raise typer.Exit(2) from None
+    ids: set[str] | None = None
+    if spec is not None:
+        s = _load(spec)
+        ids = {p.id for p in s.panels} | {c.id for c in s.circuits}
+    typer.echo(describe_drawing(loaded, ids), nl=False)
