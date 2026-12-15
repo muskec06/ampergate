@@ -31,7 +31,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [03-voltage-drop](steps/phase-1/03-voltage-drop.md) | done | 1e43e9c |
 | [04-riser-layout](steps/phase-1/04-riser-layout.md) | done | 2b236b0 |
 | [05-dxf-renderer](steps/phase-1/05-dxf-renderer.md) | done | f8c57ad |
-| [06-tables](steps/phase-1/06-tables.md) | done | (see note) |
+| [06-tables](steps/phase-1/06-tables.md) | done | c273d07 |
 | [07-phase1-gate](steps/phase-1/07-phase1-gate.md) | pending | |
 
 ## Open items
@@ -52,7 +52,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 06-tables — done (see git log)
+### 06-tables — done (c273d07)
 - What exists: ampergate/layout/tables.py (`build_tables`, `layout_tables`, `format_cell`), layout/tables.yaml (columns, page grid), render/xlsx.py (`render_xlsx`), CLI `tables --lang --out` (AGD/SVG/DXF per page + XLSX), goldens load-schedule-1/voltage-drop-1 AGD + xlsx sha256; DXF class-order fix
 - Next step will use: commands validate, calc, check, riser, tables; scripts/gate_phase0.py as the pattern for gate_phase1.py
 - Run: uv run ampergate tables examples/apartment-block.yaml --lang tr --out out/
