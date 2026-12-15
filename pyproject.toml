@@ -40,6 +40,9 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["ampergate"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"data" = "ampergate/_packs"
+
 [tool.ruff]
 line-length = 120
 target-version = "py312"

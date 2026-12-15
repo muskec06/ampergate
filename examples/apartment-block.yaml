@@ -6,6 +6,7 @@ project:
   language: en
   profile: tr-default
   power_factor: 0.9
+  data_pack: illustrative
 
 supply:
   voltage_v: 400
@@ -24,13 +25,14 @@ panel_templates:
     feeder:
       length_m: 10
       meter: {kind: single-phase}
+      installation: demo-b
     circuits:
-      - {id: l1, kind: lighting, count: 10, unit_power_w: 60, length_m: 15}
-      - {id: l2, kind: lighting, count: 8, unit_power_w: 60, length_m: 18}
-      - {id: s1, kind: socket, count: 6, unit_power_w: 300, length_m: 20}
-      - {id: s2, kind: socket, count: 6, unit_power_w: 300, length_m: 22}
-      - {id: k1, kind: fixed-load, power_w: 2000, length_m: 12, power_factor: 1.0}
-      - {id: w1, kind: fixed-load, power_w: 2200, length_m: 14, power_factor: 1.0}
+      - {id: l1, kind: lighting, count: 10, unit_power_w: 60, length_m: 15, installation: demo-b}
+      - {id: l2, kind: lighting, count: 8, unit_power_w: 60, length_m: 18, installation: demo-b}
+      - {id: s1, kind: socket, count: 6, unit_power_w: 300, length_m: 20, installation: demo-b}
+      - {id: s2, kind: socket, count: 6, unit_power_w: 300, length_m: 22, installation: demo-b}
+      - {id: k1, kind: fixed-load, power_w: 2000, length_m: 12, installation: demo-b, power_factor: 1.0}
+      - {id: w1, kind: fixed-load, power_w: 2200, length_m: 14, installation: demo-b, power_factor: 1.0}
       - {id: sp1, kind: spare}
 
 panels:
@@ -45,45 +47,46 @@ panels:
     template: flat
     parent: main
     count: 2
-    feeder: {length_m: 6, meter: {kind: single-phase}}
+    feeder: {length_m: 6, meter: {kind: single-phase}, installation: demo-b}
   - id: floor2
     name: Floor 2 flat
     template: flat
     parent: main
     count: 2
-    feeder: {length_m: 9, meter: {kind: single-phase}}
+    feeder: {length_m: 9, meter: {kind: single-phase}, installation: demo-b}
   - id: floor3
     name: Floor 3 flat
     template: flat
     parent: main
     count: 2
-    feeder: {length_m: 12, meter: {kind: single-phase}}
+    feeder: {length_m: 12, meter: {kind: single-phase}, installation: demo-b}
   - id: floor4
     name: Floor 4 flat
     template: flat
     parent: main
     count: 2
-    feeder: {length_m: 15, meter: {kind: single-phase}}
+    feeder: {length_m: 15, meter: {kind: single-phase}, installation: demo-b}
   - id: floor5
     name: Floor 5 flat
     template: flat
     parent: main
     count: 2
-    feeder: {length_m: 18, meter: {kind: single-phase}}
+    feeder: {length_m: 18, meter: {kind: single-phase}, installation: demo-b}
   - id: common
     name: Common area panel
     parent: main
     feeder:
       length_m: 5
       meter: {kind: three-phase}
+      installation: demo-a
     circuits:
-      - {id: l1, kind: lighting, count: 20, unit_power_w: 20, phase: L2, length_m: 40}
-      - {id: l2, kind: lighting, count: 6, unit_power_w: 40, phase: L3, length_m: 25}
-      - {id: s1, kind: socket, count: 4, unit_power_w: 300, phase: L2, length_m: 30}
-      - {id: pump, kind: motor, power_w: 1500, phase: L123, length_m: 15, power_factor: 0.8}
+      - {id: l1, kind: lighting, count: 20, unit_power_w: 20, phase: L2, length_m: 40, installation: demo-b}
+      - {id: l2, kind: lighting, count: 6, unit_power_w: 40, phase: L3, length_m: 25, installation: demo-b}
+      - {id: s1, kind: socket, count: 4, unit_power_w: 300, phase: L2, length_m: 30, installation: demo-b}
+      - {id: pump, kind: motor, power_w: 1500, phase: L123, length_m: 15, installation: demo-b, power_factor: 0.8}
       - {id: sp1, kind: spare}
   - id: lift
     name: Lift panel
     parent: common
-    feeder: {length_m: 30}
+    feeder: {length_m: 30, installation: demo-a}
     declared_power_w: 7500

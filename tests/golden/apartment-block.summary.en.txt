@@ -1,5 +1,6 @@
 ampergate check: Example apartment block
 Draft for review by a licensed engineer; values are calculated, not approved.
 0 errors, 2 warnings, 0 info
+data pack: illustrative v1 (illustrative values, unverified)
 WARNING AG-BAL-001 panel common: phase imbalance 27.31 % is above the limit [limit 10 %; source: illustrative value for tests, not a design value; (unverified)]
 WARNING AG-BAL-001 panel main: phase imbalance 15.98 % is above the limit [limit 10 %; source: illustrative value for tests, not a design value; (unverified)]

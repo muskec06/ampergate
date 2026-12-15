@@ -13,7 +13,8 @@ import hashlib
 import json
 
 from ampergate.calc.load import CalcResult
-from ampergate.report.model import Finding, Report, Skipped, sort_findings
+from ampergate.data import load_pack
+from ampergate.report.model import Finding, PackRef, Report, Skipped, sort_findings
 from ampergate.spec.model import Spec
 
 STRUCTURAL_SOURCE = "ampergate structural check (no regulation value)"
@@ -64,7 +65,12 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
                         verified=limit.verified,
                     )
                 )
+    pack_ref = None
+    if spec.project.data_pack is not None:
+        pack = load_pack(spec.project.data_pack)
+        pack_ref = PackRef(name=pack.header.name, version=pack.header.version, status=pack.status())
     return Report(
+        data_pack=pack_ref,
         spec_hash=spec_hash(spec),
         project=spec.project.name,
         profile=spec.project.profile,

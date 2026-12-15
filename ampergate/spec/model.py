@@ -36,6 +36,7 @@ class Project(_Strict):
     language: Language = "en"
     profile: Annotated[str, Field(min_length=1)]
     power_factor: PowerFactor
+    data_pack: ElementId | None = None
 
 
 class Supply(_Strict):
@@ -91,6 +92,7 @@ class CircuitEntry(_Strict):
     phase: Phase | None = None
     length_m: PositiveFloat | None = None
     power_factor: PowerFactor | None = None
+    installation: str | None = None
 
     @model_validator(mode="after")
     def _power(self) -> Self:
@@ -177,6 +179,7 @@ class Circuit(_Strict):
     phase: Phase | None = None
     length_m: float | None = None
     power_factor: float | None = None
+    installation: str | None = None
 
 
 class Panel(_Strict):

@@ -1,0 +1,97 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+"""Data pack model: table data with source, license and verified flag (data/README.md).
+
+Units: cross-section mm2, current A, resistance and reactance ohm/km.
+"""
+
+from __future__ import annotations
+
+from typing import Annotated, Literal, Self
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+Key = Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9-]*$", max_length=64)]
+
+
+class _M(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class PackHeader(_M):
+    name: Key
+    version: Annotated[str, Field(min_length=1)]
+    source: Annotated[str, Field(min_length=1)]
+    license: Annotated[str, Field(min_length=1)]
+    verified: bool
+    illustrative: bool
+
+
+class InstallationMethod(_M):
+    description: Annotated[str, Field(min_length=1)]
+
+
+class CableSize(_M):
+    mm2: Annotated[float, Field(gt=0)]
+    r_ohm_per_km: Annotated[float, Field(gt=0)]
+    x_ohm_per_km: Annotated[float, Field(ge=0)] | None = None
+    ampacity_a: dict[Key, Annotated[float, Field(gt=0)]]
+
+
+class CableType(_M):
+    description: Annotated[str, Field(min_length=1)]
+    conductor: Literal["cu", "al"]
+    insulation: Annotated[str, Field(min_length=1)]
+    cores: Annotated[int, Field(ge=1)]
+    sizes: Annotated[list[CableSize], Field(min_length=1)]
+
+    @model_validator(mode="after")
+    def _ascending(self) -> Self:
+        mm2 = [s.mm2 for s in self.sizes]
+        if mm2 != sorted(set(mm2)):
+            raise ValueError("sizes must be unique and in ascending mm2 order")
+        return self
+
+
+class BreakerSeries(_M):
+    description: Annotated[str, Field(min_length=1)]
+    curve: Annotated[str, Field(min_length=1)]
+    poles: Annotated[list[Literal[1, 2, 3, 4]], Field(min_length=1)]
+    rated_a: Annotated[list[Annotated[float, Field(gt=0)]], Field(min_length=1)]
+
+    @model_validator(mode="after")
+    def _ascending(self) -> Self:
+        if self.rated_a != sorted(set(self.rated_a)):
+            raise ValueError("rated_a must be unique and ascending")
+        return self
+
+
+class CableTables(_M):
+    installation_methods: dict[Key, InstallationMethod]
+    cable_types: dict[Key, CableType]
+
+
+class BreakerTables(_M):
+    breaker_series: dict[Key, BreakerSeries]
+
+
+class DataPack(_M):
+    header: PackHeader
+    installation_methods: dict[str, InstallationMethod] = {}
+    cable_types: dict[str, CableType] = {}
+    breaker_series: dict[str, BreakerSeries] = {}
+
+    @model_validator(mode="after")
+    def _methods(self) -> Self:
+        for name, cable in self.cable_types.items():
+            for size in cable.sizes:
+                unknown = sorted(set(size.ampacity_a) - set(self.installation_methods))
+                if unknown:
+                    raise ValueError(f"cable_types.{name} {size.mm2} mm2: unknown installation method {unknown}")
+        return self
+
+    def status(self) -> Literal["illustrative", "unverified", "verified"]:
+        """Short provenance label: illustrative / unverified / verified."""
+        if self.header.illustrative:
+            return "illustrative"
+        return "verified" if self.header.verified else "unverified"

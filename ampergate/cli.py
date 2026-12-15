@@ -11,6 +11,7 @@ import typer
 
 from ampergate import __version__
 from ampergate.calc import calculate, to_json
+from ampergate.data import DataPackError, list_packs, load_pack, load_pack_dir
 from ampergate.drawing import describe as describe_drawing
 from ampergate.drawing import read_agd
 from ampergate.i18n import LANGUAGES, t
@@ -35,6 +36,48 @@ def main(
     ] = False,
 ) -> None:
     """Electrical documents from a text spec."""
+
+
+data_app = typer.Typer(no_args_is_help=True, help="Data packs (cable and breaker tables).")
+app.add_typer(data_app, name="data")
+
+
+@data_app.command("list")
+def data_list() -> None:
+    """List data packs on the search path: name, version, status, folder."""
+    packs = list_packs()
+    if not packs:
+        typer.echo(t("data.none"))
+    for name, folder in packs.items():
+        try:
+            pack = load_pack_dir(folder)
+            typer.echo(f"{name}  v{pack.header.version}  {pack.status()}  {folder}")
+        except DataPackError as err:
+            typer.echo(f"{name}  invalid  {err.lines[0]}")
+
+
+@data_app.command("show")
+def data_show(
+    name: Annotated[str, typer.Argument(help="Pack name.")],
+    lang: Annotated[str, typer.Option("--lang", help="en or tr.")] = "en",
+) -> None:
+    """Show a pack header and table sizes."""
+    try:
+        pack = load_pack(name)
+    except DataPackError as err:
+        for line in err.lines:
+            typer.echo(line, err=True)
+        raise typer.Exit(2) from None
+    h = pack.header
+    typer.echo(f"{h.name} v{h.version} {t(f'pack.status.{pack.status()}', lang)}")
+    typer.echo(t("data.source", lang, source=h.source))
+    typer.echo(t("data.license", lang, license=h.license))
+    sizes = {
+        "methods": len(pack.installation_methods),
+        "cables": len(pack.cable_types),
+        "series": len(pack.breaker_series),
+    }
+    typer.echo(t("data.tables", lang, **sizes))
 
 
 def _load(path: Path) -> Spec:

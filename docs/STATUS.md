@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-1/01-data-packs](steps/phase-1/01-data-packs.md)
-**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-1/02-cable-breaker-selection](steps/phase-1/02-cable-breaker-selection.md)
+**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-15 phase 0 phase end](reports/2026-12-15-phase-0-phase-end.md)
 **Finished phases:** 0 (history: [phase-0](history/phase-0.md))
 
@@ -26,7 +26,7 @@ Rules: CLAUDE.md -> "Session routine".
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-data-packs](steps/phase-1/01-data-packs.md) | pending | |
+| [01-data-packs](steps/phase-1/01-data-packs.md) | done | (see note) |
 | [02-cable-breaker-selection](steps/phase-1/02-cable-breaker-selection.md) | pending | |
 | [03-voltage-drop](steps/phase-1/03-voltage-drop.md) | pending | |
 | [04-riser-layout](steps/phase-1/04-riser-layout.md) | pending | |
@@ -50,6 +50,13 @@ States: pending · partial · done · skipped · deferred
 - none
 
 ## Handoff notes (last 3)
+
+### 01-data-packs — done (see git log)
+- What exists: ampergate/data (model.py DataPack/CableType/CableSize/BreakerSeries, load.py `load_pack`, `list_packs`, search path), data/illustrative (invented), spec `project.data_pack` + circuit `installation` with key checks, Report.data_pack shown in summary, CLI `data list|show`
+- Next step will use: `load_pack(spec.project.data_pack)`, `pack.cable_types[k].sizes[i].ampacity_a[method]`, `pack.breaker_series[k].rated_a`; feeder/circuit `cable`/`breaker` text becomes pack keys
+- Run: uv run ampergate data show illustrative --lang tr
+- Decision: D-032 (search path, shipped packs), D-033 (illustrative values; owner sample not supplied)
+- Open/problem: owner sample ampacities not supplied (open item stays)
 
 ### 06-phase0-gate — done (dc964f3)
 - What exists: scripts/gate_phase0.py -> evals/phase0_gate.json (17 items, PASS), gate in CI, ampergate/__main__.py, docs/steps/phase-1/01..07, phase 0 report

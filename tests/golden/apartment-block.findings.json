@@ -4,6 +4,11 @@
     "info": 0,
     "warning": 2
   },
+  "data_pack": {
+    "name": "illustrative",
+    "status": "illustrative",
+    "version": "1"
+  },
   "findings": [
     {
       "element_id": "common",
@@ -29,5 +34,5 @@
   "profile": "tr-default",
   "project": "Example apartment block",
   "skipped": [],
-  "spec_hash": "495f7e7720a71d9339d72e2f6be607a20305c0daa2b7a3016db0a7d950d7897c"
+  "spec_hash": "a945a8d089a5b95d4954e78c6cc469c2fd2f2570df1d8c9ce37467fa7b177d7e"
 }

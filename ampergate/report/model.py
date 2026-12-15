@@ -36,10 +36,19 @@ class Skipped(_Model):
     reason: str
 
 
+class PackRef(_Model):
+    """The data pack used, with its provenance status (illustrative / unverified / verified)."""
+
+    name: str
+    version: str
+    status: Literal["illustrative", "unverified", "verified"]
+
+
 class Report(_Model):
     spec_hash: str
     project: str
     profile: str
+    data_pack: PackRef | None = None
     findings: list[Finding]
     skipped: list[Skipped]
 

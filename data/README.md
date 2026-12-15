@@ -15,3 +15,17 @@ catalogues). One folder per pack: `data/<pack>/*.yaml` plus `pack.yaml`.
 
 Never commit tables copied from IEC, TS or EN standards or from vendor
 software. A pack without `source` and `license` does not load.
+
+## Files of a pack
+
+| File | Content |
+| --- | --- |
+| pack.yaml | header above; `name` equals the folder name |
+| cables.yaml | `installation_methods` (key -> description), `cable_types` (key -> conductor, insulation, cores, `sizes`: mm2, r_ohm_per_km, x_ohm_per_km, ampacity_a per installation method) |
+| breakers.yaml | `breaker_series` (key -> curve, poles, rated_a ascending) |
+
+Search path (first match wins): `AMPERGATE_DATA_PATH`, packs shipped in the wheel, this folder.
+A spec selects a pack with `project.data_pack`; its `installation` keys must exist in the pack.
+`ampergate data list`, `ampergate data show <pack>`.
+
+`illustrative/` holds invented values for tests only (`illustrative: true`); reports say so.

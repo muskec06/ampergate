@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# ILLUSTRATIVE: invented values for tests (see pack.yaml).
+installation_methods:
+  demo-a: {description: "invented method A (e.g. cable in free air)"}
+  demo-b: {description: "invented method B (e.g. cable in conduit)"}
+cable_types:
+  cu-demo-3c:
+    description: "invented copper cable, 3 cores"
+    conductor: cu
+    insulation: demo
+    cores: 3
+    sizes:
+      - {mm2: 1.5, r_ohm_per_km: 12, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 14, demo-b: 11}}
+      - {mm2: 2.5, r_ohm_per_km: 7.2, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 20, demo-b: 16}}
+      - {mm2: 4, r_ohm_per_km: 4.5, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 26, demo-b: 21}}
+      - {mm2: 6, r_ohm_per_km: 3, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 34, demo-b: 27}}
+      - {mm2: 10, r_ohm_per_km: 1.8, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 46, demo-b: 37}}
+      - {mm2: 16, r_ohm_per_km: 1.125, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 62, demo-b: 50}}
+      - {mm2: 25, r_ohm_per_km: 0.72, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 80, demo-b: 64}}
+      - {mm2: 35, r_ohm_per_km: 0.514, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 100, demo-b: 80}}
+      - {mm2: 50, r_ohm_per_km: 0.36, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 120, demo-b: 96}}
+      - {mm2: 70, r_ohm_per_km: 0.257, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 150, demo-b: 120}}
+      - {mm2: 95, r_ohm_per_km: 0.189, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 180, demo-b: 144}}
+  cu-demo-5c:
+    description: "invented copper cable, 5 cores"
+    conductor: cu
+    insulation: demo
+    cores: 5
+    sizes:
+      - {mm2: 1.5, r_ohm_per_km: 12, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 14, demo-b: 11}}
+      - {mm2: 2.5, r_ohm_per_km: 7.2, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 20, demo-b: 16}}
+      - {mm2: 4, r_ohm_per_km: 4.5, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 26, demo-b: 21}}
+      - {mm2: 6, r_ohm_per_km: 3, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 34, demo-b: 27}}
+      - {mm2: 10, r_ohm_per_km: 1.8, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 46, demo-b: 37}}
+      - {mm2: 16, r_ohm_per_km: 1.125, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 62, demo-b: 50}}
+      - {mm2: 25, r_ohm_per_km: 0.72, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 80, demo-b: 64}}
+      - {mm2: 35, r_ohm_per_km: 0.514, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 100, demo-b: 80}}
+      - {mm2: 50, r_ohm_per_km: 0.36, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 120, demo-b: 96}}
+      - {mm2: 70, r_ohm_per_km: 0.257, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 150, demo-b: 120}}
+      - {mm2: 95, r_ohm_per_km: 0.189, x_ohm_per_km: 0.08, ampacity_a: {demo-a: 180, demo-b: 144}}

@@ -10,6 +10,7 @@ from typing import Any, cast
 import yaml
 from pydantic import ValidationError
 
+from ampergate.data import DataPackError, load_pack
 from ampergate.spec.expand import SpecError, expand
 from ampergate.spec.model import Spec, SpecFile
 
@@ -63,7 +64,28 @@ def parse_spec(data: Any) -> Spec:
         spec_file = SpecFile.model_validate(mapping)
     except ValidationError as err:
         raise SpecError(_format(mapping, err)) from None
-    return expand(spec_file)
+    spec = expand(spec_file)
+    if spec.project.data_pack is not None:
+        check_pack(spec, spec.project.data_pack)
+    return spec
+
+
+def check_pack(spec: Spec, name: str) -> None:
+    """The data pack loads and every installation key exists in it."""
+    try:
+        pack = load_pack(name)
+    except DataPackError as err:
+        raise SpecError([f"project.data_pack: {line}" for line in err.lines]) from None
+    known = pack.installation_methods
+    errors: list[str] = []
+    for p in spec.panels:
+        if p.feeder is not None and p.feeder.installation is not None and p.feeder.installation not in known:
+            errors.append(f"panels[{p.id}].feeder.installation: '{p.feeder.installation}' not in pack {name}")
+        for c in p.circuits:
+            if c.installation is not None and c.installation not in known:
+                errors.append(f"circuits[{c.id}].installation: '{c.installation}' not in pack {name}")
+    if errors:
+        raise SpecError(errors)
 
 
 def load_spec(path: Path) -> Spec:

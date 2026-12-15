@@ -16,6 +16,7 @@ AG-BAL-001. A check whose limit is missing is listed as "not checked". Run: `amp
 | language | `en` (default) or `tr` | phases | 1 or 3 |
 | profile | rule profile name | system | `TN-C`, `TN-S`, `TN-C-S`, `TT`, `IT` |
 | power_factor | 0 < pf <= 1, default for circuits | | |
+| data_pack | data pack name (data/README.md), optional | | |
 
 **Panel** (concrete): `id`, `name`, `parent` (omit only on the one root panel), `feeder`,
 and either `declared_power_w` (enough for a riser diagram) or `circuits`, never both.
@@ -36,9 +37,10 @@ Demand = f x installed power of the panel's subtree. Without it demand = own cir
 | cable | text (free key for now) | kind | `lighting`, `socket`, `fixed-load`, `motor`, `spare` |
 | breaker | text (free key for now) | power_w | total W, or ... |
 | meter | `{kind: none / single-phase / three-phase, id}` | count, unit_power_w | ... count x W (together) |
-| installation | text (free key for now) | phase | `L1`, `L2`, `L3`, `L123` |
+| installation | installation method key from the data pack | phase | `L1`, `L2`, `L3`, `L123` |
 | | | length_m | number > 0, optional |
 | | | power_factor | overrides project default |
+| | | installation | installation method key from the data pack |
 
 A `spare` circuit needs no power. In a single-phase panel circuits give no `phase`; circuits
 without a phase are assigned by the calculation to balance the phases. Errors print one line each:

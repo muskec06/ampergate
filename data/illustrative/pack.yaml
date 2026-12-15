@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# ILLUSTRATIVE PACK FOR TESTS ONLY. Every value below is invented for ampergate's tests.
+# Ampacities are made-up round numbers; resistances are 18 / mm2 ohm/km (an invented round
+# resistivity). Nothing is copied from a standard, catalogue or vendor software.
+name: illustrative
+version: "1"
+source: "invented by the ampergate project for tests; not from any standard or catalogue"
+license: "AGPL-3.0-only, part of ampergate"
+verified: false
+illustrative: true
