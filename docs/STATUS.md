@@ -26,7 +26,7 @@ Rules: CLAUDE.md -> "Session routine".
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-data-packs](steps/phase-1/01-data-packs.md) | done | (see note) |
+| [01-data-packs](steps/phase-1/01-data-packs.md) | done | 24f083c |
 | [02-cable-breaker-selection](steps/phase-1/02-cable-breaker-selection.md) | pending | |
 | [03-voltage-drop](steps/phase-1/03-voltage-drop.md) | pending | |
 | [04-riser-layout](steps/phase-1/04-riser-layout.md) | pending | |
@@ -51,7 +51,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 01-data-packs — done (see git log)
+### 01-data-packs — done (24f083c)
 - What exists: ampergate/data (model.py DataPack/CableType/CableSize/BreakerSeries, load.py `load_pack`, `list_packs`, search path), data/illustrative (invented), spec `project.data_pack` + circuit `installation` with key checks, Report.data_pack shown in summary, CLI `data list|show`
 - Next step will use: `load_pack(spec.project.data_pack)`, `pack.cable_types[k].sizes[i].ampacity_a[method]`, `pack.breaker_series[k].rated_a`; feeder/circuit `cable`/`breaker` text becomes pack keys
 - Run: uv run ampergate data show illustrative --lang tr
