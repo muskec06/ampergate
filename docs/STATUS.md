@@ -26,7 +26,7 @@ Rules: CLAUDE.md -> "Session routine".
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-rule-engine](steps/phase-2/01-rule-engine.md) | done | (see note) |
+| [01-rule-engine](steps/phase-2/01-rule-engine.md) | done | 93390d5 |
 | [02-tr-profile](steps/phase-2/02-tr-profile.md) | pending | |
 | [03-distribution-templates](steps/phase-2/03-distribution-templates.md) | pending | |
 | [04-seeded-faults](steps/phase-2/04-seeded-faults.md) | pending | |
@@ -51,7 +51,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 01-rule-engine — done (see git log)
+### 01-rule-engine — done (93390d5)
 - What exists: ampergate/rules/model.py (`Rule`, `ProfileHeader`, `Profile`), rules/profile.py (`load_profile`, `list_profiles`, `apply_profile`), rules/none, rules/illustrative, CLI `rules list|show`, docs/rules.md; `Spec.limit_origins`, `Finding.limit_origin`
 - Next step will use: a new folder rules/tr-interior/ with profile.yaml + rule files (schema in docs/rules.md); `Profile.counts()` for verified/total
 - Run: uv run ampergate rules show illustrative --lang tr
