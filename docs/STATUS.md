@@ -30,7 +30,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [02-cable-breaker-selection](steps/phase-1/02-cable-breaker-selection.md) | done | 8b0e271 |
 | [03-voltage-drop](steps/phase-1/03-voltage-drop.md) | done | 1e43e9c |
 | [04-riser-layout](steps/phase-1/04-riser-layout.md) | done | 2b236b0 |
-| [05-dxf-renderer](steps/phase-1/05-dxf-renderer.md) | done | (see note) |
+| [05-dxf-renderer](steps/phase-1/05-dxf-renderer.md) | done | f8c57ad |
 | [06-tables](steps/phase-1/06-tables.md) | pending | |
 | [07-phase1-gate](steps/phase-1/07-phase1-gate.md) | pending | |
 
@@ -52,7 +52,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 05-dxf-renderer — done (see git log)
+### 05-dxf-renderer — done (f8c57ad)
 - What exists: ampergate/render/dxf.py (`render_dxf(drawing, lang, style, spec_json)`, `read_payload(doc)`), style.yaml `dxf.layers`, `render --format dxf`, `riser` also writes riser.{en,tr}.dxf, rules `canonical_json(spec)`, golden hashes tests/golden/*.dxf.sha256
 - Next step will use: `render_svg`/`render_dxf` for AGD tables (Table item), canonical_json for payload; openpyxl to add
 - Run: uv run ampergate riser examples/apartment-block.yaml --out out/
