@@ -1,0 +1,2163 @@
+{
+ "format": "agd",
+ "items": [
+  {
+   "h": 288.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 200.0,
+   "x": 5.0,
+   "y": 5.0
+  },
+  {
+   "columns": [
+    {
+     "header": {
+      "args": {},
+      "key": "table.col.id",
+      "literal": null
+     },
+     "width": 34.0
+    },
+    {
+     "header": {
+      "args": {},
+      "key": "table.col.length_m",
+      "literal": null
+     },
+     "width": 16.0
+    },
+    {
+     "header": {
+      "args": {},
+      "key": "table.col.cable",
+      "literal": null
+     },
+     "width": 30.0
+    },
+    {
+     "header": {
+      "args": {},
+      "key": "table.col.current_a",
+      "literal": null
+     },
+     "width": 18.0
+    },
+    {
+     "header": {
+      "args": {},
+      "key": "table.col.power_factor",
+      "literal": null
+     },
+     "width": 14.0
+    },
+    {
+     "header": {
+      "args": {},
+      "key": "table.col.drop_v",
+      "literal": null
+     },
+     "width": 18.0
+    },
+    {
+     "header": {
+      "args": {},
+      "key": "table.col.drop_pct",
+      "literal": null
+     },
+     "width": 18.0
+    },
+    {
+     "header": {
+      "args": {},
+      "key": "table.col.cumulative_pct",
+      "literal": null
+     },
+     "width": 20.0
+    },
+    {
+     "header": {
+      "args": {},
+      "key": "table.col.limit_pct",
+      "literal": null
+     },
+     "width": 22.0
+    }
+   ],
+   "ref": "sheet",
+   "role": "table",
+   "row_height": 6.0,
+   "rows": [
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor1-1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "6.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "39.68"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.97"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.53"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.23"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.23"
+     },
+     {
+      "args": {
+       "value": "1.5"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor1-2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "6.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "39.68"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.97"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.53"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.23"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.23"
+     },
+     {
+      "args": {
+       "value": "1.5"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor2-1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "9.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "39.68"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.97"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.79"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.34"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.34"
+     },
+     {
+      "args": {
+       "value": "1.5"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor2-2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "9.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "39.68"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.97"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.79"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.34"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.34"
+     },
+     {
+      "args": {
+       "value": "1.5"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor3-1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "12.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "39.68"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.97"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.06"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.46"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.46"
+     },
+     {
+      "args": {
+       "value": "1.5"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor3-2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "12.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "39.68"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.97"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.06"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.46"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.46"
+     },
+     {
+      "args": {
+       "value": "1.5"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "15.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "39.68"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.97"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.32"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.57"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.57"
+     },
+     {
+      "args": {
+       "value": "1.5"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "15.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "39.68"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.97"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.32"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.57"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.57"
+     },
+     {
+      "args": {
+       "value": "1.5"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "18.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "39.68"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.97"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.59"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.69"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.69"
+     },
+     {
+      "args": {
+       "value": "1.5"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "18.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "39.68"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.97"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.59"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.69"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.69"
+     },
+     {
+      "args": {
+       "value": "1.5"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "common"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "5.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-5c 4 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "22.39"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.89"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.45"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.20"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.20"
+     },
+     {
+      "args": {
+       "value": "1.5"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "lift"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "30.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-5c 2.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "12.03"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.35"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.02"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.21"
+     },
+     {
+      "args": {
+       "value": "1.5"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor1-1-l1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "15.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.89"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.94"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.41"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.64"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor1-1-l2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "18.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.31"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.39"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.62"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor1-1-s1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "20.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "3.75"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.63"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.85"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor1-1-s2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "22.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "4.13"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.79"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.02"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor1-1-k1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "12.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.49"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.08"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.31"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor1-1-w1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "14.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "9.53"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "3.20"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.39"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.61"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor1-2-l1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "15.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.89"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.94"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.41"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.64"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor1-2-l2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "18.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.31"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.39"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.62"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor1-2-s1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "20.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "3.75"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.63"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.85"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor1-2-s2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "22.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "4.13"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.79"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.02"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor1-2-k1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "12.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.49"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.08"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.31"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor1-2-w1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "14.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "9.53"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "3.20"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.39"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.61"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor2-1-l1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "15.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.89"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.94"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.41"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.75"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor2-1-l2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "18.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.31"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.39"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.73"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor2-1-s1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "20.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "3.75"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.63"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.97"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor2-1-s2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "22.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "4.13"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.79"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.13"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor2-1-k1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "12.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.49"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.08"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.42"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor2-1-w1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "14.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "9.53"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "3.20"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.39"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.73"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor2-2-l1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "15.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.89"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.94"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.41"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.75"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor2-2-l2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "18.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.31"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.39"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.73"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor2-2-s1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "20.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "3.75"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.63"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.97"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor2-2-s2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "22.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "4.13"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.79"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.13"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor2-2-k1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "12.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.49"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.08"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.42"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor2-2-w1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "14.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "9.53"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "3.20"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.39"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.73"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor3-1-l1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "15.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.89"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.94"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.41"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.86"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor3-1-l2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "18.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.31"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.39"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.85"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor3-1-s1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "20.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "3.75"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.63"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.08"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor3-1-s2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "22.0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "4.13"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.79"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.25"
+     },
+     {
+      "args": {
+       "value": "4"
+      },
+      "key": "table.limit.cumulative",
+      "literal": null
+     }
+    ]
+   ],
+   "text_height": 2.5,
+   "type": "table",
+   "x": 10.0,
+   "y": 281.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 47.5,
+   "content": {
+    "args": {},
+    "key": "table.note.limits_unverified",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 10.0,
+   "y": 15.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 146.75,
+   "content": {
+    "args": {
+     "source": "IEC 60364-5-52:2009, Annex G (informative), voltage drop formula"
+    },
+    "key": "table.note.formula_unverified",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 10.0,
+   "y": 20.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 89.5,
+   "content": {
+    "args": {
+     "name": "illustrative"
+    },
+    "key": "table.note.pack.illustrative",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 10.0,
+   "y": 25.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 103.63,
+   "content": {
+    "args": {},
+    "key": "table.note.draft",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 10.0,
+   "y": 30.0
+  },
+  {
+   "anchor": "tl",
+   "box_w": 51.28,
+   "content": {
+    "args": {
+     "page": "1",
+     "pages": "2"
+    },
+    "key": "table.title.voltage_drop",
+    "literal": null
+   },
+   "height": 3.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 10.0,
+   "y": 288.0
+  }
+ ],
+ "sheet": {
+  "height": 298.0,
+  "title": {
+   "drawing": {
+    "args": {
+     "page": "1",
+     "pages": "2"
+    },
+    "key": "table.title.voltage_drop",
+    "literal": null
+   }
+  },
+  "width": 210.0
+ },
+ "spec_hash": "ac04c8ca7035215dc4309ef6ae1e426b9918637de5761c1c62200c2a6b1a38e9",
+ "symbols": {},
+ "version": 1
+}

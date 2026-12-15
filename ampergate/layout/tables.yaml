@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Table columns (header i18n key, field, width mm, number format) and page grid (mm).
+page: {margin: 10, row_height: 6, text_height: 2.5, title_height: 3.5, rows_per_page: 40, note_line: 5}
+tables:
+  load_schedule:
+    title: table.title.load_schedule
+    columns:
+      - {field: id, header: table.col.id, width: 34, format: text}
+      - {field: name, header: table.col.description, width: 46, format: text}
+      - {field: phase, header: table.col.phase, width: 14, format: text}
+      - {field: installed_w, header: table.col.installed_w, width: 24, format: int}
+      - {field: demand_w, header: table.col.demand_w, width: 24, format: int}
+      - {field: power_factor, header: table.col.power_factor, width: 14, format: "2f"}
+      - {field: current_a, header: table.col.current_a, width: 18, format: "2f"}
+      - {field: breaker, header: table.col.breaker, width: 30, format: text}
+      - {field: cable, header: table.col.cable, width: 30, format: text}
+  voltage_drop:
+    title: table.title.voltage_drop
+    columns:
+      - {field: id, header: table.col.id, width: 34, format: text}
+      - {field: length_m, header: table.col.length_m, width: 16, format: "1f"}
+      - {field: cable, header: table.col.cable, width: 30, format: text}
+      - {field: current_a, header: table.col.current_a, width: 18, format: "2f"}
+      - {field: power_factor, header: table.col.power_factor, width: 14, format: "2f"}
+      - {field: drop_v, header: table.col.drop_v, width: 18, format: "2f"}
+      - {field: drop_pct, header: table.col.drop_pct, width: 18, format: "2f"}
+      - {field: cumulative_pct, header: table.col.cumulative_pct, width: 20, format: "2f"}
+      - {field: limit_pct, header: table.col.limit_pct, width: 22, format: text}

@@ -1,0 +1,242 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+"""Load schedule and voltage-drop tables: rows from calc results, columns from tables.yaml.
+
+`build_tables` gives language-independent table data (numbers stay numbers, texts are
+literals or i18n keys); `layout_tables` turns one table into AGD sheets with repeated headers.
+"""
+
+from __future__ import annotations
+
+from functools import cache
+from importlib.resources import files
+from typing import Literal, cast
+
+import yaml
+from pydantic import BaseModel, ConfigDict
+
+from ampergate.calc.load import CalcResult
+from ampergate.drawing.model import Column, Drawing, Rect, Sheet, Table, Text, TextContent
+from ampergate.drawing.textwidth import box_width
+from ampergate.rules.builtin import spec_hash
+from ampergate.spec.model import Spec
+
+Cell = float | str | TextContent | None
+Format = Literal["text", "int", "1f", "2f"]
+
+
+class _M(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class ColumnDef(_M):
+    field: str
+    header: str
+    width: float
+    format: Format
+
+
+class TableDef(_M):
+    title: str
+    columns: list[ColumnDef]
+
+
+class Page(_M):
+    margin: float
+    row_height: float
+    text_height: float
+    title_height: float
+    rows_per_page: int
+    note_line: float
+
+
+class TablesConfig(_M):
+    page: Page
+    tables: dict[str, TableDef]
+
+
+class TableData(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True, arbitrary_types_allowed=True)
+    name: str
+    definition: TableDef
+    rows: list[dict[str, Cell]]
+    notes: list[TextContent]
+
+
+@cache
+def config() -> TablesConfig:
+    text = files("ampergate.layout").joinpath("tables.yaml").read_text(encoding="utf-8")
+    return TablesConfig.model_validate(cast(object, yaml.safe_load(text)))
+
+
+def _notes(spec: Spec, calc: CalcResult, vd: bool) -> list[TextContent]:
+    notes = [TextContent(key="table.note.draft")]
+    sel = calc.selection
+    if sel is not None:
+        notes.append(TextContent(key=f"table.note.pack.{sel.pack_status}", args={"name": sel.pack}))
+    if vd and calc.voltage_drop is not None and not calc.voltage_drop.formula_verified:
+        notes.append(
+            TextContent(key="table.note.formula_unverified", args={"source": calc.voltage_drop.formula_source})
+        )
+    limits = spec.limits.voltage_drop_pct if vd else {}
+    if any(not lim.verified for lim in limits.values()):
+        notes.append(TextContent(key="table.note.limits_unverified"))
+    return notes
+
+
+def _kind(kind: str) -> TextContent:
+    return TextContent(key=f"kind.{kind}")
+
+
+def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
+    """Load schedule (one row per panel, then its circuits) and voltage-drop table."""
+    cfg = config()
+    sel = calc.selection.items if calc.selection is not None else {}
+
+    def breaker(eid: str) -> str | None:
+        s = sel.get(eid)
+        return f"{s.breaker.series} {s.breaker.rated_a:g} A" if s is not None and s.breaker is not None else None
+
+    def cable(eid: str) -> str | None:
+        s = sel.get(eid)
+        return f"{s.cable.type} {s.cable.mm2:g} mm²" if s is not None and s.cable is not None else None
+
+    load: list[dict[str, Cell]] = []
+    for p in spec.panels:
+        pr = calc.panels[p.id]
+        load.append(
+            {
+                "id": p.id,
+                "name": p.name,
+                "phase": pr.phase or "L123",
+                "installed_w": pr.installed_w,
+                "demand_w": pr.demand_w,
+                "power_factor": pr.power_factor,
+                "current_a": pr.current_a,
+                "breaker": breaker(p.id),
+                "cable": cable(p.id),
+            }
+        )
+        for c in p.circuits:
+            cr = calc.circuits[c.id]
+            load.append(
+                {
+                    "id": c.id,
+                    "name": _kind(c.kind),
+                    "phase": cr.phase,
+                    "installed_w": cr.installed_w,
+                    "demand_w": None,
+                    "power_factor": cr.power_factor,
+                    "current_a": cr.current_a,
+                    "breaker": breaker(c.id),
+                    "cable": cable(c.id),
+                }
+            )
+    tables = [
+        TableData(
+            name="load_schedule", definition=cfg.tables["load_schedule"], rows=load, notes=_notes(spec, calc, False)
+        )
+    ]
+    vd = calc.voltage_drop
+    if vd is not None:
+        kinds = {p.id: "feeder" for p in spec.panels} | {c.id: c.kind for c in spec.circuits}
+        limits = spec.limits.voltage_drop_pct
+        rows: list[dict[str, Cell]] = []
+        for item in vd.items.values():
+            kind = kinds[item.id]
+            lim = limits.get(kind) or (limits.get("final") if kind != "feeder" else None)  # pyright: ignore[reportArgumentType, reportCallIssue]
+            rows.append(
+                {
+                    "id": item.id,
+                    "length_m": item.length_m,
+                    "cable": cable(item.id),
+                    "current_a": item.current_a,
+                    "power_factor": item.power_factor,
+                    "drop_v": item.drop_v,
+                    "drop_pct": item.drop_pct,
+                    "cumulative_pct": item.cumulative_pct,
+                    "limit_pct": None
+                    if lim is None
+                    else TextContent(key=f"table.limit.{lim.scope}", args={"value": f"{lim.value:g}"}),
+                }
+            )
+        tables.append(
+            TableData(
+                name="voltage_drop", definition=cfg.tables["voltage_drop"], rows=rows, notes=_notes(spec, calc, True)
+            )
+        )
+    return tables
+
+
+def format_cell(value: Cell, fmt: Format) -> TextContent:
+    """Cell content for drawings: numbers formatted by the column format."""
+    if value is None:
+        return TextContent(literal="-")
+    if isinstance(value, TextContent):
+        return value
+    if isinstance(value, str):
+        return TextContent(literal=value)
+    if fmt == "int":
+        return TextContent(literal=f"{value:.0f}")
+    if fmt == "1f":
+        return TextContent(literal=f"{value:.1f}")
+    if fmt == "2f":
+        return TextContent(literal=f"{value:.2f}")
+    return TextContent(literal=f"{value:g}")
+
+
+def layout_tables(spec: Spec, table: TableData) -> list[Drawing]:
+    """One AGD sheet per page of `rows_per_page` rows, header repeated, notes on every page."""
+    pg = config().page
+    d = table.definition
+    note_w = [box_width(n.key, pg.text_height, **n.args) for n in table.notes if n.key is not None]
+    title_w = box_width(d.title, pg.title_height, page="999", pages="999")
+    width = max([sum(c.width for c in d.columns), title_w, *note_w]) + 2 * pg.margin
+    chunks = [table.rows[i : i + pg.rows_per_page] for i in range(0, max(len(table.rows), 1), pg.rows_per_page)]
+    drawings: list[Drawing] = []
+    for n, chunk in enumerate(chunks, start=1):
+        body = (len(chunk) + 1) * pg.row_height
+        height = 2 * pg.margin + 2 * pg.title_height + body + pg.note_line * (len(table.notes) + 1)
+        top = height - pg.margin
+        args: dict[str, str | int] = {"page": str(n), "pages": str(len(chunks))}
+        title = Text(
+            ref="sheet",
+            role="label",
+            x=pg.margin,
+            y=top,
+            anchor="tl",
+            height=pg.title_height,
+            box_w=box_width(d.title, pg.title_height, **args),
+            content=TextContent(key=d.title, args=args),
+        )
+        table_top = top - 2 * pg.title_height
+        grid = Table(
+            ref="sheet",
+            role="table",
+            x=pg.margin,
+            y=table_top,
+            row_height=pg.row_height,
+            text_height=pg.text_height,
+            columns=[Column(width=c.width, header=TextContent(key=c.header)) for c in d.columns],
+            rows=[[format_cell(r.get(c.field), c.format) for c in d.columns] for r in chunk],
+        )
+        items: list[Text | Table | Rect] = [title, grid]
+        y = table_top - body - pg.note_line
+        for note in table.notes:
+            assert note.key is not None
+            bw = box_width(note.key, pg.text_height, **note.args)
+            items.append(
+                Text(ref="sheet", role="label", x=pg.margin, y=y, height=pg.text_height, box_w=bw, content=note)
+            )
+            y -= pg.note_line
+        items.append(
+            Rect(ref="sheet", role="frame", x=pg.margin / 2, y=pg.margin / 2, w=width - pg.margin, h=height - pg.margin)
+        )
+        drawings.append(
+            Drawing(
+                spec_hash=spec_hash(spec),
+                sheet=Sheet(width=width, height=height, title={"drawing": TextContent(key=d.title, args=args)}),
+                items=list(items),
+            )
+        )
+    return drawings

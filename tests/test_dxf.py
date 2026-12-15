@@ -93,3 +93,19 @@ def test_cli(tmp_path: Path) -> None:
     assert (tmp_path / "sample.en.dxf").is_file()
     r = runner.invoke(app, ["riser", str(EXAMPLE), "--out", str(tmp_path)])
     assert r.exit_code == 0 and (tmp_path / "riser.tr.dxf").is_file()
+
+
+def test_identical_across_processes(tmp_path: Path) -> None:
+    """ezdxf orders CLASS entries from a set; output must not depend on the hash seed."""
+    import os
+    import subprocess
+    import sys
+
+    outputs: list[bytes] = []
+    for seed in ("1", "2"):
+        out = tmp_path / seed
+        env = {**os.environ, "PYTHONHASHSEED": seed}
+        args = [sys.executable, "-m", "ampergate", "render", str(GOLDEN / "apartment-block.riser.agd.json")]
+        subprocess.run([*args, "--format", "dxf", "--out", str(out)], check=True, env=env, capture_output=True)
+        outputs.append((out / "apartment-block.riser.en.dxf").read_bytes())
+    assert outputs[0] == outputs[1]

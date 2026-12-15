@@ -16,7 +16,9 @@ from ampergate.drawing import describe as describe_drawing
 from ampergate.drawing import read_agd, write_agd
 from ampergate.i18n import LANGUAGES, t
 from ampergate.layout import layout_riser
+from ampergate.layout.tables import build_tables, layout_tables
 from ampergate.render import render_dxf, render_svg
+from ampergate.render.xlsx import render_xlsx
 from ampergate.report import findings_json, summary_text
 from ampergate.rules import canonical_json, run_checks
 from ampergate.spec import Spec, SpecError, load_spec
@@ -194,3 +196,30 @@ def riser(
         (out / f"riser.{lang}.svg").write_text(render_svg(drawing, lang), encoding="utf-8")
         (out / f"riser.{lang}.dxf").write_text(render_dxf(drawing, lang, spec_json=spec_json), encoding="utf-8")
     typer.echo(t("cli.wrote", loaded.project.language, path=out / "riser.agd.json"))
+
+
+@app.command()
+def tables(
+    spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
+    lang: Annotated[str | None, typer.Option("--lang", help="en or tr (default: project.language).")] = None,
+    out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
+) -> None:
+    """Load schedule and voltage-drop tables: AGD, SVG, DXF per page and one XLSX."""
+    if lang is not None and lang not in LANGUAGES:
+        typer.echo(f"--lang: use one of {', '.join(LANGUAGES)}", err=True)
+        raise typer.Exit(2)
+    loaded = _load(spec)
+    language = lang or loaded.project.language
+    data = build_tables(loaded, calculate(loaded))
+    out.mkdir(parents=True, exist_ok=True)
+    spec_json = canonical_json(loaded)
+    for table in data:
+        for n, drawing in enumerate(layout_tables(loaded, table), start=1):
+            stem = f"{table.name.replace('_', '-')}-{n}"
+            write_agd(drawing, out / f"{stem}.agd.json")
+            (out / f"{stem}.{language}.svg").write_text(render_svg(drawing, language), encoding="utf-8")
+            dxf = render_dxf(drawing, language, spec_json=spec_json)
+            (out / f"{stem}.{language}.dxf").write_text(dxf, encoding="utf-8")
+    target = out / f"tables.{language}.xlsx"
+    target.write_bytes(render_xlsx(data, language))
+    typer.echo(t("cli.wrote", language, path=target))

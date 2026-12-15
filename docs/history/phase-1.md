@@ -15,3 +15,9 @@ Older handoff notes.
 - Run: uv run ampergate check examples/apartment-block.yaml --out out/
 - Decision: D-034
 - Open/problem: the coordination rule source in the example is illustrative; owner to name the document (e.g. the regulation article) to cite
+
+### 03-voltage-drop — done (1e43e9c)
+- What exists: ampergate/calc/vdrop.py (`voltage_drop`, VdItem, VdResult; formula + source in docstring, FORMULA_VERIFIED false), CalcResult.voltage_drop, spec `limits.voltage_drop_pct` (VdLimit with scope), rule AG-VD-001, Report.not_calculated + summary line
+- Next step will use: calc.selection.items[id] (breaker, cable) and calc.voltage_drop.items[id] for riser labels; calc.panels[id].demand_w/current_a
+- Run: uv run ampergate calc examples/apartment-block.yaml --out out/
+- Decision: D-035

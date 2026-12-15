@@ -23,6 +23,7 @@ import ezdxf
 from ezdxf.document import Drawing as DxfDocument
 from ezdxf.enums import TextEntityAlignment
 from ezdxf.layouts import BlockLayout, Modelspace
+from ezdxf.sections.classes import REQ_R2004, REQUIRED_CLASSES
 
 from ampergate.drawing.io import normalize
 from ampergate.drawing.model import (
@@ -149,6 +150,12 @@ class _Dxf:
         xrec = doc.objects.add_xrecord(owner=doc.rootdict.dxf.handle)
         xrec.reset(tags)
         doc.rootdict[PAYLOAD_KEY] = xrec
+        # ezdxf adds CLASS entries for used types from a set (hash-seed dependent order);
+        # adding them first in a fixed order keeps the CLASSES section identical across runs.
+        for name in REQUIRED_CLASSES.get(doc.dxfversion, REQ_R2004):
+            doc.classes.add_class(name)
+        for name in sorted(doc.entitydb.dxf_types_in_use()):
+            doc.classes.add_class(name)
         stream = io.StringIO()
         doc.write(stream)
         return stream.getvalue()

@@ -21,5 +21,9 @@ for f in riser.agd.json riser.en.svg riser.tr.svg; do cp "$tmp/$f" "tests/golden
 for lang in en tr; do
   sha256sum "$tmp/riser.$lang.dxf" | cut -d' ' -f1 > "tests/golden/apartment-block.riser.$lang.dxf.sha256"
 done
+uv run ampergate tables examples/apartment-block.yaml --lang tr --out "$tmp/t" >/dev/null
+cp "$tmp/t/load-schedule-1.agd.json" tests/golden/apartment-block.load-schedule-1.agd.json
+cp "$tmp/t/voltage-drop-1.agd.json" tests/golden/apartment-block.voltage-drop-1.agd.json
+sha256sum "$tmp/t/tables.tr.xlsx" | cut -d' ' -f1 > tests/golden/apartment-block.tables.tr.xlsx.sha256
 rm -rf "$tmp"
 git status --short tests/golden
