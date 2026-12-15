@@ -3,9 +3,9 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-1/04-riser-layout](steps/phase-1/04-riser-layout.md)
-**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-15 phase 0 phase end](reports/2026-12-15-phase-0-phase-end.md)
+**Next step:** [phase-1/05-dxf-renderer](steps/phase-1/05-dxf-renderer.md)
+**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Last report:** [2026-12-15 phase 1 interim](reports/2026-12-15-phase-1-interim.md)
 **Finished phases:** 0 (history: [phase-0](history/phase-0.md))
 
 ## Phases
@@ -29,7 +29,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [01-data-packs](steps/phase-1/01-data-packs.md) | done | 24f083c |
 | [02-cable-breaker-selection](steps/phase-1/02-cable-breaker-selection.md) | done | 8b0e271 |
 | [03-voltage-drop](steps/phase-1/03-voltage-drop.md) | done | 1e43e9c |
-| [04-riser-layout](steps/phase-1/04-riser-layout.md) | pending | |
+| [04-riser-layout](steps/phase-1/04-riser-layout.md) | done | (see note) |
 | [05-dxf-renderer](steps/phase-1/05-dxf-renderer.md) | pending | |
 | [06-tables](steps/phase-1/06-tables.md) | pending | |
 | [07-phase1-gate](steps/phase-1/07-phase1-gate.md) | pending | |
@@ -52,6 +52,13 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 04-riser-layout — done (see git log)
+- What exists: ampergate/layout/riser.py (`layout_riser(spec, calc) -> Drawing`, tidy subtree intervals), layout/riser.yaml (grid), CLI `riser --out` (AGD + en/tr SVG), goldens tests/golden/apartment-block.riser.*
+- Next step will use: Drawing from `layout_riser`, roles -> layers, symbols -> blocks, Text box_w for width factor
+- Run: uv run ampergate riser examples/apartment-block.yaml --out out/ && bash scripts/preview.sh out/riser.tr.svg
+- Decision: D-036
+- Preview (tr): 686 x 243 mm sheet; supply label over main panel; bus with 11 feeders (10 flats + common), each with breaker, meter, 3-4 labels; lift under common; title block bottom right. Meter later moved below labels (riser.yaml) after the preview showed label/meter contact.
+
 ### 03-voltage-drop — done (1e43e9c)
 - What exists: ampergate/calc/vdrop.py (`voltage_drop`, VdItem, VdResult; formula + source in docstring, FORMULA_VERIFIED false), CalcResult.voltage_drop, spec `limits.voltage_drop_pct` (VdLimit with scope), rule AG-VD-001, Report.not_calculated + summary line
 - Next step will use: calc.selection.items[id] (breaker, cable) and calc.voltage_drop.items[id] for riser labels; calc.panels[id].demand_w/current_a
@@ -64,10 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Run: uv run ampergate check examples/apartment-block.yaml --out out/
 - Decision: D-034
 - Open/problem: the coordination rule source in the example is illustrative; owner to name the document (e.g. the regulation article) to cite
-
-### 01-data-packs — done (24f083c)
-- What exists: ampergate/data (model.py DataPack/CableType/CableSize/BreakerSeries, load.py `load_pack`, `list_packs`, search path), data/illustrative (invented), spec `project.data_pack` + circuit `installation` with key checks, Report.data_pack shown in summary, CLI `data list|show`
-- Next step will use: `load_pack(spec.project.data_pack)`, `pack.cable_types[k].sizes[i].ampacity_a[method]`, `pack.breaker_series[k].rated_a`; feeder/circuit `cable`/`breaker` text becomes pack keys
-- Run: uv run ampergate data show illustrative --lang tr
-- Decision: D-032 (search path, shipped packs), D-033 (illustrative values; owner sample not supplied)
-- Open/problem: owner sample ampacities not supplied (open item stays)

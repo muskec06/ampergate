@@ -16,5 +16,7 @@ for lang in en tr; do
   uv run ampergate render tests/golden/sample.agd.json --lang "$lang" --out "$tmp" >/dev/null
   cp "$tmp/sample.$lang.svg" "tests/golden/sample.$lang.svg"
 done
+uv run ampergate riser examples/apartment-block.yaml --out "$tmp" >/dev/null
+for f in riser.agd.json riser.en.svg riser.tr.svg; do cp "$tmp/$f" "tests/golden/apartment-block.$f"; done
 rm -rf "$tmp"
 git status --short tests/golden

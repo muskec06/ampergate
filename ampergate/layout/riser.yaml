@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Riser diagram grid (mm). Offsets are measured downward from the top of a tree level.
+margin: 10            # sheet edge to drawing content
+frame_inset: 5        # sheet edge to frame
+level_height: 72      # one tree level: panel, bus, feeder devices, labels
+panel_w: 20           # panel symbol box (symbols.yaml "panel")
+panel_h: 12
+bus_offset: 18        # bus line below the panel top
+breaker_offset: 32    # breaker symbol bottom (symbol spans 10 mm upward)
+meter_offset: 56      # meter symbol bottom (symbol spans 10 mm upward, below the labels)
+label_x: 4            # feeder labels: right of the feeder wire
+label_offsets: [24, 29, 34, 39]  # feeder label baselines (top line first)
+panel_label_gap: 2    # panel labels: right of the panel box
+column_gap: 6         # horizontal space between neighbouring subtrees
+supply_height: 16     # supply wire above the root panel
+text_height: 2.5
+title_text_height: 3.5
+title_block: {width: 130, height: 28, row: 7}

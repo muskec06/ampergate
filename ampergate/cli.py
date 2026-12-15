@@ -13,8 +13,9 @@ from ampergate import __version__
 from ampergate.calc import calculate, to_json
 from ampergate.data import DataPackError, list_packs, load_pack, load_pack_dir
 from ampergate.drawing import describe as describe_drawing
-from ampergate.drawing import read_agd
+from ampergate.drawing import read_agd, write_agd
 from ampergate.i18n import LANGUAGES, t
+from ampergate.layout import layout_riser
 from ampergate.render import render_svg
 from ampergate.report import findings_json, summary_text
 from ampergate.rules import run_checks
@@ -175,3 +176,18 @@ def render(
     target = out / f"{stem}.{lang}.{fmt}"
     target.write_text(render_svg(loaded, lang), encoding="utf-8")
     typer.echo(t("cli.wrote", lang, path=target))
+
+
+@app.command()
+def riser(
+    spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
+    out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
+) -> None:
+    """Lay out the riser diagram; write riser.agd.json and SVG previews (en, tr)."""
+    loaded = _load(spec)
+    drawing = layout_riser(loaded, calculate(loaded))
+    out.mkdir(parents=True, exist_ok=True)
+    write_agd(drawing, out / "riser.agd.json")
+    for lang in LANGUAGES:
+        (out / f"riser.{lang}.svg").write_text(render_svg(drawing, lang), encoding="utf-8")
+    typer.echo(t("cli.wrote", loaded.project.language, path=out / "riser.agd.json"))

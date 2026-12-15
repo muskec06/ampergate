@@ -1,0 +1,2076 @@
+{
+ "format": "agd",
+ "items": [
+  {
+   "h": 232.5,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 676.25,
+   "x": 5.0,
+   "y": 5.0
+  },
+  {
+   "h": 28.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 551.25,
+   "y": 5.0
+  },
+  {
+   "name": "panel",
+   "ref": "common",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 620.5,
+   "y": 127.5
+  },
+  {
+   "name": "meter",
+   "ref": "common",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 620.5,
+   "y": 155.5
+  },
+  {
+   "name": "breaker",
+   "ref": "common",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 620.5,
+   "y": 179.5
+  },
+  {
+   "name": "panel",
+   "ref": "floor1-1",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 20.0,
+   "y": 127.5
+  },
+  {
+   "name": "meter",
+   "ref": "floor1-1",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 20.0,
+   "y": 155.5
+  },
+  {
+   "name": "breaker",
+   "ref": "floor1-1",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 20.0,
+   "y": 179.5
+  },
+  {
+   "name": "panel",
+   "ref": "floor1-2",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 79.75,
+   "y": 127.5
+  },
+  {
+   "name": "meter",
+   "ref": "floor1-2",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 79.75,
+   "y": 155.5
+  },
+  {
+   "name": "breaker",
+   "ref": "floor1-2",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 79.75,
+   "y": 179.5
+  },
+  {
+   "name": "panel",
+   "ref": "floor2-1",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 139.5,
+   "y": 127.5
+  },
+  {
+   "name": "meter",
+   "ref": "floor2-1",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 139.5,
+   "y": 155.5
+  },
+  {
+   "name": "breaker",
+   "ref": "floor2-1",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 139.5,
+   "y": 179.5
+  },
+  {
+   "name": "panel",
+   "ref": "floor2-2",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 199.25,
+   "y": 127.5
+  },
+  {
+   "name": "meter",
+   "ref": "floor2-2",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 199.25,
+   "y": 155.5
+  },
+  {
+   "name": "breaker",
+   "ref": "floor2-2",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 199.25,
+   "y": 179.5
+  },
+  {
+   "name": "panel",
+   "ref": "floor3-1",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 259.0,
+   "y": 127.5
+  },
+  {
+   "name": "meter",
+   "ref": "floor3-1",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 259.0,
+   "y": 155.5
+  },
+  {
+   "name": "breaker",
+   "ref": "floor3-1",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 259.0,
+   "y": 179.5
+  },
+  {
+   "name": "panel",
+   "ref": "floor3-2",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 319.25,
+   "y": 127.5
+  },
+  {
+   "name": "meter",
+   "ref": "floor3-2",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 319.25,
+   "y": 155.5
+  },
+  {
+   "name": "breaker",
+   "ref": "floor3-2",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 319.25,
+   "y": 179.5
+  },
+  {
+   "name": "panel",
+   "ref": "floor4-1",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 379.5,
+   "y": 127.5
+  },
+  {
+   "name": "meter",
+   "ref": "floor4-1",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 379.5,
+   "y": 155.5
+  },
+  {
+   "name": "breaker",
+   "ref": "floor4-1",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 379.5,
+   "y": 179.5
+  },
+  {
+   "name": "panel",
+   "ref": "floor4-2",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 439.75,
+   "y": 127.5
+  },
+  {
+   "name": "meter",
+   "ref": "floor4-2",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 439.75,
+   "y": 155.5
+  },
+  {
+   "name": "breaker",
+   "ref": "floor4-2",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 439.75,
+   "y": 179.5
+  },
+  {
+   "name": "panel",
+   "ref": "floor5-1",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 500.0,
+   "y": 127.5
+  },
+  {
+   "name": "meter",
+   "ref": "floor5-1",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 500.0,
+   "y": 155.5
+  },
+  {
+   "name": "breaker",
+   "ref": "floor5-1",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 500.0,
+   "y": 179.5
+  },
+  {
+   "name": "panel",
+   "ref": "floor5-2",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 560.25,
+   "y": 127.5
+  },
+  {
+   "name": "meter",
+   "ref": "floor5-2",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 560.25,
+   "y": 155.5
+  },
+  {
+   "name": "breaker",
+   "ref": "floor5-2",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 560.25,
+   "y": 179.5
+  },
+  {
+   "name": "panel",
+   "ref": "lift",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 623.25,
+   "y": 55.5
+  },
+  {
+   "name": "breaker",
+   "ref": "lift",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 623.25,
+   "y": 107.5
+  },
+  {
+   "name": "panel",
+   "ref": "main",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 320.25,
+   "y": 199.5
+  },
+  {
+   "ref": "common",
+   "role": "wire",
+   "type": "line",
+   "x1": 620.5,
+   "x2": 623.25,
+   "y1": 121.5,
+   "y2": 121.5
+  },
+  {
+   "ref": "common",
+   "role": "wire",
+   "type": "line",
+   "x1": 620.5,
+   "x2": 620.5,
+   "y1": 127.5,
+   "y2": 121.5
+  },
+  {
+   "ref": "common",
+   "role": "wire",
+   "type": "line",
+   "x1": 620.5,
+   "x2": 620.5,
+   "y1": 193.5,
+   "y2": 139.5
+  },
+  {
+   "ref": "floor1-1",
+   "role": "wire",
+   "type": "line",
+   "x1": 20.0,
+   "x2": 20.0,
+   "y1": 193.5,
+   "y2": 139.5
+  },
+  {
+   "ref": "floor1-2",
+   "role": "wire",
+   "type": "line",
+   "x1": 79.75,
+   "x2": 79.75,
+   "y1": 193.5,
+   "y2": 139.5
+  },
+  {
+   "ref": "floor2-1",
+   "role": "wire",
+   "type": "line",
+   "x1": 139.5,
+   "x2": 139.5,
+   "y1": 193.5,
+   "y2": 139.5
+  },
+  {
+   "ref": "floor2-2",
+   "role": "wire",
+   "type": "line",
+   "x1": 199.25,
+   "x2": 199.25,
+   "y1": 193.5,
+   "y2": 139.5
+  },
+  {
+   "ref": "floor3-1",
+   "role": "wire",
+   "type": "line",
+   "x1": 259.0,
+   "x2": 259.0,
+   "y1": 193.5,
+   "y2": 139.5
+  },
+  {
+   "ref": "floor3-2",
+   "role": "wire",
+   "type": "line",
+   "x1": 319.25,
+   "x2": 319.25,
+   "y1": 193.5,
+   "y2": 139.5
+  },
+  {
+   "ref": "floor4-1",
+   "role": "wire",
+   "type": "line",
+   "x1": 379.5,
+   "x2": 379.5,
+   "y1": 193.5,
+   "y2": 139.5
+  },
+  {
+   "ref": "floor4-2",
+   "role": "wire",
+   "type": "line",
+   "x1": 439.75,
+   "x2": 439.75,
+   "y1": 193.5,
+   "y2": 139.5
+  },
+  {
+   "ref": "floor5-1",
+   "role": "wire",
+   "type": "line",
+   "x1": 500.0,
+   "x2": 500.0,
+   "y1": 193.5,
+   "y2": 139.5
+  },
+  {
+   "ref": "floor5-2",
+   "role": "wire",
+   "type": "line",
+   "x1": 560.25,
+   "x2": 560.25,
+   "y1": 193.5,
+   "y2": 139.5
+  },
+  {
+   "ref": "lift",
+   "role": "wire",
+   "type": "line",
+   "x1": 623.25,
+   "x2": 623.25,
+   "y1": 121.5,
+   "y2": 67.5
+  },
+  {
+   "ref": "main",
+   "role": "wire",
+   "type": "line",
+   "x1": 20.0,
+   "x2": 620.5,
+   "y1": 193.5,
+   "y2": 193.5
+  },
+  {
+   "ref": "main",
+   "role": "wire",
+   "type": "line",
+   "x1": 320.25,
+   "x2": 320.25,
+   "y1": 199.5,
+   "y2": 193.5
+  },
+  {
+   "ref": "main",
+   "role": "wire",
+   "type": "line",
+   "x1": 320.25,
+   "x2": 320.25,
+   "y1": 227.5,
+   "y2": 211.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 24.75,
+   "content": {
+    "args": {
+     "id": ""
+    },
+    "key": "riser.meter.three-phase",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "common",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 624.5,
+   "y": 172.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 38.75,
+   "content": {
+    "args": {
+     "length": "5.0",
+     "total": "0.20",
+     "vd": "0.20"
+    },
+    "key": "riser.length_vd",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "common",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 624.5,
+   "y": 177.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 24.25,
+   "content": {
+    "args": {
+     "mm2": "4",
+     "type": "cu-demo-5c"
+    },
+    "key": "riser.cable",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "common",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 624.5,
+   "y": 182.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 22.25,
+   "content": {
+    "args": {
+     "rated": "25",
+     "series": "mcb-demo-c"
+    },
+    "key": "riser.breaker",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "common",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 624.5,
+   "y": 187.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 27.88,
+   "content": {
+    "args": {
+     "current": "17.64",
+     "power": "10.84"
+    },
+    "key": "riser.panel.load",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "common",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 632.5,
+   "y": 131.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 37.75,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Common area panel (common)"
+   },
+   "height": 2.5,
+   "ref": "common",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 632.5,
+   "y": 135.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 24.88,
+   "content": {
+    "args": {
+     "id": ""
+    },
+    "key": "riser.meter.single-phase",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor1-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 24.0,
+   "y": 172.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 38.75,
+   "content": {
+    "args": {
+     "length": "6.0",
+     "total": "0.23",
+     "vd": "0.23"
+    },
+    "key": "riser.length_vd",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor1-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 24.0,
+   "y": 177.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 25.75,
+   "content": {
+    "args": {
+     "mm2": "16",
+     "type": "cu-demo-3c"
+    },
+    "key": "riser.cable",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor1-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 24.0,
+   "y": 182.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 22.25,
+   "content": {
+    "args": {
+     "rated": "40",
+     "series": "mcb-demo-c"
+    },
+    "key": "riser.breaker",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor1-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 24.0,
+   "y": 187.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 26.38,
+   "content": {
+    "args": {
+     "current": "39.68",
+     "power": "8.88"
+    },
+    "key": "riser.panel.load",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor1-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 32.0,
+   "y": 131.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 31.75,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Floor 1 flat 1 (floor1-1)"
+   },
+   "height": 2.5,
+   "ref": "floor1-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 32.0,
+   "y": 135.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 24.88,
+   "content": {
+    "args": {
+     "id": ""
+    },
+    "key": "riser.meter.single-phase",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor1-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 83.75,
+   "y": 172.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 38.75,
+   "content": {
+    "args": {
+     "length": "6.0",
+     "total": "0.23",
+     "vd": "0.23"
+    },
+    "key": "riser.length_vd",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor1-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 83.75,
+   "y": 177.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 25.75,
+   "content": {
+    "args": {
+     "mm2": "16",
+     "type": "cu-demo-3c"
+    },
+    "key": "riser.cable",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor1-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 83.75,
+   "y": 182.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 22.25,
+   "content": {
+    "args": {
+     "rated": "40",
+     "series": "mcb-demo-c"
+    },
+    "key": "riser.breaker",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor1-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 83.75,
+   "y": 187.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 26.38,
+   "content": {
+    "args": {
+     "current": "39.68",
+     "power": "8.88"
+    },
+    "key": "riser.panel.load",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor1-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 91.75,
+   "y": 131.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 31.75,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Floor 1 flat 2 (floor1-2)"
+   },
+   "height": 2.5,
+   "ref": "floor1-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 91.75,
+   "y": 135.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 24.88,
+   "content": {
+    "args": {
+     "id": ""
+    },
+    "key": "riser.meter.single-phase",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor2-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 143.5,
+   "y": 172.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 38.75,
+   "content": {
+    "args": {
+     "length": "9.0",
+     "total": "0.34",
+     "vd": "0.34"
+    },
+    "key": "riser.length_vd",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor2-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 143.5,
+   "y": 177.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 25.75,
+   "content": {
+    "args": {
+     "mm2": "16",
+     "type": "cu-demo-3c"
+    },
+    "key": "riser.cable",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor2-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 143.5,
+   "y": 182.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 22.25,
+   "content": {
+    "args": {
+     "rated": "40",
+     "series": "mcb-demo-c"
+    },
+    "key": "riser.breaker",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor2-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 143.5,
+   "y": 187.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 26.38,
+   "content": {
+    "args": {
+     "current": "39.68",
+     "power": "8.88"
+    },
+    "key": "riser.panel.load",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor2-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 151.5,
+   "y": 131.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 31.75,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Floor 2 flat 1 (floor2-1)"
+   },
+   "height": 2.5,
+   "ref": "floor2-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 151.5,
+   "y": 135.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 24.88,
+   "content": {
+    "args": {
+     "id": ""
+    },
+    "key": "riser.meter.single-phase",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor2-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.25,
+   "y": 172.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 38.75,
+   "content": {
+    "args": {
+     "length": "9.0",
+     "total": "0.34",
+     "vd": "0.34"
+    },
+    "key": "riser.length_vd",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor2-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.25,
+   "y": 177.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 25.75,
+   "content": {
+    "args": {
+     "mm2": "16",
+     "type": "cu-demo-3c"
+    },
+    "key": "riser.cable",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor2-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.25,
+   "y": 182.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 22.25,
+   "content": {
+    "args": {
+     "rated": "40",
+     "series": "mcb-demo-c"
+    },
+    "key": "riser.breaker",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor2-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.25,
+   "y": 187.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 26.38,
+   "content": {
+    "args": {
+     "current": "39.68",
+     "power": "8.88"
+    },
+    "key": "riser.panel.load",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor2-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 211.25,
+   "y": 131.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 31.75,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Floor 2 flat 2 (floor2-2)"
+   },
+   "height": 2.5,
+   "ref": "floor2-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 211.25,
+   "y": 135.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 24.88,
+   "content": {
+    "args": {
+     "id": ""
+    },
+    "key": "riser.meter.single-phase",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor3-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 263.0,
+   "y": 172.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 40.25,
+   "content": {
+    "args": {
+     "length": "12.0",
+     "total": "0.46",
+     "vd": "0.46"
+    },
+    "key": "riser.length_vd",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor3-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 263.0,
+   "y": 177.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 25.75,
+   "content": {
+    "args": {
+     "mm2": "16",
+     "type": "cu-demo-3c"
+    },
+    "key": "riser.cable",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor3-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 263.0,
+   "y": 182.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 22.25,
+   "content": {
+    "args": {
+     "rated": "40",
+     "series": "mcb-demo-c"
+    },
+    "key": "riser.breaker",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor3-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 263.0,
+   "y": 187.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 26.38,
+   "content": {
+    "args": {
+     "current": "39.68",
+     "power": "8.88"
+    },
+    "key": "riser.panel.load",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor3-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 271.0,
+   "y": 131.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 31.75,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Floor 3 flat 1 (floor3-1)"
+   },
+   "height": 2.5,
+   "ref": "floor3-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 271.0,
+   "y": 135.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 24.88,
+   "content": {
+    "args": {
+     "id": ""
+    },
+    "key": "riser.meter.single-phase",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor3-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 323.25,
+   "y": 172.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 40.25,
+   "content": {
+    "args": {
+     "length": "12.0",
+     "total": "0.46",
+     "vd": "0.46"
+    },
+    "key": "riser.length_vd",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor3-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 323.25,
+   "y": 177.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 25.75,
+   "content": {
+    "args": {
+     "mm2": "16",
+     "type": "cu-demo-3c"
+    },
+    "key": "riser.cable",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor3-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 323.25,
+   "y": 182.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 22.25,
+   "content": {
+    "args": {
+     "rated": "40",
+     "series": "mcb-demo-c"
+    },
+    "key": "riser.breaker",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor3-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 323.25,
+   "y": 187.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 26.38,
+   "content": {
+    "args": {
+     "current": "39.68",
+     "power": "8.88"
+    },
+    "key": "riser.panel.load",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor3-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 331.25,
+   "y": 131.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 31.75,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Floor 3 flat 2 (floor3-2)"
+   },
+   "height": 2.5,
+   "ref": "floor3-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 331.25,
+   "y": 135.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 24.88,
+   "content": {
+    "args": {
+     "id": ""
+    },
+    "key": "riser.meter.single-phase",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor4-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 383.5,
+   "y": 172.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 40.25,
+   "content": {
+    "args": {
+     "length": "15.0",
+     "total": "0.57",
+     "vd": "0.57"
+    },
+    "key": "riser.length_vd",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor4-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 383.5,
+   "y": 177.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 25.75,
+   "content": {
+    "args": {
+     "mm2": "16",
+     "type": "cu-demo-3c"
+    },
+    "key": "riser.cable",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor4-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 383.5,
+   "y": 182.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 22.25,
+   "content": {
+    "args": {
+     "rated": "40",
+     "series": "mcb-demo-c"
+    },
+    "key": "riser.breaker",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor4-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 383.5,
+   "y": 187.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 26.38,
+   "content": {
+    "args": {
+     "current": "39.68",
+     "power": "8.88"
+    },
+    "key": "riser.panel.load",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor4-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 391.5,
+   "y": 131.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 31.75,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Floor 4 flat 1 (floor4-1)"
+   },
+   "height": 2.5,
+   "ref": "floor4-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 391.5,
+   "y": 135.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 24.88,
+   "content": {
+    "args": {
+     "id": ""
+    },
+    "key": "riser.meter.single-phase",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor4-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 443.75,
+   "y": 172.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 40.25,
+   "content": {
+    "args": {
+     "length": "15.0",
+     "total": "0.57",
+     "vd": "0.57"
+    },
+    "key": "riser.length_vd",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor4-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 443.75,
+   "y": 177.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 25.75,
+   "content": {
+    "args": {
+     "mm2": "16",
+     "type": "cu-demo-3c"
+    },
+    "key": "riser.cable",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor4-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 443.75,
+   "y": 182.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 22.25,
+   "content": {
+    "args": {
+     "rated": "40",
+     "series": "mcb-demo-c"
+    },
+    "key": "riser.breaker",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor4-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 443.75,
+   "y": 187.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 26.38,
+   "content": {
+    "args": {
+     "current": "39.68",
+     "power": "8.88"
+    },
+    "key": "riser.panel.load",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor4-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 451.75,
+   "y": 131.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 31.75,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Floor 4 flat 2 (floor4-2)"
+   },
+   "height": 2.5,
+   "ref": "floor4-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 451.75,
+   "y": 135.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 24.88,
+   "content": {
+    "args": {
+     "id": ""
+    },
+    "key": "riser.meter.single-phase",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor5-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 504.0,
+   "y": 172.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 40.25,
+   "content": {
+    "args": {
+     "length": "18.0",
+     "total": "0.69",
+     "vd": "0.69"
+    },
+    "key": "riser.length_vd",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor5-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 504.0,
+   "y": 177.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 25.75,
+   "content": {
+    "args": {
+     "mm2": "16",
+     "type": "cu-demo-3c"
+    },
+    "key": "riser.cable",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor5-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 504.0,
+   "y": 182.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 22.25,
+   "content": {
+    "args": {
+     "rated": "40",
+     "series": "mcb-demo-c"
+    },
+    "key": "riser.breaker",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor5-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 504.0,
+   "y": 187.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 26.38,
+   "content": {
+    "args": {
+     "current": "39.68",
+     "power": "8.88"
+    },
+    "key": "riser.panel.load",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor5-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 512.0,
+   "y": 131.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 31.75,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Floor 5 flat 1 (floor5-1)"
+   },
+   "height": 2.5,
+   "ref": "floor5-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 512.0,
+   "y": 135.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 24.88,
+   "content": {
+    "args": {
+     "id": ""
+    },
+    "key": "riser.meter.single-phase",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor5-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 564.25,
+   "y": 172.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 40.25,
+   "content": {
+    "args": {
+     "length": "18.0",
+     "total": "0.69",
+     "vd": "0.69"
+    },
+    "key": "riser.length_vd",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor5-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 564.25,
+   "y": 177.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 25.75,
+   "content": {
+    "args": {
+     "mm2": "16",
+     "type": "cu-demo-3c"
+    },
+    "key": "riser.cable",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor5-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 564.25,
+   "y": 182.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 22.25,
+   "content": {
+    "args": {
+     "rated": "40",
+     "series": "mcb-demo-c"
+    },
+    "key": "riser.breaker",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor5-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 564.25,
+   "y": 187.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 26.38,
+   "content": {
+    "args": {
+     "current": "39.68",
+     "power": "8.88"
+    },
+    "key": "riser.panel.load",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "floor5-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 572.25,
+   "y": 131.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 31.75,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Floor 5 flat 2 (floor5-2)"
+   },
+   "height": 2.5,
+   "ref": "floor5-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 572.25,
+   "y": 135.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 40.25,
+   "content": {
+    "args": {
+     "length": "30.0",
+     "total": "1.21",
+     "vd": "1.02"
+    },
+    "key": "riser.length_vd",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "lift",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 627.25,
+   "y": 105.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 26.5,
+   "content": {
+    "args": {
+     "mm2": "2.5",
+     "type": "cu-demo-5c"
+    },
+    "key": "riser.cable",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "lift",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 627.25,
+   "y": 110.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 22.25,
+   "content": {
+    "args": {
+     "rated": "16",
+     "series": "mcb-demo-c"
+    },
+    "key": "riser.breaker",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "lift",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 627.25,
+   "y": 115.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 26.38,
+   "content": {
+    "args": {
+     "current": "12.03",
+     "power": "7.50"
+    },
+    "key": "riser.panel.load",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "lift",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 635.25,
+   "y": 59.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 20.5,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Lift panel (lift)"
+   },
+   "height": 2.5,
+   "ref": "lift",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 635.25,
+   "y": 63.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 33.0,
+   "content": {
+    "args": {
+     "phases": "3",
+     "system": "TN-C-S",
+     "voltage": "400"
+    },
+    "key": "riser.supply",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "main",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 324.25,
+   "y": 225.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 27.88,
+   "content": {
+    "args": {
+     "current": "89.71",
+     "power": "59.78"
+    },
+    "key": "riser.panel.load",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "main",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 332.25,
+   "y": 203.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 22.5,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Main panel (main)"
+   },
+   "height": 2.5,
+   "ref": "main",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 332.25,
+   "y": 207.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 49.63,
+   "content": {
+    "args": {},
+    "key": "drawing.title.draft",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 553.25,
+   "y": 7.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 32.0,
+   "content": {
+    "args": {
+     "hash": "ac04c8ca7035"
+    },
+    "key": "drawing.title.hash",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 553.25,
+   "y": 14.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 42.5,
+   "content": {
+    "args": {
+     "name": "Example apartment block"
+    },
+    "key": "drawing.title.project",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 553.25,
+   "y": 21.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 24.33,
+   "content": {
+    "args": {},
+    "key": "drawing.title.riser",
+    "literal": null
+   },
+   "height": 3.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 553.25,
+   "y": 28.0
+  }
+ ],
+ "sheet": {
+  "height": 242.5,
+  "title": {
+   "drawing": {
+    "args": {},
+    "key": "drawing.title.riser",
+    "literal": null
+   },
+   "project": {
+    "args": {},
+    "key": null,
+    "literal": "Example apartment block"
+   }
+  },
+  "width": 686.25
+ },
+ "spec_hash": "ac04c8ca7035215dc4309ef6ae1e426b9918637de5761c1c62200c2a6b1a38e9",
+ "symbols": {
+  "breaker": {
+   "ports": {
+    "in": [
+     0.0,
+     10.0
+    ],
+    "out": [
+     0.0,
+     0.0
+    ]
+   },
+   "shapes": [
+    {
+     "type": "line",
+     "x1": 0.0,
+     "x2": 0.0,
+     "y1": 0.0,
+     "y2": 3.0
+    },
+    {
+     "type": "line",
+     "x1": 0.0,
+     "x2": -2.5,
+     "y1": 3.0,
+     "y2": 7.5
+    },
+    {
+     "type": "line",
+     "x1": 0.0,
+     "x2": 0.0,
+     "y1": 7.0,
+     "y2": 10.0
+    },
+    {
+     "type": "line",
+     "x1": -1.0,
+     "x2": 1.0,
+     "y1": 6.0,
+     "y2": 8.0
+    },
+    {
+     "type": "line",
+     "x1": -1.0,
+     "x2": 1.0,
+     "y1": 8.0,
+     "y2": 6.0
+    }
+   ]
+  },
+  "meter": {
+   "ports": {
+    "in": [
+     0.0,
+     10.0
+    ],
+    "out": [
+     0.0,
+     0.0
+    ]
+   },
+   "shapes": [
+    {
+     "type": "line",
+     "x1": 0.0,
+     "x2": 0.0,
+     "y1": 0.0,
+     "y2": 1.0
+    },
+    {
+     "h": 8.0,
+     "type": "rect",
+     "w": 8.0,
+     "x": -4.0,
+     "y": 1.0
+    },
+    {
+     "type": "line",
+     "x1": -4.0,
+     "x2": 4.0,
+     "y1": 6.5,
+     "y2": 6.5
+    },
+    {
+     "type": "line",
+     "x1": 0.0,
+     "x2": 0.0,
+     "y1": 9.0,
+     "y2": 10.0
+    }
+   ]
+  },
+  "panel": {
+   "ports": {
+    "in": [
+     0.0,
+     12.0
+    ],
+    "out": [
+     0.0,
+     0.0
+    ]
+   },
+   "shapes": [
+    {
+     "h": 12.0,
+     "type": "rect",
+     "w": 20.0,
+     "x": -10.0,
+     "y": 0.0
+    },
+    {
+     "type": "line",
+     "x1": -10.0,
+     "x2": 10.0,
+     "y1": 0.0,
+     "y2": 12.0
+    }
+   ]
+  }
+ },
+ "version": 1
+}
