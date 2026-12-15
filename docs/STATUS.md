@@ -27,7 +27,7 @@ Rules: CLAUDE.md -> "Session routine".
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-data-packs](steps/phase-1/01-data-packs.md) | done | 24f083c |
-| [02-cable-breaker-selection](steps/phase-1/02-cable-breaker-selection.md) | done | (see note) |
+| [02-cable-breaker-selection](steps/phase-1/02-cable-breaker-selection.md) | done | 8b0e271 |
 | [03-voltage-drop](steps/phase-1/03-voltage-drop.md) | pending | |
 | [04-riser-layout](steps/phase-1/04-riser-layout.md) | pending | |
 | [05-dxf-renderer](steps/phase-1/05-dxf-renderer.md) | pending | |
@@ -51,7 +51,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 02-cable-breaker-selection — done (see git log)
+### 02-cable-breaker-selection — done (8b0e271)
 - What exists: ampergate/calc/select.py (`select`, Selection, SelectionResult; inequalities in docstring), CalcResult.selection, spec `project.defaults`, structured `cable`/`breaker`, `limits.cable_breaker_coordination` and `min_cross_section_mm2`, rules AG-SEL-001..005
 - Next step will use: `calc.selection.items[id].cable` (type, mm2) -> `pack.cable_types[type].sizes` r/x ohm/km; feeder/circuit length_m; CalcResult currents
 - Run: uv run ampergate check examples/apartment-block.yaml --out out/
