@@ -11,6 +11,7 @@ import yaml
 from pydantic import ValidationError
 
 from ampergate.data import DataPackError, load_pack
+from ampergate.rules.profile import ProfileError, apply_profile, load_profile
 from ampergate.spec.expand import SpecError, expand
 from ampergate.spec.model import BreakerSpec, CableSpec, Spec, SpecFile
 
@@ -65,6 +66,10 @@ def parse_spec(data: Any) -> Spec:
     except ValidationError as err:
         raise SpecError(_format(mapping, err)) from None
     spec = expand(spec_file)
+    try:
+        spec = apply_profile(spec, load_profile(spec.project.profile))
+    except ProfileError as err:
+        raise SpecError([f"project.profile: {line}" for line in err.lines]) from None
     if spec.project.data_pack is not None:
         check_pack(spec, spec.project.data_pack)
     return spec

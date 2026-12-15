@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 Mustafa Keceli
-"""Built-in structural checks. They hold no regulation value: limits come from the spec.
+"""Built-in checks. They hold no regulation value: limits come from the rule profile merged with
+the spec's own `limits` (ampergate/rules/profile.py); each finding records the limit's origin.
 
 - AG-SPEC-001 (warning): a panel with no circuits, no declared power and no child panels.
 - AG-BAL-001 (warning): three-phase panel imbalance above `limits.phase_imbalance_pct`
@@ -54,6 +55,11 @@ def _empty_panels(spec: Spec) -> list[Finding]:
     ]
 
 
+def _origin(spec: Spec, key: str) -> Literal["profile", "spec"]:
+    """Where a limit key came from; limits written straight into an expanded spec count as spec."""
+    return spec.limit_origins.get(key, "spec")
+
+
 SEL_RULES = {
     "breaker-below-design-current": "AG-SEL-001",
     "cable-below-breaker": "AG-SEL-002",
@@ -76,6 +82,7 @@ def _selection(spec: Spec, calc: CalcResult, skipped: list[Skipped]) -> list[Fin
             limit: float | None = None
             unit = "A"
             source, verified = sel.rule_source, sel.rule_verified
+            origin = _origin(spec, "cable_breaker_coordination")
             if problem == "breaker-below-design-current" and item.breaker is not None:
                 value, limit = item.breaker.rated_a, round(item.design_current_a, 2)
             elif problem == "cable-below-breaker" and item.cable is not None and item.breaker is not None:
@@ -86,6 +93,7 @@ def _selection(spec: Spec, calc: CalcResult, skipped: list[Skipped]) -> list[Fin
                 value, limit, unit = item.cable.mm2, item.min_mm2, "mm2"
                 lim = spec.limits.min_cross_section_mm2[item.kind]
                 source, verified = lim.source, lim.verified
+                origin = _origin(spec, f"min_cross_section_mm2.{item.kind}")
             elif problem == "no-cable" and item.breaker is not None:
                 value = item.breaker.rated_a
             out.append(
@@ -98,6 +106,7 @@ def _selection(spec: Spec, calc: CalcResult, skipped: list[Skipped]) -> list[Fin
                     unit=unit,
                     source=source,
                     verified=verified and sel.pack_status == "verified",
+                    limit_origin=origin,
                 )
             )
     return out
@@ -121,6 +130,7 @@ def _voltage_drop(spec: Spec, calc: CalcResult, skipped: list[Skipped]) -> list[
     out: list[Finding] = []
     for item in vd.items.values():
         kind = kinds[item.id]
+        key = kind if kind in limits else "final"
         limit = limits.get(kind) or (limits.get("final") if kind != "feeder" else None)
         if limit is None:
             continue
@@ -136,6 +146,7 @@ def _voltage_drop(spec: Spec, calc: CalcResult, skipped: list[Skipped]) -> list[
                     unit="%",
                     source=f"{limit.source}; formula: {vd.formula_source}",
                     verified=limit.verified and vd.formula_verified and pack_verified,
+                    limit_origin=_origin(spec, f"voltage_drop_pct.{key}"),
                 )
             )
     return out
@@ -160,6 +171,7 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
                         unit="%",
                         source=limit.source,
                         verified=limit.verified,
+                        limit_origin=_origin(spec, "phase_imbalance_pct"),
                     )
                 )
     findings += _selection(spec, calc, skipped)

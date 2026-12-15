@@ -16,7 +16,7 @@ EXAMPLE = Path(__file__).parent.parent / "examples" / "apartment-block.yaml"
 
 def base() -> dict[str, Any]:
     return {
-        "project": {"name": "T", "profile": "p", "power_factor": 0.9},
+        "project": {"name": "T", "profile": "none", "power_factor": 0.9},
         "supply": {"voltage_v": 400, "phases": 3, "system": "TN-S"},
         "panel_templates": {
             "flat": {

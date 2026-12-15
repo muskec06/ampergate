@@ -15,7 +15,7 @@ from ampergate.cli import app
 from ampergate.data import DataPackError, list_packs, load_pack
 from ampergate.data.load import REPO_DATA
 from ampergate.report import summary_text
-from ampergate.rules import run_checks
+from ampergate.rules.builtin import run_checks
 from ampergate.spec import SpecError, parse_spec
 
 HEADER: dict[str, Any] = {
@@ -115,7 +115,7 @@ def test_unknown_pack() -> None:
 
 def spec_data(installation: str, pack: str = "illustrative") -> dict[str, Any]:
     return {
-        "project": {"name": "T", "profile": "p", "power_factor": 1.0, "data_pack": pack},
+        "project": {"name": "T", "profile": "none", "power_factor": 1.0, "data_pack": pack},
         "supply": {"voltage_v": 400, "phases": 3, "system": "TN-S"},
         "panels": [
             {

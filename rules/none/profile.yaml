@@ -1,0 +1,5 @@
+# No rules: only the structural checks run; every limit must come from the spec.
+name: none
+version: "1"
+description: No limits. Checks that need a limit are reported as not checked unless the spec gives one.
+status: illustrative

@@ -12,7 +12,7 @@ import pytest
 
 from ampergate.calc import calculate
 from ampergate.calc.select import Selection
-from ampergate.rules import run_checks
+from ampergate.rules.builtin import run_checks
 from ampergate.spec import SpecError, parse_spec
 
 RULE = {"source": "test rule", "verified": False}
@@ -31,7 +31,7 @@ def data(circuits: list[dict[str, Any]], rule: bool = True, **limits: Any) -> di
     return {
         "project": {
             "name": "T",
-            "profile": "p",
+            "profile": "none",
             "power_factor": 1.0,
             "data_pack": "illustrative",
             "defaults": DEFAULTS,

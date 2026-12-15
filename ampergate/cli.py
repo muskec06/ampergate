@@ -20,7 +20,9 @@ from ampergate.layout.tables import build_tables, layout_tables
 from ampergate.render import render_dxf, render_svg
 from ampergate.render.xlsx import render_xlsx
 from ampergate.report import findings_json, summary_text
-from ampergate.rules import canonical_json, run_checks
+from ampergate.report.write import fmt_number
+from ampergate.rules.builtin import canonical_json, run_checks
+from ampergate.rules.profile import ProfileError, list_profiles, load_profile, load_profile_dir
 from ampergate.spec import Spec, SpecError, load_spec
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help="Electrical documents from a text spec.")
@@ -81,6 +83,49 @@ def data_show(
         "series": len(pack.breaker_series),
     }
     typer.echo(t("data.tables", lang, **sizes))
+
+
+rules_app = typer.Typer(no_args_is_help=True, help="Rule profiles (limits with sources).")
+app.add_typer(rules_app, name="rules")
+
+
+@rules_app.command("list")
+def rules_list() -> None:
+    """List rule profiles on the search path: name, version, status, verified/total rules, folder."""
+    profiles = list_profiles()
+    if not profiles:
+        typer.echo(t("rules.none"))
+    for name, folder in profiles.items():
+        try:
+            prof = load_profile_dir(folder)
+            verified, total = prof.counts()
+            typer.echo(f"{name}  v{prof.header.version}  {prof.header.status}  {verified}/{total}  {folder}")
+        except ProfileError as err:
+            typer.echo(f"{name}  invalid  {err.lines[0]}")
+
+
+@rules_app.command("show")
+def rules_show(
+    name: Annotated[str, typer.Argument(help="Profile name.")],
+    lang: Annotated[str, typer.Option("--lang", help="en or tr.")] = "en",
+) -> None:
+    """Show a profile header and one line per rule: id, limit key, value, verified flag, source."""
+    try:
+        prof = load_profile(name)
+    except ProfileError as err:
+        for line in err.lines:
+            typer.echo(line, err=True)
+        raise typer.Exit(2) from None
+    h = prof.header
+    verified, total = prof.counts()
+    typer.echo(f"{h.name} v{h.version} {t(f'rules.status.{h.status}', lang)}")
+    typer.echo(t("rules.counts", lang, verified=verified, total=total))
+    if h.data_pack is not None:
+        typer.echo(t("rules.data_pack", lang, name=h.data_pack))
+    for r in prof.rules:
+        value = "" if r.value is None else f" {fmt_number(r.value)} {r.unit}"
+        flag = t("rules.verified" if r.verified else "rules.unverified", lang)
+        typer.echo(f"{r.id}  {r.key}{value}  {flag}  {r.source}")
 
 
 def _load(path: Path) -> Spec:

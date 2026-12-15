@@ -4,7 +4,7 @@
 project:
   name: Example apartment block
   language: en
-  profile: tr-default
+  profile: illustrative   # limits come from rules/illustrative (invented values)
   power_factor: 0.9
   data_pack: illustrative
   defaults:
@@ -17,18 +17,6 @@ supply:
   voltage_v: 400
   phases: 3
   system: TN-C-S
-
-limits:
-  voltage_drop_pct:
-    feeder: {value: 1.5, scope: cumulative, source: "illustrative value for tests, not a design value", verified: false}
-    final: {value: 4, scope: cumulative, source: "illustrative value for tests, not a design value", verified: false}
-  cable_breaker_coordination:
-    source: "illustrative rule reference for tests, not a cited document"
-    verified: false
-  phase_imbalance_pct:
-    value: 10
-    source: "illustrative value for tests, not a design value"
-    verified: false
 
 panel_templates:
   flat:

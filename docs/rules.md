@@ -1,0 +1,41 @@
+# Rule profiles
+
+A rule profile sets the limits of the built-in checks. Limits are data; the comparison is code
+(ampergate/rules/builtin.py). `project.profile` in the spec names the profile; an unknown name is
+a spec error. `ampergate rules list` and `ampergate rules show <name>` print what is installed.
+
+**Search path** (first match wins): folders in `AMPERGATE_RULES_PATH`, profiles shipped in the
+wheel (`ampergate/_rules`), the repository's `rules/` folder.
+
+**Folder:** `rules/<name>/profile.yaml` plus the rule files it lists.
+
+```yaml
+# profile.yaml
+name: illustrative            # equals the folder name
+version: "1"
+description: ...
+status: illustrative          # illustrative | draft | verified
+data_pack: illustrative       # optional; used when the spec names no data pack
+rule_files: [limits.yaml]
+```
+
+```yaml
+# limits.yaml
+rules:
+  - id: IL-VD-FINAL           # unique in the profile
+    check: voltage_drop_pct   # phase_imbalance_pct | cable_breaker_coordination | min_cross_section_mm2 | voltage_drop_pct
+    applies_to: final         # per-kind checks only: feeder|lighting|socket|fixed-load|motor (+ final for voltage drop)
+    value: 4                  # not for cable_breaker_coordination
+    unit: "%"                 # fixed per check: % / none / mm2 / %
+    scope: cumulative         # voltage_drop_pct only: segment | cumulative
+    source: "document, year, article/table"
+    verified: false           # true only after the owner confirmed the value against the source
+```
+
+**Precedence:** a limit in the spec `limits` section replaces the profile rule with the same key
+(check, plus `.kind` for per-kind checks). Each finding carries `limit_origin`: `profile`, `spec`
+or `builtin` (structural checks without a limit).
+
+**Shipped profiles:** `none` (no rules; only structural checks run unless the spec gives limits),
+`illustrative` (invented values for tests and examples, all unverified). A Turkish profile with
+cited, owner-verified limits comes in phase 2 step 02.

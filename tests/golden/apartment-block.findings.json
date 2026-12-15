@@ -13,6 +13,7 @@
     {
       "element_id": "common",
       "limit": 10.0,
+      "limit_origin": "profile",
       "rule_id": "AG-BAL-001",
       "severity": "warning",
       "source": "illustrative value for tests, not a design value",
@@ -23,6 +24,7 @@
     {
       "element_id": "main",
       "limit": 10.0,
+      "limit_origin": "profile",
       "rule_id": "AG-BAL-001",
       "severity": "warning",
       "source": "illustrative value for tests, not a design value",
@@ -32,8 +34,8 @@
     }
   ],
   "not_calculated": [],
-  "profile": "tr-default",
+  "profile": "illustrative",
   "project": "Example apartment block",
   "skipped": [],
-  "spec_hash": "ac04c8ca7035215dc4309ef6ae1e426b9918637de5761c1c62200c2a6b1a38e9"
+  "spec_hash": "1aa4b5d7e0c4bb2d7e90f57f3ec32e13d5a6c10840290101f4fbcaf6eb585562"
 }

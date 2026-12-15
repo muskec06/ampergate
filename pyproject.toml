@@ -44,6 +44,7 @@ packages = ["ampergate"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "data" = "ampergate/_packs"
+"rules" = "ampergate/_rules"
 
 [tool.ruff]
 line-length = 120

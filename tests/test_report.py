@@ -12,7 +12,7 @@ from ampergate.calc import calculate
 from ampergate.cli import app
 from ampergate.report import Finding, Report, findings_json, sort_findings, summary_text
 from ampergate.report.write import SUMMARY_MAX_LINES, fmt_number
-from ampergate.rules import run_checks
+from ampergate.rules.builtin import run_checks
 from ampergate.spec import parse_spec
 
 ROOT = Path(__file__).parent.parent
@@ -22,7 +22,7 @@ GOLDEN = ROOT / "tests" / "golden"
 
 def data(limit: float | None) -> dict[str, Any]:
     d: dict[str, Any] = {
-        "project": {"name": "T", "profile": "p", "power_factor": 1.0},
+        "project": {"name": "T", "profile": "none", "power_factor": 1.0},
         "supply": {"voltage_v": 400, "phases": 3, "system": "TN-S"},
         "panels": [
             {"id": "main", "name": "Main", "circuits": [{"id": "a", "kind": "socket", "power_w": 3000}]},

@@ -12,7 +12,7 @@ import pytest
 from ampergate.calc import calculate
 from ampergate.calc.vdrop import FORMULA_VERIFIED
 from ampergate.report import summary_text
-from ampergate.rules import run_checks
+from ampergate.rules.builtin import run_checks
 from ampergate.spec import parse_spec
 
 DEFAULTS = {
@@ -30,7 +30,7 @@ def data(panels: list[dict[str, Any]], vd: dict[str, Any] | None = None) -> dict
     return {
         "project": {
             "name": "T",
-            "profile": "p",
+            "profile": "none",
             "power_factor": 1.0,
             "data_pack": "illustrative",
             "defaults": DEFAULTS,

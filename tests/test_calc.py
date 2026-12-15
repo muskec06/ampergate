@@ -23,7 +23,7 @@ GOLDEN = ROOT / "tests" / "golden" / "apartment-block.calc.json"
 def spec(panels: list[dict[str, Any]], voltage: float = 400, phases: int = 3, pf: float = 1.0) -> Any:
     return parse_spec(
         {
-            "project": {"name": "T", "profile": "p", "power_factor": pf},
+            "project": {"name": "T", "profile": "none", "power_factor": pf},
             "supply": {"voltage_v": voltage, "phases": phases, "system": "TN-S"},
             "panels": panels,
         }

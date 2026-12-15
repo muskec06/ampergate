@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-2/01-rule-engine](steps/phase-2/01-rule-engine.md)
-**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-2/02-tr-profile](steps/phase-2/02-tr-profile.md) (stop and ask the owner first)
+**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-15 phase 1 phase-end](reports/2026-12-15-phase-1-phase-end.md)
 **Finished phases:** 0, 1 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md))
 
@@ -26,7 +26,7 @@ Rules: CLAUDE.md -> "Session routine".
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-rule-engine](steps/phase-2/01-rule-engine.md) | pending | |
+| [01-rule-engine](steps/phase-2/01-rule-engine.md) | done | (see note) |
 | [02-tr-profile](steps/phase-2/02-tr-profile.md) | pending | |
 | [03-distribution-templates](steps/phase-2/03-distribution-templates.md) | pending | |
 | [04-seeded-faults](steps/phase-2/04-seeded-faults.md) | pending | |
@@ -51,6 +51,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 01-rule-engine — done (see git log)
+- What exists: ampergate/rules/model.py (`Rule`, `ProfileHeader`, `Profile`), rules/profile.py (`load_profile`, `list_profiles`, `apply_profile`), rules/none, rules/illustrative, CLI `rules list|show`, docs/rules.md; `Spec.limit_origins`, `Finding.limit_origin`
+- Next step will use: a new folder rules/tr-interior/ with profile.yaml + rule files (schema in docs/rules.md); `Profile.counts()` for verified/total
+- Run: uv run ampergate rules show illustrative --lang tr
+- Decision: D-040; ampergate/rules/__init__ no longer re-exports builtin (import cycle spec.load -> rules.profile)
+
 ### 07-phase1-gate — done (cf9033c)
 - What exists: scripts/gate_phase1.py (25 items, in CI), evals/phase1_gate.json (PASS, reference project: synthetic only), docs/steps/phase-2/01..06, phase-end report
 - Next step will use: rules/builtin.py `run_checks`, spec `limits` (D-026), Finding fields, profile name in `project.profile`
@@ -63,10 +69,3 @@ States: pending · partial · done · skipped · deferred
 - Run: uv run ampergate tables examples/apartment-block.yaml --lang tr --out out/
 - Decision: D-038, D-039
 - Preview (tr, voltage-drop page 2): title with page 2/2, 9 columns with Turkish headers, 36 rows, four notes (draft, illustrative pack, formula unverified, limits unverified)
-
-### 05-dxf-renderer — done (f8c57ad)
-- What exists: ampergate/render/dxf.py (`render_dxf(drawing, lang, style, spec_json)`, `read_payload(doc)`), style.yaml `dxf.layers`, `render --format dxf`, `riser` also writes riser.{en,tr}.dxf, rules `canonical_json(spec)`, golden hashes tests/golden/*.dxf.sha256
-- Next step will use: `render_svg`/`render_dxf` for AGD tables (Table item), canonical_json for payload; openpyxl to add
-- Run: uv run ampergate riser examples/apartment-block.yaml --out out/
-- Decision: D-037
-- Open/problem: DXF text font is a name only (DejaVuSans.ttf); owner's CAD may substitute; owner to name preferred layer names/font

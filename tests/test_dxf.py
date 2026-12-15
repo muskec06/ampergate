@@ -20,7 +20,7 @@ from ampergate.drawing import TextContent
 from ampergate.drawing.model import Drawing, Sheet, Text
 from ampergate.layout import layout_riser
 from ampergate.render import read_payload, render_dxf
-from ampergate.rules import canonical_json
+from ampergate.rules.builtin import canonical_json
 from ampergate.spec import load_spec
 from tests.agd_sample import sample
 

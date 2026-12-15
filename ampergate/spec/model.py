@@ -241,12 +241,17 @@ class Panel(_Strict):
     circuits: list[Circuit] = []
 
 
+LimitOrigin = Literal["profile", "spec"]
+
+
 class Spec(_Strict):
-    """The expanded spec: concrete panels and circuits with stable ids."""
+    """The expanded spec: concrete panels and circuits with stable ids. `limits` holds the spec's
+    own limits merged with the rule profile's; `limit_origins` says where each limit key came from."""
 
     project: Project
     supply: Supply
     limits: Limits = Limits()
+    limit_origins: dict[str, LimitOrigin] = {}
     panels: list[Panel]
 
     @property

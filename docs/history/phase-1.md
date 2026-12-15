@@ -29,6 +29,13 @@ Older handoff notes.
 - Decision: D-036
 - Preview (tr): 686 x 243 mm sheet; supply label over main panel; bus with 11 feeders (10 flats + common), each with breaker, meter, 3-4 labels; lift under common; title block bottom right. Meter later moved below labels (riser.yaml) after the preview showed label/meter contact.
 
+### 05-dxf-renderer — done (f8c57ad)
+- What exists: ampergate/render/dxf.py (`render_dxf(drawing, lang, style, spec_json)`, `read_payload(doc)`), style.yaml `dxf.layers`, `render --format dxf`, `riser` also writes riser.{en,tr}.dxf, rules `canonical_json(spec)`, golden hashes tests/golden/*.dxf.sha256
+- Next step will use: `render_svg`/`render_dxf` for AGD tables (Table item), canonical_json for payload; openpyxl to add
+- Run: uv run ampergate riser examples/apartment-block.yaml --out out/
+- Decision: D-037
+- Open/problem: DXF text font is a name only (DejaVuSans.ttf); owner's CAD may substitute; owner to name preferred layer names/font
+
 ## Phase 1 — Riser diagram
 
 | Step | State | Commit |

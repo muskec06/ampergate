@@ -7,7 +7,7 @@ Sections `site`, `rooms`, `compensation`, `earthing`, `lightning` are reserved
 
 **Top level:** `project`, `supply`, `limits` (optional), `panel_templates` (optional map name -> template), `panels` (list).
 
-**limits** (until rule profiles exist, phase 2): `phase_imbalance_pct: {value, source, verified}` for check
+**limits** (optional project overrides; the rule profile `project.profile` supplies the rest, docs/rules.md; a key here replaces the profile's): `phase_imbalance_pct: {value, source, verified}` for check
 AG-BAL-001; `cable_breaker_coordination: {source, verified}` enables cable/breaker selection (AG-SEL-*);
 `min_cross_section_mm2: {feeder|lighting|socket|fixed-load|motor: {value, source, verified}}`.
 `voltage_drop_pct: {feeder|lighting|socket|fixed-load|motor|final: {value, scope: segment|cumulative, source,
@@ -18,7 +18,7 @@ A check whose limit is missing is listed as "not checked". Run: `ampergate check
 | --- | --- | --- | --- |
 | name | text, required | voltage_v | number > 0 (line-to-line for 3 phases) |
 | language | `en` (default) or `tr` | phases | 1 or 3 |
-| profile | rule profile name | system | `TN-C`, `TN-S`, `TN-C-S`, `TT`, `IT` |
+| profile | rule profile under rules/ (`none`, `illustrative`, ...) | system | `TN-C`, `TN-S`, `TN-C-S`, `TT`, `IT` |
 | power_factor | 0 < pf <= 1, default for circuits | | |
 | data_pack | data pack name (data/README.md), optional | | |
 | defaults | `cable_type_1ph`, `cable_type_3ph`, `breaker_series` (list, searched in order), `installation` (pack keys) | | |
@@ -55,7 +55,7 @@ without a phase are assigned by the calculation to balance the phases. Errors pr
 ## Minimal example
 
 ```yaml
-project: {name: Two flats, profile: tr-default, power_factor: 0.9}
+project: {name: Two flats, profile: none, power_factor: 0.9}
 supply: {voltage_v: 400, phases: 3, system: TN-C-S}
 panel_templates:
   flat:

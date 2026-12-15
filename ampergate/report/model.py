@@ -17,7 +17,8 @@ class _Model(BaseModel):
 
 
 class Finding(_Model):
-    """One checked result. Text comes from i18n key `rule.<rule_id>` at render time."""
+    """One checked result. Text comes from i18n key `rule.<rule_id>` at render time.
+    `limit_origin`: the limit came from the rule profile, the spec, or is built in (structural)."""
 
     rule_id: str
     severity: Severity
@@ -27,6 +28,7 @@ class Finding(_Model):
     unit: str | None
     source: str
     verified: bool
+    limit_origin: Literal["builtin", "profile", "spec"] = "builtin"
 
 
 class Skipped(_Model):

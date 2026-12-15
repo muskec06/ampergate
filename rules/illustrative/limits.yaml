@@ -1,0 +1,28 @@
+# Invented values (D-033 style): not taken from any standard or regulation.
+rules:
+  - id: IL-BAL-1
+    check: phase_imbalance_pct
+    value: 10
+    unit: "%"
+    source: "illustrative value for tests, not a design value"
+    verified: false
+  - id: IL-SEL-1
+    check: cable_breaker_coordination
+    source: "illustrative rule reference for tests, not a cited document"
+    verified: false
+  - id: IL-VD-FEEDER
+    check: voltage_drop_pct
+    applies_to: feeder
+    value: 1.5
+    unit: "%"
+    scope: cumulative
+    source: "illustrative value for tests, not a design value"
+    verified: false
+  - id: IL-VD-FINAL
+    check: voltage_drop_pct
+    applies_to: final
+    value: 4
+    unit: "%"
+    scope: cumulative
+    source: "illustrative value for tests, not a design value"
+    verified: false

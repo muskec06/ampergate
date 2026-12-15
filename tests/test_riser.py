@@ -62,7 +62,7 @@ def test_every_panel_drawn_once() -> None:
 def test_minimal_spec_without_pack() -> None:
     spec = parse_spec(
         {
-            "project": {"name": "T", "profile": "p", "power_factor": 1.0},
+            "project": {"name": "T", "profile": "none", "power_factor": 1.0},
             "supply": {"voltage_v": 400, "phases": 3, "system": "TN-S"},
             "panels": [
                 {"id": "main", "name": "Main"},
