@@ -28,7 +28,7 @@ Rules: CLAUDE.md -> "Session routine".
 | --- | --- | --- |
 | [01-spec-schema](steps/phase-0/01-spec-schema.md) | done | 35623a2 |
 | [02-calc-core](steps/phase-0/02-calc-core.md) | done | 1a6707f |
-| [03-findings-i18n](steps/phase-0/03-findings-i18n.md) | done | (see note) |
+| [03-findings-i18n](steps/phase-0/03-findings-i18n.md) | done | a2f386d |
 | [04-agd-format](steps/phase-0/04-agd-format.md) | pending | |
 | [05-svg-renderer](steps/phase-0/05-svg-renderer.md) | pending | |
 | [06-phase0-gate](steps/phase-0/06-phase0-gate.md) | pending | |
@@ -48,7 +48,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 03-findings-i18n — done (see git log)
+### 03-findings-i18n — done (a2f386d)
 - What exists: ampergate/i18n (`t(key, lang, **args)`, en.yaml/tr.yaml), report/model.py (Finding, Report, Skipped), report/write.py (`findings_json`, `summary_text`), rules/builtin.py (`run_checks`, `spec_hash`; AG-SPEC-001, AG-BAL-001), CLI `check --lang --out`
 - Next step will use: `t()` for drawing labels; `spec_hash(spec)` for the AGD header; scripts/golden.sh regenerates all golden files
 - Run: uv run ampergate check examples/apartment-block.yaml --lang tr --out out/
