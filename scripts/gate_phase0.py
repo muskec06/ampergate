@@ -89,7 +89,10 @@ def ci_state(skip: bool) -> tuple[bool | None, str]:
         return None, "not checked (running in CI or --no-ci-check)"
     try:
         proc = subprocess.run(
-            ["gh", "run", "list", "--branch", "main", "--status", "completed", "--limit", "1", "--json", "conclusion,headSha"],
+            [
+                *("gh", "run", "list", "--branch", "main", "--status", "completed"),
+                *("--limit", "1", "--json", "conclusion,headSha"),
+            ],
             capture_output=True,
             text=True,
             timeout=60,
@@ -101,7 +104,8 @@ def ci_state(skip: bool) -> tuple[bool | None, str]:
     runs = json.loads(proc.stdout or "[]")
     if not runs:
         return None, "not checked (no runs)"
-    return runs[0]["conclusion"] == "success", f"last completed run on main: {runs[0]['conclusion']} {runs[0]['headSha'][:7]}"
+    last = runs[0]
+    return last["conclusion"] == "success", f"last completed run on main: {last['conclusion']} {last['headSha'][:7]}"
 
 
 def main() -> int:
@@ -124,9 +128,11 @@ def main() -> int:
         "run_time_s_two_passes": seconds,
     }
     (ROOT / "evals").mkdir(exist_ok=True)
-    (ROOT / "evals" / "phase0_gate.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    text = json.dumps(result, indent=2, sort_keys=True) + "\n"
+    (ROOT / "evals" / "phase0_gate.json").write_text(text, encoding="utf-8")
     failed = [i["item"] for i in items if i["pass"] is False]
-    print(f"phase 0 gate: {result['result']} ({len(items)} items, {seconds} s)" + (f"; failed: {failed}" if failed else ""))
+    tail = f"; failed: {failed}" if failed else ""
+    print(f"phase 0 gate: {result['result']} ({len(items)} items, {seconds} s){tail}")
     return 0 if passed else 1
 
 
