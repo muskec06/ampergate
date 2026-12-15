@@ -1,0 +1,133 @@
+{
+  "gate": "phase-1",
+  "items": [
+    {
+      "detail": "ok: 13 panels, 75 circuits",
+      "item": "validate exits 0",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "calc exits 0",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "check en exits 0",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "tables en exits 0",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "check tr exits 0",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "tables tr exits 0",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "riser exits 0",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "riser describe: refs, sheet, text boxes",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "DXF audit clean (12 files)",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "calc/calc.json equals golden",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "check-en/findings.json equals golden",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "check-en/summary.txt equals golden",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "check-tr/summary.txt equals golden",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "riser/riser.agd.json equals golden",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "riser/riser.en.svg equals golden",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "riser/riser.tr.svg equals golden",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "tables-tr/load-schedule-1.agd.json equals golden",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "tables-tr/voltage-drop-1.agd.json equals golden",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "riser/riser.en.dxf equals golden hash",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "riser/riser.tr.dxf equals golden hash",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "tables-tr/tables.tr.xlsx equals golden hash",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "all 44 outputs identical across two runs",
+      "pass": true
+    },
+    {
+      "detail": "82 keys",
+      "item": "i18n key sets and placeholders equal",
+      "pass": true
+    },
+    {
+      "detail": "synthetic only: no approved reference project supplied",
+      "item": "reference project compared",
+      "pass": null
+    },
+    {
+      "detail": "last completed run on main: success d91d804",
+      "item": "CI green on main",
+      "pass": true
+    }
+  ],
+  "output_files": 44,
+  "result": "PASS",
+  "run_time_s_two_passes": 9.2
+}

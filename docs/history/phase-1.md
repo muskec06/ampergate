@@ -21,3 +21,22 @@ Older handoff notes.
 - Next step will use: calc.selection.items[id] (breaker, cable) and calc.voltage_drop.items[id] for riser labels; calc.panels[id].demand_w/current_a
 - Run: uv run ampergate calc examples/apartment-block.yaml --out out/
 - Decision: D-035
+
+### 04-riser-layout — done (2b236b0)
+- What exists: ampergate/layout/riser.py (`layout_riser(spec, calc) -> Drawing`, tidy subtree intervals), layout/riser.yaml (grid), CLI `riser --out` (AGD + en/tr SVG), goldens tests/golden/apartment-block.riser.*
+- Next step will use: Drawing from `layout_riser`, roles -> layers, symbols -> blocks, Text box_w for width factor
+- Run: uv run ampergate riser examples/apartment-block.yaml --out out/ && bash scripts/preview.sh out/riser.tr.svg
+- Decision: D-036
+- Preview (tr): 686 x 243 mm sheet; supply label over main panel; bus with 11 feeders (10 flats + common), each with breaker, meter, 3-4 labels; lift under common; title block bottom right. Meter later moved below labels (riser.yaml) after the preview showed label/meter contact.
+
+## Phase 1 — Riser diagram
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-data-packs](steps/phase-1/01-data-packs.md) | done | 24f083c |
+| [02-cable-breaker-selection](steps/phase-1/02-cable-breaker-selection.md) | done | 8b0e271 |
+| [03-voltage-drop](steps/phase-1/03-voltage-drop.md) | done | 1e43e9c |
+| [04-riser-layout](steps/phase-1/04-riser-layout.md) | done | 2b236b0 |
+| [05-dxf-renderer](steps/phase-1/05-dxf-renderer.md) | done | f8c57ad |
+| [06-tables](steps/phase-1/06-tables.md) | done | c273d07 |
+| [07-phase1-gate](steps/phase-1/07-phase1-gate.md) | done | (see note) |
