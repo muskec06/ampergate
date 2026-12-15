@@ -40,14 +40,8 @@ class Project(_Strict):
 
 class Supply(_Strict):
     voltage_v: PositiveFloat
-    phases: Annotated[int, Field(ge=1, le=3)]
+    phases: Literal[1, 3]
     system: SystemType
-
-    @model_validator(mode="after")
-    def _phases(self) -> Self:
-        if self.phases == 2:
-            raise ValueError("phases must be 1 or 3")
-        return self
 
 
 class Meter(_Strict):
@@ -57,10 +51,19 @@ class Meter(_Strict):
 
 class Feeder(_Strict):
     length_m: PositiveFloat
+    phases: Literal[1, 3] | None = None
     cable: str | None = None
     breaker: str | None = None
     meter: Meter | None = None
     installation: str | None = None
+
+
+class DemandFactor(_Strict):
+    """A demand (diversity) factor applied to a panel's installed power; always cites its source."""
+
+    value: Annotated[float, Field(gt=0, le=1)]
+    source: Annotated[str, Field(min_length=1)]
+    verified: bool = False
 
 
 class CircuitEntry(_Strict):
@@ -96,6 +99,7 @@ def _check_load(declared: float | None, circuits: list[CircuitEntry]) -> None:
 class PanelTemplate(_Strict):
     name: Annotated[str, Field(min_length=1)]
     feeder: Feeder | None = None
+    demand_factor: DemandFactor | None = None
     declared_power_w: Annotated[float, Field(ge=0)] | None = None
     circuits: list[CircuitEntry] = []
 
@@ -112,6 +116,7 @@ class PanelEntry(_Strict):
     name: Annotated[str, Field(min_length=1)] | None = None
     parent: ElementId | None = None
     feeder: Feeder | None = None
+    demand_factor: DemandFactor | None = None
     declared_power_w: Annotated[float, Field(ge=0)] | None = None
     circuits: list[CircuitEntry] = []
     template: ElementId | None = None
@@ -166,6 +171,8 @@ class Panel(_Strict):
     name: str
     parent: str | None
     feeder: Feeder | None
+    phases: Literal[1, 3]
+    demand_factor: DemandFactor | None = None
     declared_power_w: float | None
     template: str | None = None
     circuits: list[Circuit] = []

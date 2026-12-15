@@ -4,7 +4,9 @@
 
 from __future__ import annotations
 
-from ampergate.spec.model import ID_RE, Circuit, CircuitEntry, Panel, PanelEntry, Spec, SpecFile
+from typing import Literal
+
+from ampergate.spec.model import ID_RE, Circuit, CircuitEntry, Feeder, Panel, PanelEntry, Spec, SpecFile
 
 
 class SpecError(Exception):
@@ -32,6 +34,17 @@ def _circuits(panel_id: str, entries: list[CircuitEntry]) -> list[Circuit]:
     ]
 
 
+def _phases(spec: SpecFile, parent: str | None, feeder: Feeder | None) -> Literal[1, 3]:
+    """Phase count of a panel: feeder.phases, else 1 behind a single-phase meter, else the supply's."""
+    if parent is None:
+        return spec.supply.phases
+    if feeder is not None and feeder.phases is not None:
+        return feeder.phases
+    if feeder is not None and feeder.meter is not None and feeder.meter.kind == "single-phase":
+        return 1
+    return spec.supply.phases
+
+
 def _instances(entry: PanelEntry, spec: SpecFile, errors: list[str]) -> list[Panel]:
     assert entry.template is not None
     tpl = spec.panel_templates.get(entry.template)
@@ -49,6 +62,8 @@ def _instances(entry: PanelEntry, spec: SpecFile, errors: list[str]) -> list[Pan
             name=f"{base} {suffix}",
             parent=entry.parent,
             feeder=entry.feeder or tpl.feeder,
+            phases=_phases(spec, entry.parent, entry.feeder or tpl.feeder),
+            demand_factor=entry.demand_factor or tpl.demand_factor,
             declared_power_w=tpl.declared_power_w,
             template=entry.template,
             circuits=_circuits(pid, tpl.circuits),
@@ -86,6 +101,20 @@ def _check_tree(panels: list[Panel], errors: list[str]) -> None:
             cur = parent[cur]
 
 
+def _check_phases(spec: SpecFile, panels: list[Panel], errors: list[str]) -> None:
+    by_id = {p.id: p for p in panels}
+    for p in panels:
+        if p.phases > spec.supply.phases:
+            errors.append(f"panels[{p.id}].feeder.phases: 3 phases on a single-phase supply")
+        parent = by_id.get(p.parent) if p.parent is not None else None
+        if parent is not None and parent.phases == 1 and p.phases == 3:
+            errors.append(f"panels[{p.id}].feeder.phases: three-phase panel under single-phase panel '{parent.id}'")
+        if p.phases == 1:
+            for c in p.circuits:
+                if c.phase is not None:
+                    errors.append(f"circuits[{c.id}].phase: not allowed in single-phase panel '{p.id}'")
+
+
 def expand(spec: SpecFile) -> Spec:
     """Expand templates into concrete panels and circuits; check ids and the panel tree."""
     errors: list[str] = []
@@ -101,11 +130,14 @@ def expand(spec: SpecFile) -> Spec:
                     name=entry.name,
                     parent=entry.parent,
                     feeder=entry.feeder,
+                    phases=_phases(spec, entry.parent, entry.feeder),
+                    demand_factor=entry.demand_factor,
                     declared_power_w=entry.declared_power_w,
                     circuits=_circuits(entry.id, entry.circuits),
                 )
             )
     _check_tree(panels, errors)
+    _check_phases(spec, panels, errors)
     if errors:
         raise SpecError(errors)
     return Spec(project=spec.project, supply=spec.supply, panels=panels)

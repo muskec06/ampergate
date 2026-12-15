@@ -114,7 +114,7 @@ CASES: list[tuple[str, Any, str]] = [
     ("panels/1/parent", None, "panels: exactly one root panel"),
     ("project/power_factor", 1.5, "project.power_factor: Input should be less than or equal to 1"),
     ("project/colour", "red", "project.colour: Extra inputs are not permitted"),
-    ("supply/phases", 2, "supply: phases must be 1 or 3"),
+    ("supply/phases", 2, "supply.phases: Input should be 1 or 3"),
     ("supply/system", "TN", "supply.system: Input should be"),
     ("panel_templates/flat/circuits/0/kind", "heater", "panel_templates.flat.circuits[l1].kind: Input should be"),
     ("panel_templates/flat/circuits/0/power_w", DELETE, "circuits[l1]: power_w or count x unit_power_w is required"),

@@ -21,11 +21,15 @@ and either `declared_power_w` (enough for a riser diagram) or `circuits`, never 
 or `ids` (explicit list). Optional `name` (prefix; default: template name) and `feeder`
 (replaces the template feeder as a whole). Load comes from the template only.
 
-**Template** (`panel_templates.<name>`): `name`, `feeder`, `declared_power_w` or `circuits`.
+**Template** (`panel_templates.<name>`): `name`, `feeder`, `demand_factor`, `declared_power_w` or `circuits`.
+
+**demand_factor** (panel, template or instance group): `{value: 0 < f <= 1, source: text, verified: bool}`.
+Demand = f x installed power of the panel's subtree. Without it demand = own circuits + child demands.
 
 | feeder | | circuit | |
 | --- | --- | --- | --- |
 | length_m | number > 0, required | id | local id; full id `<panel-id>-<id>` |
+| phases | 1 or 3; default 1 behind a single-phase meter, else supply | | |
 | cable | text (free key for now) | kind | `lighting`, `socket`, `fixed-load`, `motor`, `spare` |
 | breaker | text (free key for now) | power_w | total W, or ... |
 | meter | `{kind: none / single-phase / three-phase, id}` | count, unit_power_w | ... count x W (together) |
@@ -33,7 +37,8 @@ or `ids` (explicit list). Optional `name` (prefix; default: template name) and `
 | | | length_m | number > 0, optional |
 | | | power_factor | overrides project default |
 
-A `spare` circuit needs no power. Errors print one line each:
+A `spare` circuit needs no power. In a single-phase panel circuits give no `phase`; circuits
+without a phase are assigned by the calculation to balance the phases. Errors print one line each:
 `panels[floor1].feeder.length_m: Input should be greater than 0`.
 
 ## Minimal example
@@ -46,8 +51,8 @@ panel_templates:
     name: Flat
     feeder: {length_m: 10, meter: {kind: single-phase}}
     circuits:
-      - {id: l1, kind: lighting, count: 10, unit_power_w: 60, phase: L1}
-      - {id: s1, kind: socket, count: 6, unit_power_w: 300, phase: L1}
+      - {id: l1, kind: lighting, count: 10, unit_power_w: 60}
+      - {id: s1, kind: socket, count: 6, unit_power_w: 300}
       - {id: sp1, kind: spare}
 panels:
   - {id: main, name: Main panel}

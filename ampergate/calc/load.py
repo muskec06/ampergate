@@ -1,0 +1,278 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+"""Installed power, demand power, currents and phase balance.
+
+Formulas (U = supply.voltage_v; on a three-phase supply U is line-to-line and
+the phase voltage is U / sqrt(3); on a single-phase supply U is the phase voltage):
+
+- reactive power of a load:  Q = P * tan(arccos(pf))
+- power factor of a sum:     pf = sum(P) / sqrt(sum(P)^2 + sum(Q)^2)
+- single-phase current:      I = P / (U_phase * pf)       = S / U_phase
+- three-phase current:       I = P / (sqrt(3) * U * pf)   = S / (sqrt(3) * U)
+- phase current of a panel:  I_Lx = sqrt(P_Lx^2 + Q_Lx^2) / U_phase
+- imbalance (max deviation from mean, on phase active power):
+      imbalance % = max(|P_Lx - mean|) / mean * 100, mean = (P_L1 + P_L2 + P_L3) / 3
+
+Demand: a panel with a demand factor f has demand P_d = f * installed (whole
+subtree). A panel without one has P_d = own circuits installed + sum of child
+panel demands, and carries the note `no-demand-factor`. Phase powers of a
+panel are scaled so that they sum to its demand.
+
+Phase assignment: phases given in the spec are kept; L123 loads split into
+thirds. In each three-phase panel the remaining single-phase loads (circuits
+and single-phase child panels) are taken by demand power, largest first, ties
+by id, and put on the phase with the lowest active power so far (ties L1, L2, L3).
+Spare circuits carry no load and get no phase.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from typing import Literal, cast
+
+from pydantic import BaseModel, ConfigDict
+
+from ampergate.spec.model import Circuit, DemandFactor, Panel, Spec
+
+PHASES: tuple[Literal["L1", "L2", "L3"], ...] = ("L1", "L2", "L3")
+SinglePhase = Literal["L1", "L2", "L3"]
+NOTE_NO_DEMAND_FACTOR = "no-demand-factor"
+
+
+class _Result(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class CircuitResult(_Result):
+    id: str
+    panel_id: str
+    installed_w: float
+    power_factor: float
+    phase: Literal["L1", "L2", "L3", "L123"] | None
+    phase_source: Literal["spec", "assigned", "panel"] | None
+    current_a: float
+
+
+class PanelResult(_Result):
+    id: str
+    parent: str | None
+    phases: Literal[1, 3]
+    phase: SinglePhase | None
+    phase_source: Literal["assigned", "parent", "supply"] | None
+    installed_w: float
+    demand_w: float
+    demand_factor: DemandFactor | None
+    notes: list[str]
+    power_factor: float
+    current_a: float
+    phase_w: dict[str, float]
+    phase_current_a: dict[str, float]
+    imbalance_pct: float | None
+
+
+class CalcResult(_Result):
+    voltage_v: float
+    phase_voltage_v: float
+    supply_phases: Literal[1, 3]
+    circuits: dict[str, CircuitResult]
+    panels: dict[str, PanelResult]
+
+
+def _q(p: float, pf: float) -> float:
+    return p * math.tan(math.acos(pf))
+
+
+def _pf(p: float, q: float) -> float:
+    s = math.hypot(p, q)
+    return p / s if s > 0 else 1.0
+
+
+def _circuit_power(c: Circuit) -> float:
+    if c.power_w is not None:
+        return c.power_w
+    if c.count is not None and c.unit_power_w is not None:
+        return c.count * c.unit_power_w
+    return 0.0
+
+
+class _Load:
+    """Active and reactive power on each phase."""
+
+    def __init__(self) -> None:
+        self.p: dict[str, float] = dict.fromkeys(PHASES, 0.0)
+        self.q: dict[str, float] = dict.fromkeys(PHASES, 0.0)
+
+    def add(self, phase: str, p: float, q: float) -> None:
+        targets: tuple[str, ...] = PHASES if phase == "L123" else (phase,)
+        for ph in targets:
+            self.p[ph] += p / len(targets)
+            self.q[ph] += q / len(targets)
+
+    def scale(self, k: float) -> None:
+        for ph in PHASES:
+            self.p[ph] *= k
+            self.q[ph] *= k
+
+    def total(self) -> tuple[float, float]:
+        return sum(self.p.values()), sum(self.q.values())
+
+
+def calculate(spec: Spec) -> CalcResult:
+    """Compute installed and demand power, currents and phase balance for every element."""
+    u = spec.supply.voltage_v
+    u_ph = u / math.sqrt(3) if spec.supply.phases == 3 else u
+    pf0 = spec.project.power_factor
+    children: dict[str, list[Panel]] = {p.id: [] for p in spec.panels}
+    for p in spec.panels:
+        if p.parent is not None:
+            children[p.parent].append(p)
+
+    circuits: dict[str, CircuitResult] = {}
+    panels: dict[str, PanelResult] = {}
+    loads: dict[str, _Load] = {}
+    installed: dict[str, float] = {}
+
+    def single_current(p: float, q: float) -> float:
+        return math.hypot(p, q) / u_ph
+
+    def three_current(p: float, q: float) -> float:
+        return math.hypot(p, q) / (math.sqrt(3) * u)
+
+    def visit(panel: Panel) -> None:
+        for child in children[panel.id]:
+            visit(child)
+        load = _Load()
+        own = 0.0
+        pending: list[tuple[float, str, float, str]] = []  # (P, id, Q, kind)
+        for c in panel.circuits:
+            pw = _circuit_power(c)
+            pf = c.power_factor if c.power_factor is not None else pf0
+            q = _q(pw, pf)
+            own += pw
+            three = c.phase == "L123"
+            current = three_current(pw, q) if three else single_current(pw, q)
+            source: Literal["spec", "assigned", "panel"] | None = None
+            if c.kind == "spare" and c.phase is None:
+                source = None
+            elif panel.phases == 1:
+                source = "panel"
+            elif c.phase is not None:
+                source = "spec"
+                load.add(c.phase, pw, q)
+            else:
+                source = "assigned"
+                pending.append((pw, c.id, q, "circuit"))
+            circuits[c.id] = CircuitResult(
+                id=c.id,
+                panel_id=panel.id,
+                installed_w=pw,
+                power_factor=pf,
+                phase=c.phase,
+                phase_source=source,
+                current_a=current,
+            )
+            if panel.phases == 1:
+                load.add("L1", pw, q)
+        if panel.declared_power_w is not None:
+            own += panel.declared_power_w
+            load.add("L123" if panel.phases == 3 else "L1", panel.declared_power_w, _q(panel.declared_power_w, pf0))
+        sub_installed = own
+        for child in children[panel.id]:
+            sub_installed += installed[child.id]
+            cl = loads[child.id]
+            if panel.phases == 1 or child.phases == 3:
+                for ph in PHASES:
+                    load.add("L1" if panel.phases == 1 else ph, cl.p[ph], cl.q[ph])
+            else:
+                cp, cq = cl.total()
+                pending.append((cp, child.id, cq, "panel"))
+        for pw, eid, q, kind in sorted(pending, key=lambda t: (-t[0], t[1])):
+            ph = min(PHASES, key=lambda x: (load.p[x], PHASES.index(x)))
+            load.add(ph, pw, q)
+            if kind == "circuit":
+                circuits[eid] = circuits[eid].model_copy(update={"phase": ph})
+            else:
+                panels[eid] = panels[eid].model_copy(update={"phase": ph, "phase_source": "assigned"})
+        raw_p, _ = load.total()
+        notes: list[str] = []
+        if panel.demand_factor is not None:
+            demand = panel.demand_factor.value * sub_installed
+            if raw_p > 0:
+                load.scale(demand / raw_p)
+        else:
+            demand = raw_p
+            notes.append(NOTE_NO_DEMAND_FACTOR)
+        p_tot, q_tot = load.total()
+        installed[panel.id] = sub_installed
+        loads[panel.id] = load
+        if panel.phases == 3:
+            mean = p_tot / 3
+            imbalance = max(abs(load.p[ph] - mean) for ph in PHASES) / mean * 100 if mean > 0 else 0.0
+            phase_w = dict(load.p)
+            phase_current = {ph: single_current(load.p[ph], load.q[ph]) for ph in PHASES}
+            current = three_current(p_tot, q_tot)
+        else:
+            imbalance = None
+            phase_w = {}
+            phase_current = {}
+            current = single_current(p_tot, q_tot)
+        root = panel.parent is None
+        panels[panel.id] = PanelResult(
+            id=panel.id,
+            parent=panel.parent,
+            phases=panel.phases,
+            phase="L1" if root and panel.phases == 1 else None,
+            phase_source="supply" if root and panel.phases == 1 else None,
+            installed_w=sub_installed,
+            demand_w=demand,
+            demand_factor=panel.demand_factor,
+            notes=notes,
+            power_factor=_pf(p_tot, q_tot),
+            current_a=current,
+            phase_w=phase_w,
+            phase_current_a=phase_current,
+            imbalance_pct=imbalance,
+        )
+
+    root = next(p for p in spec.panels if p.parent is None)
+    visit(root)
+    # Resolve absolute phases top-down: single-phase panels inherit from a single-phase parent.
+    for p in spec.panels:
+        res = panels[p.id]
+        if p.phases == 1 and res.phase is None and p.parent is not None:
+            panels[p.id] = res.model_copy(update={"phase": panels[p.parent].phase, "phase_source": "parent"})
+    for c in spec.circuits:
+        pr = panels[c.panel_id]
+        if pr.phases == 1 and circuits[c.id].phase_source == "panel":
+            circuits[c.id] = circuits[c.id].model_copy(update={"phase": pr.phase})
+    return CalcResult(
+        voltage_v=u,
+        phase_voltage_v=u_ph,
+        supply_phases=spec.supply.phases,
+        circuits={c.id: circuits[c.id] for c in spec.circuits},
+        panels={p.id: panels[p.id] for p in spec.panels},
+    )
+
+
+def _round(value: object, key: str = "") -> object:
+    """Round floats by the unit in their key; dicts under a `_w`/`_a` key use the parent key."""
+    if isinstance(value, dict):
+        mapping = cast(dict[str, object], value)
+        keep = key.endswith(("_w", "_a"))
+        return {k: _round(v, key if keep else k) for k, v in mapping.items()}
+    if isinstance(value, list):
+        return [_round(v, key) for v in cast(list[object], value)]
+    if isinstance(value, float):
+        if key.endswith("_w"):
+            return round(value)
+        if key.endswith(("_a", "_v", "_pct")):
+            return round(value, 2)
+        return round(value, 3)
+    return value
+
+
+def to_json(result: CalcResult) -> str:
+    """Serialise with sorted keys; W rounded to 0 decimals, A/V/% to 0.01, other numbers to 0.001."""
+    data = _round(result.model_dump(mode="json"))
+    return json.dumps(data, sort_keys=True, indent=2, ensure_ascii=False) + "\n"

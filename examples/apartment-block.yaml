@@ -19,17 +19,21 @@ panel_templates:
       length_m: 10
       meter: {kind: single-phase}
     circuits:
-      - {id: l1, kind: lighting, count: 10, unit_power_w: 60, phase: L1, length_m: 15}
-      - {id: l2, kind: lighting, count: 8, unit_power_w: 60, phase: L1, length_m: 18}
-      - {id: s1, kind: socket, count: 6, unit_power_w: 300, phase: L1, length_m: 20}
-      - {id: s2, kind: socket, count: 6, unit_power_w: 300, phase: L1, length_m: 22}
-      - {id: k1, kind: fixed-load, power_w: 2000, phase: L1, length_m: 12, power_factor: 1.0}
-      - {id: w1, kind: fixed-load, power_w: 2200, phase: L1, length_m: 14, power_factor: 1.0}
+      - {id: l1, kind: lighting, count: 10, unit_power_w: 60, length_m: 15}
+      - {id: l2, kind: lighting, count: 8, unit_power_w: 60, length_m: 18}
+      - {id: s1, kind: socket, count: 6, unit_power_w: 300, length_m: 20}
+      - {id: s2, kind: socket, count: 6, unit_power_w: 300, length_m: 22}
+      - {id: k1, kind: fixed-load, power_w: 2000, length_m: 12, power_factor: 1.0}
+      - {id: w1, kind: fixed-load, power_w: 2200, length_m: 14, power_factor: 1.0}
       - {id: sp1, kind: spare}
 
 panels:
   - id: main
     name: Main panel
+    demand_factor:
+      value: 0.6
+      source: "illustrative value for tests; not a design value"
+      verified: false
   - id: floor1
     name: Floor 1 flat
     template: flat

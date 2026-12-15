@@ -1,0 +1,944 @@
+{
+  "circuits": {
+    "common-l1": {
+      "current_a": 1.92,
+      "id": "common-l1",
+      "installed_w": 400,
+      "panel_id": "common",
+      "phase": "L2",
+      "phase_source": "spec",
+      "power_factor": 0.9
+    },
+    "common-l2": {
+      "current_a": 1.15,
+      "id": "common-l2",
+      "installed_w": 240,
+      "panel_id": "common",
+      "phase": "L3",
+      "phase_source": "spec",
+      "power_factor": 0.9
+    },
+    "common-pump": {
+      "current_a": 2.71,
+      "id": "common-pump",
+      "installed_w": 1500,
+      "panel_id": "common",
+      "phase": "L123",
+      "phase_source": "spec",
+      "power_factor": 0.8
+    },
+    "common-s1": {
+      "current_a": 5.77,
+      "id": "common-s1",
+      "installed_w": 1200,
+      "panel_id": "common",
+      "phase": "L2",
+      "phase_source": "spec",
+      "power_factor": 0.9
+    },
+    "common-sp1": {
+      "current_a": 0.0,
+      "id": "common-sp1",
+      "installed_w": 0,
+      "panel_id": "common",
+      "phase": null,
+      "phase_source": null,
+      "power_factor": 0.9
+    },
+    "floor1-1-k1": {
+      "current_a": 8.66,
+      "id": "floor1-1-k1",
+      "installed_w": 2000,
+      "panel_id": "floor1-1",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    },
+    "floor1-1-l1": {
+      "current_a": 2.89,
+      "id": "floor1-1-l1",
+      "installed_w": 600,
+      "panel_id": "floor1-1",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor1-1-l2": {
+      "current_a": 2.31,
+      "id": "floor1-1-l2",
+      "installed_w": 480,
+      "panel_id": "floor1-1",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor1-1-s1": {
+      "current_a": 8.66,
+      "id": "floor1-1-s1",
+      "installed_w": 1800,
+      "panel_id": "floor1-1",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor1-1-s2": {
+      "current_a": 8.66,
+      "id": "floor1-1-s2",
+      "installed_w": 1800,
+      "panel_id": "floor1-1",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor1-1-sp1": {
+      "current_a": 0.0,
+      "id": "floor1-1-sp1",
+      "installed_w": 0,
+      "panel_id": "floor1-1",
+      "phase": null,
+      "phase_source": null,
+      "power_factor": 0.9
+    },
+    "floor1-1-w1": {
+      "current_a": 9.53,
+      "id": "floor1-1-w1",
+      "installed_w": 2200,
+      "panel_id": "floor1-1",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    },
+    "floor1-2-k1": {
+      "current_a": 8.66,
+      "id": "floor1-2-k1",
+      "installed_w": 2000,
+      "panel_id": "floor1-2",
+      "phase": "L3",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    },
+    "floor1-2-l1": {
+      "current_a": 2.89,
+      "id": "floor1-2-l1",
+      "installed_w": 600,
+      "panel_id": "floor1-2",
+      "phase": "L3",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor1-2-l2": {
+      "current_a": 2.31,
+      "id": "floor1-2-l2",
+      "installed_w": 480,
+      "panel_id": "floor1-2",
+      "phase": "L3",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor1-2-s1": {
+      "current_a": 8.66,
+      "id": "floor1-2-s1",
+      "installed_w": 1800,
+      "panel_id": "floor1-2",
+      "phase": "L3",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor1-2-s2": {
+      "current_a": 8.66,
+      "id": "floor1-2-s2",
+      "installed_w": 1800,
+      "panel_id": "floor1-2",
+      "phase": "L3",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor1-2-sp1": {
+      "current_a": 0.0,
+      "id": "floor1-2-sp1",
+      "installed_w": 0,
+      "panel_id": "floor1-2",
+      "phase": null,
+      "phase_source": null,
+      "power_factor": 0.9
+    },
+    "floor1-2-w1": {
+      "current_a": 9.53,
+      "id": "floor1-2-w1",
+      "installed_w": 2200,
+      "panel_id": "floor1-2",
+      "phase": "L3",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    },
+    "floor2-1-k1": {
+      "current_a": 8.66,
+      "id": "floor2-1-k1",
+      "installed_w": 2000,
+      "panel_id": "floor2-1",
+      "phase": "L2",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    },
+    "floor2-1-l1": {
+      "current_a": 2.89,
+      "id": "floor2-1-l1",
+      "installed_w": 600,
+      "panel_id": "floor2-1",
+      "phase": "L2",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor2-1-l2": {
+      "current_a": 2.31,
+      "id": "floor2-1-l2",
+      "installed_w": 480,
+      "panel_id": "floor2-1",
+      "phase": "L2",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor2-1-s1": {
+      "current_a": 8.66,
+      "id": "floor2-1-s1",
+      "installed_w": 1800,
+      "panel_id": "floor2-1",
+      "phase": "L2",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor2-1-s2": {
+      "current_a": 8.66,
+      "id": "floor2-1-s2",
+      "installed_w": 1800,
+      "panel_id": "floor2-1",
+      "phase": "L2",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor2-1-sp1": {
+      "current_a": 0.0,
+      "id": "floor2-1-sp1",
+      "installed_w": 0,
+      "panel_id": "floor2-1",
+      "phase": null,
+      "phase_source": null,
+      "power_factor": 0.9
+    },
+    "floor2-1-w1": {
+      "current_a": 9.53,
+      "id": "floor2-1-w1",
+      "installed_w": 2200,
+      "panel_id": "floor2-1",
+      "phase": "L2",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    },
+    "floor2-2-k1": {
+      "current_a": 8.66,
+      "id": "floor2-2-k1",
+      "installed_w": 2000,
+      "panel_id": "floor2-2",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    },
+    "floor2-2-l1": {
+      "current_a": 2.89,
+      "id": "floor2-2-l1",
+      "installed_w": 600,
+      "panel_id": "floor2-2",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor2-2-l2": {
+      "current_a": 2.31,
+      "id": "floor2-2-l2",
+      "installed_w": 480,
+      "panel_id": "floor2-2",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor2-2-s1": {
+      "current_a": 8.66,
+      "id": "floor2-2-s1",
+      "installed_w": 1800,
+      "panel_id": "floor2-2",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor2-2-s2": {
+      "current_a": 8.66,
+      "id": "floor2-2-s2",
+      "installed_w": 1800,
+      "panel_id": "floor2-2",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor2-2-sp1": {
+      "current_a": 0.0,
+      "id": "floor2-2-sp1",
+      "installed_w": 0,
+      "panel_id": "floor2-2",
+      "phase": null,
+      "phase_source": null,
+      "power_factor": 0.9
+    },
+    "floor2-2-w1": {
+      "current_a": 9.53,
+      "id": "floor2-2-w1",
+      "installed_w": 2200,
+      "panel_id": "floor2-2",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    },
+    "floor3-1-k1": {
+      "current_a": 8.66,
+      "id": "floor3-1-k1",
+      "installed_w": 2000,
+      "panel_id": "floor3-1",
+      "phase": "L3",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    },
+    "floor3-1-l1": {
+      "current_a": 2.89,
+      "id": "floor3-1-l1",
+      "installed_w": 600,
+      "panel_id": "floor3-1",
+      "phase": "L3",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor3-1-l2": {
+      "current_a": 2.31,
+      "id": "floor3-1-l2",
+      "installed_w": 480,
+      "panel_id": "floor3-1",
+      "phase": "L3",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor3-1-s1": {
+      "current_a": 8.66,
+      "id": "floor3-1-s1",
+      "installed_w": 1800,
+      "panel_id": "floor3-1",
+      "phase": "L3",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor3-1-s2": {
+      "current_a": 8.66,
+      "id": "floor3-1-s2",
+      "installed_w": 1800,
+      "panel_id": "floor3-1",
+      "phase": "L3",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor3-1-sp1": {
+      "current_a": 0.0,
+      "id": "floor3-1-sp1",
+      "installed_w": 0,
+      "panel_id": "floor3-1",
+      "phase": null,
+      "phase_source": null,
+      "power_factor": 0.9
+    },
+    "floor3-1-w1": {
+      "current_a": 9.53,
+      "id": "floor3-1-w1",
+      "installed_w": 2200,
+      "panel_id": "floor3-1",
+      "phase": "L3",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    },
+    "floor3-2-k1": {
+      "current_a": 8.66,
+      "id": "floor3-2-k1",
+      "installed_w": 2000,
+      "panel_id": "floor3-2",
+      "phase": "L2",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    },
+    "floor3-2-l1": {
+      "current_a": 2.89,
+      "id": "floor3-2-l1",
+      "installed_w": 600,
+      "panel_id": "floor3-2",
+      "phase": "L2",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor3-2-l2": {
+      "current_a": 2.31,
+      "id": "floor3-2-l2",
+      "installed_w": 480,
+      "panel_id": "floor3-2",
+      "phase": "L2",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor3-2-s1": {
+      "current_a": 8.66,
+      "id": "floor3-2-s1",
+      "installed_w": 1800,
+      "panel_id": "floor3-2",
+      "phase": "L2",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor3-2-s2": {
+      "current_a": 8.66,
+      "id": "floor3-2-s2",
+      "installed_w": 1800,
+      "panel_id": "floor3-2",
+      "phase": "L2",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor3-2-sp1": {
+      "current_a": 0.0,
+      "id": "floor3-2-sp1",
+      "installed_w": 0,
+      "panel_id": "floor3-2",
+      "phase": null,
+      "phase_source": null,
+      "power_factor": 0.9
+    },
+    "floor3-2-w1": {
+      "current_a": 9.53,
+      "id": "floor3-2-w1",
+      "installed_w": 2200,
+      "panel_id": "floor3-2",
+      "phase": "L2",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    },
+    "floor4-1-k1": {
+      "current_a": 8.66,
+      "id": "floor4-1-k1",
+      "installed_w": 2000,
+      "panel_id": "floor4-1",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    },
+    "floor4-1-l1": {
+      "current_a": 2.89,
+      "id": "floor4-1-l1",
+      "installed_w": 600,
+      "panel_id": "floor4-1",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor4-1-l2": {
+      "current_a": 2.31,
+      "id": "floor4-1-l2",
+      "installed_w": 480,
+      "panel_id": "floor4-1",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor4-1-s1": {
+      "current_a": 8.66,
+      "id": "floor4-1-s1",
+      "installed_w": 1800,
+      "panel_id": "floor4-1",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor4-1-s2": {
+      "current_a": 8.66,
+      "id": "floor4-1-s2",
+      "installed_w": 1800,
+      "panel_id": "floor4-1",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor4-1-sp1": {
+      "current_a": 0.0,
+      "id": "floor4-1-sp1",
+      "installed_w": 0,
+      "panel_id": "floor4-1",
+      "phase": null,
+      "phase_source": null,
+      "power_factor": 0.9
+    },
+    "floor4-1-w1": {
+      "current_a": 9.53,
+      "id": "floor4-1-w1",
+      "installed_w": 2200,
+      "panel_id": "floor4-1",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    },
+    "floor4-2-k1": {
+      "current_a": 8.66,
+      "id": "floor4-2-k1",
+      "installed_w": 2000,
+      "panel_id": "floor4-2",
+      "phase": "L3",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    },
+    "floor4-2-l1": {
+      "current_a": 2.89,
+      "id": "floor4-2-l1",
+      "installed_w": 600,
+      "panel_id": "floor4-2",
+      "phase": "L3",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor4-2-l2": {
+      "current_a": 2.31,
+      "id": "floor4-2-l2",
+      "installed_w": 480,
+      "panel_id": "floor4-2",
+      "phase": "L3",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor4-2-s1": {
+      "current_a": 8.66,
+      "id": "floor4-2-s1",
+      "installed_w": 1800,
+      "panel_id": "floor4-2",
+      "phase": "L3",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor4-2-s2": {
+      "current_a": 8.66,
+      "id": "floor4-2-s2",
+      "installed_w": 1800,
+      "panel_id": "floor4-2",
+      "phase": "L3",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor4-2-sp1": {
+      "current_a": 0.0,
+      "id": "floor4-2-sp1",
+      "installed_w": 0,
+      "panel_id": "floor4-2",
+      "phase": null,
+      "phase_source": null,
+      "power_factor": 0.9
+    },
+    "floor4-2-w1": {
+      "current_a": 9.53,
+      "id": "floor4-2-w1",
+      "installed_w": 2200,
+      "panel_id": "floor4-2",
+      "phase": "L3",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    },
+    "floor5-1-k1": {
+      "current_a": 8.66,
+      "id": "floor5-1-k1",
+      "installed_w": 2000,
+      "panel_id": "floor5-1",
+      "phase": "L2",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    },
+    "floor5-1-l1": {
+      "current_a": 2.89,
+      "id": "floor5-1-l1",
+      "installed_w": 600,
+      "panel_id": "floor5-1",
+      "phase": "L2",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor5-1-l2": {
+      "current_a": 2.31,
+      "id": "floor5-1-l2",
+      "installed_w": 480,
+      "panel_id": "floor5-1",
+      "phase": "L2",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor5-1-s1": {
+      "current_a": 8.66,
+      "id": "floor5-1-s1",
+      "installed_w": 1800,
+      "panel_id": "floor5-1",
+      "phase": "L2",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor5-1-s2": {
+      "current_a": 8.66,
+      "id": "floor5-1-s2",
+      "installed_w": 1800,
+      "panel_id": "floor5-1",
+      "phase": "L2",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor5-1-sp1": {
+      "current_a": 0.0,
+      "id": "floor5-1-sp1",
+      "installed_w": 0,
+      "panel_id": "floor5-1",
+      "phase": null,
+      "phase_source": null,
+      "power_factor": 0.9
+    },
+    "floor5-1-w1": {
+      "current_a": 9.53,
+      "id": "floor5-1-w1",
+      "installed_w": 2200,
+      "panel_id": "floor5-1",
+      "phase": "L2",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    },
+    "floor5-2-k1": {
+      "current_a": 8.66,
+      "id": "floor5-2-k1",
+      "installed_w": 2000,
+      "panel_id": "floor5-2",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    },
+    "floor5-2-l1": {
+      "current_a": 2.89,
+      "id": "floor5-2-l1",
+      "installed_w": 600,
+      "panel_id": "floor5-2",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor5-2-l2": {
+      "current_a": 2.31,
+      "id": "floor5-2-l2",
+      "installed_w": 480,
+      "panel_id": "floor5-2",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor5-2-s1": {
+      "current_a": 8.66,
+      "id": "floor5-2-s1",
+      "installed_w": 1800,
+      "panel_id": "floor5-2",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor5-2-s2": {
+      "current_a": 8.66,
+      "id": "floor5-2-s2",
+      "installed_w": 1800,
+      "panel_id": "floor5-2",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 0.9
+    },
+    "floor5-2-sp1": {
+      "current_a": 0.0,
+      "id": "floor5-2-sp1",
+      "installed_w": 0,
+      "panel_id": "floor5-2",
+      "phase": null,
+      "phase_source": null,
+      "power_factor": 0.9
+    },
+    "floor5-2-w1": {
+      "current_a": 9.53,
+      "id": "floor5-2-w1",
+      "installed_w": 2200,
+      "panel_id": "floor5-2",
+      "phase": "L1",
+      "phase_source": "panel",
+      "power_factor": 1.0
+    }
+  },
+  "panels": {
+    "common": {
+      "current_a": 17.64,
+      "demand_factor": null,
+      "demand_w": 10840,
+      "id": "common",
+      "imbalance_pct": 27.31,
+      "installed_w": 10840,
+      "notes": [
+        "no-demand-factor"
+      ],
+      "parent": "main",
+      "phase": null,
+      "phase_current_a": {
+        "L1": 14.69,
+        "L2": 22.39,
+        "L3": 15.85
+      },
+      "phase_source": null,
+      "phase_w": {
+        "L1": 3000,
+        "L2": 4600,
+        "L3": 3240
+      },
+      "phases": 3,
+      "power_factor": 0.887
+    },
+    "floor1-1": {
+      "current_a": 39.68,
+      "demand_factor": null,
+      "demand_w": 8880,
+      "id": "floor1-1",
+      "imbalance_pct": null,
+      "installed_w": 8880,
+      "notes": [
+        "no-demand-factor"
+      ],
+      "parent": "main",
+      "phase": "L1",
+      "phase_current_a": {},
+      "phase_source": "assigned",
+      "phase_w": {},
+      "phases": 1,
+      "power_factor": 0.969
+    },
+    "floor1-2": {
+      "current_a": 39.68,
+      "demand_factor": null,
+      "demand_w": 8880,
+      "id": "floor1-2",
+      "imbalance_pct": null,
+      "installed_w": 8880,
+      "notes": [
+        "no-demand-factor"
+      ],
+      "parent": "main",
+      "phase": "L3",
+      "phase_current_a": {},
+      "phase_source": "assigned",
+      "phase_w": {},
+      "phases": 1,
+      "power_factor": 0.969
+    },
+    "floor2-1": {
+      "current_a": 39.68,
+      "demand_factor": null,
+      "demand_w": 8880,
+      "id": "floor2-1",
+      "imbalance_pct": null,
+      "installed_w": 8880,
+      "notes": [
+        "no-demand-factor"
+      ],
+      "parent": "main",
+      "phase": "L2",
+      "phase_current_a": {},
+      "phase_source": "assigned",
+      "phase_w": {},
+      "phases": 1,
+      "power_factor": 0.969
+    },
+    "floor2-2": {
+      "current_a": 39.68,
+      "demand_factor": null,
+      "demand_w": 8880,
+      "id": "floor2-2",
+      "imbalance_pct": null,
+      "installed_w": 8880,
+      "notes": [
+        "no-demand-factor"
+      ],
+      "parent": "main",
+      "phase": "L1",
+      "phase_current_a": {},
+      "phase_source": "assigned",
+      "phase_w": {},
+      "phases": 1,
+      "power_factor": 0.969
+    },
+    "floor3-1": {
+      "current_a": 39.68,
+      "demand_factor": null,
+      "demand_w": 8880,
+      "id": "floor3-1",
+      "imbalance_pct": null,
+      "installed_w": 8880,
+      "notes": [
+        "no-demand-factor"
+      ],
+      "parent": "main",
+      "phase": "L3",
+      "phase_current_a": {},
+      "phase_source": "assigned",
+      "phase_w": {},
+      "phases": 1,
+      "power_factor": 0.969
+    },
+    "floor3-2": {
+      "current_a": 39.68,
+      "demand_factor": null,
+      "demand_w": 8880,
+      "id": "floor3-2",
+      "imbalance_pct": null,
+      "installed_w": 8880,
+      "notes": [
+        "no-demand-factor"
+      ],
+      "parent": "main",
+      "phase": "L2",
+      "phase_current_a": {},
+      "phase_source": "assigned",
+      "phase_w": {},
+      "phases": 1,
+      "power_factor": 0.969
+    },
+    "floor4-1": {
+      "current_a": 39.68,
+      "demand_factor": null,
+      "demand_w": 8880,
+      "id": "floor4-1",
+      "imbalance_pct": null,
+      "installed_w": 8880,
+      "notes": [
+        "no-demand-factor"
+      ],
+      "parent": "main",
+      "phase": "L1",
+      "phase_current_a": {},
+      "phase_source": "assigned",
+      "phase_w": {},
+      "phases": 1,
+      "power_factor": 0.969
+    },
+    "floor4-2": {
+      "current_a": 39.68,
+      "demand_factor": null,
+      "demand_w": 8880,
+      "id": "floor4-2",
+      "imbalance_pct": null,
+      "installed_w": 8880,
+      "notes": [
+        "no-demand-factor"
+      ],
+      "parent": "main",
+      "phase": "L3",
+      "phase_current_a": {},
+      "phase_source": "assigned",
+      "phase_w": {},
+      "phases": 1,
+      "power_factor": 0.969
+    },
+    "floor5-1": {
+      "current_a": 39.68,
+      "demand_factor": null,
+      "demand_w": 8880,
+      "id": "floor5-1",
+      "imbalance_pct": null,
+      "installed_w": 8880,
+      "notes": [
+        "no-demand-factor"
+      ],
+      "parent": "main",
+      "phase": "L2",
+      "phase_current_a": {},
+      "phase_source": "assigned",
+      "phase_w": {},
+      "phases": 1,
+      "power_factor": 0.969
+    },
+    "floor5-2": {
+      "current_a": 39.68,
+      "demand_factor": null,
+      "demand_w": 8880,
+      "id": "floor5-2",
+      "imbalance_pct": null,
+      "installed_w": 8880,
+      "notes": [
+        "no-demand-factor"
+      ],
+      "parent": "main",
+      "phase": "L1",
+      "phase_current_a": {},
+      "phase_source": "assigned",
+      "phase_w": {},
+      "phases": 1,
+      "power_factor": 0.969
+    },
+    "lift": {
+      "current_a": 12.03,
+      "demand_factor": null,
+      "demand_w": 7500,
+      "id": "lift",
+      "imbalance_pct": 0.0,
+      "installed_w": 7500,
+      "notes": [
+        "no-demand-factor"
+      ],
+      "parent": "common",
+      "phase": null,
+      "phase_current_a": {
+        "L1": 12.03,
+        "L2": 12.03,
+        "L3": 12.03
+      },
+      "phase_source": null,
+      "phase_w": {
+        "L1": 2500,
+        "L2": 2500,
+        "L3": 2500
+      },
+      "phases": 3,
+      "power_factor": 0.9
+    },
+    "main": {
+      "current_a": 89.71,
+      "demand_factor": {
+        "source": "illustrative value for tests; not a design value",
+        "value": 0.6,
+        "verified": false
+      },
+      "demand_w": 59784,
+      "id": "main",
+      "imbalance_pct": 15.98,
+      "installed_w": 99640,
+      "notes": [],
+      "parent": null,
+      "phase": null,
+      "phase_current_a": {
+        "L1": 103.83,
+        "L2": 84.58,
+        "L3": 80.71
+      },
+      "phase_source": null,
+      "phase_w": {
+        "L1": 23112,
+        "L2": 18744,
+        "L3": 17928
+      },
+      "phases": 3,
+      "power_factor": 0.962
+    }
+  },
+  "phase_voltage_v": 230.94,
+  "supply_phases": 3,
+  "voltage_v": 400.0
+}
