@@ -29,7 +29,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [01-rule-engine](steps/phase-2/01-rule-engine.md) | done | 93390d5 |
 | [02-tr-profile](steps/phase-2/02-tr-profile.md) | deferred | waiting for owner input |
 | [03-distribution-templates](steps/phase-2/03-distribution-templates.md) | deferred | waiting for owner input |
-| [04-seeded-faults](steps/phase-2/04-seeded-faults.md) | done | (see note) |
+| [04-seeded-faults](steps/phase-2/04-seeded-faults.md) | done | 8780bc0 |
 | [05-first-audit](steps/phase-2/05-first-audit.md) | pending | |
 | [06-phase2-gate](steps/phase-2/06-phase2-gate.md) | pending | |
 
@@ -51,7 +51,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 04-seeded-faults — done (see git log)
+### 04-seeded-faults — done (8780bc0)
 - What exists: ampergate/evaluate/seeded.py (`evaluate_all`, `apply_patch`, `report_md`), eval/seeded/*.yaml (12 seeds + baseline.yaml), scripts/eval_seeded.py, eval/reports/2026-12-15-seeded.md (12/12 detected, 0 false positives)
 - Next step will use: seed format (base, patch set/remove/append by id path, expect, also) to turn audit differences into regression seeds; `evaluate_all` for the phase 2 gate
 - Run: uv run python scripts/eval_seeded.py
