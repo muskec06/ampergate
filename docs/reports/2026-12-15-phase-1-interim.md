@@ -12,7 +12,7 @@ selection, drop and finding is marked illustrative/unverified; no real project h
 | 01-data-packs | 24f083c | pack model, search path, illustrative pack, `data list/show` |
 | 02-cable-breaker-selection | 8b0e271 | I_B <= I_n <= I_z selection and checks, enabled only by a cited rule (AG-SEL-001..005) |
 | 03-voltage-drop | 1e43e9c | per-element and cumulative drop, limits with scope (AG-VD-001), formula unverified |
-| 04-riser-layout | see STATUS | top-down panel tree with feeder labels, no overlaps, golden AGD/SVG |
+| 04-riser-layout | 2b236b0 | top-down panel tree with feeder labels, no overlaps, golden AGD/SVG |
 
 ## Measurements
 | Metric | Value | Previous | Target |
