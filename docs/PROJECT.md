@@ -68,6 +68,11 @@ scene description between layout and renderers.
   line weights; AGD holds no styling.
 - Text items hold an i18n key plus arguments, or literal data from the spec;
   language is chosen at render time.
+- One sheet per file, any size (riser diagrams are often long sheets); a
+  document set is several AGD files.
+- Text items carry a reserved box (width, height); layout uses an own width
+  estimate and renderers fit the text into the box, so results do not depend
+  on installed fonts.
 - Coordinates in mm with 0.01 mm rounding, keys sorted, items in a fixed
   order: same spec gives a byte-identical file.
 - The source spec hash is stored in the header; the DXF renderer embeds the
@@ -108,12 +113,20 @@ files of the next phase from this list.
 | Phase | Name | Steps |
 | --- | --- | --- |
 | 0 | Foundation | spec schema; calc core; findings and i18n; AGD format; SVG renderer; gate |
-| 1 | Riser diagram | cable and breaker selection; voltage drop; riser layout; DXF renderer (Turkish text, layers); load schedule and voltage-drop tables (DXF + XLSX); gate |
-| 2 | Rule profile TR | rule engine and rules/*.yaml schema; Turkish interior-installations profile with cited, owner-verified limits; distribution-company template fields; seeded-fault evaluation; gate |
+| 1 | Riser diagram | data packs (cable and breaker tables, schema with source and verified) plus one illustrative pack; cable and breaker selection; voltage drop; riser layout; DXF renderer (Turkish text, layers); load schedule and voltage-drop tables (DXF + XLSX); gate |
+| 2 | Rule profile TR | rule engine and rules/*.yaml schema; Turkish interior-installations profile with cited, owner-verified limits; distribution-company template fields; seeded-fault evaluation; first audit of a real project from a hand- or agent-written spec; gate |
 | 3 | Modular panel | module counting from poles; enclosure selection with spare ratio; row layout rules; panel front view AGD; BOM and label list; gate |
 | 4 | Agent interface | describe and patch by element id; natural language to spec skill; MCP server; fix loop on findings; gate |
 | 5 | Import and audit | own-DXF round trip; DXF text/block extraction into AGD; assisted draft spec with confidence flags; drawing-vs-calculation diff report; gate |
 | 6 | Main panel | vendor catalogue data model; MCCB dimensions; busbar and heat-loss estimate; main panel pre-design layout; gate |
+
+Later candidates, not scheduled: earthing calculation, lightning protection,
+reactive power compensation, lighting calculation, short-circuit study,
+weak-current and plumbing riser diagrams, MV/transformer single-line diagram.
+
+Audit does not wait for phase 5. From phase 2 a third-party design can be
+audited by writing its spec by hand or by an agent that reads the drawing
+(the owner confirms the spec). Phase 5 only automates that extraction.
 
 ## 8. Verification
 
@@ -132,6 +145,8 @@ files of the next phase from this list.
 
 | Risk | Mitigation |
 | --- | --- |
+| Standards tables (cable ampacity etc.) are copyrighted | data packs with recorded source and redistribution right; illustrative pack marked as such; owner supplies or licenses real data |
+| Text width differs between SVG, DXF and CAD fonts | reserved text boxes in AGD; renderers fit text; one tested font per renderer |
 | Wrong or outdated regulation limit | cited source per limit, `verified` flag, owner or engineer confirmation |
 | Output mistaken for an approved design | scope guard wording, draft mark in title block |
 | Office drawing conventions differ | renderer styles as data, start from one real reference project |

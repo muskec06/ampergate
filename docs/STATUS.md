@@ -48,5 +48,5 @@ States: pending · partial · done · skipped · deferred
 - What exists: pyproject.toml (uv, hatchling), ampergate/cli.py (typer app: `--version`, `validate` stub), tests/test_cli.py, scripts/setup.sh, scripts/check.sh, scripts/progress.py, .github/workflows/ci.yml
 - Next step will use: `ampergate.cli.app` (add real `validate`), package root `ampergate/`
 - Run: bash scripts/setup.sh && bash scripts/check.sh
-- Decision: D-001 to D-012
+- Decision: D-001 to D-017 (D-013 to D-017 from the plan review: templates, data packs, text boxes, dev-tool licenses, early audit)
 - Open/problem: see "Open items"

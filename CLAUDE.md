@@ -19,18 +19,27 @@ turn it into a product. Detail: docs/PROJECT.md (never read top to bottom).
   unverified.
 - No DWG reading and no parsing of third-party drawings before phase 5.
 - License hygiene (the owner keeps the right to sell commercial licenses):
-  - New dependencies must be MIT/BSD/Apache-2.0/PSF; anything else: stop and
-    ask. No GPL/AGPL code imported, linked or copied.
+  - Runtime dependencies must be MIT/BSD/Apache-2.0/PSF; anything else: stop
+    and ask. No GPL/AGPL code imported, linked or copied.
+  - Dev-only tools that the package never imports (for example an SVG to PNG
+    converter) may have another license when run as a subprocess; record the
+    tool and its license in DECISIONS.md.
   - Do not copy code, symbols or tables from other projects or from vendor
-    software. Vendor catalogue data enters only with a recorded source and a
-    license that allows redistribution (data/README.md).
+    software. Standards tables (IEC, TS, EN) are copyrighted: never commit
+    them. Table data enters only through data packs with a recorded source
+    and a license that allows redistribution (data/README.md).
   - Every source file starts with the two header lines in "Tools".
 
 ## Core rules
 - One data flow: spec -> model -> calc -> findings -> AGD drawing -> renderers.
   Only ampergate/render/ knows output formats (SVG, DXF); only
   ampergate/importer/ knows input formats.
-- Rules and limits are data (rules/*.yaml), not code. Profiles select them.
+- Rules and limits are data (rules/*.yaml), tables are data packs
+  (data/<pack>/*.yaml); neither lives in code. A profile selects both.
+- Repeated parts are written once: the spec has panel templates and
+  instances; expansion to concrete elements with stable ids is code.
+- Layout never depends on font metrics: AGD text items carry a reserved box
+  and renderers fit the text into it.
 - Units inside: power W, current A, voltage V, cable length m, cross-section
   mm2, drawing coordinates mm.
 - Every finding carries: rule id, severity, element id, calculated value,
@@ -48,7 +57,7 @@ turn it into a product. Detail: docs/PROJECT.md (never read top to bottom).
 
 ## Tools
 - Python 3.12, uv, single package `ampergate/`, ruff, pytest, pyright (strict
-  on ampergate/), pydantic v2, typer, pyyaml, ezdxf (from phase 1).
+  on ampergate/), pydantic v2, typer, pyyaml; ezdxf and openpyxl from phase 1.
 - Header for every source file:
   `# SPDX-License-Identifier: AGPL-3.0-only`
   `# Copyright (C) 2026 Mustafa Keceli`
