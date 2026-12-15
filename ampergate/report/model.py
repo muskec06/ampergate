@@ -51,6 +51,7 @@ class Report(_Model):
     data_pack: PackRef | None = None
     findings: list[Finding]
     skipped: list[Skipped]
+    not_calculated: list[str] = []
 
     def counts(self) -> dict[str, int]:
         out = dict.fromkeys(SEVERITY_ORDER, 0)

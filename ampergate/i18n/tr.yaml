@@ -39,3 +39,6 @@ rule.AG-SEL-004: "{element}: kablo kesiti {value} {unit}, en küçük kesitin al
 rule.AG-SEL-005: "{element}: veri paketinde kesici anma akımını ({value} {unit}) taşıyan kablo yok (veya döşeme yöntemi için kapasite yok)"
 skip.no-rule: "spec sınırlarında kural için kaynak yok"
 skip.no-data-pack: "veri paketi seçilmedi"
+rule.AG-VD-001: "{element}: gerilim düşümü {value} {unit}, sınırın üzerinde"
+summary.vd_missing: "gerilim düşümü hesaplanmadı (uzunluk veya kablo yok), {count} eleman: {ids}"
+skip.no-cable-selection: "kablo seçimi yok"

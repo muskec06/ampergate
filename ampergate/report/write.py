@@ -53,6 +53,10 @@ def summary_text(report: Report, lang: str) -> str:
         pk = report.data_pack
         status = t(f"pack.status.{pk.status}", lang)
         head.append(t("summary.data_pack", lang, name=pk.name, version=pk.version, status=status).rstrip())
+    if report.not_calculated:
+        ids = report.not_calculated
+        shown = ", ".join(ids[:5]) + (", ..." if len(ids) > 5 else "")
+        head.append(t("summary.vd_missing", lang, count=len(ids), ids=shown))
     head += [t("summary.skipped", lang, rule=s.rule_id, reason=t(f"skip.{s.reason}", lang)) for s in report.skipped]
     lines = [finding_line(f, lang) for f in report.findings] or [t("summary.none", lang)]
     room = SUMMARY_MAX_LINES - len(head)

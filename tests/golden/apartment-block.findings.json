@@ -31,8 +31,9 @@
       "verified": false
     }
   ],
+  "not_calculated": [],
   "profile": "tr-default",
   "project": "Example apartment block",
   "skipped": [],
-  "spec_hash": "d52e20fb57ff86b3ebd5b30049ebab780ff81e99106eb93928a4c2cd587407d4"
+  "spec_hash": "ac04c8ca7035215dc4309ef6ae1e426b9918637de5761c1c62200c2a6b1a38e9"
 }

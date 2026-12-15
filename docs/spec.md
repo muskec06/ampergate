@@ -10,6 +10,8 @@ Sections `site`, `rooms`, `compensation`, `earthing`, `lightning` are reserved
 **limits** (until rule profiles exist, phase 2): `phase_imbalance_pct: {value, source, verified}` for check
 AG-BAL-001; `cable_breaker_coordination: {source, verified}` enables cable/breaker selection (AG-SEL-*);
 `min_cross_section_mm2: {feeder|lighting|socket|fixed-load|motor: {value, source, verified}}`.
+`voltage_drop_pct: {feeder|lighting|socket|fixed-load|motor|final: {value, scope: segment|cumulative, source,
+verified}}` for AG-VD-001 (% of phase voltage; circuits without their own kind use `final`).
 A check whose limit is missing is listed as "not checked". Run: `ampergate check spec.yaml --lang tr`.
 
 | project | | supply | |

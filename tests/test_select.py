@@ -137,12 +137,12 @@ def test_spare_not_selected() -> None:
 def test_skipped_without_rule_or_pack() -> None:
     spec = parse_spec(data([{"id": "a", "kind": "socket", "power_w": 100}], rule=False))
     assert calculate(spec).selection is None
-    assert [(s.rule_id, s.reason) for s in run_checks(spec, calculate(spec)).skipped][-1] == ("AG-SEL", "no-rule")
+    assert ("AG-SEL", "no-rule") in [(s.rule_id, s.reason) for s in run_checks(spec, calculate(spec)).skipped]
     d = data([{"id": "a", "kind": "socket", "power_w": 100}])
     del d["project"]["data_pack"]
     del d["project"]["defaults"]
     spec = parse_spec(d)
-    assert [(s.rule_id, s.reason) for s in run_checks(spec, calculate(spec)).skipped][-1] == ("AG-SEL", "no-data-pack")
+    assert ("AG-SEL", "no-data-pack") in [(s.rule_id, s.reason) for s in run_checks(spec, calculate(spec)).skipped]
 
 
 @pytest.mark.parametrize(

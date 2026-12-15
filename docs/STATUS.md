@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-1/03-voltage-drop](steps/phase-1/03-voltage-drop.md)
-**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-1/04-riser-layout](steps/phase-1/04-riser-layout.md)
+**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-15 phase 0 phase end](reports/2026-12-15-phase-0-phase-end.md)
 **Finished phases:** 0 (history: [phase-0](history/phase-0.md))
 
@@ -28,7 +28,7 @@ Rules: CLAUDE.md -> "Session routine".
 | --- | --- | --- |
 | [01-data-packs](steps/phase-1/01-data-packs.md) | done | 24f083c |
 | [02-cable-breaker-selection](steps/phase-1/02-cable-breaker-selection.md) | done | 8b0e271 |
-| [03-voltage-drop](steps/phase-1/03-voltage-drop.md) | pending | |
+| [03-voltage-drop](steps/phase-1/03-voltage-drop.md) | done | (see note) |
 | [04-riser-layout](steps/phase-1/04-riser-layout.md) | pending | |
 | [05-dxf-renderer](steps/phase-1/05-dxf-renderer.md) | pending | |
 | [06-tables](steps/phase-1/06-tables.md) | pending | |
@@ -37,6 +37,7 @@ Rules: CLAUDE.md -> "Session routine".
 ## Open items
 
 - Owner to confirm (phase 0 modelling choices): demand = factor x subtree installed power (D-024); phase imbalance = max deviation from mean / mean (D-025); phase voltage = U/sqrt(3) (D-025). Needed before phase 2 limits.
+- Owner to confirm: voltage-drop formula source (cited now as IEC 60364-5-52:2009 Annex G, unverified, D-035).
 - Owner to supply for phase 1: voltage-drop formula source document and limit values with their source (step 03); riser-diagram drawing conventions (sheet size, what each feeder label shows) or a sample approved riser drawing (step 04); preferred DXF layer names (step 05).
 - Owner to supply: one approved real project (riser diagram, load schedule, voltage-drop table) as a reference case; needed by phase 1 gate.
 - Owner to supply: sample cable ampacity values with their source (catalogue or document name); needed by phase 1 step 01.
@@ -51,6 +52,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 03-voltage-drop — done (see git log)
+- What exists: ampergate/calc/vdrop.py (`voltage_drop`, VdItem, VdResult; formula + source in docstring, FORMULA_VERIFIED false), CalcResult.voltage_drop, spec `limits.voltage_drop_pct` (VdLimit with scope), rule AG-VD-001, Report.not_calculated + summary line
+- Next step will use: calc.selection.items[id] (breaker, cable) and calc.voltage_drop.items[id] for riser labels; calc.panels[id].demand_w/current_a
+- Run: uv run ampergate calc examples/apartment-block.yaml --out out/
+- Decision: D-035
+
 ### 02-cable-breaker-selection — done (8b0e271)
 - What exists: ampergate/calc/select.py (`select`, Selection, SelectionResult; inequalities in docstring), CalcResult.selection, spec `project.defaults`, structured `cable`/`breaker`, `limits.cable_breaker_coordination` and `min_cross_section_mm2`, rules AG-SEL-001..005
 - Next step will use: `calc.selection.items[id].cable` (type, mm2) -> `pack.cable_types[type].sizes` r/x ohm/km; feeder/circuit length_m; CalcResult currents
@@ -64,10 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Run: uv run ampergate data show illustrative --lang tr
 - Decision: D-032 (search path, shipped packs), D-033 (illustrative values; owner sample not supplied)
 - Open/problem: owner sample ampacities not supplied (open item stays)
-
-### 06-phase0-gate — done (dc964f3)
-- What exists: scripts/gate_phase0.py -> evals/phase0_gate.json (17 items, PASS), gate in CI, ampergate/__main__.py, docs/steps/phase-1/01..07, phase 0 report
-- Next step will use: data/README.md (pack format), `load_spec`, `calculate`; Feeder.installation and cable/breaker free-text keys become pack keys
-- Run: uv run python scripts/gate_phase0.py
-- Decision: none new
-- Open/problem: owner confirmations and phase 1 data listed under "Open items"; phase 1 continues with the illustrative pack until they arrive

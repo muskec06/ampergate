@@ -34,6 +34,7 @@ from typing import Literal, cast
 from pydantic import BaseModel, ConfigDict
 
 from ampergate.calc.select import SelectionResult, select
+from ampergate.calc.vdrop import VdResult, voltage_drop
 from ampergate.data import load_pack
 from ampergate.spec.model import Circuit, DemandFactor, Panel, Spec
 
@@ -80,6 +81,7 @@ class CalcResult(_Result):
     circuits: dict[str, CircuitResult]
     panels: dict[str, PanelResult]
     selection: SelectionResult | None = None
+    voltage_drop: VdResult | None = None
 
 
 def _q(p: float, pf: float) -> float:
@@ -250,11 +252,18 @@ def calculate(spec: Spec) -> CalcResult:
         if pr.phases == 1 and circuits[c.id].phase_source == "panel":
             circuits[c.id] = circuits[c.id].model_copy(update={"phase": pr.phase})
     selection = None
+    vd = None
     if spec.project.data_pack is not None:
+        pack = load_pack(spec.project.data_pack)
         design = {cid: c.current_a for cid, c in circuits.items()}
         for pid, pr in panels.items():
             design[pid] = max(pr.phase_current_a.values()) if pr.phases == 3 else pr.current_a
-        selection = select(spec, design, load_pack(spec.project.data_pack))
+        selection = select(spec, design, pack)
+        if selection is not None:
+            pfs = {cid: c.power_factor for cid, c in circuits.items()} | {
+                pid: p.power_factor for pid, p in panels.items()
+            }
+            vd = voltage_drop(spec, selection, pack, pfs, u_ph)
     return CalcResult(
         voltage_v=u,
         phase_voltage_v=u_ph,
@@ -262,6 +271,7 @@ def calculate(spec: Spec) -> CalcResult:
         circuits={c.id: circuits[c.id] for c in spec.circuits},
         panels={p.id: panels[p.id] for p in spec.panels},
         selection=selection,
+        voltage_drop=vd,
     )
 
 

@@ -99,6 +99,13 @@ class Limit(_Strict):
     verified: bool = False
 
 
+class VdLimit(Limit):
+    """Voltage-drop limit in percent of the phase voltage; `scope` says which drop it bounds:
+    the element's own segment, or the cumulative drop from the root panel to the element's end."""
+
+    scope: Literal["segment", "cumulative"]
+
+
 class RuleRef(_Strict):
     """A rule without a numeric limit (e.g. a selection inequality): its source and verified flag."""
 
@@ -112,6 +119,7 @@ class Limits(_Strict):
     phase_imbalance_pct: Limit | None = None
     cable_breaker_coordination: RuleRef | None = None
     min_cross_section_mm2: dict[Literal["feeder", "lighting", "socket", "fixed-load", "motor"], Limit] = {}
+    voltage_drop_pct: dict[Literal["feeder", "lighting", "socket", "fixed-load", "motor", "final"], VdLimit] = {}
 
 
 class CircuitEntry(_Strict):

@@ -8,12 +8,15 @@
 - AG-SEL-001..005 (error): cable/breaker selection problems (ampergate/calc/select.py), with the
   source of `limits.cable_breaker_coordination`; AG-SEL-004 cites the minimum cross-section limit.
   Not checked without a data pack or without the cited rule.
+- AG-VD-001 (error): voltage drop above `limits.voltage_drop_pct` (per element kind; circuits
+  fall back to `final`; scope segment or cumulative). Unverified while the formula source is.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+from typing import Literal
 
 from ampergate.calc.load import CalcResult
 from ampergate.data import load_pack
@@ -96,6 +99,44 @@ def _selection(spec: Spec, calc: CalcResult, skipped: list[Skipped]) -> list[Fin
     return out
 
 
+VdKind = Literal["feeder", "lighting", "socket", "fixed-load", "motor"]
+
+
+def _voltage_drop(spec: Spec, calc: CalcResult, skipped: list[Skipped]) -> list[Finding]:
+    vd = calc.voltage_drop
+    limits = spec.limits.voltage_drop_pct
+    if vd is None or not limits:
+        skipped.append(Skipped(rule_id="AG-VD-001", reason="no-limit" if vd is not None else "no-cable-selection"))
+        return []
+    feeder: VdKind = "feeder"
+    kinds: dict[str, VdKind] = dict.fromkeys((p.id for p in spec.panels), feeder)
+    for c in spec.circuits:
+        if c.kind != "spare":
+            kinds[c.id] = c.kind
+    pack_verified = calc.selection is not None and calc.selection.pack_status == "verified"
+    out: list[Finding] = []
+    for item in vd.items.values():
+        kind = kinds[item.id]
+        limit = limits.get(kind) or (limits.get("final") if kind != "feeder" else None)
+        if limit is None:
+            continue
+        value = round(item.drop_pct if limit.scope == "segment" else item.cumulative_pct, 2)
+        if value > limit.value:
+            out.append(
+                Finding(
+                    rule_id="AG-VD-001",
+                    severity="error",
+                    element_id=item.id,
+                    value=value,
+                    limit=limit.value,
+                    unit="%",
+                    source=f"{limit.source}; formula: {vd.formula_source}",
+                    verified=limit.verified and vd.formula_verified and pack_verified,
+                )
+            )
+    return out
+
+
 def run_checks(spec: Spec, calc: CalcResult) -> Report:
     findings = _empty_panels(spec)
     skipped: list[Skipped] = []
@@ -118,6 +159,7 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
                     )
                 )
     findings += _selection(spec, calc, skipped)
+    findings += _voltage_drop(spec, calc, skipped)
     findings = sort_findings(findings)
     pack_ref = None
     if spec.project.data_pack is not None:
@@ -129,5 +171,6 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
         project=spec.project.name,
         profile=spec.project.profile,
         findings=findings,
+        not_calculated=calc.voltage_drop.not_calculated if calc.voltage_drop is not None else [],
         skipped=skipped,
     )

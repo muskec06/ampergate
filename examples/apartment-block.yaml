@@ -19,6 +19,9 @@ supply:
   system: TN-C-S
 
 limits:
+  voltage_drop_pct:
+    feeder: {value: 1.5, scope: cumulative, source: "illustrative value for tests, not a design value", verified: false}
+    final: {value: 4, scope: cumulative, source: "illustrative value for tests, not a design value", verified: false}
   cable_breaker_coordination:
     source: "illustrative rule reference for tests, not a cited document"
     verified: false
