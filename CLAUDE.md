@@ -104,6 +104,10 @@ Do not scan the whole repo.
   commit hash, next step. Do not repeat code or file contents.
 
 ### main is always green
+- Every commit is authored as `Mustafa Keceli
+  <52907382+muskec06@users.noreply.github.com>` (scripts/setup.sh sets it;
+  check with `git config user.email` before the first commit). No
+  `Co-Authored-By` lines.
 - Push to main only when tests, ruff and pyright are clean. No pull requests.
 - When a step is finished: check -> commit -> `git push origin main`.
 

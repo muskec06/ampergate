@@ -25,3 +25,4 @@ A changed decision is not deleted; append "-> replaced by D-MMM".
 | D-018 | 2026-12-15 | review | Scope includes compensation and earthing (phase 3), lighting and lightning protection (phase 4) with tables and diagrams; panels move to phase 5, agent interface 6, import 7, main panel 8 | Owner: a project file needs these calculations |
 | D-019 | 2026-12-15 | review | Every drawing derivable from the spec is core output; floor-plan drawing stays out of scope | Owner: drawing is part of the job; plans need architectural DWG input (D-001) |
 | D-020 | 2026-12-15 | review | Cable ampacity sample values come from the owner during development; the pack records their source and stays `verified: false` | Standards tables cannot be committed (D-014) |
+| D-021 | 2026-12-15 | review | Commits are authored as the owner (GitHub noreply address), set by scripts/setup.sh; no co-author lines | Owner wants to appear as contributor; single copyright holder |
