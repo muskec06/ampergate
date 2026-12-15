@@ -1,0 +1,144 @@
+# ampergate — Project Document
+
+> Planning: claude.ai chat, 13–15 December 2026. Update this file when the plan changes.
+
+## 1. Summary
+
+ampergate generates and checks the electrical documents of a building from a
+short text spec: riser diagram (kolon şeması), load schedule (yükleme
+cetveli), voltage-drop table, then modular panel layouts.
+
+Thesis: these documents are topology plus arithmetic, not geometry. Reading
+existing DWG files is the hard, unreliable part; generating from a spec is
+easy to make exact. So an agent writes a small spec, deterministic code
+calculates, checks, lays out and draws, and the same rule engine can audit a
+design made by someone else once it is expressed as a spec.
+
+## 2. Users
+
+- First user: the owner, on the building projects of a construction firm
+  (producing drafts and auditing drawings received from design offices).
+- Target: contractors, small design offices and panel builders in Turkey who
+  want fast drafts and repeatable checks; later other IEC 60364 countries
+  through rule profiles.
+
+## 3. Market position (researched 13 December 2026)
+
+| Group | Examples | Why not the same thing |
+| --- | --- | --- |
+| Funded AI MEP platforms | Endra, Augmenta, WSCAD Electrix AI | Large commercial buildings, Revit, control cabinets; not Turkish practice |
+| Light SLD tools | Kopperfield (NEC), EleCAD (AS/NZS), SmartSLD | Other regulations, template or GUI driven |
+| Turkish CAD tools | FalcoCAD, Pwire, AmperOfis | Draw the plan by hand first; no agent interface, no text spec |
+| Open source | uniwire (alpha, no DXF, no Turkish profile), QElectroTech, schemdraw | Closest idea is uniwire; study its format, do not copy code |
+| Vendor panel configurators | ABB, Schneider, Siemens, Hager, Legrand | Locked to one catalogue |
+
+Gap: agent-native, spec-first generation with a Turkish rule profile, DXF in
+local office conventions, and audit of third-party designs. Position it as a
+generation and audit engine, not as a drawing program.
+
+## 4. Scope
+
+| In scope | Out of scope |
+| --- | --- |
+| Spec (YAML) for residential and small commercial LV installations | Floor-plan drawing, device placement on plans |
+| Load, demand, current, cable, breaker, voltage-drop, phase-balance calculations | Short-circuit and selectivity studies (later, if demanded) |
+| Rule profiles with cited limits; findings report | Any claim of compliance or approval |
+| AGD drawings rendered to SVG and DXF; tables to DXF and XLSX | DWG output or input; PDF sign/stamp workflows |
+| Modular panel layout (phase 3); main panel pre-design (phase 6) | IEC 61439 design verification (panel builder's duty) |
+| Assisted import of DXF/PDF into a draft spec with owner confirmation (phase 5) | Unattended parsing of third-party drawings |
+
+## 5. Pipeline and the AGD format
+
+```
+description ──agent──> spec.yaml ─> model ─> calc ─> findings.json + summary
+                                      │        └──> tables (load schedule, voltage drop)
+                                      └─> layout ─> drawing.agd.json ─> SVG (preview, tests)
+                                                                    └─> DXF (delivery)
+foreign DXF/PDF ──assisted import (phase 5)──> draft spec ──owner confirms──> same pipeline
+```
+
+AGD ("ampergate drawing") is the project's own drawing format: a small JSON
+scene description between layout and renderers.
+
+- Content: sheet (size, scale, title block fields), a symbol table defined
+  once, and a flat list of items: `line`, `polyline`, `rect`, `circle`,
+  `arc`, `text`, `symbol` (reference + position), `table`.
+- Every item has `ref` (the spec element id it draws) and `role` (wire,
+  device, label, frame, table). Renderers map roles to layers, colours and
+  line weights; AGD holds no styling.
+- Text items hold an i18n key plus arguments, or literal data from the spec;
+  language is chosen at render time.
+- Coordinates in mm with 0.01 mm rounding, keys sorted, items in a fixed
+  order: same spec gives a byte-identical file.
+- The source spec hash is stored in the header; the DXF renderer embeds the
+  spec itself so our own DXF files import back without loss.
+
+Why a new format instead of drawing straight into DXF:
+- Golden tests compare small text files; a layout change shows as a diff.
+- An agent can inspect a drawing cheaply (`ampergate describe`) without
+  vision and without reading DXF.
+- One layout, many outputs (SVG, DXF, later PDF or web viewer).
+- Import (phase 5) normalises foreign drawings into the same item list
+  before extraction.
+
+Limits: AGD is an internal interchange format. Nobody else reads it, so DXF
+and PDF stay the delivery formats, and agents never write AGD by hand.
+
+## 6. Modules
+
+| Module | Content | Phase |
+| --- | --- | --- |
+| ampergate/spec | pydantic model, YAML loader, validation, stable ids | 0 |
+| ampergate/calc | loads, demand, currents; later cables, breakers, voltage drop | 0–1 |
+| ampergate/report | Finding model, JSON writer, summary printer, exit codes | 0 |
+| ampergate/i18n | en/tr string tables, key lookup | 0 |
+| ampergate/drawing | AGD model, symbol table, describe | 0 |
+| ampergate/render | SVG (phase 0), DXF and XLSX (phase 1) | 0–1 |
+| ampergate/layout | riser diagram and table layout | 1 |
+| ampergate/rules | rule engine, profiles from rules/*.yaml | 2 |
+| ampergate/panel | module count, enclosure choice, panel layout | 3 |
+| ampergate/agent | describe/patch commands, skill and MCP server | 4 |
+| ampergate/importer | own-DXF round trip, assisted extraction | 5 |
+
+## 7. Phases and steps
+
+Step files exist for phase 0. The gate step of each phase writes the step
+files of the next phase from this list.
+
+| Phase | Name | Steps |
+| --- | --- | --- |
+| 0 | Foundation | spec schema; calc core; findings and i18n; AGD format; SVG renderer; gate |
+| 1 | Riser diagram | cable and breaker selection; voltage drop; riser layout; DXF renderer (Turkish text, layers); load schedule and voltage-drop tables (DXF + XLSX); gate |
+| 2 | Rule profile TR | rule engine and rules/*.yaml schema; Turkish interior-installations profile with cited, owner-verified limits; distribution-company template fields; seeded-fault evaluation; gate |
+| 3 | Modular panel | module counting from poles; enclosure selection with spare ratio; row layout rules; panel front view AGD; BOM and label list; gate |
+| 4 | Agent interface | describe and patch by element id; natural language to spec skill; MCP server; fix loop on findings; gate |
+| 5 | Import and audit | own-DXF round trip; DXF text/block extraction into AGD; assisted draft spec with confidence flags; drawing-vs-calculation diff report; gate |
+| 6 | Main panel | vendor catalogue data model; MCCB dimensions; busbar and heat-loss estimate; main panel pre-design layout; gate |
+
+## 8. Verification
+
+- Golden tests: example specs under examples/ with expected findings, tables
+  and AGD files committed under tests/golden/.
+- Hand-calculated cases: each calculation has at least one test whose expected
+  value is worked out in the test's docstring with the formula and source.
+- Real projects: approved drawings supplied by the owner become reference
+  cases (spec written by hand, results compared with the approved tables).
+  Until they exist, results are checked against synthetic examples only and
+  reports say so.
+- DXF: every generated file passes the ezdxf audit and is read back in tests.
+- All of this runs in the session container and in GitHub Actions.
+
+## 9. Risks
+
+| Risk | Mitigation |
+| --- | --- |
+| Wrong or outdated regulation limit | cited source per limit, `verified` flag, owner or engineer confirmation |
+| Output mistaken for an approved design | scope guard wording, draft mark in title block |
+| Office drawing conventions differ | renderer styles as data, start from one real reference project |
+| Import errors read as design errors | confirmation step before any check on imported specs |
+| Public repo while Actions are needed | AGPL-3.0-only, CLA rule, no proprietary data committed |
+
+## 10. License
+
+AGPL-3.0-only, copyright Mustafa Keceli, commercial licenses sold separately
+(LICENSE-COMMERCIAL.md). No external contributions without a signed CLA.

@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+.venv-*/
+.pytest_cache/
+.ruff_cache/
+dist/
+*.log
+.env
+*.env
+out/
+*.dwg
+*.bak
