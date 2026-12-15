@@ -27,7 +27,7 @@ Rules: CLAUDE.md -> "Session routine".
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-spec-schema](steps/phase-0/01-spec-schema.md) | done | 35623a2 |
-| [02-calc-core](steps/phase-0/02-calc-core.md) | done | (see note) |
+| [02-calc-core](steps/phase-0/02-calc-core.md) | done | 1a6707f |
 | [03-findings-i18n](steps/phase-0/03-findings-i18n.md) | pending | |
 | [04-agd-format](steps/phase-0/04-agd-format.md) | pending | |
 | [05-svg-renderer](steps/phase-0/05-svg-renderer.md) | pending | |
@@ -48,7 +48,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 02-calc-core — done (see git log)
+### 02-calc-core — done (1a6707f)
 - What exists: ampergate/calc/load.py (`calculate(spec) -> CalcResult`, `to_json`, formulas in module docstring), CLI `calc --out`, tests/golden/apartment-block.calc.json
 - Next step will use: CalcResult.panels[id] (demand_w, current_a, imbalance_pct, notes), CalcResult.circuits[id]; note code `no-demand-factor` needs an i18n key
 - Run: uv run ampergate calc examples/apartment-block.yaml --out out/
