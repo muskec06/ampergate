@@ -30,7 +30,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [02-calc-core](steps/phase-0/02-calc-core.md) | done | 1a6707f |
 | [03-findings-i18n](steps/phase-0/03-findings-i18n.md) | done | a2f386d |
 | [04-agd-format](steps/phase-0/04-agd-format.md) | done | b9307bd |
-| [05-svg-renderer](steps/phase-0/05-svg-renderer.md) | done | (see note) |
+| [05-svg-renderer](steps/phase-0/05-svg-renderer.md) | done | 90e2fd6 |
 | [06-phase0-gate](steps/phase-0/06-phase0-gate.md) | pending | |
 
 ## Open items
@@ -48,7 +48,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 05-svg-renderer — done (see git log)
+### 05-svg-renderer — done (90e2fd6)
 - What exists: ampergate/render/style.py + style.yaml (role -> stroke), render/svg.py (`render_svg(drawing, lang, style)`), CLI `render --format svg --lang --out`, scripts/preview.sh (SVG -> /tmp/preview.png), golden tests/golden/sample.{en,tr}.svg
 - Next step will use: `render_svg`, scripts/golden.sh (regenerates every golden file), scripts/preview.sh for the gate's visual check
 - Run: uv run ampergate render tests/golden/sample.agd.json --lang tr --out out/ && bash scripts/preview.sh out/sample.tr.svg
