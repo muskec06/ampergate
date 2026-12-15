@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-1/05-dxf-renderer](steps/phase-1/05-dxf-renderer.md)
-**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-1/06-tables](steps/phase-1/06-tables.md)
+**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-15 phase 1 interim](reports/2026-12-15-phase-1-interim.md)
 **Finished phases:** 0 (history: [phase-0](history/phase-0.md))
 
@@ -30,7 +30,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [02-cable-breaker-selection](steps/phase-1/02-cable-breaker-selection.md) | done | 8b0e271 |
 | [03-voltage-drop](steps/phase-1/03-voltage-drop.md) | done | 1e43e9c |
 | [04-riser-layout](steps/phase-1/04-riser-layout.md) | done | 2b236b0 |
-| [05-dxf-renderer](steps/phase-1/05-dxf-renderer.md) | pending | |
+| [05-dxf-renderer](steps/phase-1/05-dxf-renderer.md) | done | (see note) |
 | [06-tables](steps/phase-1/06-tables.md) | pending | |
 | [07-phase1-gate](steps/phase-1/07-phase1-gate.md) | pending | |
 
@@ -52,6 +52,13 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 05-dxf-renderer — done (see git log)
+- What exists: ampergate/render/dxf.py (`render_dxf(drawing, lang, style, spec_json)`, `read_payload(doc)`), style.yaml `dxf.layers`, `render --format dxf`, `riser` also writes riser.{en,tr}.dxf, rules `canonical_json(spec)`, golden hashes tests/golden/*.dxf.sha256
+- Next step will use: `render_svg`/`render_dxf` for AGD tables (Table item), canonical_json for payload; openpyxl to add
+- Run: uv run ampergate riser examples/apartment-block.yaml --out out/
+- Decision: D-037
+- Open/problem: DXF text font is a name only (DejaVuSans.ttf); owner's CAD may substitute; owner to name preferred layer names/font
+
 ### 04-riser-layout — done (2b236b0)
 - What exists: ampergate/layout/riser.py (`layout_riser(spec, calc) -> Drawing`, tidy subtree intervals), layout/riser.yaml (grid), CLI `riser --out` (AGD + en/tr SVG), goldens tests/golden/apartment-block.riser.*
 - Next step will use: Drawing from `layout_riser`, roles -> layers, symbols -> blocks, Text box_w for width factor
@@ -64,10 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: calc.selection.items[id] (breaker, cable) and calc.voltage_drop.items[id] for riser labels; calc.panels[id].demand_w/current_a
 - Run: uv run ampergate calc examples/apartment-block.yaml --out out/
 - Decision: D-035
-
-### 02-cable-breaker-selection — done (8b0e271)
-- What exists: ampergate/calc/select.py (`select`, Selection, SelectionResult; inequalities in docstring), CalcResult.selection, spec `project.defaults`, structured `cable`/`breaker`, `limits.cable_breaker_coordination` and `min_cross_section_mm2`, rules AG-SEL-001..005
-- Next step will use: `calc.selection.items[id].cable` (type, mm2) -> `pack.cable_types[type].sizes` r/x ohm/km; feeder/circuit length_m; CalcResult currents
-- Run: uv run ampergate check examples/apartment-block.yaml --out out/
-- Decision: D-034
-- Open/problem: the coordination rule source in the example is illustrative; owner to name the document (e.g. the regulation article) to cite

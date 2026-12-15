@@ -18,5 +18,8 @@ for lang in en tr; do
 done
 uv run ampergate riser examples/apartment-block.yaml --out "$tmp" >/dev/null
 for f in riser.agd.json riser.en.svg riser.tr.svg; do cp "$tmp/$f" "tests/golden/apartment-block.$f"; done
+for lang in en tr; do
+  sha256sum "$tmp/riser.$lang.dxf" | cut -d' ' -f1 > "tests/golden/apartment-block.riser.$lang.dxf.sha256"
+done
 rm -rf "$tmp"
 git status --short tests/golden

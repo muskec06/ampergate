@@ -30,10 +30,22 @@ class TextStyle(_M):
     cell_padding: Annotated[float, Field(ge=0)]
 
 
+class DxfLayer(_M):
+    name: Annotated[str, Field(pattern=r"^[A-Z0-9_-]+$")]
+    color: Annotated[int, Field(ge=1, le=255)]
+    lineweight: Annotated[int, Field(ge=0, le=211)]
+
+
+class DxfStyle(_M):
+    text_font: str
+    layers: dict[Role, DxfLayer]
+
+
 class Style(_M):
     background: Annotated[str, Field(pattern=r"^#[0-9a-f]{6}$")]
     text: TextStyle
     roles: dict[Role, RoleStyle]
+    dxf: DxfStyle
 
 
 @cache

@@ -26,10 +26,14 @@ from ampergate.spec.model import Spec
 STRUCTURAL_SOURCE = "ampergate structural check (no regulation value)"
 
 
+def canonical_json(spec: Spec) -> str:
+    """The expanded spec as canonical JSON (sorted keys, no spaces)."""
+    return json.dumps(spec.model_dump(mode="json"), sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
 def spec_hash(spec: Spec) -> str:
     """SHA-256 of the expanded spec as canonical JSON."""
-    text = json.dumps(spec.model_dump(mode="json"), sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+    return hashlib.sha256(canonical_json(spec).encode("utf-8")).hexdigest()
 
 
 def _empty_panels(spec: Spec) -> list[Finding]:

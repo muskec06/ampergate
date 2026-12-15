@@ -16,9 +16,9 @@ from ampergate.drawing import describe as describe_drawing
 from ampergate.drawing import read_agd, write_agd
 from ampergate.i18n import LANGUAGES, t
 from ampergate.layout import layout_riser
-from ampergate.render import render_svg
+from ampergate.render import render_dxf, render_svg
 from ampergate.report import findings_json, summary_text
-from ampergate.rules import run_checks
+from ampergate.rules import canonical_json, run_checks
 from ampergate.spec import Spec, SpecError, load_spec
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help="Electrical documents from a text spec.")
@@ -155,13 +155,13 @@ def describe(
 @app.command()
 def render(
     drawing: Annotated[Path, typer.Argument(help="Drawing file (.agd.json).")],
-    fmt: Annotated[str, typer.Option("--format", help="Output format: svg.")] = "svg",
+    fmt: Annotated[str, typer.Option("--format", help="Output format: svg or dxf.")] = "svg",
     lang: Annotated[str, typer.Option("--lang", help="en or tr.")] = "en",
     out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
 ) -> None:
     """Render an AGD drawing; writes <name>.<lang>.<format>."""
-    if fmt != "svg":
-        typer.echo("--format: use svg", err=True)
+    if fmt not in ("svg", "dxf"):
+        typer.echo("--format: use svg or dxf", err=True)
         raise typer.Exit(2)
     if lang not in LANGUAGES:
         typer.echo(f"--lang: use one of {', '.join(LANGUAGES)}", err=True)
@@ -174,7 +174,8 @@ def render(
     out.mkdir(parents=True, exist_ok=True)
     stem = drawing.name.removesuffix(".json").removesuffix(".agd")
     target = out / f"{stem}.{lang}.{fmt}"
-    target.write_text(render_svg(loaded, lang), encoding="utf-8")
+    text = render_svg(loaded, lang) if fmt == "svg" else render_dxf(loaded, lang)
+    target.write_text(text, encoding="utf-8")
     typer.echo(t("cli.wrote", lang, path=target))
 
 
@@ -183,11 +184,13 @@ def riser(
     spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
     out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
 ) -> None:
-    """Lay out the riser diagram; write riser.agd.json and SVG previews (en, tr)."""
+    """Lay out the riser diagram; write riser.agd.json, SVG previews and DXF (en, tr)."""
     loaded = _load(spec)
     drawing = layout_riser(loaded, calculate(loaded))
     out.mkdir(parents=True, exist_ok=True)
     write_agd(drawing, out / "riser.agd.json")
+    spec_json = canonical_json(loaded)
     for lang in LANGUAGES:
         (out / f"riser.{lang}.svg").write_text(render_svg(drawing, lang), encoding="utf-8")
+        (out / f"riser.{lang}.dxf").write_text(render_dxf(drawing, lang, spec_json=spec_json), encoding="utf-8")
     typer.echo(t("cli.wrote", loaded.project.language, path=out / "riser.agd.json"))

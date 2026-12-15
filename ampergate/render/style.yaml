@@ -13,3 +13,12 @@ roles:
   device: {stroke: "#000000", width: 0.35}
   wire: {stroke: "#1f4e9c", width: 0.35}
   label: {stroke: "#000000", width: 0.18}
+# DXF: role -> layer name, ACI colour, lineweight (1/100 mm); text style font file name.
+dxf:
+  text_font: "DejaVuSans.ttf"
+  layers:
+    frame: {name: AG-FRAME, color: 7, lineweight: 50}
+    table: {name: AG-TABLE, color: 7, lineweight: 18}
+    device: {name: AG-DEVICE, color: 7, lineweight: 35}
+    wire: {name: AG-WIRE, color: 5, lineweight: 35}
+    label: {name: AG-LABEL, color: 7, lineweight: 18}
