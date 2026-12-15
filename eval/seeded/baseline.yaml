@@ -1,0 +1,5 @@
+# Results of the unpatched example with the illustrative profile; each reviewed by hand.
+base: examples/apartment-block.yaml
+results:
+  - AG-BAL-001 common   # lighting on L3, sockets and most lighting on L2: imbalance above the illustrative 10 %
+  - AG-BAL-001 main     # flats are single-phase and balanced greedily; common pulls L2 up

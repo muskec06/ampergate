@@ -1,0 +1,5 @@
+base: examples/apartment-block.yaml
+fault: common lighting circuit l2 has no length
+patch:
+  - {op: remove, path: panels/common/circuits/l2/length_m}
+expect: {not_calculated: common-l2}

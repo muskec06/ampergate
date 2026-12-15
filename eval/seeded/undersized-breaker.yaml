@@ -1,0 +1,7 @@
+base: examples/apartment-block.yaml
+fault: lift feeder breaker fixed at 10 A, below the lift's design current
+patch:
+  - {op: set, path: panels/lift/feeder/breaker, value: {series: mcb-demo-c, rated_a: 10}}
+expect: {rule: AG-SEL-001, element: lift}
+also:
+  - AG-VD-001 lift         # the cable is selected for 10 A, so the 30 m feeder drops too much

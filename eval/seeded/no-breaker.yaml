@@ -1,0 +1,9 @@
+base: examples/apartment-block.yaml
+fault: lift declared power far above the largest breaker in the series
+patch:
+  - {op: set, path: panels/lift/declared_power_w, value: 300000}
+expect: {rule: AG-SEL-003, element: lift}
+also:
+  - AG-SEL-003 common      # common feeds the lift, so its design current exceeds the series too
+  - not-calculated common  # no breaker -> no cable selected -> no voltage drop
+  - not-calculated lift

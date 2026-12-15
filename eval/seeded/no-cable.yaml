@@ -1,0 +1,7 @@
+base: examples/apartment-block.yaml
+fault: lift feeder breaker fixed at 250 A, more than any cable of the type carries
+patch:
+  - {op: set, path: panels/lift/feeder/breaker, value: {series: mccb-demo, rated_a: 250}}
+expect: {rule: AG-SEL-005, element: lift}
+also:
+  - not-calculated lift    # no cable selected -> no voltage drop

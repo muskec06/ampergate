@@ -1,0 +1,5 @@
+base: examples/apartment-block.yaml
+fault: a sub-panel with no circuits, no declared power and no child panels
+patch:
+  - {op: append, path: panels, value: {id: store, name: Store panel, parent: common, feeder: {length_m: 5, installation: demo-b}}}
+expect: {rule: AG-SPEC-001, element: store}

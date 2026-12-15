@@ -1,0 +1,14 @@
+base: examples/apartment-block.yaml
+fault: new three-phase garage panel with every circuit on L1
+patch:
+  - op: append
+    path: panels
+    value:
+      id: garage
+      name: Garage panel
+      parent: main
+      feeder: {length_m: 10, installation: demo-a}
+      circuits:
+        - {id: l1, kind: lighting, count: 10, unit_power_w: 40, phase: L1, length_m: 20, installation: demo-b}
+        - {id: s1, kind: socket, count: 4, unit_power_w: 300, phase: L1, length_m: 20, installation: demo-b}
+expect: {rule: AG-BAL-001, element: garage}

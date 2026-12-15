@@ -1,0 +1,8 @@
+base: examples/apartment-block.yaml
+fault: common socket cable fixed at 1.5 mm2 under a project minimum of 2.5 mm2 for sockets
+patch:
+  - op: set
+    path: limits
+    value: {min_cross_section_mm2: {socket: {value: 2.5, source: "seeded test limit, not a design value", verified: false}}}
+  - {op: set, path: panels/common/circuits/s1/cable, value: {type: cu-demo-3c, mm2: 1.5}}
+expect: {rule: AG-SEL-004, element: common-s1}

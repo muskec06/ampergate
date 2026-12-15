@@ -36,6 +36,13 @@ Older handoff notes.
 - Decision: D-037
 - Open/problem: DXF text font is a name only (DejaVuSans.ttf); owner's CAD may substitute; owner to name preferred layer names/font
 
+### 06-tables — done (c273d07)
+- What exists: ampergate/layout/tables.py (`build_tables`, `layout_tables`, `format_cell`), layout/tables.yaml (columns, page grid), render/xlsx.py (`render_xlsx`), CLI `tables --lang --out` (AGD/SVG/DXF per page + XLSX), goldens load-schedule-1/voltage-drop-1 AGD + xlsx sha256; DXF class-order fix
+- Next step will use: commands validate, calc, check, riser, tables; scripts/gate_phase0.py as the pattern for gate_phase1.py
+- Run: uv run ampergate tables examples/apartment-block.yaml --lang tr --out out/
+- Decision: D-038, D-039
+- Preview (tr, voltage-drop page 2): title with page 2/2, 9 columns with Turkish headers, 36 rows, four notes (draft, illustrative pack, formula unverified, limits unverified)
+
 ## Phase 1 — Riser diagram
 
 | Step | State | Commit |

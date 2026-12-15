@@ -1,0 +1,5 @@
+base: examples/apartment-block.yaml
+fault: common lighting circuit l1 400 m long
+patch:
+  - {op: set, path: panels/common/circuits/l1/length_m, value: 400}
+expect: {rule: AG-VD-001, element: common-l1}

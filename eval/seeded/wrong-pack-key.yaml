@@ -1,0 +1,5 @@
+base: examples/apartment-block.yaml
+fault: pump circuit names an installation method the data pack does not have
+patch:
+  - {op: set, path: panels/common/circuits/pump/installation, value: demo-x}
+expect: {spec_error: demo-x}

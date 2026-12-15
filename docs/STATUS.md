@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-2/02-tr-profile](steps/phase-2/02-tr-profile.md) (stop and ask the owner first)
-**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) (needs an approved real project from the owner); 02 and 03 deferred until the owner answers (Open items)
+**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-15 phase 1 phase-end](reports/2026-12-15-phase-1-phase-end.md)
 **Finished phases:** 0, 1 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md))
 
@@ -27,9 +27,9 @@ Rules: CLAUDE.md -> "Session routine".
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-rule-engine](steps/phase-2/01-rule-engine.md) | done | 93390d5 |
-| [02-tr-profile](steps/phase-2/02-tr-profile.md) | pending | |
-| [03-distribution-templates](steps/phase-2/03-distribution-templates.md) | pending | |
-| [04-seeded-faults](steps/phase-2/04-seeded-faults.md) | pending | |
+| [02-tr-profile](steps/phase-2/02-tr-profile.md) | deferred | waiting for owner input |
+| [03-distribution-templates](steps/phase-2/03-distribution-templates.md) | deferred | waiting for owner input |
+| [04-seeded-faults](steps/phase-2/04-seeded-faults.md) | done | (see note) |
 | [05-first-audit](steps/phase-2/05-first-audit.md) | pending | |
 | [06-phase2-gate](steps/phase-2/06-phase2-gate.md) | pending | |
 
@@ -51,6 +51,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 04-seeded-faults — done (see git log)
+- What exists: ampergate/evaluate/seeded.py (`evaluate_all`, `apply_patch`, `report_md`), eval/seeded/*.yaml (12 seeds + baseline.yaml), scripts/eval_seeded.py, eval/reports/2026-12-15-seeded.md (12/12 detected, 0 false positives)
+- Next step will use: seed format (base, patch set/remove/append by id path, expect, also) to turn audit differences into regression seeds; `evaluate_all` for the phase 2 gate
+- Run: uv run python scripts/eval_seeded.py
+- Decision: D-041; 02 and 03 deferred (owner input pending), 04 done out of order
+
 ### 01-rule-engine — done (93390d5)
 - What exists: ampergate/rules/model.py (`Rule`, `ProfileHeader`, `Profile`), rules/profile.py (`load_profile`, `list_profiles`, `apply_profile`), rules/none, rules/illustrative, CLI `rules list|show`, docs/rules.md; `Spec.limit_origins`, `Finding.limit_origin`
 - Next step will use: a new folder rules/tr-interior/ with profile.yaml + rule files (schema in docs/rules.md); `Profile.counts()` for verified/total
@@ -62,10 +68,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: rules/builtin.py `run_checks`, spec `limits` (D-026), Finding fields, profile name in `project.profile`
 - Run: uv run python scripts/gate_phase1.py
 - Decision: none new; phase 2 steps 02, 03, 05 stop and ask the owner
-
-### 06-tables — done (c273d07)
-- What exists: ampergate/layout/tables.py (`build_tables`, `layout_tables`, `format_cell`), layout/tables.yaml (columns, page grid), render/xlsx.py (`render_xlsx`), CLI `tables --lang --out` (AGD/SVG/DXF per page + XLSX), goldens load-schedule-1/voltage-drop-1 AGD + xlsx sha256; DXF class-order fix
-- Next step will use: commands validate, calc, check, riser, tables; scripts/gate_phase0.py as the pattern for gate_phase1.py
-- Run: uv run ampergate tables examples/apartment-block.yaml --lang tr --out out/
-- Decision: D-038, D-039
-- Preview (tr, voltage-drop page 2): title with page 2/2, 9 columns with Turkish headers, 36 rows, four notes (draft, illustrative pack, formula unverified, limits unverified)

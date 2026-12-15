@@ -1,0 +1,6 @@
+base: examples/apartment-block.yaml
+fault: common socket circuit breaker fixed at 32 A on a fixed 2.5 mm2 cable
+patch:
+  - {op: set, path: panels/common/circuits/s1/breaker, value: {series: mcb-demo-c, rated_a: 32}}
+  - {op: set, path: panels/common/circuits/s1/cable, value: {type: cu-demo-3c, mm2: 2.5}}
+expect: {rule: AG-SEL-002, element: common-s1}

@@ -1,0 +1,6 @@
+base: examples/apartment-block.yaml
+fault: pump circuit cable fixed at 1.5 mm2 with a 16 A breaker
+patch:
+  - {op: set, path: panels/common/circuits/pump/breaker, value: {series: mcb-demo-c, rated_a: 16}}
+  - {op: set, path: panels/common/circuits/pump/cable, value: {type: cu-demo-5c, mm2: 1.5}}
+expect: {rule: AG-SEL-002, element: common-pump}
