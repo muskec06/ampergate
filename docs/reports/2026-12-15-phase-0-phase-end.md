@@ -10,7 +10,7 @@ example only; no real project and no regulation value exist yet.
 | Step | Commit | One sentence |
 | --- | --- | --- |
 | 05-svg-renderer | 90e2fd6 | role styles as data, `render_svg` with symbols, i18n text fitted into boxes, preview script |
-| 06-phase0-gate | see STATUS | gate script (17 items) in CI, phase 1 step files, this report |
+| 06-phase0-gate | dc964f3 | gate script (17 items) in CI, phase 1 step files, this report |
 
 ## Measurements
 | Metric | Value | Previous | Target |

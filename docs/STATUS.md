@@ -51,7 +51,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 06-phase0-gate — done (see git log)
+### 06-phase0-gate — done (dc964f3)
 - What exists: scripts/gate_phase0.py -> evals/phase0_gate.json (17 items, PASS), gate in CI, ampergate/__main__.py, docs/steps/phase-1/01..07, phase 0 report
 - Next step will use: data/README.md (pack format), `load_spec`, `calculate`; Feeder.installation and cable/breaker free-text keys become pack keys
 - Run: uv run python scripts/gate_phase0.py

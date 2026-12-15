@@ -51,4 +51,4 @@ Older handoff notes.
 | [03-findings-i18n](steps/phase-0/03-findings-i18n.md) | done | a2f386d |
 | [04-agd-format](steps/phase-0/04-agd-format.md) | done | b9307bd |
 | [05-svg-renderer](steps/phase-0/05-svg-renderer.md) | done | 90e2fd6 |
-| [06-phase0-gate](steps/phase-0/06-phase0-gate.md) | done | (see note) |
+| [06-phase0-gate](steps/phase-0/06-phase0-gate.md) | done | dc964f3 |
