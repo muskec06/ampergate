@@ -11,7 +11,7 @@ format with `describe`. Everything runs from one example; no regulation value is
 | 01-spec-schema | 35623a2 | Spec model, template expansion with stable ids, `validate`, docs/spec.md |
 | 02-calc-core | 1a6707f | Loads, demand factor from the spec, currents, greedy phase balance, calc.json golden |
 | 03-findings-i18n | a2f386d | Finding/Report, findings.json and summary.txt, en/tr strings, two structural checks |
-| 04-agd-format | see STATUS | AGD model, symbol set, deterministic IO, text width estimate, `describe` |
+| 04-agd-format | b9307bd | AGD model, symbol set, deterministic IO, text width estimate, `describe` |
 
 ## Measurements
 | Metric | Value | Previous | Target |

@@ -29,7 +29,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [01-spec-schema](steps/phase-0/01-spec-schema.md) | done | 35623a2 |
 | [02-calc-core](steps/phase-0/02-calc-core.md) | done | 1a6707f |
 | [03-findings-i18n](steps/phase-0/03-findings-i18n.md) | done | a2f386d |
-| [04-agd-format](steps/phase-0/04-agd-format.md) | done | (see note) |
+| [04-agd-format](steps/phase-0/04-agd-format.md) | done | b9307bd |
 | [05-svg-renderer](steps/phase-0/05-svg-renderer.md) | pending | |
 | [06-phase0-gate](steps/phase-0/06-phase0-gate.md) | pending | |
 
@@ -48,7 +48,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 04-agd-format — done (see git log)
+### 04-agd-format — done (b9307bd)
 - What exists: ampergate/drawing/model.py (Drawing, items, TextContent, SymbolDef), io.py (`dump_agd`, `read_agd`, `write_agd`, `symbols(*names)`), textwidth.py (`text_width`, `box_width`), describe.py, symbols.yaml (6 symbols), CLI `describe --spec`, docs/agd.md, tests/agd_sample.py + tests/golden/sample.agd.json
 - Next step will use: `read_agd(path)`, `item_box()`, Text.anchor/box_w for fitting, Drawing.symbols shapes, role -> style map in the renderer
 - Run: uv run ampergate describe tests/golden/sample.agd.json --spec examples/apartment-block.yaml
