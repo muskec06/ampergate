@@ -57,6 +57,17 @@ def sample() -> Drawing:
                     ),
                 )
             ),
+            Text(
+                ref="p1",
+                role="label",
+                x=30,
+                y=20,
+                anchor="bl",
+                height=2.5,
+                box_w=40,
+                rotation=90,
+                content=TextContent(literal="Çağrı ışığı ölçü İŞ ünitesi"),
+            ),
             Polyline(ref="p1", role="wire", points=[(40, 100), (40, 110), (80, 110)], closed=False),
             Circle(ref="p1", role="device", cx=100, cy=100, r=1.004),
             Arc(ref="p1", role="device", cx=110, cy=100, r=2, start_deg=0, end_deg=180),

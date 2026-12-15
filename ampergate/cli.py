@@ -14,6 +14,7 @@ from ampergate.calc import calculate, to_json
 from ampergate.drawing import describe as describe_drawing
 from ampergate.drawing import read_agd
 from ampergate.i18n import LANGUAGES, t
+from ampergate.render import render_svg
 from ampergate.report import findings_json, summary_text
 from ampergate.rules import run_checks
 from ampergate.spec import Spec, SpecError, load_spec
@@ -105,3 +106,29 @@ def describe(
         s = _load(spec)
         ids = {p.id for p in s.panels} | {c.id for c in s.circuits}
     typer.echo(describe_drawing(loaded, ids), nl=False)
+
+
+@app.command()
+def render(
+    drawing: Annotated[Path, typer.Argument(help="Drawing file (.agd.json).")],
+    fmt: Annotated[str, typer.Option("--format", help="Output format: svg.")] = "svg",
+    lang: Annotated[str, typer.Option("--lang", help="en or tr.")] = "en",
+    out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
+) -> None:
+    """Render an AGD drawing; writes <name>.<lang>.<format>."""
+    if fmt != "svg":
+        typer.echo("--format: use svg", err=True)
+        raise typer.Exit(2)
+    if lang not in LANGUAGES:
+        typer.echo(f"--lang: use one of {', '.join(LANGUAGES)}", err=True)
+        raise typer.Exit(2)
+    try:
+        loaded = read_agd(drawing)
+    except (OSError, ValueError) as err:
+        typer.echo(f"{drawing}: {str(err).splitlines()[0]}", err=True)
+        raise typer.Exit(2) from None
+    out.mkdir(parents=True, exist_ok=True)
+    stem = drawing.name.removesuffix(".json").removesuffix(".agd")
+    target = out / f"{stem}.{lang}.{fmt}"
+    target.write_text(render_svg(loaded, lang), encoding="utf-8")
+    typer.echo(t("cli.wrote", lang, path=target))

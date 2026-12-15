@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Default renderer style: role -> stroke colour and width (mm); text font and colour.
+background: "#ffffff"
+text:
+  font_family: "DejaVu Sans, Arial, Helvetica, sans-serif"
+  fill: "#000000"
+  baseline: 0.2      # baseline above the box bottom, as a fraction of text height
+  cell_padding: 1.0  # mm, table cells
+roles:
+  frame: {stroke: "#000000", width: 0.5}
+  table: {stroke: "#000000", width: 0.18}
+  device: {stroke: "#000000", width: 0.35}
+  wire: {stroke: "#1f4e9c", width: 0.35}
+  label: {stroke: "#000000", width: 0.18}

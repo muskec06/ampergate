@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+from __future__ import annotations
+
+import re
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import pytest
+from typer.testing import CliRunner
+
+from ampergate.cli import app
+from ampergate.drawing import TextContent
+from ampergate.drawing.model import Drawing, Sheet, Text
+from ampergate.render import default_style, render_svg
+from tests.agd_sample import sample
+
+ROOT = Path(__file__).parent.parent
+GOLDEN = ROOT / "tests" / "golden"
+NS = "{http://www.w3.org/2000/svg}"
+
+
+@pytest.mark.parametrize("lang", ["en", "tr"])
+def test_golden_svg(lang: str) -> None:
+    svg = render_svg(sample(), lang)
+    assert svg == (GOLDEN / f"sample.{lang}.svg").read_text(encoding="utf-8")
+    assert svg == render_svg(sample(), lang)
+
+
+def test_every_item_once() -> None:
+    d = sample()
+    root = ET.fromstring(render_svg(d, "en").encode("utf-8"))
+    tagged = [el for el in root.iter() if "data-ref" in el.attrib]
+    assert len(tagged) == len(d.items)
+    assert sorted(el.attrib["data-ref"] for el in tagged) == sorted(i.ref for i in d.items)
+
+
+def test_language_and_turkish_characters() -> None:
+    en, tr = render_svg(sample(), "en"), render_svg(sample(), "tr")
+    assert "Riser diagram" in en and "Kolon şeması" in tr
+    assert "Güç (W)" in tr
+    assert "Çağrı ışığı ölçü İŞ ünitesi" in tr
+
+
+def one_text(literal: str, box_w: float) -> Drawing:
+    item = Text(ref="p1", role="label", x=10, y=10, height=2.5, box_w=box_w, content=TextContent(literal=literal))
+    return Drawing(sheet=Sheet(width=100, height=50), items=[item])
+
+
+def test_long_turkish_label_fitted() -> None:
+    label = "Ortak alan aydınlatma ve şaft havalandırma panosu çıkışı"
+    svg = render_svg(one_text(label, 30), "tr")
+    m = re.search(r'textLength="([0-9.]+)" lengthAdjust="spacingAndGlyphs"', svg)
+    assert m is not None and float(m.group(1)) == 30
+    assert "textLength" not in render_svg(one_text("P1", 30), "tr")
+
+
+def test_y_flip_and_anchor() -> None:
+    """Sheet height 50, text box bottom y=10, baseline 0.2 x 2.5 = 0.5 above: SVG y = 50 - 10.5 = 39.5."""
+    svg = render_svg(one_text("P1", 30), "en")
+    assert 'x="10" y="39.5" font-size="2.5" text-anchor="start"' in svg
+
+
+def test_style_has_every_role() -> None:
+    assert set(default_style().roles) == {"frame", "table", "device", "wire", "label"}
+
+
+def test_cli_render(tmp_path: Path) -> None:
+    runner = CliRunner()
+    result = runner.invoke(app, ["render", str(GOLDEN / "sample.agd.json"), "--lang", "tr", "--out", str(tmp_path)])
+    assert result.exit_code == 0, result.output
+    assert (tmp_path / "sample.tr.svg").read_bytes() == (GOLDEN / "sample.tr.svg").read_bytes()
+    assert runner.invoke(app, ["render", str(GOLDEN / "sample.agd.json"), "--format", "dxf"]).exit_code == 2
+    assert runner.invoke(app, ["render", str(GOLDEN / "sample.agd.json"), "--lang", "de"]).exit_code == 2
