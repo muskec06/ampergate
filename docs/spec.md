@@ -1,0 +1,58 @@
+# Spec reference
+
+A spec is one YAML file. Units: power W, voltage V, length m. Ids: lowercase
+`[a-z0-9-]`, unique across panels and circuits. Unknown keys are errors.
+Sections `site`, `rooms`, `compensation`, `earthing`, `lightning` are reserved
+(rejected as "not supported yet"). Check a file: `ampergate validate spec.yaml`.
+
+**Top level:** `project`, `supply`, `panel_templates` (optional map name -> template), `panels` (list).
+
+| project | | supply | |
+| --- | --- | --- | --- |
+| name | text, required | voltage_v | number > 0 (line-to-line for 3 phases) |
+| language | `en` (default) or `tr` | phases | 1 or 3 |
+| profile | rule profile name | system | `TN-C`, `TN-S`, `TN-C-S`, `TT`, `IT` |
+| power_factor | 0 < pf <= 1, default for circuits | | |
+
+**Panel** (concrete): `id`, `name`, `parent` (omit only on the one root panel), `feeder`,
+and either `declared_power_w` (enough for a riser diagram) or `circuits`, never both.
+
+**Panel** (template instances): `id`, `template`, `parent`, and `count` (ids `<id>-1..<id>-n`)
+or `ids` (explicit list). Optional `name` (prefix; default: template name) and `feeder`
+(replaces the template feeder as a whole). Load comes from the template only.
+
+**Template** (`panel_templates.<name>`): `name`, `feeder`, `declared_power_w` or `circuits`.
+
+| feeder | | circuit | |
+| --- | --- | --- | --- |
+| length_m | number > 0, required | id | local id; full id `<panel-id>-<id>` |
+| cable | text (free key for now) | kind | `lighting`, `socket`, `fixed-load`, `motor`, `spare` |
+| breaker | text (free key for now) | power_w | total W, or ... |
+| meter | `{kind: none / single-phase / three-phase, id}` | count, unit_power_w | ... count x W (together) |
+| installation | text (free key for now) | phase | `L1`, `L2`, `L3`, `L123` |
+| | | length_m | number > 0, optional |
+| | | power_factor | overrides project default |
+
+A `spare` circuit needs no power. Errors print one line each:
+`panels[floor1].feeder.length_m: Input should be greater than 0`.
+
+## Minimal example
+
+```yaml
+project: {name: Two flats, profile: tr-default, power_factor: 0.9}
+supply: {voltage_v: 400, phases: 3, system: TN-C-S}
+panel_templates:
+  flat:
+    name: Flat
+    feeder: {length_m: 10, meter: {kind: single-phase}}
+    circuits:
+      - {id: l1, kind: lighting, count: 10, unit_power_w: 60, phase: L1}
+      - {id: s1, kind: socket, count: 6, unit_power_w: 300, phase: L1}
+      - {id: sp1, kind: spare}
+panels:
+  - {id: main, name: Main panel}
+  - {id: flat, template: flat, parent: main, count: 2}   # flat-1, flat-2
+  - {id: lift, name: Lift, parent: main, feeder: {length_m: 30}, declared_power_w: 7500}
+```
+
+Full example: `examples/apartment-block.yaml`.

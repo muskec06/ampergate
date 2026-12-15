@@ -1,0 +1,189 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+"""Spec model: the input file (`SpecFile`) and the expanded, concrete spec (`Spec`).
+
+Units: power W, voltage V, length m.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Annotated, Literal, Self
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+ID_PATTERN = r"^[a-z0-9][a-z0-9-]*$"
+ID_RE = re.compile(ID_PATTERN)
+
+ElementId = Annotated[str, Field(pattern=ID_PATTERN, max_length=64)]
+PositiveFloat = Annotated[float, Field(gt=0)]
+PowerFactor = Annotated[float, Field(gt=0, le=1)]
+
+
+class _Strict(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", frozen=True)
+
+
+Language = Literal["en", "tr"]
+SystemType = Literal["TN-C", "TN-S", "TN-C-S", "TT", "IT"]
+MeterKind = Literal["none", "single-phase", "three-phase"]
+CircuitKind = Literal["lighting", "socket", "fixed-load", "motor", "spare"]
+Phase = Literal["L1", "L2", "L3", "L123"]
+
+
+class Project(_Strict):
+    name: Annotated[str, Field(min_length=1)]
+    language: Language = "en"
+    profile: Annotated[str, Field(min_length=1)]
+    power_factor: PowerFactor
+
+
+class Supply(_Strict):
+    voltage_v: PositiveFloat
+    phases: Annotated[int, Field(ge=1, le=3)]
+    system: SystemType
+
+    @model_validator(mode="after")
+    def _phases(self) -> Self:
+        if self.phases == 2:
+            raise ValueError("phases must be 1 or 3")
+        return self
+
+
+class Meter(_Strict):
+    kind: MeterKind
+    id: ElementId | None = None
+
+
+class Feeder(_Strict):
+    length_m: PositiveFloat
+    cable: str | None = None
+    breaker: str | None = None
+    meter: Meter | None = None
+    installation: str | None = None
+
+
+class CircuitEntry(_Strict):
+    """A circuit as written in the file; `id` is local to its panel or template."""
+
+    id: ElementId
+    kind: CircuitKind
+    power_w: Annotated[float, Field(ge=0)] | None = None
+    count: Annotated[int, Field(ge=1)] | None = None
+    unit_power_w: Annotated[float, Field(ge=0)] | None = None
+    phase: Phase | None = None
+    length_m: PositiveFloat | None = None
+    power_factor: PowerFactor | None = None
+
+    @model_validator(mode="after")
+    def _power(self) -> Self:
+        has_power = self.power_w is not None
+        has_count = self.count is not None or self.unit_power_w is not None
+        if has_power and has_count:
+            raise ValueError("give power_w or count x unit_power_w, not both")
+        if has_count and (self.count is None or self.unit_power_w is None):
+            raise ValueError("count and unit_power_w go together")
+        if not has_power and not has_count and self.kind != "spare":
+            raise ValueError("power_w or count x unit_power_w is required")
+        return self
+
+
+def _check_load(declared: float | None, circuits: list[CircuitEntry]) -> None:
+    if declared is not None and circuits:
+        raise ValueError("give declared_power_w or circuits, not both")
+
+
+class PanelTemplate(_Strict):
+    name: Annotated[str, Field(min_length=1)]
+    feeder: Feeder | None = None
+    declared_power_w: Annotated[float, Field(ge=0)] | None = None
+    circuits: list[CircuitEntry] = []
+
+    @model_validator(mode="after")
+    def _load(self) -> Self:
+        _check_load(self.declared_power_w, self.circuits)
+        return self
+
+
+class PanelEntry(_Strict):
+    """A panel as written in the file: concrete, or a group of template instances."""
+
+    id: ElementId
+    name: Annotated[str, Field(min_length=1)] | None = None
+    parent: ElementId | None = None
+    feeder: Feeder | None = None
+    declared_power_w: Annotated[float, Field(ge=0)] | None = None
+    circuits: list[CircuitEntry] = []
+    template: ElementId | None = None
+    count: Annotated[int, Field(ge=1, le=999)] | None = None
+    ids: list[ElementId] | None = None
+
+    @model_validator(mode="after")
+    def _shape(self) -> Self:
+        if self.template is None:
+            if self.count is not None or self.ids is not None:
+                raise ValueError("count and ids need a template")
+            if self.name is None:
+                raise ValueError("name is required")
+            _check_load(self.declared_power_w, self.circuits)
+            return self
+        if self.declared_power_w is not None or self.circuits:
+            raise ValueError("a template instance takes its load from the template")
+        if (self.count is None) == (self.ids is None):
+            raise ValueError("a template instance needs count or ids (one of them)")
+        if self.ids is not None and len(self.ids) == 0:
+            raise ValueError("ids must not be empty")
+        return self
+
+
+class SpecFile(_Strict):
+    """The spec file as written. Reserved sections are checked by the loader."""
+
+    project: Project
+    supply: Supply
+    panel_templates: dict[ElementId, PanelTemplate] = {}
+    panels: list[PanelEntry]
+
+
+class Circuit(_Strict):
+    """A concrete circuit with a global id."""
+
+    id: str
+    panel_id: str
+    kind: CircuitKind
+    power_w: float | None = None
+    count: int | None = None
+    unit_power_w: float | None = None
+    phase: Phase | None = None
+    length_m: float | None = None
+    power_factor: float | None = None
+
+
+class Panel(_Strict):
+    """A concrete panel."""
+
+    id: str
+    name: str
+    parent: str | None
+    feeder: Feeder | None
+    declared_power_w: float | None
+    template: str | None = None
+    circuits: list[Circuit] = []
+
+
+class Spec(_Strict):
+    """The expanded spec: concrete panels and circuits with stable ids."""
+
+    project: Project
+    supply: Supply
+    panels: list[Panel]
+
+    @property
+    def circuits(self) -> list[Circuit]:
+        return [c for p in self.panels for c in p.circuits]
+
+    def panel(self, panel_id: str) -> Panel:
+        for p in self.panels:
+            if p.id == panel_id:
+                return p
+        raise KeyError(panel_id)

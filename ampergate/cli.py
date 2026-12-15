@@ -10,6 +10,7 @@ from typing import Annotated
 import typer
 
 from ampergate import __version__
+from ampergate.spec import SpecError, load_spec
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help="Electrical documents from a text spec.")
 
@@ -31,5 +32,11 @@ def main(
 
 @app.command()
 def validate(spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")]) -> None:
-    """Validate a spec file (not implemented yet)."""
-    typer.echo(f"validate: not implemented yet ({spec})")
+    """Validate a spec file and print a one-line summary or the errors."""
+    try:
+        loaded = load_spec(spec)
+    except SpecError as err:
+        for line in err.lines:
+            typer.echo(line, err=True)
+        raise typer.Exit(2) from None
+    typer.echo(f"ok: {len(loaded.panels)} panels, {len(loaded.circuits)} circuits")

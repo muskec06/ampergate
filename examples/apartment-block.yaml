@@ -1,0 +1,79 @@
+# Example: 5-floor apartment block with 10 flats (2 per floor).
+# ILLUSTRATIVE VALUES ONLY: powers, lengths and power factors are made up for
+# tests and documentation. They are not design values and cite no source.
+project:
+  name: Example apartment block
+  language: en
+  profile: tr-default
+  power_factor: 0.9
+
+supply:
+  voltage_v: 400
+  phases: 3
+  system: TN-C-S
+
+panel_templates:
+  flat:
+    name: Flat
+    feeder:
+      length_m: 10
+      meter: {kind: single-phase}
+    circuits:
+      - {id: l1, kind: lighting, count: 10, unit_power_w: 60, phase: L1, length_m: 15}
+      - {id: l2, kind: lighting, count: 8, unit_power_w: 60, phase: L1, length_m: 18}
+      - {id: s1, kind: socket, count: 6, unit_power_w: 300, phase: L1, length_m: 20}
+      - {id: s2, kind: socket, count: 6, unit_power_w: 300, phase: L1, length_m: 22}
+      - {id: k1, kind: fixed-load, power_w: 2000, phase: L1, length_m: 12, power_factor: 1.0}
+      - {id: w1, kind: fixed-load, power_w: 2200, phase: L1, length_m: 14, power_factor: 1.0}
+      - {id: sp1, kind: spare}
+
+panels:
+  - id: main
+    name: Main panel
+  - id: floor1
+    name: Floor 1 flat
+    template: flat
+    parent: main
+    count: 2
+    feeder: {length_m: 6, meter: {kind: single-phase}}
+  - id: floor2
+    name: Floor 2 flat
+    template: flat
+    parent: main
+    count: 2
+    feeder: {length_m: 9, meter: {kind: single-phase}}
+  - id: floor3
+    name: Floor 3 flat
+    template: flat
+    parent: main
+    count: 2
+    feeder: {length_m: 12, meter: {kind: single-phase}}
+  - id: floor4
+    name: Floor 4 flat
+    template: flat
+    parent: main
+    count: 2
+    feeder: {length_m: 15, meter: {kind: single-phase}}
+  - id: floor5
+    name: Floor 5 flat
+    template: flat
+    parent: main
+    count: 2
+    feeder: {length_m: 18, meter: {kind: single-phase}}
+  - id: common
+    name: Common area panel
+    parent: main
+    feeder:
+      length_m: 5
+      meter: {kind: three-phase}
+    circuits:
+      - {id: l1, kind: lighting, count: 20, unit_power_w: 20, phase: L2, length_m: 40}
+      - {id: l2, kind: lighting, count: 6, unit_power_w: 40, phase: L3, length_m: 25}
+      - {id: s1, kind: socket, count: 4, unit_power_w: 300, phase: L2, length_m: 30}
+      - {id: pump, kind: motor, power_w: 1500, phase: L123, length_m: 15, power_factor: 0.8}
+      - {id: sp1, kind: spare}
+  - id: lift
+    name: Lift panel
+    parent: common
+    feeder: {length_m: 30}
+    declared_power_w: 7500

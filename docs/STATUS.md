@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-0/01-spec-schema](steps/phase-0/01-spec-schema.md)
-**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-0/02-calc-core](steps/phase-0/02-calc-core.md)
+**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** none
 **Finished phases:** none
 
@@ -26,7 +26,7 @@ Rules: CLAUDE.md -> "Session routine".
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-spec-schema](steps/phase-0/01-spec-schema.md) | pending | |
+| [01-spec-schema](steps/phase-0/01-spec-schema.md) | done | (see note) |
 | [02-calc-core](steps/phase-0/02-calc-core.md) | pending | |
 | [03-findings-i18n](steps/phase-0/03-findings-i18n.md) | pending | |
 | [04-agd-format](steps/phase-0/04-agd-format.md) | pending | |
@@ -47,6 +47,13 @@ States: pending · partial · done · skipped · deferred
 - none
 
 ## Handoff notes (last 3)
+
+### 01-spec-schema — done (see git log)
+- What exists: ampergate/spec/model.py (SpecFile input, Spec/Panel/Circuit expanded), spec/expand.py (`expand`, `SpecError.lines`), spec/load.py (`load_spec`, `parse_spec`), examples/apartment-block.yaml (13 panels, 75 circuits), docs/spec.md
+- Next step will use: `load_spec(path) -> Spec`; `spec.panels`, `spec.circuits`, `spec.panel(id)`; Circuit.power_w or count*unit_power_w; pf = circuit.power_factor or project.power_factor
+- Run: uv run ampergate validate examples/apartment-block.yaml
+- Decision: D-022 (ids, instance feeder override), D-023 (Literal enums, power_factor required)
+- Open/problem: CLI "ok: ..." line and validation messages are English literals; step 03 routes them through i18n
 
 ### 00-skeleton — done (planning session)
 - What exists: pyproject.toml (uv, hatchling), ampergate/cli.py (typer app: `--version`, `validate` stub), tests/test_cli.py, scripts/setup.sh, scripts/check.sh, scripts/progress.py, .github/workflows/ci.yml
