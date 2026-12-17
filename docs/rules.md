@@ -39,3 +39,5 @@ or `builtin` (structural checks without a limit).
 **Shipped profiles:** `none` (no rules; only structural checks run unless the spec gives limits),
 `illustrative` (invented values for tests and examples, all unverified). A Turkish profile with
 cited, owner-verified limits comes in phase 2 step 02.
+
+**Owner form:** docs/owner/tr-interior-limits.yaml lists every limit the Turkish profile needs, with empty value and source; step 02 converts the filled form into `rules/tr-interior/`.

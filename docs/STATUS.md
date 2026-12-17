@@ -35,6 +35,7 @@ Rules: CLAUDE.md -> "Session routine".
 
 ## Open items
 
+- Owner form for step 02: [docs/owner/tr-interior-limits.yaml](owner/tr-interior-limits.yaml) (limits with sources, demand factors, D-024/025/035 confirmations, cable data choice, who verifies).
 - Owner to confirm (phase 0 modelling choices): demand = factor x subtree installed power (D-024); phase imbalance = max deviation from mean / mean (D-025); phase voltage = U/sqrt(3) (D-025). Needed before phase 2 limits.
 - Owner to confirm: voltage-drop formula source (cited now as IEC 60364-5-52:2009 Annex G, unverified, D-035).
 - Owner to supply for phase 1: voltage-drop formula source document and limit values with their source (step 03); riser-diagram drawing conventions (sheet size, what each feeder label shows) or a sample approved riser drawing (step 04); preferred DXF layer names (step 05).

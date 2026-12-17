@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+#
+# OWNER FORM for phase 2 step 02 (Turkish interior-installations profile).
+# Fill in every `value` and `source` you can; leave null what does not apply and say why in `note`.
+# Do not paste whole standard tables here (copyright): one value per line with its citation.
+# Step 02 turns this form into rules/tr-interior/*.yaml (schema: docs/rules.md); a rule is
+# marked verified only when `verified_by` and `verified_on` are filled.
+#
+# source: document title, year/edition, article or table, e.g.
+#   "Elektrik İç Tesisleri Yönetmeliği, <year/amendment>, Madde <n>"
+#   "TS HD 60364-5-52, <year>, Tablo <x>"
+
+verified_by: null        # name and title of the person who checks every value against its source
+verified_on: null        # YYYY-MM-DD
+
+rules:
+  # --- Voltage drop (gerilim düşümü), percent of the phase voltage ---
+  # scope: segment = this cable only; cumulative = from the main panel to the end of this cable
+  - {id: TR-VD-FEEDER,   check: voltage_drop_pct, applies_to: feeder,     unit: "%", value: null, scope: null, source: null, note: null}
+  - {id: TR-VD-LIGHTING, check: voltage_drop_pct, applies_to: lighting,   unit: "%", value: null, scope: null, source: null, note: null}
+  - {id: TR-VD-SOCKET,   check: voltage_drop_pct, applies_to: socket,     unit: "%", value: null, scope: null, source: null, note: null}
+  - {id: TR-VD-FIXED,    check: voltage_drop_pct, applies_to: fixed-load, unit: "%", value: null, scope: null, source: null, note: null}
+  - {id: TR-VD-MOTOR,    check: voltage_drop_pct, applies_to: motor,      unit: "%", value: null, scope: null, source: null, note: null}
+  - {id: TR-VD-FINAL,    check: voltage_drop_pct, applies_to: final,      unit: "%", value: null, scope: null, source: null, note: "fallback for final circuits without their own line"}
+
+  # --- Minimum conductor cross-section (en küçük kesit), mm2 copper ---
+  - {id: TR-CS-FEEDER,   check: min_cross_section_mm2, applies_to: feeder,     unit: mm2, value: null, source: null, note: null}
+  - {id: TR-CS-LIGHTING, check: min_cross_section_mm2, applies_to: lighting,   unit: mm2, value: null, source: null, note: null}
+  - {id: TR-CS-SOCKET,   check: min_cross_section_mm2, applies_to: socket,     unit: mm2, value: null, source: null, note: null}
+  - {id: TR-CS-FIXED,    check: min_cross_section_mm2, applies_to: fixed-load, unit: mm2, value: null, source: null, note: null}
+  - {id: TR-CS-MOTOR,    check: min_cross_section_mm2, applies_to: motor,      unit: mm2, value: null, source: null, note: null}
+
+  # --- Phase imbalance (faz dengesizliği), percent; if no regulation sets it, write the practice it comes from ---
+  - {id: TR-BAL, check: phase_imbalance_pct, unit: "%", value: null, source: null, note: null}
+
+  # --- Cable/breaker coordination: the rule text you apply (e.g. I_B <= I_n <= I_z) and where it is written ---
+  - {id: TR-SEL, check: cable_breaker_coordination, rule_text: null, source: null, note: null}
+
+# Demand factors (eş zamanlılık / talep faktörü): used per panel in the spec, listed here once with source.
+demand_factors:
+  - {use: residential-flat,   value: null, condition: null, source: null}   # e.g. depends on number of flats?
+  - {use: common-area,        value: null, condition: null, source: null}
+  - {use: lift-and-pumps,     value: null, condition: null, source: null}
+
+# Modelling choices made in phase 0/1; answer agree / disagree (+ what to use instead).
+confirm:
+  - {decision: D-024, text: "panel demand = demand factor x installed power of the whole subtree", answer: null}
+  - {decision: D-025, text: "phase imbalance = largest deviation from the mean phase load / mean", answer: null}
+  - {decision: D-025, text: "phase voltage = line voltage / sqrt(3)", answer: null}
+  - {decision: D-035, text: "voltage drop u = b*I*L*(R cos phi + X sin phi), percent of phase voltage; source IEC 60364-5-52 Annex G", answer: null}
+
+# Cable ampacity data (data pack). Choose one: catalogue (name, edition, permission to redistribute)
+# or private (you type values into a pack kept outside the repository, AMPERGATE_DATA_PATH).
+cable_data:
+  choice: null             # catalogue | private
+  catalogue: null          # manufacturer, catalogue name, edition, licence/permission
+  installation_methods: [] # the methods you use (e.g. in conduit in wall, on tray), with the table they come from
