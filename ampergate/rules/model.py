@@ -13,6 +13,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from ampergate.i18n.errors import fail
+
 Check = Literal["phase_imbalance_pct", "cable_breaker_coordination", "min_cross_section_mm2", "voltage_drop_pct"]
 Kind = Literal["feeder", "lighting", "socket", "fixed-load", "motor", "final"]
 
@@ -53,20 +55,18 @@ class Rule(_M):
 
     @model_validator(mode="after")
     def _shape(self) -> Rule:
+        def need(present: bool, wanted: bool, name: str) -> None:
+            if present != wanted:
+                raise fail("rule_field_required" if wanted else "rule_field_not_allowed", check=self.check, field=name)
+
         per_kind = self.check in ("min_cross_section_mm2", "voltage_drop_pct")
-        if per_kind != (self.applies_to is not None):
-            raise ValueError(f"{self.check}: applies_to is {'required' if per_kind else 'not allowed'}")
+        need(self.applies_to is not None, per_kind, "applies_to")
         if self.check == "min_cross_section_mm2" and self.applies_to == "final":
-            raise ValueError("min_cross_section_mm2: applies_to 'final' is not allowed")
-        has_value = self.check != "cable_breaker_coordination"
-        if has_value != (self.value is not None):
-            raise ValueError(f"{self.check}: value is {'required' if has_value else 'not allowed'}")
+            raise fail("rule_field_not_allowed", check=self.check, field="applies_to 'final'")
+        need(self.value is not None, self.check != "cable_breaker_coordination", "value")
         if self.unit != UNITS[self.check]:
-            raise ValueError(f"{self.check}: unit must be {UNITS[self.check]!r}")
-        if (self.check == "voltage_drop_pct") != (self.scope is not None):
-            raise ValueError(
-                f"{self.check}: scope is {'required' if self.check == 'voltage_drop_pct' else 'not allowed'}"
-            )
+            raise fail("rule_unit", check=self.check, unit=repr(UNITS[self.check]))
+        need(self.scope is not None, self.check == "voltage_drop_pct", "scope")
         return self
 
     @property

@@ -12,6 +12,8 @@ from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from ampergate.i18n.errors import fail
+
 ID_PATTERN = r"^[a-z0-9][a-z0-9-]*$"
 ID_RE = re.compile(ID_PATTERN)
 
@@ -142,17 +144,17 @@ class CircuitEntry(_Strict):
         has_power = self.power_w is not None
         has_count = self.count is not None or self.unit_power_w is not None
         if has_power and has_count:
-            raise ValueError("give power_w or count x unit_power_w, not both")
+            raise fail("spec_power_both")
         if has_count and (self.count is None or self.unit_power_w is None):
-            raise ValueError("count and unit_power_w go together")
+            raise fail("spec_count_unit")
         if not has_power and not has_count and self.kind != "spare":
-            raise ValueError("power_w or count x unit_power_w is required")
+            raise fail("spec_power_required")
         return self
 
 
 def _check_load(declared: float | None, circuits: list[CircuitEntry]) -> None:
     if declared is not None and circuits:
-        raise ValueError("give declared_power_w or circuits, not both")
+        raise fail("spec_load_both")
 
 
 class PanelTemplate(_Strict):
@@ -186,17 +188,17 @@ class PanelEntry(_Strict):
     def _shape(self) -> Self:
         if self.template is None:
             if self.count is not None or self.ids is not None:
-                raise ValueError("count and ids need a template")
+                raise fail("spec_count_needs_template")
             if self.name is None:
-                raise ValueError("name is required")
+                raise fail("spec_name_required")
             _check_load(self.declared_power_w, self.circuits)
             return self
         if self.declared_power_w is not None or self.circuits:
-            raise ValueError("a template instance takes its load from the template")
+            raise fail("spec_instance_load")
         if (self.count is None) == (self.ids is None):
-            raise ValueError("a template instance needs count or ids (one of them)")
+            raise fail("spec_instance_count")
         if self.ids is not None and len(self.ids) == 0:
-            raise ValueError("ids must not be empty")
+            raise fail("spec_ids_empty")
         return self
 
 

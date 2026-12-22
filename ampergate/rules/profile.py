@@ -17,6 +17,7 @@ from typing import cast
 import yaml
 from pydantic import ValidationError
 
+from ampergate.i18n.errors import AgError, Msg, dotted, from_validation, msg
 from ampergate.rules.model import Profile, ProfileHeader, Rule, RuleFile
 from ampergate.spec.model import Limit, LimitOrigin, Limits, RuleRef, Spec, VdLimit
 
@@ -24,12 +25,8 @@ REPO_RULES = Path(__file__).resolve().parents[2] / "rules"
 SHIPPED = Path(__file__).resolve().parents[1] / "_rules"
 
 
-class ProfileError(Exception):
+class ProfileError(AgError):
     """A profile is missing or invalid; `lines` holds one message per problem."""
-
-    def __init__(self, lines: list[str]) -> None:
-        super().__init__("\n".join(lines))
-        self.lines = lines
 
 
 def search_path() -> list[Path]:
@@ -53,13 +50,11 @@ def _read(path: Path) -> object:
     try:
         return cast(object, yaml.safe_load(path.read_text(encoding="utf-8")))
     except (OSError, yaml.YAMLError) as err:
-        raise ProfileError([f"{path}: {str(err).splitlines()[0]}"]) from None
+        raise ProfileError([msg(str(path), "file_error", detail=str(err).splitlines()[0])]) from None
 
 
-def _errors(prefix: str, err: ValidationError) -> list[str]:
-    return [
-        f"{prefix}{'.'.join(str(p) for p in e['loc'])}: {e['msg'].removeprefix('Value error, ')}" for e in err.errors()
-    ]
+def _errors(prefix: str, err: ValidationError) -> list[Msg]:
+    return from_validation(err, dotted(prefix))
 
 
 def load_profile_dir(folder: Path) -> Profile:
@@ -70,9 +65,9 @@ def load_profile_dir(folder: Path) -> Profile:
     except ValidationError as err:
         raise ProfileError(_errors(f"profile {name}: profile.yaml: ", err)) from None
     if header.name != name:
-        raise ProfileError([f"profile {name}: profile.yaml name '{header.name}' differs from the folder name"])
+        raise ProfileError([msg(f"profile {name}", "name_mismatch", file="profile.yaml", name=header.name)])
     rules: list[Rule] = []
-    errors: list[str] = []
+    errors: list[Msg] = []
     for file in header.rule_files:
         try:
             rules += RuleFile.model_validate(_read(folder / file)).rules
@@ -82,9 +77,9 @@ def load_profile_dir(folder: Path) -> Profile:
     keys: set[str] = set()
     for r in rules:
         if r.id in ids:
-            errors.append(f"profile {name}: rule id {r.id} is used twice")
+            errors.append(msg(f"profile {name}", "profile_duplicate_id", id=r.id))
         if r.key in keys:
-            errors.append(f"profile {name}: rule {r.id}: a second rule sets {r.key}")
+            errors.append(msg(f"profile {name}", "profile_duplicate_key", id=r.id, key=r.key))
         ids.add(r.id)
         keys.add(r.key)
     if errors:
@@ -96,7 +91,7 @@ def load_profile(name: str) -> Profile:
     """Load a profile by name from the search path."""
     profiles = list_profiles()
     if name not in profiles:
-        raise ProfileError([f"profile {name}: not found (known: {', '.join(profiles) or 'none'})"])
+        raise ProfileError([msg(f"profile {name}", "not_found", known=", ".join(profiles) or "-")])
     return load_profile_dir(profiles[name])
 
 

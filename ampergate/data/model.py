@@ -11,6 +11,8 @@ from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from ampergate.i18n.errors import fail
+
 Key = Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9-]*$", max_length=64)]
 
 
@@ -49,7 +51,7 @@ class CableType(_M):
     def _ascending(self) -> Self:
         mm2 = [s.mm2 for s in self.sizes]
         if mm2 != sorted(set(mm2)):
-            raise ValueError("sizes must be unique and in ascending mm2 order")
+            raise fail("pack_sizes_order")
         return self
 
 
@@ -62,7 +64,7 @@ class BreakerSeries(_M):
     @model_validator(mode="after")
     def _ascending(self) -> Self:
         if self.rated_a != sorted(set(self.rated_a)):
-            raise ValueError("rated_a must be unique and ascending")
+            raise fail("pack_ratings_order")
         return self
 
 
@@ -87,7 +89,7 @@ class DataPack(_M):
             for size in cable.sizes:
                 unknown = sorted(set(size.ampacity_a) - set(self.installation_methods))
                 if unknown:
-                    raise ValueError(f"cable_types.{name} {size.mm2} mm2: unknown installation method {unknown}")
+                    raise fail("pack_unknown_method", cable=name, mm2=size.mm2, methods=unknown)
         return self
 
     def status(self) -> Literal["illustrative", "unverified", "verified"]:

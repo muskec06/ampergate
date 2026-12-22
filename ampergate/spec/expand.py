@@ -6,15 +6,12 @@ from __future__ import annotations
 
 from typing import Literal
 
+from ampergate.i18n.errors import AgError, Msg, msg
 from ampergate.spec.model import ID_RE, Circuit, CircuitEntry, Feeder, Panel, PanelEntry, Spec, SpecFile
 
 
-class SpecError(Exception):
-    """Spec validation failed; `lines` holds one message per problem."""
-
-    def __init__(self, lines: list[str]) -> None:
-        super().__init__("\n".join(lines))
-        self.lines = lines
+class SpecError(AgError):
+    """Spec validation failed; one message per problem (`lines` in English, `render(lang)`)."""
 
 
 def _circuits(panel_id: str, entries: list[CircuitEntry]) -> list[Circuit]:
@@ -48,11 +45,11 @@ def _phases(spec: SpecFile, parent: str | None, feeder: Feeder | None) -> Litera
     return spec.supply.phases
 
 
-def _instances(entry: PanelEntry, spec: SpecFile, errors: list[str]) -> list[Panel]:
+def _instances(entry: PanelEntry, spec: SpecFile, errors: list[Msg]) -> list[Panel]:
     assert entry.template is not None
     tpl = spec.panel_templates.get(entry.template)
     if tpl is None:
-        errors.append(f"panels[{entry.id}].template: unknown template '{entry.template}'")
+        errors.append(msg(f"panels[{entry.id}].template", "spec_unknown_template", template=entry.template))
         return []
     if entry.count is not None:
         pairs = [(f"{entry.id}-{n}", str(n)) for n in range(1, entry.count + 1)]
@@ -75,52 +72,52 @@ def _instances(entry: PanelEntry, spec: SpecFile, errors: list[str]) -> list[Pan
     ]
 
 
-def _check_tree(panels: list[Panel], errors: list[str]) -> None:
+def _check_tree(panels: list[Panel], errors: list[Msg]) -> None:
     seen: dict[str, str] = {}
     for p in panels:
         for eid, field in [(p.id, "id"), *((c.id, "id") for c in p.circuits)]:
             if not ID_RE.match(eid):
-                errors.append(f"panels[{p.id}].{field}: id '{eid}' must match [a-z0-9][a-z0-9-]*")
+                errors.append(msg(f"panels[{p.id}].{field}", "spec_bad_id", id=eid))
             if eid in seen:
-                errors.append(f"panels[{p.id}].{field}: duplicate id '{eid}' (also {seen[eid]})")
+                errors.append(msg(f"panels[{p.id}].{field}", "spec_duplicate_id", id=eid, other=seen[eid]))
             else:
                 seen[eid] = f"panels[{p.id}]"
     ids = {p.id for p in panels}
     roots = [p.id for p in panels if p.parent is None]
     if len(roots) != 1:
-        errors.append(f"panels: exactly one root panel (no parent) is required, found {len(roots)}: {roots}")
+        errors.append(msg("panels", "spec_one_root", count=len(roots), roots=roots))
     parent = {p.id: p.parent for p in panels}
     for p in panels:
         if p.parent is not None and p.parent not in ids:
-            errors.append(f"panels[{p.id}].parent: unknown panel '{p.parent}'")
+            errors.append(msg(f"panels[{p.id}].parent", "spec_unknown_parent", parent=p.parent))
     for p in panels:
         cur: str | None = p.id
         visited: set[str] = set()
         while cur is not None and cur in parent:
             if cur in visited:
-                errors.append(f"panels[{p.id}].parent: cycle in the panel tree")
+                errors.append(msg(f"panels[{p.id}].parent", "spec_cycle"))
                 break
             visited.add(cur)
             cur = parent[cur]
 
 
-def _check_phases(spec: SpecFile, panels: list[Panel], errors: list[str]) -> None:
+def _check_phases(spec: SpecFile, panels: list[Panel], errors: list[Msg]) -> None:
     by_id = {p.id: p for p in panels}
     for p in panels:
         if p.phases > spec.supply.phases:
-            errors.append(f"panels[{p.id}].feeder.phases: 3 phases on a single-phase supply")
+            errors.append(msg(f"panels[{p.id}].feeder.phases", "spec_3ph_on_1ph"))
         parent = by_id.get(p.parent) if p.parent is not None else None
         if parent is not None and parent.phases == 1 and p.phases == 3:
-            errors.append(f"panels[{p.id}].feeder.phases: three-phase panel under single-phase panel '{parent.id}'")
+            errors.append(msg(f"panels[{p.id}].feeder.phases", "spec_3ph_under_1ph", parent=parent.id))
         if p.phases == 1:
             for c in p.circuits:
                 if c.phase is not None:
-                    errors.append(f"circuits[{c.id}].phase: not allowed in single-phase panel '{p.id}'")
+                    errors.append(msg(f"circuits[{c.id}].phase", "spec_phase_in_1ph", panel=p.id))
 
 
 def expand(spec: SpecFile) -> Spec:
     """Expand templates into concrete panels and circuits; check ids and the panel tree."""
-    errors: list[str] = []
+    errors: list[Msg] = []
     panels: list[Panel] = []
     for entry in spec.panels:
         if entry.template is not None:

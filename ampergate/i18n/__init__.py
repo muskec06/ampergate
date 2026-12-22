@@ -38,7 +38,7 @@ def placeholders(template: str) -> set[str]:
     return {name for _, name, _, _ in string.Formatter().parse(template) if name}
 
 
-def t(key: str, lang: str = "en", **args: object) -> str:
+def t(key: str, lang: str = "en", /, **args: object) -> str:
     """Translate `key` into `lang`, filling `{name}` placeholders from `args`; missing key raises."""
     table = strings(lang)
     if key not in table:

@@ -11,6 +11,7 @@ import yaml
 from pydantic import ValidationError
 
 from ampergate.data import DataPackError, load_pack
+from ampergate.i18n.errors import Msg, from_validation, msg
 from ampergate.rules.profile import ProfileError, apply_profile, load_profile
 from ampergate.spec.expand import SpecError, expand
 from ampergate.spec.model import BreakerSpec, CableSpec, Spec, SpecFile
@@ -43,33 +44,23 @@ def _loc(data: object, loc: tuple[int | str, ...]) -> str:
     return out or "spec"
 
 
-def _format(data: Any, err: ValidationError) -> list[str]:
-    lines: list[str] = []
-    for e in err.errors():
-        # Drop pydantic's union/validator branch markers, keep the data path.
-        loc = tuple(p for p in e["loc"] if not (isinstance(p, str) and ("[" in p or p.startswith("function-"))))
-        msg = e["msg"].removeprefix("Value error, ")
-        lines.append(f"{_loc(data, loc)}: {msg}")
-    return lines
-
-
 def parse_spec(data: Any) -> Spec:
     """Validate already-parsed YAML data and expand it."""
     if not isinstance(data, dict):
-        raise SpecError(["spec: top level must be a mapping"])
+        raise SpecError([msg("spec", "spec_not_mapping")])
     mapping = cast(dict[str, Any], data)
-    reserved = [f"{k}: section not supported yet" for k in RESERVED_SECTIONS if k in mapping]
+    reserved = [msg(k, "spec_reserved") for k in RESERVED_SECTIONS if k in mapping]
     if reserved:
         raise SpecError(reserved)
     try:
         spec_file = SpecFile.model_validate(mapping)
     except ValidationError as err:
-        raise SpecError(_format(mapping, err)) from None
+        raise SpecError(from_validation(err, lambda loc: _loc(mapping, loc))) from None
     spec = expand(spec_file)
     try:
         spec = apply_profile(spec, load_profile(spec.project.profile))
     except ProfileError as err:
-        raise SpecError([f"project.profile: {line}" for line in err.lines]) from None
+        raise SpecError([m.under("project.profile") for m in err.msgs]) from None
     if spec.project.data_pack is not None:
         check_pack(spec, spec.project.data_pack)
     return spec
@@ -80,39 +71,39 @@ def check_pack(spec: Spec, name: str) -> None:
     try:
         pack = load_pack(name)
     except DataPackError as err:
-        raise SpecError([f"project.data_pack: {line}" for line in err.lines]) from None
-    errors: list[str] = []
+        raise SpecError([m.under("project.data_pack") for m in err.msgs]) from None
+    errors: list[Msg] = []
 
     def installation(where: str, key: str | None) -> None:
         if key is not None and key not in pack.installation_methods:
-            errors.append(f"{where}.installation: '{key}' not in pack {name}")
+            errors.append(msg(f"{where}.installation", "pack_no_key", key=key, pack=name))
 
     def cable(where: str, c: CableSpec | None) -> None:
         if c is None:
             return
         ct = pack.cable_types.get(c.type)
         if ct is None:
-            errors.append(f"{where}.cable.type: '{c.type}' not in pack {name}")
+            errors.append(msg(f"{where}.cable.type", "pack_no_key", key=c.type, pack=name))
         elif c.mm2 not in [s.mm2 for s in ct.sizes]:
-            errors.append(f"{where}.cable.mm2: {c.mm2:g} not in cable type {c.type}")
+            errors.append(msg(f"{where}.cable.mm2", "pack_no_size", mm2=f"{c.mm2:g}", type=c.type))
 
     def breaker(where: str, b: BreakerSpec | None) -> None:
         if b is None:
             return
         bs = pack.breaker_series.get(b.series)
         if bs is None:
-            errors.append(f"{where}.breaker.series: '{b.series}' not in pack {name}")
+            errors.append(msg(f"{where}.breaker.series", "pack_no_key", key=b.series, pack=name))
         elif b.rated_a not in bs.rated_a:
-            errors.append(f"{where}.breaker.rated_a: {b.rated_a:g} not in series {b.series}")
+            errors.append(msg(f"{where}.breaker.rated_a", "pack_no_rating", rated=f"{b.rated_a:g}", series=b.series))
 
     d = spec.project.defaults
     if d is not None:
         for key in (d.cable_type_1ph, d.cable_type_3ph):
             if key not in pack.cable_types:
-                errors.append(f"project.defaults: cable type '{key}' not in pack {name}")
+                errors.append(msg("project.defaults", "pack_default_cable", key=key, pack=name))
         for key in d.breaker_series:
             if key not in pack.breaker_series:
-                errors.append(f"project.defaults: breaker series '{key}' not in pack {name}")
+                errors.append(msg("project.defaults", "pack_default_breaker", key=key, pack=name))
         installation("project.defaults", d.installation)
     for p in spec.panels:
         if p.feeder is not None:
@@ -134,9 +125,9 @@ def load_spec(path: Path) -> Spec:
     try:
         text = path.read_text(encoding="utf-8")
     except OSError as err:
-        raise SpecError([f"spec: cannot read {path}: {err.strerror}"]) from None
+        raise SpecError([msg("spec", "spec_cannot_read", path=path, reason=err.strerror)]) from None
     try:
         data = yaml.safe_load(text)
     except yaml.YAMLError as err:
-        raise SpecError([f"spec: invalid YAML: {str(err).splitlines()[0]}"]) from None
+        raise SpecError([msg("spec", "spec_invalid_yaml", detail=str(err).splitlines()[0])]) from None
     return parse_spec(data)

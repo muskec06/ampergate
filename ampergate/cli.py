@@ -5,9 +5,10 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, cast
 
 import typer
+import yaml
 
 from ampergate import __version__
 from ampergate.calc import calculate, to_json
@@ -58,7 +59,7 @@ def data_list() -> None:
             pack = load_pack_dir(folder)
             typer.echo(f"{name}  v{pack.header.version}  {pack.status()}  {folder}")
         except DataPackError as err:
-            typer.echo(f"{name}  invalid  {err.lines[0]}")
+            typer.echo(f"{name}  {t('cli.invalid')}  {err.lines[0]}")
 
 
 @data_app.command("show")
@@ -67,10 +68,11 @@ def data_show(
     lang: Annotated[str, typer.Option("--lang", help="en or tr.")] = "en",
 ) -> None:
     """Show a pack header and table sizes."""
+    _check_lang(lang)
     try:
         pack = load_pack(name)
     except DataPackError as err:
-        for line in err.lines:
+        for line in err.render(lang):
             typer.echo(line, err=True)
         raise typer.Exit(2) from None
     h = pack.header
@@ -101,7 +103,7 @@ def rules_list() -> None:
             verified, total = prof.counts()
             typer.echo(f"{name}  v{prof.header.version}  {prof.header.status}  {verified}/{total}  {folder}")
         except ProfileError as err:
-            typer.echo(f"{name}  invalid  {err.lines[0]}")
+            typer.echo(f"{name}  {t('cli.invalid')}  {err.lines[0]}")
 
 
 @rules_app.command("show")
@@ -110,10 +112,11 @@ def rules_show(
     lang: Annotated[str, typer.Option("--lang", help="en or tr.")] = "en",
 ) -> None:
     """Show a profile header and one line per rule: id, limit key, value, verified flag, source."""
+    _check_lang(lang)
     try:
         prof = load_profile(name)
     except ProfileError as err:
-        for line in err.lines:
+        for line in err.render(lang):
             typer.echo(line, err=True)
         raise typer.Exit(2) from None
     h = prof.header
@@ -128,34 +131,60 @@ def rules_show(
         typer.echo(f"{r.id}  {r.key}{value}  {flag}  {r.source}")
 
 
-def _load(path: Path) -> Spec:
-    """Load a spec or exit with code 2, printing one error per line."""
+def _spec_language(path: Path) -> str:
+    """project.language of a spec that may not validate; en when it cannot be read."""
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError):
+        return "en"
+    project = cast(dict[str, object], data).get("project") if isinstance(data, dict) else None
+    lang = cast(dict[str, object], project).get("language") if isinstance(project, dict) else None
+    return lang if isinstance(lang, str) and lang in LANGUAGES else "en"
+
+
+def _check_lang(lang: str | None) -> None:
+    if lang is not None and lang not in LANGUAGES:
+        typer.echo(t("cli.bad_lang", "en", languages=", ".join(LANGUAGES)), err=True)
+        raise typer.Exit(2)
+
+
+def _load(path: Path, lang: str | None = None) -> Spec:
+    """Load a spec or exit with code 2, printing one error per line in `lang` (default:
+    the spec's project.language, else en)."""
     try:
         return load_spec(path)
     except SpecError as err:
-        for line in err.lines:
+        for line in err.render(lang or _spec_language(path)):
             typer.echo(line, err=True)
         raise typer.Exit(2) from None
 
 
+LangOption = Annotated[str | None, typer.Option("--lang", help="en or tr (default: project.language).")]
+
+
 @app.command()
-def validate(spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")]) -> None:
+def validate(spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")], lang: LangOption = None) -> None:
     """Validate a spec file and print a one-line summary or the errors."""
-    loaded = _load(spec)
-    typer.echo(t("cli.validate.ok", loaded.project.language, panels=len(loaded.panels), circuits=len(loaded.circuits)))
+    _check_lang(lang)
+    loaded = _load(spec, lang)
+    typer.echo(
+        t("cli.validate.ok", lang or loaded.project.language, panels=len(loaded.panels), circuits=len(loaded.circuits))
+    )
 
 
 @app.command()
 def calc(
     spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
     out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
+    lang: LangOption = None,
 ) -> None:
     """Calculate loads, demand, currents and phase balance; write calc.json."""
-    loaded = _load(spec)
+    _check_lang(lang)
+    loaded = _load(spec, lang)
     out.mkdir(parents=True, exist_ok=True)
     target = out / "calc.json"
     target.write_text(to_json(calculate(loaded)), encoding="utf-8")
-    typer.echo(t("cli.wrote", loaded.project.language, path=target))
+    typer.echo(t("cli.wrote", lang or loaded.project.language, path=target))
 
 
 @app.command()
@@ -165,10 +194,8 @@ def check(
     out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
 ) -> None:
     """Run calculations and checks; write findings.json and summary.txt. Exit 0 ok, 1 errors, 2 could not run."""
-    if lang is not None and lang not in LANGUAGES:
-        typer.echo(f"--lang: use one of {', '.join(LANGUAGES)}", err=True)
-        raise typer.Exit(2)
-    loaded = _load(spec)
+    _check_lang(lang)
+    loaded = _load(spec, lang)
     language = lang or loaded.project.language
     calc_result = calculate(loaded)
     report = run_checks(loaded, calc_result)
@@ -208,11 +235,9 @@ def render(
 ) -> None:
     """Render an AGD drawing; writes <name>.<lang>.<format>."""
     if fmt not in ("svg", "dxf"):
-        typer.echo("--format: use svg or dxf", err=True)
+        typer.echo(t("cli.bad_format"), err=True)
         raise typer.Exit(2)
-    if lang not in LANGUAGES:
-        typer.echo(f"--lang: use one of {', '.join(LANGUAGES)}", err=True)
-        raise typer.Exit(2)
+    _check_lang(lang)
     try:
         loaded = read_agd(drawing)
     except (OSError, ValueError) as err:
@@ -230,9 +255,11 @@ def render(
 def riser(
     spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
     out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
+    lang: LangOption = None,
 ) -> None:
     """Lay out the riser diagram; write riser.agd.json, SVG previews and DXF (en, tr)."""
-    loaded = _load(spec)
+    _check_lang(lang)
+    loaded = _load(spec, lang)
     drawing = layout_riser(loaded, calculate(loaded))
     out.mkdir(parents=True, exist_ok=True)
     write_agd(drawing, out / "riser.agd.json")
@@ -240,7 +267,7 @@ def riser(
     for lang in LANGUAGES:
         (out / f"riser.{lang}.svg").write_text(render_svg(drawing, lang), encoding="utf-8")
         (out / f"riser.{lang}.dxf").write_text(render_dxf(drawing, lang, spec_json=spec_json), encoding="utf-8")
-    typer.echo(t("cli.wrote", loaded.project.language, path=out / "riser.agd.json"))
+    typer.echo(t("cli.wrote", lang or loaded.project.language, path=out / "riser.agd.json"))
 
 
 @app.command()
@@ -250,10 +277,8 @@ def tables(
     out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
 ) -> None:
     """Load schedule and voltage-drop tables: AGD, SVG, DXF per page and one XLSX."""
-    if lang is not None and lang not in LANGUAGES:
-        typer.echo(f"--lang: use one of {', '.join(LANGUAGES)}", err=True)
-        raise typer.Exit(2)
-    loaded = _load(spec)
+    _check_lang(lang)
+    loaded = _load(spec, lang)
     language = lang or loaded.project.language
     data = build_tables(loaded, calculate(loaded))
     out.mkdir(parents=True, exist_ok=True)

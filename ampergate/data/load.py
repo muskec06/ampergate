@@ -17,17 +17,14 @@ import yaml
 from pydantic import ValidationError
 
 from ampergate.data.model import BreakerTables, CableTables, DataPack, PackHeader
+from ampergate.i18n.errors import AgError, Msg, dotted, from_validation, msg
 
 REPO_DATA = Path(__file__).resolve().parents[2] / "data"
 SHIPPED = Path(__file__).resolve().parents[1] / "_packs"
 
 
-class DataPackError(Exception):
+class DataPackError(AgError):
     """A pack is missing or invalid; `lines` holds one message per problem."""
-
-    def __init__(self, lines: list[str]) -> None:
-        super().__init__("\n".join(lines))
-        self.lines = lines
 
 
 def search_path() -> list[Path]:
@@ -52,13 +49,11 @@ def _read(path: Path) -> object:
     try:
         return cast(object, yaml.safe_load(path.read_text(encoding="utf-8")))
     except (OSError, yaml.YAMLError) as err:
-        raise DataPackError([f"{path}: {str(err).splitlines()[0]}"]) from None
+        raise DataPackError([msg(str(path), "file_error", detail=str(err).splitlines()[0])]) from None
 
 
-def _errors(prefix: str, err: ValidationError) -> list[str]:
-    return [
-        f"{prefix}{'.'.join(str(p) for p in e['loc'])}: {e['msg'].removeprefix('Value error, ')}" for e in err.errors()
-    ]
+def _errors(prefix: str, err: ValidationError) -> list[Msg]:
+    return from_validation(err, dotted(prefix))
 
 
 def load_pack_dir(folder: Path) -> DataPack:
@@ -75,7 +70,7 @@ def load_pack_dir(folder: Path) -> DataPack:
             else None
         )
         if header.name != name:
-            raise DataPackError([f"pack {name}: pack.yaml name '{header.name}' differs from the folder name"])
+            raise DataPackError([msg(f"pack {name}", "name_mismatch", file="pack.yaml", name=header.name)])
         return DataPack(
             header=header,
             installation_methods=cables.installation_methods if cables else {},
@@ -90,5 +85,5 @@ def load_pack(name: str) -> DataPack:
     """Load a pack by name from the search path."""
     packs = list_packs()
     if name not in packs:
-        raise DataPackError([f"pack {name}: not found (known: {', '.join(packs) or 'none'})"])
+        raise DataPackError([msg(f"pack {name}", "not_found", known=", ".join(packs) or "-")])
     return load_pack_dir(packs[name])
