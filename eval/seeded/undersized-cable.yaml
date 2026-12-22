@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
 base: examples/apartment-block.yaml
 fault: pump circuit cable fixed at 1.5 mm2 with a 16 A breaker
 patch:

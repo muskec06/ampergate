@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
 # Example: 5-floor apartment block with 10 flats (2 per floor).
 # ILLUSTRATIVE VALUES ONLY: powers, lengths and power factors are made up for
 # tests and documentation. They are not design values and cite no source.

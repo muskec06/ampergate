@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
 base: examples/apartment-block.yaml
 fault: new three-phase garage panel with every circuit on L1
 patch:

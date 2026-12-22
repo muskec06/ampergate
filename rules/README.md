@@ -1,5 +1,7 @@
 # Rule files
 
-Limits and formulas as data (from phase 2). Every rule: id, severity, the
-quantity it checks, limit, unit, `source` (document, year, article or table)
-and `verified`. A profile lists the rule files and the data pack it uses.
+Limits as data. A profile is a folder with profile.yaml (header, rule files, default data
+pack) and rule files. Every rule: id, the built-in check it sets the limit for, element kind
+(per-kind checks), value, unit, scope (voltage drop), `source` (document, year, article or
+table) and `verified`. Severity and the comparison are fixed in code
+(ampergate/rules/builtin.py). Schema and precedence: docs/rules.md.

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
 base: examples/apartment-block.yaml
 fault: common lighting circuit l2 has no length
 patch:

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
 base: examples/apartment-block.yaml
 fault: lift declared power far above the largest breaker in the series
 patch:

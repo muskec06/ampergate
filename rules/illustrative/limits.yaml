@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
 # Invented values (D-033 style): not taken from any standard or regulation.
 rules:
   - id: IL-BAL-1

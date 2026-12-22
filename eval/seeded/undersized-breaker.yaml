@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
 base: examples/apartment-block.yaml
 fault: lift feeder breaker fixed at 10 A, below the lift's design current
 patch:

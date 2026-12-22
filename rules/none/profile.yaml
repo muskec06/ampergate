@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
 # No rules: only the structural checks run; every limit must come from the spec.
 name: none
 version: "1"

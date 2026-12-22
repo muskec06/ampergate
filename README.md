@@ -9,7 +9,17 @@ Deterministic code calculates, checks, lays out and draws. Drawings are kept
 in a small diffable format (AGD) and rendered to SVG and DXF. Interface in
 English, output in English or Turkish.
 
-**Status:** early development (phase 0). Nothing here is usable yet.
+**Status:** early development (phase 2 of 8). The riser diagram, load schedule and
+voltage-drop table work end to end on the example spec (SVG, DXF, XLSX; English and
+Turkish), but every limit and cable/breaker value shipped so far is illustrative and
+unverified: the output is not usable for design yet.
+
+```bash
+uv run ampergate check examples/apartment-block.yaml --out out/    # calc + findings
+uv run ampergate riser examples/apartment-block.yaml --out out/    # riser diagram
+uv run ampergate tables examples/apartment-block.yaml --out out/   # load schedule, voltage drop
+uv run ampergate rules list                                        # rule profiles
+```
 
 ampergate produces drafts for a licensed engineer to review. It does not
 approve a design and makes no statement of compliance.

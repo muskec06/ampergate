@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
 # Results of the unpatched example with the illustrative profile; each reviewed by hand.
 base: examples/apartment-block.yaml
 results:

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
 # ILLUSTRATIVE PROFILE: invented limits for tests and documentation. Not a regulation,
 # not a design value; every rule cites itself as illustrative and is unverified.
 name: illustrative

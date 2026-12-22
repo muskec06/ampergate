@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
 base: examples/apartment-block.yaml
 fault: common socket circuit breaker fixed at 32 A on a fixed 2.5 mm2 cable
 patch:

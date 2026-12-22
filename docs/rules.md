@@ -36,6 +36,10 @@ rules:
 (check, plus `.kind` for per-kind checks). Each finding carries `limit_origin`: `profile`, `spec`
 or `builtin` (structural checks without a limit).
 
+**Kind before fallback:** for a circuit the limit of its own kind is used first, `final` only
+when there is none, whichever side (spec or profile) sets them. A spec `final` therefore does
+not override a profile `socket` rule; to override it, set `socket` in the spec as well.
+
 **Shipped profiles:** `none` (no rules; only structural checks run unless the spec gives limits),
 `illustrative` (invented values for tests and examples, all unverified). A Turkish profile with
 cited, owner-verified limits comes in phase 2 step 02.
