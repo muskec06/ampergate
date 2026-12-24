@@ -219,6 +219,41 @@ def draft_spec(
     typer.echo(t("cli.drafted", "en", counts=counts, path=out, sources=side))
 
 
+@app.command()
+def audit(
+    dxf: Annotated[Path, typer.Argument(help="DXF riser diagram the draft spec came from.")],
+    spec: Annotated[Path, typer.Option("--spec", help="Confirmed spec (YAML).")],
+    lang: Annotated[str | None, typer.Option("--lang", help="en or tr (default: project.language).")] = None,
+    out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
+) -> None:
+    """Drawing vs calculation per element: stated breaker, cable and voltage drop against the calculation."""
+    from ampergate.importer.diff import audit as audit_rows
+    from ampergate.importer.diff import audit_table
+    from ampergate.importer.draft import build_draft
+    from ampergate.importer.dxf import read_dxf
+    from ampergate.importer.extract import extract
+
+    _check_lang(lang)
+    loaded = _load(spec, lang)
+    language = lang or loaded.project.language
+    _require_confirmed(loaded, language)
+    calc_result = calculate(loaded)
+    rows = audit_rows(
+        build_draft(extract(read_dxf(dxf)), name=dxf.stem).stated, calc_result, run_checks(loaded, calc_result)
+    )
+    table = audit_table(rows)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "audit.json").write_text(
+        json.dumps([r.model_dump(mode="json") for r in rows], indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    for n, drawing in enumerate(layout_tables(loaded, table), start=1):
+        write_agd(drawing, out / f"audit-{n}.agd.json")
+        (out / f"audit-{n}.{language}.svg").write_text(render_svg(drawing, language), encoding="utf-8")
+    (out / f"audit.{language}.xlsx").write_bytes(render_xlsx([table], language))
+    diffs = sum(r.difference is None or abs(r.difference) > 1e-9 for r in rows)
+    typer.echo(t("cli.audited", language, rows=len(rows), diffs=diffs, path=out))
+
+
 @app.command("fix-plan")
 def fix_plan_cmd(spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")]) -> None:
     """Findings with the spec fields their rules read, as JSON; changes nothing."""

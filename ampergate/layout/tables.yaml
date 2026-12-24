@@ -101,3 +101,15 @@ tables:
       - {field: id, header: table.col.id, width: 30, format: text}
       - {field: text, header: table.col.label_text, width: 50, format: text}
       - {field: rating, header: table.col.rating, width: 36, format: text}
+  audit:
+    title: table.title.audit
+    columns:
+      - {field: id, header: table.col.id, width: 30, format: text}
+      - {field: item, header: table.col.item, width: 36, format: text}
+      - {field: unit, header: table.col.unit, width: 14, format: text}
+      - {field: stated, header: table.col.stated, width: 22, format: 2f}
+      - {field: calculated, header: table.col.calculated, width: 24, format: 2f}
+      - {field: difference, header: table.col.difference, width: 24, format: 2f}
+      - {field: rule, header: table.col.rule, width: 26, format: text}
+      - {field: limit, header: table.col.limit, width: 18, format: 2f}
+      - {field: source, header: table.col.source, width: 90, format: text}
