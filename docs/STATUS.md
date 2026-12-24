@@ -26,7 +26,7 @@ Rules: CLAUDE.md -> "Session routine".
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-rooms-luminaires](steps/phase-4/01-rooms-luminaires.md) | done | (see note) |
+| [01-rooms-luminaires](steps/phase-4/01-rooms-luminaires.md) | done | 7fd261f |
 | [02-lumen-method](steps/phase-4/02-lumen-method.md) | pending | |
 | [03-lightning-method](steps/phase-4/03-lightning-method.md) | pending | |
 | [04-lightning-drawing](steps/phase-4/04-lightning-drawing.md) | pending | |
@@ -54,7 +54,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 01-rooms-luminaires — done (see git log)
+### 01-rooms-luminaires — done (7fd261f)
 - What exists: spec `Room`, `CitedValue`, `Reflectances` (spec/model.py), `rooms` in SpecFile/Spec; id and panel checks in expand `_check_site`; pack `luminaire_types` (data/model.py `LuminaireType`, `UfTable`), data/illustrative/luminaires.yaml; check_pack validates room luminaire keys; both examples have r-office and r-corridor
 - Next step will use: `spec.rooms`, `pack.luminaire_types[key]` (flux_lm, power_w, utilisation.points [room index, UF])
 - Run: uv run ampergate validate examples/apartment-block.yaml
