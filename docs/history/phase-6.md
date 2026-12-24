@@ -28,5 +28,5 @@ Older handoff notes.
 | [02-nl-to-spec-skill](steps/phase-6/02-nl-to-spec-skill.md) | done | d9fb680 |
 | [03-mcp-server](steps/phase-6/03-mcp-server.md) | done | 153d343 |
 | [04-fix-loop](steps/phase-6/04-fix-loop.md) | done | aec83cd |
-| [05-phase6-gate](steps/phase-6/05-phase6-gate.md) | done | (see note) |
+| [05-phase6-gate](steps/phase-6/05-phase6-gate.md) | done | 54d8d89 |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |

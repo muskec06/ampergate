@@ -10,7 +10,7 @@ gate passes (13 items, ~5 s). No model call in the package or CI; the engineer d
 ## Finished steps (this period)
 | Step | Commit | One sentence |
 | --- | --- | --- |
-| 6/05 phase6-gate | see STATUS | Gate over describe/patch, schema, NL eval, MCP, fix loop; phase 7 step files. |
+| 6/05 phase6-gate | 54d8d89 | Gate over describe/patch, schema, NL eval, MCP, fix loop; phase 7 step files. |
 | 6/01–6/04 | e47a063..aec83cd | See the phase 6 interim report. |
 
 ## Measurements

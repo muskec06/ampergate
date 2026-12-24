@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 05-phase6-gate — done (see git log)
+### 05-phase6-gate — done (54d8d89)
 - What exists: scripts/gate_phase6.py (13 items, ~5 s, CI) -> evals/phase6_gate.json; eval/fix/fixes.yaml (`load_fixes`, `seeded_data`); docs/steps/phase-7/01..05
 - Next step will use: ezdxf reading in ampergate/importer/dxf.py; AGD model (ampergate/drawing) as the import target
 - Run: uv run python scripts/gate_phase6.py --no-ci-check
