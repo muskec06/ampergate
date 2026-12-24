@@ -14,7 +14,7 @@ differences. All on synthetic fixtures; no real third-party drawing yet.
 | 7/01 own-dxf-roundtrip | fa17a47 | XDATA ids on DXF entities; importer; every sheet of both examples round-trips. |
 | 7/02 dxf-extraction | 9cfbb78 | Regex/block rules in extract.yaml; unknown items listed, not dropped. |
 | 7/03 draft-spec-confidence | 920bce6 | Draft spec + sources file; check refuses drafts (CLI and MCP). |
-| 7/04 diff-report | see STATUS | Stated breaker/cable/voltage drop vs calculation per element. |
+| 7/04 diff-report | 3701036 | Stated breaker/cable/voltage drop vs calculation per element. |
 
 ## Measurements
 | Metric | Value | Previous | Target |

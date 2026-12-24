@@ -29,7 +29,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [01-own-dxf-roundtrip](steps/phase-7/01-own-dxf-roundtrip.md) | done | fa17a47 |
 | [02-dxf-extraction](steps/phase-7/02-dxf-extraction.md) | done | 9cfbb78 |
 | [03-draft-spec-confidence](steps/phase-7/03-draft-spec-confidence.md) | done | 920bce6 |
-| [04-diff-report](steps/phase-7/04-diff-report.md) | done | (see note) |
+| [04-diff-report](steps/phase-7/04-diff-report.md) | done | 3701036 |
 | [05-phase7-gate](steps/phase-7/05-phase7-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 04-diff-report — done (see git log)
+### 04-diff-report — done (3701036)
 - What exists: ampergate/importer/diff.py (`audit`, `audit_table`, `DiffRow`, `QUANTITIES`), table `audit` in layout/tables.yaml, CLI `audit <dxf> --spec <confirmed>`; tests/test_audit.py
 - Next step will use: tests/dxf_fixtures.py `riser_dxf`, `read_dxf`, `extract`, `build_draft`, `audit` for the gate
 - Run: uv run ampergate audit drawing.dxf --spec confirmed.yaml --out out/
