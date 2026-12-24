@@ -11,7 +11,8 @@ import yaml
 from pydantic import ValidationError
 
 from ampergate.data import DataPackError, load_pack
-from ampergate.i18n.errors import Msg, from_validation, msg
+from ampergate.i18n.errors import AgError, Msg, from_validation, msg
+from ampergate.layout.template import load_template
 from ampergate.rules.profile import ProfileError, apply_profile, load_profile
 from ampergate.spec.expand import SpecError, expand
 from ampergate.spec.model import BreakerSpec, CableSpec, Spec, SpecFile
@@ -61,6 +62,10 @@ def parse_spec(data: Any) -> Spec:
         spec = apply_profile(spec, load_profile(spec.project.profile))
     except ProfileError as err:
         raise SpecError([m.under("project.profile") for m in err.msgs]) from None
+    try:
+        load_template(spec.project.template)
+    except AgError as err:
+        raise SpecError(err.msgs) from None
     unknown = [
         msg(
             f"panels[{p.id}].demand_method",

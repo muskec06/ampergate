@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# BEDAŞ (Boğaziçi Elektrik Dağıtım A.Ş.) interior-installation project sheets. DRAFT: BEDAŞ's own
+# title block template was not available; the required fields are the regulation's minimum
+# (Elektrik İç Tesisleri Proje Hazırlama Yönetmeliği, RG 03.12.2003/25305, Md. 11), read from the
+# copy on enerji.gov.tr. Owner to confirm against BEDAŞ's current template (D-043).
+name: bedas
+version: "0.1"
+status: draft
+company: "BEDAŞ"
+source: "Elektrik İç Tesisleri Proje Hazırlama Yönetmeliği (RG 03.12.2003/25305), Madde 11; BEDAŞ şablonu teyit edilecek"
+sheets:
+  - {name: A4, width: 297, height: 210}
+  - {name: A3, width: 420, height: 297}
+  - {name: A2, width: 594, height: 420}
+  - {name: A1, width: 841, height: 594}
+  - {name: A0, width: 1189, height: 841}
+title_block: {width: 150, label_w: 50, row: 6, text_height: 2.5, title_text_height: 3.5}
+fields:
+  - field: project.name
+    required: true
+    source: "EİTPHY (RG 03.12.2003/25305) Md. 11: proje ismi"
+  - field: document.stage
+    required: true
+    source: "EİTPHY (RG 03.12.2003/25305) Md. 11: proje aşaması"
+  - field: document.owner
+    note: "Yapı sahibi; common on BEDAŞ submissions, not in Md. 11. Owner to confirm whether required."
+  - field: document.address
+    note: "Address; owner to confirm whether required."
+  - field: document.block
+    note: "Ada; owner to confirm whether required."
+  - field: document.parcel
+    note: "Parsel; owner to confirm whether required."
+  - field: document.map_sheet
+    note: "Pafta (cadastral); owner to confirm whether required."
+  - field: document.designer.name
+    required: true
+    source: "EİTPHY (RG 03.12.2003/25305) Md. 11: projeyi yapanın ismi"
+  - field: document.designer.title
+    note: "Meslek unvanı; Md. 6 lists it for those who approve. Owner to confirm for the designer."
+  - field: document.designer.chamber_no
+    note: "Oda sicil no; Md. 6 lists it for those who approve. Owner to confirm for the designer (EMO)."
+  - field: document.drawn_by
+    required: true
+    source: "EİTPHY (RG 03.12.2003/25305) Md. 11: çizenin ismi"
+  - field: document.checked_by
+    required: true
+    source: "EİTPHY (RG 03.12.2003/25305) Md. 11: kontrol edenin ismi"
+  - field: document.date
+    required: true
+    source: "EİTPHY (RG 03.12.2003/25305) Md. 11: tarih"
+  - field: drawing.scale
+    note: "Md. 11 requires a scale; schematic drawings show 'not to scale'."
+  - field: drawing.sheet
+    note: "Md. 11 requires a sheet number; ampergate numbers sheets per drawing (page of pages)."

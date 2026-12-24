@@ -16,7 +16,7 @@ from ampergate.data import DataPackError, list_packs, load_pack, load_pack_dir
 from ampergate.drawing import describe as describe_drawing
 from ampergate.drawing import read_agd, write_agd
 from ampergate.i18n import LANGUAGES, t
-from ampergate.layout import layout_riser
+from ampergate.layout.riser import layout_riser
 from ampergate.layout.tables import build_tables, layout_tables
 from ampergate.render import render_dxf, render_svg
 from ampergate.render.xlsx import render_xlsx

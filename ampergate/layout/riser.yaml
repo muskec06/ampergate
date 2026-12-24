@@ -15,5 +15,3 @@ panel_label_gap: 2    # panel labels: right of the panel box
 column_gap: 6         # horizontal space between neighbouring subtrees
 supply_height: 16     # supply wire above the root panel
 text_height: 2.5
-title_text_height: 3.5
-title_block: {width: 130, height: 28, row: 7}

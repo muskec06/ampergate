@@ -49,6 +49,7 @@ class Project(_Strict):
     power_factor: PowerFactor
     data_pack: ElementId | None = None
     defaults: SelectionDefaults | None = None
+    template: ElementId = "generic"
 
 
 class CableSpec(_Strict):
@@ -260,11 +261,41 @@ class PanelEntry(_Strict):
         return self
 
 
+Text = Annotated[str, Field(min_length=1)]
+
+
+class Engineer(_Strict):
+    name: Text | None = None
+    title: Text | None = None
+    chamber_no: Text | None = None
+    diploma_no: Text | None = None
+
+
+class Document(_Strict):
+    """Title block data (antet): who the project is for, where, by whom. All optional; a drawing
+    template marks the fields it requires."""
+
+    owner: Text | None = None
+    address: Text | None = None
+    province: Text | None = None
+    district: Text | None = None
+    block: Text | None = None
+    parcel: Text | None = None
+    map_sheet: Text | None = None
+    stage: Text | None = None
+    date: Text | None = None
+    revision: Text | None = None
+    designer: Engineer = Engineer()
+    drawn_by: Text | None = None
+    checked_by: Text | None = None
+
+
 class SpecFile(_Strict):
     """The spec file as written. Reserved sections are checked by the loader."""
 
     project: Project
     supply: Supply
+    document: Document = Document()
     limits: Limits = Limits()
     panel_templates: dict[ElementId, PanelTemplate] = {}
     panels: list[PanelEntry]
@@ -311,6 +342,7 @@ class Spec(_Strict):
 
     project: Project
     supply: Supply
+    document: Document = Document()
     limits: Limits = Limits()
     limit_origins: dict[str, LimitOrigin] = {}
     demand_methods: dict[str, DemandMethod] = {}

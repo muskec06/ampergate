@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-2/03-distribution-templates](steps/phase-2/03-distribution-templates.md) — needs the owner to name the first distribution company (product decision); 05 deferred (needs an approved real project)
-**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-2/05-real-audit](steps/phase-2/05-real-audit.md) — needs an approved real project from the owner; otherwise 06 gate
+**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 2 interim](reports/2026-12-24-phase-2-interim.md)
 **Finished phases:** 0, 1 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md))
 
@@ -29,7 +29,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [01-rule-engine](steps/phase-2/01-rule-engine.md) | done | 93390d5 |
 | [02-tr-profile](steps/phase-2/02-tr-profile.md) | done (draft, unverified) | 7654c19 |
 | [02b-tr-demand-factors](steps/phase-2/02b-tr-demand-factors.md) | done (draft, unverified) | 2b30ba8 |
-| [03-distribution-templates](steps/phase-2/03-distribution-templates.md) | deferred | waiting for owner input |
+| [03-distribution-templates](steps/phase-2/03-distribution-templates.md) | done (draft, unverified) | (see note) |
 | [04-seeded-faults](steps/phase-2/04-seeded-faults.md) | done | 8780bc0 |
 | [05-first-audit](steps/phase-2/05-first-audit.md) | pending | |
 | [06-phase2-gate](steps/phase-2/06-phase2-gate.md) | pending | |
@@ -53,6 +53,13 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 03-distribution-templates — done, draft (see git log)
+- What exists: ampergate/layout/template.py (`load_template`, `title_block`, `fit_sheet`, `missing_required`), templates generic.yaml + bedas.yaml (v0.1 draft), spec `document` section, `project.template`, finding AG-TPL-001
+- Next step will use: `title_block(spec, tpl, corner, filled, hash12)` for every new drawing
+- Run: uv run pytest -q tests/test_template.py
+- Decision: D-045; BEDAŞ required fields = EİTPHY 2003 Md. 11 minimum; others optional (docs/research/template-bedas.md)
+- Open/problem: BEDAŞ's own template not public (bedas.com.tr unreachable from container); XLSX has no title block
+
 ### 02b-tr-demand-factors — done, draft (2b30ba8)
 - What exists: spec `DemandMethod`/`PowerBand`/`CountBand`, panel `demand_method`, rules/tr-interior/demand.yaml (TR-DEM-FLAT, TR-DEM-BUILDING), calc `_banded`, by-count demand, `PanelResult.demand_rule`, notes demand-minimum / demand-no-band, load-schedule note for unverified demand rules
 - Next step will use: profile data pattern (docs/rules.md) for template fields; `rules show` lists demand rules
@@ -65,9 +72,3 @@ States: pending · partial · done · skipped · deferred
 - Run: uv run ampergate rules show tr-interior --lang tr
 - Decision: D-043 (agent gathers cited values, owner confirms at the end); no phase-imbalance rule (no limit found); fixed loads under 1.5 % (interpretation, flagged)
 - Open/problem: official mevzuat.gov.tr text not reachable from the container (timeout); read from the EMO-hosted copy
-
-### 04-seeded-faults — done (8780bc0)
-- What exists: ampergate/evaluate/seeded.py (`evaluate_all`, `apply_patch`, `report_md`), eval/seeded/*.yaml (12 seeds + baseline.yaml), scripts/eval_seeded.py, eval/reports/2026-12-15-seeded.md (12/12 detected, 0 false positives)
-- Next step will use: seed format (base, patch set/remove/append by id path, expect, also) to turn audit differences into regression seeds; `evaluate_all` for the phase 2 gate
-- Run: uv run python scripts/eval_seeded.py
-- Decision: D-041; 02 and 03 deferred (owner input pending), 04 done out of order

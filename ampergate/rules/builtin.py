@@ -21,6 +21,7 @@ from typing import Literal
 
 from ampergate.calc.load import CalcResult
 from ampergate.data import load_pack
+from ampergate.layout.template import load_template, missing_required
 from ampergate.report.model import Finding, PackRef, ProfileRef, Report, Skipped, sort_findings
 from ampergate.rules.profile import load_profile
 from ampergate.spec.model import Spec
@@ -53,6 +54,24 @@ def _empty_panels(spec: Spec) -> list[Finding]:
         )
         for p in spec.panels
         if not p.circuits and p.declared_power_w is None and p.id not in parents
+    ]
+
+
+def _title_block(spec: Spec) -> list[Finding]:
+    """AG-TPL-001: a title block field the drawing template requires is empty in the spec."""
+    tpl = load_template(spec.project.template)
+    return [
+        Finding(
+            rule_id="AG-TPL-001",
+            severity="warning",
+            element_id=f.field,
+            value=None,
+            limit=None,
+            unit=None,
+            source=f.source or tpl.source,
+            verified=f.verified,
+        )
+        for f in missing_required(spec, tpl)
     ]
 
 
@@ -184,6 +203,7 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
                 )
     findings += _selection(spec, calc, skipped)
     findings += _voltage_drop(spec, calc, skipped)
+    findings += _title_block(spec)
     findings = sort_findings(findings)
     pack_ref = None
     if spec.project.data_pack is not None:

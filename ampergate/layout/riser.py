@@ -24,15 +24,9 @@ from ampergate.calc.load import CalcResult
 from ampergate.drawing.io import symbols
 from ampergate.drawing.model import Drawing, Item, Line, Rect, Sheet, SymbolRef, Text, TextContent
 from ampergate.drawing.textwidth import box_width, text_width
+from ampergate.layout.template import block_height, fit_sheet, load_template, title_block
 from ampergate.rules.builtin import spec_hash
 from ampergate.spec.model import Panel, Spec
-
-
-class TitleBlock(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
-    width: float
-    height: float
-    row: float
 
 
 class RiserGrid(BaseModel):
@@ -51,8 +45,6 @@ class RiserGrid(BaseModel):
     column_gap: float
     supply_height: float
     text_height: float
-    title_text_height: float
-    title_block: TitleBlock
 
 
 @cache
@@ -183,10 +175,14 @@ def layout_riser(spec: Spec, calc: CalcResult) -> Drawing:
         _labels(n, spec, calc)
     _measure(root)
     _place(root, g.margin)
-    tb = g.title_block
-    width = max(g.margin * 2 + root.width, tb.width + 2 * g.margin)
+    tpl = load_template(spec.project.template)
+    tb_w, tb_h = tpl.title_block.width, block_height(tpl)
     top_pad = g.margin + g.supply_height + g.text_height * 2
-    height = top_pad + max_depth * g.level_height + g.panel_h + g.text_height * 3 + tb.height + 2 * g.margin
+    width, height = fit_sheet(
+        tpl,
+        max(g.margin * 2 + root.width, tb_w + 2 * g.margin),
+        top_pad + max_depth * g.level_height + g.panel_h + g.text_height * 3 + tb_h + 2 * g.margin,
+    )
 
     def y_of(offset_from_top: float) -> float:
         return height - offset_from_top
@@ -240,18 +236,12 @@ def layout_riser(spec: Spec, calc: CalcResult) -> Drawing:
     # Frame and title block.
     fi = g.frame_inset
     items.append(Rect(ref="sheet", role="frame", x=fi, y=fi, w=width - 2 * fi, h=height - 2 * fi))
-    tx = width - fi - tb.width
-    items.append(Rect(ref="sheet", role="frame", x=tx, y=fi, w=tb.width, h=tb.height))
-    th = g.title_text_height
-    title_rows = [
-        (_key("drawing.title.riser", th), th),
-        (_key("drawing.title.project", h, name=spec.project.name), h),
-        (_key("drawing.title.hash", h, hash=spec_hash(spec)[:12]), h),
-        (_key("drawing.title.draft", h), h),
-    ]
-    for i, (lb, hh) in enumerate(title_rows):
-        lb = _Label(lb.content, min(lb.width, tb.width - 4)) if lb.width > tb.width - 4 else lb
-        text("sheet", tx + 2, fi + tb.height - (i + 1) * tb.row + 2, lb, height_mm=hh)
+    filled = {
+        "title": TextContent(key="drawing.title.riser"),
+        "scale": TextContent(key="tb.scale.none"),
+        "sheet": TextContent(key="tb.sheet_of", args={"page": "1", "pages": "1"}),
+    }
+    items += title_block(spec, tpl, (width - fi, fi), filled, spec_hash(spec)[:12])
     title = {"drawing": TextContent(key="drawing.title.riser"), "project": TextContent(literal=spec.project.name)}
     return Drawing(
         spec_hash=spec_hash(spec),

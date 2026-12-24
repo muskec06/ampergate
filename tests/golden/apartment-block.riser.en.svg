@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="686.25mm" height="242.5mm" viewBox="0 0 686.25 242.5" lang="en">
+<svg xmlns="http://www.w3.org/2000/svg" width="841mm" height="594mm" viewBox="0 0 841 594" lang="en">
 <desc>drawing: Riser diagram; project: Example apartment block</desc>
 <defs>
 <symbol id="sym-breaker" overflow="visible"><line x1="0" y1="0" x2="0" y2="-3"/><line x1="0" y1="-3" x2="-2.5" y2="-7.5"/><line x1="0" y1="-7" x2="0" y2="-10"/><line x1="-1" y1="-6" x2="1" y2="-8"/><line x1="-1" y1="-8" x2="1" y2="-6"/></symbol>
@@ -8,8 +8,17 @@
 </defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <g data-role="frame" stroke="#000000" stroke-width="0.5" fill="none" stroke-linecap="round" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
-<rect data-ref="sheet" x="5" y="5" width="676.25" height="232.5"/>
-<rect data-ref="sheet" x="551.25" y="209.5" width="130" height="28"/>
+<rect data-ref="sheet" x="5" y="5" width="831" height="584"/>
+<rect data-ref="sheet" x="706" y="535" width="130" height="54"/>
+<rect data-ref="sheet" x="706" y="583" width="130" height="6"/>
+<rect data-ref="sheet" x="706" y="577" width="130" height="6"/>
+<rect data-ref="sheet" x="706" y="571" width="130" height="6"/>
+<rect data-ref="sheet" x="706" y="565" width="130" height="6"/>
+<rect data-ref="sheet" x="706" y="559" width="130" height="6"/>
+<rect data-ref="sheet" x="706" y="553" width="130" height="6"/>
+<rect data-ref="sheet" x="706" y="547" width="130" height="6"/>
+<rect data-ref="sheet" x="706" y="541" width="130" height="6"/>
+<line data-ref="sheet" x1="746" y1="577" x2="746" y2="541"/>
 </g>
 <g data-role="device" stroke="#000000" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
 <use data-ref="common" href="#sym-panel" transform="translate(620.5,115) rotate(0)"/>
@@ -143,9 +152,20 @@
 <text data-ref="main" x="324.25" y="17" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Supply 3~ 400 V TN-C-S</text>
 <text data-ref="main" x="332.25" y="39" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Pd 59.78 kW, I 89.71 A</text>
 <text data-ref="main" x="332.25" y="34.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Main panel (main)</text>
-<text data-ref="sheet" x="553.25" y="235" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Draft for review by a licensed engineer</text>
-<text data-ref="sheet" x="553.25" y="228" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Spec hash: 8f5693fb8965</text>
-<text data-ref="sheet" x="553.25" y="221" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Project: Example apartment block</text>
-<text data-ref="sheet" x="553.25" y="213.8" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Riser diagram</text>
+<text data-ref="sheet" x="707" y="586.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Draft for review by a licensed engineer</text>
+<text data-ref="sheet" x="707" y="580.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Spec hash: 5e330cb93e4d</text>
+<text data-ref="sheet" x="707" y="574.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Sheet</text>
+<text data-ref="sheet" x="707" y="568.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Scale</text>
+<text data-ref="sheet" x="707" y="562.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Date</text>
+<text data-ref="sheet" x="707" y="556.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Designed by</text>
+<text data-ref="sheet" x="707" y="550.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Owner</text>
+<text data-ref="sheet" x="707" y="544.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Project</text>
+<text data-ref="sheet" x="707" y="539.05" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Riser diagram</text>
+<text data-ref="sheet" x="747" y="574.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">1 of 1</text>
+<text data-ref="sheet" x="747" y="568.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">not to scale</text>
+<text data-ref="sheet" x="747" y="562.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">2026-12-24</text>
+<text data-ref="sheet" x="747" y="556.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Engineer</text>
+<text data-ref="sheet" x="747" y="550.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Owner</text>
+<text data-ref="sheet" x="747" y="544.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example apartment block</text>
 </g>
 </svg>

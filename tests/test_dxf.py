@@ -18,7 +18,7 @@ from ampergate.calc import calculate
 from ampergate.cli import app
 from ampergate.drawing import TextContent
 from ampergate.drawing.model import Drawing, Sheet, Text
-from ampergate.layout import layout_riser
+from ampergate.layout.riser import layout_riser
 from ampergate.render import read_payload, render_dxf
 from ampergate.rules.builtin import canonical_json
 from ampergate.spec import load_spec
@@ -43,7 +43,7 @@ def test_audit_and_layers() -> None:
     auditor = doc.audit()
     assert not auditor.has_errors and not auditor.has_fixes
     layers = Counter(e.dxf.layer for e in doc.modelspace())
-    assert layers == {"AG-LABEL": 78, "AG-DEVICE": 36, "AG-WIRE": 17, "AG-FRAME": 2}
+    assert layers == {"AG-LABEL": 89, "AG-DEVICE": 36, "AG-WIRE": 17, "AG-FRAME": 11}
     assert {b.name for b in doc.blocks if b.name.startswith("AG-")} == {"AG-BREAKER", "AG-METER", "AG-PANEL"}
 
 

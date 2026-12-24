@@ -2,6 +2,14 @@
 
 A spec is one YAML file. Units: power W, voltage V, length m. Ids: lowercase
 `[a-z0-9-]`, unique across panels and circuits. Unknown keys are errors.
+**project.template**: drawing template (`ampergate/layout/templates/<name>.yaml`), default `generic`;
+`bedas` is a draft for BEDAŞ submissions. It sets sheet sizes (ISO A series, smallest that fits)
+and the title block fields; a required field left empty gives finding AG-TPL-001.
+
+**document** (title block data, all optional text): `owner`, `address`, `province`, `district`,
+`block` (ada), `parcel`, `map_sheet` (pafta), `stage`, `date`, `revision`, `drawn_by`, `checked_by`,
+`designer: {name, title, chamber_no, diploma_no}`.
+
 Sections `site`, `rooms`, `compensation`, `earthing`, `lightning` are reserved
 (rejected as "not supported yet"). Check a file: `ampergate validate spec.yaml`.
 

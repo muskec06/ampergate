@@ -15,6 +15,15 @@ project:
     breaker_series: [mcb-demo-c, mccb-demo]
     installation: demo-b
 
+document:                 # title block data (made up)
+  owner: Example Owner
+  address: Example Street 1
+  stage: Kesin proje
+  date: "2026-12-24"
+  designer: {name: Example Engineer, title: Elektrik Mühendisi}
+  drawn_by: Example Drafter
+  checked_by: Example Checker
+
 supply:
   voltage_v: 400
   phases: 3

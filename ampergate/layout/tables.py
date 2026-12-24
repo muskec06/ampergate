@@ -16,8 +16,9 @@ import yaml
 from pydantic import BaseModel, ConfigDict
 
 from ampergate.calc.load import CalcResult
-from ampergate.drawing.model import Column, Drawing, Rect, Sheet, Table, Text, TextContent
+from ampergate.drawing.model import Column, Drawing, Item, Rect, Sheet, Table, Text, TextContent
 from ampergate.drawing.textwidth import box_width
+from ampergate.layout.template import block_height, fit_sheet, load_template, title_block
 from ampergate.rules.builtin import spec_hash
 from ampergate.spec.model import Spec
 
@@ -196,12 +197,15 @@ def layout_tables(spec: Spec, table: TableData) -> list[Drawing]:
     d = table.definition
     note_w = [box_width(n.key, pg.text_height, **n.args) for n in table.notes if n.key is not None]
     title_w = box_width(d.title, pg.title_height, page="999", pages="999")
-    width = max([sum(c.width for c in d.columns), title_w, *note_w]) + 2 * pg.margin
+    tpl = load_template(spec.project.template)
+    tb_h = block_height(tpl)
+    content_w = max([sum(c.width for c in d.columns), title_w, *note_w, tpl.title_block.width]) + 2 * pg.margin
     chunks = [table.rows[i : i + pg.rows_per_page] for i in range(0, max(len(table.rows), 1), pg.rows_per_page)]
     drawings: list[Drawing] = []
     for n, chunk in enumerate(chunks, start=1):
         body = (len(chunk) + 1) * pg.row_height
-        height = 2 * pg.margin + 2 * pg.title_height + body + pg.note_line * (len(table.notes) + 1)
+        content_h = 2 * pg.margin + 2 * pg.title_height + body + pg.note_line * (len(table.notes) + 1) + tb_h
+        width, height = fit_sheet(tpl, content_w, content_h)
         top = height - pg.margin
         args: dict[str, str | int] = {"page": str(n), "pages": str(len(chunks))}
         title = Text(
@@ -225,7 +229,7 @@ def layout_tables(spec: Spec, table: TableData) -> list[Drawing]:
             columns=[Column(width=c.width, header=TextContent(key=c.header)) for c in d.columns],
             rows=[[format_cell(r.get(c.field), c.format) for c in d.columns] for r in chunk],
         )
-        items: list[Text | Table | Rect] = [title, grid]
+        items: list[Item] = [title, grid]
         y = table_top - body - pg.note_line
         for note in table.notes:
             assert note.key is not None
@@ -237,6 +241,12 @@ def layout_tables(spec: Spec, table: TableData) -> list[Drawing]:
         items.append(
             Rect(ref="sheet", role="frame", x=pg.margin / 2, y=pg.margin / 2, w=width - pg.margin, h=height - pg.margin)
         )
+        filled = {
+            "title": TextContent(key=d.title, args=args),
+            "scale": TextContent(key="tb.scale.none"),
+            "sheet": TextContent(key="tb.sheet_of", args=args),
+        }
+        items += title_block(spec, tpl, (width - pg.margin / 2, pg.margin / 2), filled, spec_hash(spec)[:12])
         drawings.append(
             Drawing(
                 spec_hash=spec_hash(spec),

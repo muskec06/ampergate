@@ -12,7 +12,7 @@ from ampergate.cli import app
 from ampergate.drawing import describe, dump_agd
 from ampergate.drawing.describe import item_box
 from ampergate.drawing.model import Drawing, SymbolRef, Text
-from ampergate.layout import layout_riser
+from ampergate.layout.riser import layout_riser
 from ampergate.spec import load_spec, parse_spec
 
 ROOT = Path(__file__).parent.parent
