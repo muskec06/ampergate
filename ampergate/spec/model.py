@@ -290,12 +290,69 @@ class Document(_Strict):
     checked_by: Text | None = None
 
 
+class SoilResistivity(_Strict):
+    """Soil resistivity in ohm m; the source names a measurement report or says it is assumed."""
+
+    value: PositiveFloat
+    source: Text
+    measured: bool = False
+    verified: bool = False
+
+
+class Site(_Strict):
+    """Physical site data for earthing (D-046)."""
+
+    soil_resistivity: SoilResistivity | None = None
+
+
+ElectrodeType = Literal["rod", "strip", "plate", "ring", "foundation"]
+
+
+class Electrode(_Strict):
+    """One earth electrode. Lengths m, diameter/width/thickness mm; `length_m` is the rod length,
+    strip/ring/foundation conductor length, or plate height."""
+
+    id: ElementId
+    type: ElectrodeType
+    length_m: PositiveFloat
+    width_m: PositiveFloat | None = None
+    diameter_mm: PositiveFloat | None = None
+    thickness_mm: PositiveFloat | None = None
+    depth_m: Annotated[float, Field(ge=0)] | None = None
+
+    @model_validator(mode="after")
+    def _dims(self) -> Self:
+        if self.type == "plate" and self.width_m is None:
+            raise fail("electrode_plate_width")
+        if self.type != "plate" and self.width_m is not None:
+            raise fail("electrode_width_only_plate")
+        return self
+
+
+class Earthing(_Strict):
+    electrodes: list[Electrode] = []
+
+
+class Compensation(_Strict):
+    """Reactive power compensation: bank in panel `panel`, target power factor with its source."""
+
+    panel: ElementId
+    target_power_factor: PowerFactor
+    source: Text
+    verified: bool = False
+    step_series: ElementId | None = None
+    existing_kvar: Annotated[float, Field(ge=0)] = 0.0
+
+
 class SpecFile(_Strict):
     """The spec file as written. Reserved sections are checked by the loader."""
 
     project: Project
     supply: Supply
     document: Document = Document()
+    site: Site = Site()
+    earthing: Earthing = Earthing()
+    compensation: Compensation | None = None
     limits: Limits = Limits()
     panel_templates: dict[ElementId, PanelTemplate] = {}
     panels: list[PanelEntry]
@@ -343,6 +400,9 @@ class Spec(_Strict):
     project: Project
     supply: Supply
     document: Document = Document()
+    site: Site = Site()
+    earthing: Earthing = Earthing()
+    compensation: Compensation | None = None
     limits: Limits = Limits()
     limit_origins: dict[str, LimitOrigin] = {}
     demand_methods: dict[str, DemandMethod] = {}

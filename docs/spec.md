@@ -10,7 +10,15 @@ and the title block fields; a required field left empty gives finding AG-TPL-001
 `block` (ada), `parcel`, `map_sheet` (pafta), `stage`, `date`, `revision`, `drawn_by`, `checked_by`,
 `designer: {name, title, chamber_no, diploma_no}`.
 
-Sections `site`, `rooms`, `compensation`, `earthing`, `lightning` are reserved
+**site**: `soil_resistivity: {value (Ω·m), source, measured: bool, verified: bool}`.
+
+**earthing**: `electrodes: [{id, type: rod|strip|plate|ring|foundation, length_m, width_m (plate
+only, required there), diameter_mm, thickness_mm, depth_m}]`; ids unique across the spec.
+
+**compensation**: `{panel, target_power_factor, source, verified, step_series, existing_kvar}`;
+`panel` must exist. Calculations come in phase 3 steps 02 and 04.
+
+Sections `rooms`, `lightning` are reserved
 (rejected as "not supported yet"). Check a file: `ampergate validate spec.yaml`.
 
 **Top level:** `project`, `supply`, `limits` (optional), `panel_templates` (optional map name -> template), `panels` (list).

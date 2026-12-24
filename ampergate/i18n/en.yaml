@@ -188,3 +188,6 @@ rule.AG-TPL-001: "title block field {element} is required by the drawing templat
 err.template_unknown: "no drawing template named {name}"
 err.template_unknown_field: "unknown title block field {field}"
 err.template_required_needs_source: "required field {field} needs a source and must be spec data"
+err.electrode_plate_width: "a plate electrode needs width_m"
+err.electrode_width_only_plate: "width_m is for plate electrodes only"
+err.spec_unknown_panel: "no panel with id '{panel}'"

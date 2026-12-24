@@ -17,7 +17,7 @@ from ampergate.rules.profile import ProfileError, apply_profile, load_profile
 from ampergate.spec.expand import SpecError, expand
 from ampergate.spec.model import BreakerSpec, CableSpec, Spec, SpecFile
 
-RESERVED_SECTIONS = ("site", "rooms", "compensation", "earthing", "lightning")
+RESERVED_SECTIONS = ("rooms", "lightning")
 
 
 def _item(node: object, index: int) -> object:

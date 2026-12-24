@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-3/01-site-compensation-spec](steps/phase-3/01-site-compensation-spec.md)
-**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-3/02-reactive-power](steps/phase-3/02-reactive-power.md) — target power factor source: gathered and flagged under D-043 unless the owner supplies one
+**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 2 phase-end](reports/2026-12-24-phase-2-phase-end.md)
 **Finished phases:** 0, 1, 2 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md))
 
@@ -26,7 +26,7 @@ Rules: CLAUDE.md -> "Session routine".
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-site-compensation-spec](steps/phase-3/01-site-compensation-spec.md) | pending | |
+| [01-site-compensation-spec](steps/phase-3/01-site-compensation-spec.md) | done | (see note) |
 | [02-reactive-power](steps/phase-3/02-reactive-power.md) | pending | |
 | [03-compensation-diagram](steps/phase-3/03-compensation-diagram.md) | pending | |
 | [04-earth-resistance](steps/phase-3/04-earth-resistance.md) | pending | |
@@ -54,6 +54,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 01-site-compensation-spec — done (see git log)
+- What exists: spec `Site`/`SoilResistivity`, `Earthing`/`Electrode` (types rod, strip, plate, ring, foundation), `Compensation` (panel, target_power_factor + source, step_series, existing_kvar) in ampergate/spec/model.py; checks in expand.py `_check_site`; both examples carry illustrative values
+- Next step will use: `spec.compensation`, `calc.panels[panel].demand_w` and power factor; `spec.earthing.electrodes`, `spec.site.soil_resistivity`
+- Run: uv run pytest -q tests/test_spec.py -k site
+- Decision: D-046 (electrodes in `earthing`, not `site`)
+
 ### 06-phase2-gate — done (154af76)
 - What exists: scripts/gate_phase2.py (17 items, in CI) -> evals/phase2_gate.json PASS; examples/apartment-block-tr.yaml (tr-interior, TR demand rules, bedas template); docs/steps/phase-3/01..06; phase 2 phase-end report
 - Next step will use: reserved spec section `site` (D-045), data pack pattern for capacitor steps, `title_block` for new drawings
@@ -66,9 +72,3 @@ States: pending · partial · done · skipped · deferred
 - Run: uv run pytest -q tests/test_template.py
 - Decision: D-045; BEDAŞ required fields = EİTPHY 2003 Md. 11 minimum; others optional (docs/research/template-bedas.md)
 - Open/problem: BEDAŞ's own template not public (bedas.com.tr unreachable from container); XLSX has no title block
-
-### 02b-tr-demand-factors — done, draft (2b30ba8)
-- What exists: spec `DemandMethod`/`PowerBand`/`CountBand`, panel `demand_method`, rules/tr-interior/demand.yaml (TR-DEM-FLAT, TR-DEM-BUILDING), calc `_banded`, by-count demand, `PanelResult.demand_rule`, notes demand-minimum / demand-no-band, load-schedule note for unverified demand rules
-- Next step will use: profile data pattern (docs/rules.md) for template fields; `rules show` lists demand rules
-- Run: uv run pytest -q tests/test_calc.py -k demand
-- Decision: D-044; interpretations flagged in demand.yaml notes and docs/research/limits-tr-eu.md

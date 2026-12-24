@@ -163,7 +163,7 @@ def test_cycle() -> None:
     assert any("cycle" in line for line in errors(data))
 
 
-@pytest.mark.parametrize("section", ["site", "rooms", "compensation", "earthing", "lightning"])
+@pytest.mark.parametrize("section", ["rooms", "lightning"])
 def test_reserved_sections(section: str) -> None:
     data = base()
     data[section] = {}
@@ -193,3 +193,42 @@ def test_doc_example_validates() -> None:
     block = text.split("```yaml\n", 1)[1].split("```", 1)[0]
     spec = parse_spec(yaml.safe_load(block))
     assert [p.id for p in spec.panels] == ["main", "flat-1", "flat-2", "lift"]
+
+
+def _site(data: dict[str, Any]) -> dict[str, Any]:
+    data["site"] = {"soil_resistivity": {"value": 100, "source": "assumed for test"}}
+    data["earthing"] = {
+        "electrodes": [
+            {"id": "e1", "type": "rod", "length_m": 1.5, "diameter_mm": 20},
+            {"id": "e2", "type": "plate", "length_m": 1.0, "width_m": 0.5, "depth_m": 1},
+        ]
+    }
+    data["compensation"] = {"panel": "main", "target_power_factor": 0.95, "source": "test"}
+    return data
+
+
+def test_site_earthing_compensation_parse() -> None:
+    spec = parse_spec(_site(base()))
+    assert spec.site.soil_resistivity is not None and spec.site.soil_resistivity.verified is False
+    assert [e.id for e in spec.earthing.electrodes] == ["e1", "e2"]
+    assert spec.compensation is not None and spec.compensation.existing_kvar == 0
+
+
+def test_site_errors() -> None:
+    data = _site(base())
+    data["earthing"]["electrodes"][1].pop("width_m")
+    data["earthing"]["electrodes"][0]["width_m"] = 1
+    assert errors(data) == [
+        "earthing.electrodes[e1]: width_m is for plate electrodes only",
+        "earthing.electrodes[e2]: a plate electrode needs width_m",
+    ]
+    data = _site(base())
+    data["earthing"]["electrodes"][1]["id"] = "main"
+    data["compensation"]["panel"] = "nope"
+    assert errors(data) == [
+        "earthing.electrodes[main].id: duplicate id 'main' (also panels)",
+        "compensation.panel: no panel with id 'nope'",
+    ]
+    data = _site(base())
+    data["compensation"]["target_power_factor"] = 1.2
+    assert len(errors(data)) == 1

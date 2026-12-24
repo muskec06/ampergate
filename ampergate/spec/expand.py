@@ -140,6 +140,30 @@ def expand(spec: SpecFile) -> Spec:
             )
     _check_tree(panels, errors)
     _check_phases(spec, panels, errors)
+    _check_site(spec, panels, errors)
     if errors:
         raise SpecError(errors)
-    return Spec(project=spec.project, supply=spec.supply, document=spec.document, limits=spec.limits, panels=panels)
+    return Spec(
+        project=spec.project,
+        supply=spec.supply,
+        document=spec.document,
+        site=spec.site,
+        earthing=spec.earthing,
+        compensation=spec.compensation,
+        limits=spec.limits,
+        panels=panels,
+    )
+
+
+def _check_site(spec: SpecFile, panels: list[Panel], errors: list[Msg]) -> None:
+    """Electrode ids unique and distinct from panel and circuit ids; compensation panel exists."""
+    used = {p.id for p in panels} | {c.id for p in panels for c in p.circuits}
+    seen: set[str] = set()
+    for e in spec.earthing.electrodes:
+        if e.id in seen or e.id in used:
+            other = "earthing.electrodes" if e.id in seen else "panels"
+            errors.append(msg(f"earthing.electrodes[{e.id}].id", "spec_duplicate_id", id=e.id, other=other))
+        seen.add(e.id)
+    comp = spec.compensation
+    if comp is not None and comp.panel not in {p.id for p in panels}:
+        errors.append(msg("compensation.panel", "spec_unknown_panel", panel=comp.panel))

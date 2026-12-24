@@ -33,3 +33,9 @@ Older handoff notes.
 - Run: uv run ampergate rules show tr-interior --lang tr
 - Decision: D-043 (agent gathers cited values, owner confirms at the end); no phase-imbalance rule (no limit found); fixed loads under 1.5 % (interpretation, flagged)
 - Open/problem: official mevzuat.gov.tr text not reachable from the container (timeout); read from the EMO-hosted copy
+
+### 02b-tr-demand-factors — done, draft (2b30ba8)
+- What exists: spec `DemandMethod`/`PowerBand`/`CountBand`, panel `demand_method`, rules/tr-interior/demand.yaml (TR-DEM-FLAT, TR-DEM-BUILDING), calc `_banded`, by-count demand, `PanelResult.demand_rule`, notes demand-minimum / demand-no-band, load-schedule note for unverified demand rules
+- Next step will use: profile data pattern (docs/rules.md) for template fields; `rules show` lists demand rules
+- Run: uv run pytest -q tests/test_calc.py -k demand
+- Decision: D-044; interpretations flagged in demand.yaml notes and docs/research/limits-tr-eu.md
