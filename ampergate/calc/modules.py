@@ -13,7 +13,7 @@ enclosure holding modules plus spare (`choose_enclosure`).
 from __future__ import annotations
 
 import math
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 from pydantic import BaseModel, ConfigDict
 
@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 class ModuleDevice(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     element_id: str
-    kind: str
+    kind: Literal["meter", "breaker"]
     poles: int | None
     modules: int
 

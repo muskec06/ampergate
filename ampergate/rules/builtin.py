@@ -21,6 +21,7 @@ from typing import Literal
 
 from ampergate.calc.load import CalcResult
 from ampergate.data import load_pack
+from ampergate.layout.rows import layout_rows
 from ampergate.layout.template import load_template, missing_required
 from ampergate.report.model import Finding, PackRef, ProfileRef, Report, Severity, Skipped, sort_findings
 from ampergate.rules.profile import load_profile
@@ -275,6 +276,30 @@ def _enclosures(spec: Spec, calc: CalcResult) -> list[Finding]:
     return out
 
 
+def _rows(spec: Spec, calc: CalcResult) -> list[Finding]:
+    """AG-ROW-001: with the row rules (layout/rows.yaml) the devices and spare need more rows
+    than the enclosure has."""
+    if calc.modules is None or spec.project.data_pack is None:
+        return []
+    pack = load_pack(spec.project.data_pack)
+    out: list[Finding] = []
+    for pr in layout_rows(spec, calc, pack).values():
+        if pr.overflow:
+            out.append(
+                Finding(
+                    rule_id="AG-ROW-001",
+                    severity="error",
+                    element_id=pr.id,
+                    value=len(pr.rows),
+                    limit=pack.enclosures[pr.enclosure].rows,
+                    unit=None,
+                    source="ampergate/layout/rows.yaml",
+                    verified=False,
+                )
+            )
+    return out
+
+
 def _title_block(spec: Spec) -> list[Finding]:
     """AG-TPL-001: a title block field the drawing template requires is empty in the spec."""
     tpl = load_template(spec.project.template)
@@ -427,6 +452,10 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
     findings += _lighting(spec, calc)
     findings += _lightning(spec, calc)
     findings += _enclosures(spec, calc)
+    found = {(f.rule_id, f.element_id) for f in findings}
+    findings += [
+        f for f in _rows(spec, calc) if not any((r, f.element_id) in found for r in ("AG-ENC-002", "AG-ENC-003"))
+    ]
     findings = sort_findings(findings)
     pack_ref = None
     if spec.project.data_pack is not None:

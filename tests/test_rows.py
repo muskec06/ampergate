@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+"""Row layout rules: order of groups, feeder pairs kept, phase sort, spare fill, overflow."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from ampergate.calc import calculate
+from ampergate.calc.modules import ModuleDevice
+from ampergate.data import load_pack
+from ampergate.layout.rows import layout_rows, place_units
+from ampergate.rules.builtin import run_checks
+from ampergate.spec import load_spec
+
+EXAMPLE = Path(__file__).parent.parent / "examples" / "apartment-block.yaml"
+
+
+def _d(eid: str, n: int, kind: str = "breaker") -> ModuleDevice:
+    return ModuleDevice(element_id=eid, kind=kind, poles=None if kind == "meter" else 1, modules=n)  # type: ignore[arg-type]
+
+
+def test_place_units_keeps_pairs_and_fills_spare() -> None:
+    units = [[_d("m1", 4, "meter"), _d("a", 1)], [_d("m2", 4, "meter"), _d("b", 1)], [_d("c", 3)]]
+    rows = place_units(units, 6, 2, "p")
+    assert [[(s.element_id, s.start) for s in row] for row in rows] == [
+        [("m1", 0), ("a", 4), ("p", 5)],
+        [("m2", 0), ("b", 4), ("p", 5)],
+        [("c", 0)],
+    ]
+
+
+def test_place_units_wide_unit_and_new_spare_rows() -> None:
+    rows = place_units([[_d("m", 4, "meter"), _d("x", 3)]], 5, 6, "p")
+    assert [[(s.element_id, s.start, s.modules) for s in row] for row in rows] == [
+        [("m", 0, 4), ("p", 4, 1)],
+        [("x", 0, 3), ("p", 3, 2)],
+        [("p", 0, 3)],
+    ]
+
+
+def test_example_rows() -> None:
+    spec = load_spec(EXAMPLE)
+    rows = layout_rows(spec, calculate(spec), load_pack("illustrative"))
+    main = rows["main"]
+    assert not main.overflow and len(main.rows) == 4
+    assert [s.kind for s in main.rows[0][:2]] == ["meter", "breaker"]
+    assert main.rows[3][-1].kind == "spare"
+    common = [s.element_id for s in rows["common"].rows[0]]
+    # child feeder (lift panel) first, then 3-phase circuits, single-phase by phase, spare circuit last
+    assert common == ["lift", "common-pump", "common-l1", "common-s1", "common-l2", "common-sp1", "common"]
+
+
+def test_overflow_finding() -> None:
+    spec = load_spec(EXAMPLE)
+    panels = [p.model_copy(update={"enclosure": "enc-3x12-demo"}) if p.id == "main" else p for p in spec.panels]
+    spec = spec.model_copy(update={"panels": panels})
+    found = {(f.rule_id, f.element_id) for f in run_checks(spec, calculate(spec)).findings}
+    # 36 places for 60 device modules: AG-ENC-002; AG-ROW-001 is not repeated for the same panel
+    assert ("AG-ENC-002", "main") in found and ("AG-ROW-001", "main") not in found

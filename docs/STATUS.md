@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-5/03-row-layout](steps/phase-5/03-row-layout.md)
-**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-5/04-panel-front-view](steps/phase-5/04-panel-front-view.md)
+**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 4 phase-end](reports/2026-12-24-phase-4-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md))
 
@@ -28,7 +28,7 @@ Rules: CLAUDE.md -> "Session routine".
 | --- | --- | --- |
 | [01-module-counting](steps/phase-5/01-module-counting.md) | done | bf39dda |
 | [02-enclosure-selection](steps/phase-5/02-enclosure-selection.md) | done | da95d9a |
-| [03-row-layout](steps/phase-5/03-row-layout.md) | pending | |
+| [03-row-layout](steps/phase-5/03-row-layout.md) | done | (see note) |
 | [04-panel-front-view](steps/phase-5/04-panel-front-view.md) | pending | |
 | [05-bom-labels](steps/phase-5/05-bom-labels.md) | pending | |
 | [06-phase5-gate](steps/phase-5/06-phase5-gate.md) | pending | |
@@ -54,6 +54,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 03-row-layout — done (see git log)
+- What exists: ampergate/layout/rows.py (`layout_rows`, `place_units`, `PanelRows`, `Slot`), layout/rows.yaml rules; AG-ROW-001 (rules/builtin.py `_rows`); tests/test_rows.py
+- Next step will use: `layout_rows(spec, calc, pack)[panel_id].rows` (slots with start, modules, kind, element_id), `modules_per_row`, pack enclosure rows
+- Run: uv run pytest -q tests/test_rows.py
+- Decision: D-055
+
 ### 02-enclosure-selection — done (da95d9a)
 - What exists: pack `enclosures` (data/model.py `Enclosure`, data/illustrative/enclosures.yaml), panel/template `enclosure` key checked against the pack; calc/modules.py `choose_enclosure`, PanelModules.enclosure/capacity/enclosure_given; AG-ENC-001/002/003 (rules/builtin.py `_enclosures`); table columns; seeds 23/23
 - Next step will use: `calc.modules.panels[id]` (devices in order, enclosure), `pack.enclosures[key]` (rows, modules_per_row)
@@ -65,9 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `calc.modules.panels[id].total_modules`, `spec.limits.panel_spare_pct`
 - Run: uv run ampergate tables examples/apartment-block.yaml --out out/
 - Decision: D-053; tr-interior has no spare rule (no source yet)
-
-### 06-phase4-gate — done (b8b35cb)
-- What exists: scripts/gate_phase4.py (20 items, in CI) -> evals/phase4_gate.json PASS; docs/steps/phase-5/01..06; phase 4 phase-end report
-- Next step will use: panel/circuit device data in the spec (breakers, RCDs, poles), data pack pattern, table builder
-- Run: uv run python scripts/gate_phase4.py --no-ci-check
-- Decision: phase 5 module widths and enclosures start as illustrative pack data; real catalogue data needs the owner (licence)

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Row layout rules for panel front views (D-055). Groups are placed in this order; within a group
+# devices keep spec order, single-phase circuits sorted by phase (L1, L2, L3, then unassigned).
+order: [feeder, circuit-3p, circuit-1p, spare-circuit]
+phase_order: [L1, L2, L3]
+keep_feeder_pairs: true     # a child feeder's meter and breaker stay in one row when they fit in an empty row
+spare_fill: true            # spare modules fill the free places at row ends, top row first
