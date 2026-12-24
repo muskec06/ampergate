@@ -32,6 +32,12 @@ rules:
     verified: false           # true only after the owner confirmed the value against the source
 ```
 
+**Demand rules** (`demand_methods:` in a rule file; selected by a panel's `demand_method`):
+`kind: bands` (`bands: [{up_to_w, factor}]`, last `up_to_w: null`, optional `min_demand_w`) or
+`kind: by-count` (`counts: <method>`, `count_bands: [{from_count, to_count, factor}]`): the factor
+for the number of counted panels below, applied to their installed power. Each with `id`,
+`source`, `verified`, `note`; they count in the profile's verified/total.
+
 **Precedence:** a limit in the spec `limits` section replaces the profile rule with the same key
 (check, plus `.kind` for per-kind checks). Each finding carries `limit_origin`: `profile`, `spec`
 or `builtin` (structural checks without a limit).

@@ -32,7 +32,8 @@ or `ids` (explicit list). Optional `name` (prefix; default: template name) and `
 
 **Template** (`panel_templates.<name>`): `name`, `feeder`, `demand_factor`, `declared_power_w` or `circuits`.
 
-**demand_factor** (panel, template or instance group): `{value: 0 < f <= 1, source: text, verified: bool}`.
+**demand_factor** (panel, template or instance group): `{value: 0 < f <= 1, source: text, verified: bool}`;
+or **demand_method**: name of a demand rule in the rule profile (e.g. `tr-flat`, `tr-building`), not both.
 Demand = f x installed power of the panel's subtree. Without it demand = own circuits + child demands.
 
 | feeder | | circuit | |

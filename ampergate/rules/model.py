@@ -14,6 +14,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ampergate.i18n.errors import fail
+from ampergate.spec.model import DemandMethod
 
 Check = Literal["phase_imbalance_pct", "cable_breaker_coordination", "min_cross_section_mm2", "voltage_drop_pct"]
 Kind = Literal["feeder", "lighting", "socket", "fixed-load", "motor", "final"]
@@ -77,13 +78,16 @@ class Rule(_M):
 
 
 class RuleFile(_M):
-    rules: list[Rule]
+    rules: list[Rule] = []
+    demand_methods: list[DemandMethod] = []
 
 
 class Profile(_M):
     header: ProfileHeader
     rules: list[Rule]
+    demand_methods: list[DemandMethod] = []
 
     def counts(self) -> tuple[int, int]:
-        """(verified, total) rules."""
-        return sum(r.verified for r in self.rules), len(self.rules)
+        """(verified, total) over limit rules and demand methods."""
+        items = [r.verified for r in self.rules] + [m.verified for m in self.demand_methods]
+        return sum(items), len(items)

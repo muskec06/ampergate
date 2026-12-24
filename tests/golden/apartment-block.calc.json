@@ -680,6 +680,7 @@
     "common": {
       "current_a": 17.64,
       "demand_factor": null,
+      "demand_rule": null,
       "demand_w": 10840,
       "id": "common",
       "imbalance_pct": 27.31,
@@ -706,6 +707,7 @@
     "floor1-1": {
       "current_a": 39.68,
       "demand_factor": null,
+      "demand_rule": null,
       "demand_w": 8880,
       "id": "floor1-1",
       "imbalance_pct": null,
@@ -724,6 +726,7 @@
     "floor1-2": {
       "current_a": 39.68,
       "demand_factor": null,
+      "demand_rule": null,
       "demand_w": 8880,
       "id": "floor1-2",
       "imbalance_pct": null,
@@ -742,6 +745,7 @@
     "floor2-1": {
       "current_a": 39.68,
       "demand_factor": null,
+      "demand_rule": null,
       "demand_w": 8880,
       "id": "floor2-1",
       "imbalance_pct": null,
@@ -760,6 +764,7 @@
     "floor2-2": {
       "current_a": 39.68,
       "demand_factor": null,
+      "demand_rule": null,
       "demand_w": 8880,
       "id": "floor2-2",
       "imbalance_pct": null,
@@ -778,6 +783,7 @@
     "floor3-1": {
       "current_a": 39.68,
       "demand_factor": null,
+      "demand_rule": null,
       "demand_w": 8880,
       "id": "floor3-1",
       "imbalance_pct": null,
@@ -796,6 +802,7 @@
     "floor3-2": {
       "current_a": 39.68,
       "demand_factor": null,
+      "demand_rule": null,
       "demand_w": 8880,
       "id": "floor3-2",
       "imbalance_pct": null,
@@ -814,6 +821,7 @@
     "floor4-1": {
       "current_a": 39.68,
       "demand_factor": null,
+      "demand_rule": null,
       "demand_w": 8880,
       "id": "floor4-1",
       "imbalance_pct": null,
@@ -832,6 +840,7 @@
     "floor4-2": {
       "current_a": 39.68,
       "demand_factor": null,
+      "demand_rule": null,
       "demand_w": 8880,
       "id": "floor4-2",
       "imbalance_pct": null,
@@ -850,6 +859,7 @@
     "floor5-1": {
       "current_a": 39.68,
       "demand_factor": null,
+      "demand_rule": null,
       "demand_w": 8880,
       "id": "floor5-1",
       "imbalance_pct": null,
@@ -868,6 +878,7 @@
     "floor5-2": {
       "current_a": 39.68,
       "demand_factor": null,
+      "demand_rule": null,
       "demand_w": 8880,
       "id": "floor5-2",
       "imbalance_pct": null,
@@ -886,6 +897,7 @@
     "lift": {
       "current_a": 12.03,
       "demand_factor": null,
+      "demand_rule": null,
       "demand_w": 7500,
       "id": "lift",
       "imbalance_pct": 0.0,
@@ -916,6 +928,7 @@
         "value": 0.6,
         "verified": false
       },
+      "demand_rule": null,
       "demand_w": 59784,
       "id": "main",
       "imbalance_pct": 15.98,

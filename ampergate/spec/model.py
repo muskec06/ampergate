@@ -93,6 +93,55 @@ class DemandFactor(_Strict):
     verified: bool = False
 
 
+class PowerBand(_Strict):
+    """Factor for the part of installed power up to `up_to_w` (above the previous band); None = the rest."""
+
+    up_to_w: Annotated[float, Field(gt=0)] | None
+    factor: Annotated[float, Field(gt=0, le=1)]
+
+
+class CountBand(_Strict):
+    """Factor when the number of counted panels is in [from_count, to_count] (None = no upper end)."""
+
+    from_count: Annotated[int, Field(ge=1)]
+    to_count: Annotated[int, Field(ge=1)] | None
+    factor: Annotated[float, Field(gt=0, le=1)]
+
+
+class DemandMethod(_Strict):
+    """A demand rule from a rule profile (docs/rules.md), selected by a panel's `demand_method`.
+
+    - bands: demand = sum over power bands of factor x the installed power in that band, then at
+      least `min_demand_w`.
+    - by-count: n = number of panels below this one whose demand_method is `counts`; demand =
+      factor(n) x installed power of those panels + demand of the other children + own loads.
+      Without a band for n the counted panels add their own demand (note `demand-no-band`).
+    """
+
+    id: Annotated[str, Field(min_length=1)]
+    method: ElementId
+    kind: Literal["bands", "by-count"]
+    bands: list[PowerBand] = []
+    min_demand_w: Annotated[float, Field(ge=0)] | None = None
+    counts: ElementId | None = None
+    count_bands: list[CountBand] = []
+    source: Annotated[str, Field(min_length=1)]
+    verified: bool = False
+    note: str | None = None
+
+    @model_validator(mode="after")
+    def _shape(self) -> Self:
+        if self.kind == "bands":
+            if not self.bands or self.counts is not None or self.count_bands:
+                raise fail("demand_bands_shape")
+            tops = [b.up_to_w for b in self.bands]
+            if tops[-1] is not None or None in tops[:-1] or tops[:-1] != sorted(set(tops[:-1])):  # type: ignore[type-var]
+                raise fail("demand_bands_order")
+        elif self.counts is None or not self.count_bands or self.bands or self.min_demand_w is not None:
+            raise fail("demand_count_shape")
+        return self
+
+
 class Limit(_Strict):
     """A limit given in the spec for a check; always cites its source."""
 
@@ -157,16 +206,23 @@ def _check_load(declared: float | None, circuits: list[CircuitEntry]) -> None:
         raise fail("spec_load_both")
 
 
+def _check_demand(factor: DemandFactor | None, method: str | None) -> None:
+    if factor is not None and method is not None:
+        raise fail("spec_demand_both")
+
+
 class PanelTemplate(_Strict):
     name: Annotated[str, Field(min_length=1)]
     feeder: Feeder | None = None
     demand_factor: DemandFactor | None = None
+    demand_method: ElementId | None = None
     declared_power_w: Annotated[float, Field(ge=0)] | None = None
     circuits: list[CircuitEntry] = []
 
     @model_validator(mode="after")
     def _load(self) -> Self:
         _check_load(self.declared_power_w, self.circuits)
+        _check_demand(self.demand_factor, self.demand_method)
         return self
 
 
@@ -178,6 +234,7 @@ class PanelEntry(_Strict):
     parent: ElementId | None = None
     feeder: Feeder | None = None
     demand_factor: DemandFactor | None = None
+    demand_method: ElementId | None = None
     declared_power_w: Annotated[float, Field(ge=0)] | None = None
     circuits: list[CircuitEntry] = []
     template: ElementId | None = None
@@ -186,6 +243,7 @@ class PanelEntry(_Strict):
 
     @model_validator(mode="after")
     def _shape(self) -> Self:
+        _check_demand(self.demand_factor, self.demand_method)
         if self.template is None:
             if self.count is not None or self.ids is not None:
                 raise fail("spec_count_needs_template")
@@ -238,6 +296,7 @@ class Panel(_Strict):
     feeder: Feeder | None
     phases: Literal[1, 3]
     demand_factor: DemandFactor | None = None
+    demand_method: str | None = None
     declared_power_w: float | None
     template: str | None = None
     circuits: list[Circuit] = []
@@ -254,6 +313,7 @@ class Spec(_Strict):
     supply: Supply
     limits: Limits = Limits()
     limit_origins: dict[str, LimitOrigin] = {}
+    demand_methods: dict[str, DemandMethod] = {}
     panels: list[Panel]
 
     @property

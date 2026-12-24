@@ -3,9 +3,9 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-2/02b-tr-demand-factors](steps/phase-2/02b-tr-demand-factors.md); 03 and 05 deferred (owner input, Open items)
-**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-15 phase 1 phase-end](reports/2026-12-15-phase-1-phase-end.md)
+**Next step:** [phase-2/03-distribution-templates](steps/phase-2/03-distribution-templates.md) — needs the owner to name the first distribution company (product decision); 05 deferred (needs an approved real project)
+**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Last report:** [2026-12-24 phase 2 interim](reports/2026-12-24-phase-2-interim.md)
 **Finished phases:** 0, 1 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md))
 
 ## Phases
@@ -28,7 +28,7 @@ Rules: CLAUDE.md -> "Session routine".
 | --- | --- | --- |
 | [01-rule-engine](steps/phase-2/01-rule-engine.md) | done | 93390d5 |
 | [02-tr-profile](steps/phase-2/02-tr-profile.md) | done (draft, unverified) | 7654c19 |
-| [02b-tr-demand-factors](steps/phase-2/02b-tr-demand-factors.md) | pending | |
+| [02b-tr-demand-factors](steps/phase-2/02b-tr-demand-factors.md) | done (draft, unverified) | (see note) |
 | [03-distribution-templates](steps/phase-2/03-distribution-templates.md) | deferred | waiting for owner input |
 | [04-seeded-faults](steps/phase-2/04-seeded-faults.md) | done | 8780bc0 |
 | [05-first-audit](steps/phase-2/05-first-audit.md) | pending | |
@@ -53,6 +53,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 02b-tr-demand-factors — done, draft (see git log)
+- What exists: spec `DemandMethod`/`PowerBand`/`CountBand`, panel `demand_method`, rules/tr-interior/demand.yaml (TR-DEM-FLAT, TR-DEM-BUILDING), calc `_banded`, by-count demand, `PanelResult.demand_rule`, notes demand-minimum / demand-no-band, load-schedule note for unverified demand rules
+- Next step will use: profile data pattern (docs/rules.md) for template fields; `rules show` lists demand rules
+- Run: uv run pytest -q tests/test_calc.py -k demand
+- Decision: D-044; interpretations flagged in demand.yaml notes and docs/research/limits-tr-eu.md
+
 ### 02-tr-profile — done, draft (7654c19)
 - What exists: rules/tr-interior (10 rules from Elektrik İç Tesisleri Yönetmeliği Md. 52, 57; all unverified, each with `note`), `Rule.note`, Report.rule_profile (`ProfileRef`, shown in summary), docs/research/limits-tr-eu.md (sources, TR vs IEC values, 8 owner questions, documents to supply)
 - Next step will use: Md. 57 a.2 demand factors listed in docs/research/limits-tr-eu.md; profile rule files (docs/rules.md)
@@ -65,9 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: seed format (base, patch set/remove/append by id path, expect, also) to turn audit differences into regression seeds; `evaluate_all` for the phase 2 gate
 - Run: uv run python scripts/eval_seeded.py
 - Decision: D-041; 02 and 03 deferred (owner input pending), 04 done out of order
-
-### 01-rule-engine — done (93390d5)
-- What exists: ampergate/rules/model.py (`Rule`, `ProfileHeader`, `Profile`), rules/profile.py (`load_profile`, `list_profiles`, `apply_profile`), rules/none, rules/illustrative, CLI `rules list|show`, docs/rules.md; `Spec.limit_origins`, `Finding.limit_origin`
-- Next step will use: a new folder rules/tr-interior/ with profile.yaml + rule files (schema in docs/rules.md); `Profile.counts()` for verified/total
-- Run: uv run ampergate rules show illustrative --lang tr
-- Decision: D-040; ampergate/rules/__init__ no longer re-exports builtin (import cycle spec.load -> rules.profile)

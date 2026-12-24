@@ -61,6 +61,18 @@ def parse_spec(data: Any) -> Spec:
         spec = apply_profile(spec, load_profile(spec.project.profile))
     except ProfileError as err:
         raise SpecError([m.under("project.profile") for m in err.msgs]) from None
+    unknown = [
+        msg(
+            f"panels[{p.id}].demand_method",
+            "spec_unknown_demand_method",
+            method=p.demand_method,
+            profile=spec.project.profile,
+        )
+        for p in spec.panels
+        if p.demand_method is not None and p.demand_method not in spec.demand_methods
+    ]
+    if unknown:
+        raise SpecError(unknown)
     if spec.project.data_pack is not None:
         check_pack(spec, spec.project.data_pack)
     return spec

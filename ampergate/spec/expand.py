@@ -63,7 +63,8 @@ def _instances(entry: PanelEntry, spec: SpecFile, errors: list[Msg]) -> list[Pan
             parent=entry.parent,
             feeder=entry.feeder or tpl.feeder,
             phases=_phases(spec, entry.parent, entry.feeder or tpl.feeder),
-            demand_factor=entry.demand_factor or tpl.demand_factor,
+            demand_factor=entry.demand_factor or (tpl.demand_factor if entry.demand_method is None else None),
+            demand_method=entry.demand_method or (tpl.demand_method if entry.demand_factor is None else None),
             declared_power_w=tpl.declared_power_w,
             template=entry.template,
             circuits=_circuits(pid, tpl.circuits),
@@ -132,6 +133,7 @@ def expand(spec: SpecFile) -> Spec:
                     feeder=entry.feeder,
                     phases=_phases(spec, entry.parent, entry.feeder),
                     demand_factor=entry.demand_factor,
+                    demand_method=entry.demand_method,
                     declared_power_w=entry.declared_power_w,
                     circuits=_circuits(entry.id, entry.circuits),
                 )

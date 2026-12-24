@@ -215,3 +215,67 @@ def test_to_json_rounding() -> None:
     text = to_json(r)
     assert '"installed_w": 1000,' in text
     assert '"current_a": 4.33,' in text
+
+
+def _demand_spec(flat_powers: list[float], extra: dict[str, Any] | None = None) -> Any:
+    from ampergate.spec import parse_spec
+
+    flats = [
+        {
+            "id": f"f{i}",
+            "name": f"F{i}",
+            "parent": "main",
+            "demand_method": "tr-flat",
+            "circuits": [{"id": "a", "kind": "socket", "power_w": pw}],
+        }
+        for i, pw in enumerate(flat_powers, start=1)
+    ]
+    main: dict[str, Any] = {"id": "main", "name": "Main", "demand_method": "tr-building", **(extra or {})}
+    return parse_spec(
+        {
+            "project": {"name": "T", "profile": "tr-interior", "power_factor": 1.0},
+            "supply": {"voltage_v": 400, "phases": 3, "system": "TN-S"},
+            "panels": [main, *flats],
+        }
+    )
+
+
+def test_tr_flat_demand_bands_by_hand() -> None:
+    # 10 kW flat: 8000 * 0.6 + 2000 * 0.4 = 5600 W; 5 kW flat: 3000 W; 2 kW flat: minimum 3000 W
+    r = calculate(_demand_spec([10000, 5000, 2000]))
+    assert [round(r.panels[f"f{i}"].demand_w, 6) for i in (1, 2, 3)] == [5600, 3000, 3000]
+    assert r.panels["f1"].demand_rule == "TR-DEM-FLAT"
+    assert r.panels["f3"].notes == ["demand-minimum"]
+
+
+def test_tr_building_factor_by_number_of_flats() -> None:
+    # 3 flats of 10 kW: building factor 0.45 on installed 30000 W = 13500 W
+    r = calculate(_demand_spec([10000, 10000, 10000]))
+    assert round(r.panels["main"].demand_w, 6) == 13500
+    assert r.panels["main"].demand_rule == "TR-DEM-BUILDING"
+    # 10 flats: 0.43; plus a 2000 W own circuit on main added at its installed power
+    r = calculate(_demand_spec([10000] * 10, {"circuits": [{"id": "c", "kind": "fixed-load", "power_w": 2000}]}))
+    assert round(r.panels["main"].demand_w, 6) == round(0.43 * 100000 + 2000, 6)
+
+
+def test_tr_building_without_band() -> None:
+    # 2 flats: no band; flats add their own demand (5600 each)
+    r = calculate(_demand_spec([10000, 10000]))
+    assert round(r.panels["main"].demand_w, 6) == 11200
+    assert r.panels["main"].notes == ["demand-no-band"]
+
+
+def test_demand_method_errors() -> None:
+    from ampergate.spec import SpecError, parse_spec
+
+    base: dict[str, Any] = {
+        "project": {"name": "T", "profile": "none", "power_factor": 1.0},
+        "supply": {"voltage_v": 400, "phases": 3, "system": "TN-S"},
+        "panels": [{"id": "main", "name": "M", "demand_method": "tr-flat"}],
+    }
+    with pytest.raises(SpecError) as info:
+        parse_spec(base)
+    assert info.value.lines == ["panels[main].demand_method: demand method 'tr-flat' is not in rule profile none"]
+    base["panels"][0]["demand_factor"] = {"value": 0.5, "source": "s"}
+    with pytest.raises(SpecError, match="not both"):
+        parse_spec(base)

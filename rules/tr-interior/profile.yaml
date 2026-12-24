@@ -6,4 +6,4 @@ name: tr-interior
 version: "0.1"
 description: Turkish interior installations (Elektrik İç Tesisleri Yönetmeliği), draft, unverified.
 status: draft
-rule_files: [limits.yaml]
+rule_files: [limits.yaml, demand.yaml]

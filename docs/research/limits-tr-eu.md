@@ -35,8 +35,10 @@ The profile built from it is `rules/tr-interior/` (status draft, 0 of 10 rules v
 - Building by number of flats (%): 3-5: 45, 5-10: 43, 11-15: 41, 16-20: 39, 21-25: 36, 26-30: 34, 31-35: 31, 36-40: 29, 41-45: 28, 46-50: 26, 51-55: 25, 56-61: 24, 62+: 23. (The 3-5 / 5-10 overlap is as printed.)
 - Other buildings: mechanical (larger of winter/summer) 100 %, kitchen 70 %; lighting: hospitals first 50 kVA 40 % then 20 %, hotels first 20 kVA 50 %, 20-100 kVA 40 %, rest 30 %, depots first 12.5 kVA 100 % then 50 %, other 100 %; sockets first 10 kVA 100 % then 50 %; lifts: office/hotel 100 %, school/hospital 85 %, apartment and other 55 %.
 
-ampergate today takes one demand factor per panel from the spec (D-024). These piecewise and
-by-count factors need a calculation change (candidate step, see STATUS open items).
+Implemented in step 02b as `rules/tr-interior/demand.yaml` (TR-DEM-FLAT, TR-DEM-BUILDING; panels
+select them with `demand_method`). Interpretations flagged there: 3 kW minimum always applied;
+bands 3-5 / 6-10; building factor on the flats' installed power only, other loads added with their
+own demand; no band for 1-2 flats. Other building types (hospital, hotel, ...) not yet entered.
 
 ## Formula difference
 
@@ -54,7 +56,7 @@ reactance term and by κ = 50 against the pack's resistance.
 4. Lighting circuit minimum: 2.5 mm2 for the linye, as read?
 5. Phase imbalance: limit and source, or no check.
 6. Voltage-drop formula for the TR profile: regulation form (κ = 50, no X) or the pack R/X form?
-7. Demand factors: implement Md. 57 a.2 as written?
+7. Demand factors: the interpretations listed under "Demand factors" (minimum, band overlap, common loads, 1-2 flats).
 8. Coordination: also check I_2 <= 1.45 I_z, and Çizelge-13?
 
 ## Documents the owner can provide

@@ -81,6 +81,11 @@ def _notes(spec: Spec, calc: CalcResult, vd: bool) -> list[TextContent]:
     limits = spec.limits.voltage_drop_pct if vd else {}
     if any(not lim.verified for lim in limits.values()):
         notes.append(TextContent(key="table.note.limits_unverified"))
+    rules = sorted({pr.demand_rule for pr in calc.panels.values() if pr.demand_rule is not None})
+    by_id = {m.id: m for m in spec.demand_methods.values()}
+    unverified = [r for r in rules if not by_id[r].verified]
+    if not vd and unverified:
+        notes.append(TextContent(key="table.note.demand_unverified", args={"rules": ", ".join(unverified)}))
     return notes
 
 

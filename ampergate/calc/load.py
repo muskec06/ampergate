@@ -14,8 +14,12 @@ the phase voltage is U / sqrt(3); on a single-phase supply U is the phase voltag
       imbalance % = max(|P_Lx - mean|) / mean * 100, mean = (P_L1 + P_L2 + P_L3) / 3
 
 Demand: a panel with a demand factor f has demand P_d = f * installed (whole
-subtree). A panel without one has P_d = own circuits installed + sum of child
-panel demands, and carries the note `no-demand-factor`. Phase powers of a
+subtree). A panel with a demand method from the rule profile uses it
+(ampergate/spec/model.py DemandMethod: power bands with a minimum, or a factor
+by the number of counted panels below it, applied to their installed power;
+exact when the counted panels sit directly under it or under panels without a
+demand rule). A panel without either has P_d = own circuits installed + sum of
+child panel demands, and carries the note `no-demand-factor`. Phase powers of a
 panel are scaled so that they sum to its demand.
 
 Phase assignment: phases given in the spec are kept; L123 loads split into
@@ -36,11 +40,13 @@ from pydantic import BaseModel, ConfigDict
 from ampergate.calc.select import SelectionResult, select
 from ampergate.calc.vdrop import VdResult, voltage_drop
 from ampergate.data import load_pack
-from ampergate.spec.model import Circuit, DemandFactor, Panel, Spec
+from ampergate.spec.model import Circuit, DemandFactor, DemandMethod, Panel, Spec
 
 PHASES: tuple[Literal["L1", "L2", "L3"], ...] = ("L1", "L2", "L3")
 SinglePhase = Literal["L1", "L2", "L3"]
 NOTE_NO_DEMAND_FACTOR = "no-demand-factor"
+NOTE_DEMAND_NO_BAND = "demand-no-band"
+NOTE_DEMAND_MINIMUM = "demand-minimum"
 
 
 class _Result(BaseModel):
@@ -66,6 +72,7 @@ class PanelResult(_Result):
     installed_w: float
     demand_w: float
     demand_factor: DemandFactor | None
+    demand_rule: str | None = None
     notes: list[str]
     power_factor: float
     current_a: float
@@ -91,6 +98,18 @@ def _q(p: float, pf: float) -> float:
 def _pf(p: float, q: float) -> float:
     s = math.hypot(p, q)
     return p / s if s > 0 else 1.0
+
+
+def _banded(method: DemandMethod, installed_w: float) -> float:
+    """Sum over power bands of factor x the installed power falling in each band."""
+    demand, lower = 0.0, 0.0
+    for b in method.bands:
+        top = installed_w if b.up_to_w is None else min(installed_w, b.up_to_w)
+        if top > lower:
+            demand += b.factor * (top - lower)
+        if b.up_to_w is not None:
+            lower = max(lower, b.up_to_w)
+    return demand
 
 
 def _circuit_power(c: Circuit) -> float:
@@ -143,6 +162,20 @@ def calculate(spec: Spec) -> CalcResult:
 
     def three_current(p: float, q: float) -> float:
         return math.hypot(p, q) / (math.sqrt(3) * u)
+
+    by_id = {p.id: p for p in spec.panels}
+
+    def _counted(panel_id: str, method: str) -> list[str]:
+        """Top-most panels below `panel_id` that use demand method `method`, sorted by id."""
+        out: list[str] = []
+        stack = list(children[panel_id])
+        while stack:
+            p = stack.pop()
+            if by_id[p.id].demand_method == method:
+                out.append(p.id)
+            else:
+                stack.extend(children[p.id])
+        return sorted(out)
 
     def visit(panel: Panel) -> None:
         for child in children[panel.id]:
@@ -201,13 +234,31 @@ def calculate(spec: Spec) -> CalcResult:
                 panels[eid] = panels[eid].model_copy(update={"phase": ph, "phase_source": "assigned"})
         raw_p, _ = load.total()
         notes: list[str] = []
+        method = spec.demand_methods.get(panel.demand_method) if panel.demand_method is not None else None
         if panel.demand_factor is not None:
             demand = panel.demand_factor.value * sub_installed
-            if raw_p > 0:
-                load.scale(demand / raw_p)
+        elif method is not None and method.kind == "bands":
+            demand = _banded(method, sub_installed)
+            if method.min_demand_w is not None and demand < method.min_demand_w:
+                demand = method.min_demand_w
+                notes.append(NOTE_DEMAND_MINIMUM)
+        elif method is not None:
+            counted = _counted(panel.id, method.counts or "")
+            n = len(counted)
+            band = next(
+                (b for b in method.count_bands if b.from_count <= n and (b.to_count is None or n <= b.to_count)), None
+            )
+            if band is None:
+                demand = raw_p
+                notes.append(NOTE_DEMAND_NO_BAND)
+            else:
+                counted_demand = sum(panels[c].demand_w for c in counted)
+                demand = raw_p - counted_demand + band.factor * sum(installed[c] for c in counted)
         else:
             demand = raw_p
             notes.append(NOTE_NO_DEMAND_FACTOR)
+        if raw_p > 0 and demand != raw_p:
+            load.scale(demand / raw_p)
         p_tot, q_tot = load.total()
         installed[panel.id] = sub_installed
         loads[panel.id] = load
@@ -232,6 +283,7 @@ def calculate(spec: Spec) -> CalcResult:
             installed_w=sub_installed,
             demand_w=demand,
             demand_factor=panel.demand_factor,
+            demand_rule=method.id if method is not None and panel.demand_factor is None else None,
             notes=notes,
             power_factor=_pf(p_tot, q_tot),
             current_a=current,

@@ -139,7 +139,8 @@ def test_cli_rules(lang: str) -> None:
 def test_tr_interior_profile_is_draft_and_cited() -> None:
     prof = load_profile("tr-interior")
     assert prof.header.status == "draft"
-    assert prof.counts() == (0, 10)
+    assert prof.counts() == (0, 12)
+    assert len(prof.rules) == 10 and len(prof.demand_methods) == 2
     assert all("Elektrik İç Tesisleri Yönetmeliği" in r.source for r in prof.rules)
     assert {r.key for r in prof.rules} >= {
         "voltage_drop_pct.lighting",
@@ -157,7 +158,31 @@ def test_example_under_tr_interior() -> None:
     data["project"]["profile"] = "tr-interior"
     spec = parse_spec(data)
     rep = run_checks(spec, calculate(spec))
-    assert rep.rule_profile is not None and rep.rule_profile.rules_total == 10
+    assert rep.rule_profile is not None and rep.rule_profile.rules_total == 12
     assert {s.rule_id for s in rep.skipped} == {"AG-BAL-001"}
     vd = [f for f in rep.findings if f.rule_id == "AG-VD-001"]
     assert vd and all(f.limit_origin == "profile" and not f.verified for f in vd)
+
+
+def test_example_with_tr_demand_rules() -> None:
+    root = Path(__file__).parent.parent
+    text = (root / "examples" / "apartment-block.yaml").read_text(encoding="utf-8")
+    data: dict[str, Any] = json.loads(json.dumps(yaml.safe_load(text)))
+    data["project"]["profile"] = "tr-interior"
+    data["panel_templates"]["flat"]["demand_method"] = "tr-flat"
+    main = data["panels"][0]
+    main.pop("demand_factor")
+    main["demand_method"] = "tr-building"
+    spec = parse_spec(data)
+    calc = calculate(spec)
+    flats = [p.id for p in spec.panels if p.template == "flat"]
+    assert len(flats) == 10
+    flat_installed = sum(calc.panels[f].installed_w for f in flats)
+    expected = 0.43 * flat_installed + calc.panels["common"].demand_w
+    assert round(calc.panels["main"].demand_w, 6) == round(expected, 6)
+    assert {calc.panels[f].demand_rule for f in flats} == {"TR-DEM-FLAT"}
+    from ampergate.layout.tables import build_tables
+
+    load_schedule = build_tables(spec, calc)[0]
+    keys = [n.key for n in load_schedule.notes]
+    assert "table.note.demand_unverified" in keys

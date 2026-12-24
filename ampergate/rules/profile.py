@@ -19,7 +19,7 @@ from pydantic import ValidationError
 
 from ampergate.i18n.errors import AgError, Msg, dotted, from_validation, msg
 from ampergate.rules.model import Profile, ProfileHeader, Rule, RuleFile
-from ampergate.spec.model import Limit, LimitOrigin, Limits, RuleRef, Spec, VdLimit
+from ampergate.spec.model import DemandMethod, Limit, LimitOrigin, Limits, RuleRef, Spec, VdLimit
 
 REPO_RULES = Path(__file__).resolve().parents[2] / "rules"
 SHIPPED = Path(__file__).resolve().parents[1] / "_rules"
@@ -67,10 +67,13 @@ def load_profile_dir(folder: Path) -> Profile:
     if header.name != name:
         raise ProfileError([msg(f"profile {name}", "name_mismatch", file="profile.yaml", name=header.name)])
     rules: list[Rule] = []
+    methods: list[DemandMethod] = []
     errors: list[Msg] = []
     for file in header.rule_files:
         try:
-            rules += RuleFile.model_validate(_read(folder / file)).rules
+            content = RuleFile.model_validate(_read(folder / file))
+            rules += content.rules
+            methods += content.demand_methods
         except ValidationError as err:
             errors += _errors(f"profile {name}: {file}: ", err)
     ids: set[str] = set()
@@ -82,9 +85,17 @@ def load_profile_dir(folder: Path) -> Profile:
             errors.append(msg(f"profile {name}", "profile_duplicate_key", id=r.id, key=r.key))
         ids.add(r.id)
         keys.add(r.key)
+    names: set[str] = set()
+    for m in methods:
+        if m.id in ids:
+            errors.append(msg(f"profile {name}", "profile_duplicate_id", id=m.id))
+        if m.method in names:
+            errors.append(msg(f"profile {name}", "profile_duplicate_method", id=m.id, method=m.method))
+        ids.add(m.id)
+        names.add(m.method)
     if errors:
         raise ProfileError(errors)
-    return Profile(header=header, rules=rules)
+    return Profile(header=header, rules=rules, demand_methods=methods)
 
 
 def load_profile(name: str) -> Profile:
@@ -133,5 +144,10 @@ def apply_profile(spec: Spec, profile: Profile) -> Spec:
     if project.data_pack is None and profile.header.data_pack is not None:
         project = project.model_copy(update={"data_pack": profile.header.data_pack})
     return spec.model_copy(
-        update={"limits": limits, "limit_origins": dict(sorted(origins.items())), "project": project}
+        update={
+            "limits": limits,
+            "limit_origins": dict(sorted(origins.items())),
+            "project": project,
+            "demand_methods": {m.method: m for m in sorted(profile.demand_methods, key=lambda m: m.method)},
+        }
     )

@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Demand (eşzamanlılık) rules, Elektrik İç Tesisleri Yönetmeliği Md. 57 a.2, read from the EMO-hosted
+# copy (see limits.yaml). Draft, unverified (D-043). A panel selects one with `demand_method`.
+demand_methods:
+  - id: TR-DEM-FLAT
+    method: tr-flat
+    kind: bands
+    bands:
+      - {up_to_w: 8000, factor: 0.6}
+      - {up_to_w: null, factor: 0.4}
+    min_demand_w: 3000
+    source: "Elektrik İç Tesisleri Yönetmeliği (RG 04.11.1984/18565), Madde 57 a.2 (değişik RG 30.11.1995/22479): kurulu gücün 8 kW'ye kadar olan bölümü için %60, kalan bölümü için %40; en az 3 kW (değişik ifade RG 25.10.1996/22798)"
+    verified: false
+    note: "The 3 kW minimum is applied even when installed power is lower, as the text reads; owner to confirm."
+  - id: TR-DEM-BUILDING
+    method: tr-building
+    kind: by-count
+    counts: tr-flat
+    count_bands:
+      - {from_count: 3, to_count: 5, factor: 0.45}
+      - {from_count: 6, to_count: 10, factor: 0.43}
+      - {from_count: 11, to_count: 15, factor: 0.41}
+      - {from_count: 16, to_count: 20, factor: 0.39}
+      - {from_count: 21, to_count: 25, factor: 0.36}
+      - {from_count: 26, to_count: 30, factor: 0.34}
+      - {from_count: 31, to_count: 35, factor: 0.31}
+      - {from_count: 36, to_count: 40, factor: 0.29}
+      - {from_count: 41, to_count: 45, factor: 0.28}
+      - {from_count: 46, to_count: 50, factor: 0.26}
+      - {from_count: 51, to_count: 55, factor: 0.25}
+      - {from_count: 56, to_count: 61, factor: 0.24}
+      - {from_count: 62, to_count: null, factor: 0.23}
+    source: "Elektrik İç Tesisleri Yönetmeliği (RG 04.11.1984/18565), Madde 57 a.2 (değişik RG 30.11.1995/22479): binanın eşzamanlı yükü için daire sayısına göre eşzamanlılık katsayıları (3-5: 45 ... 62 ve daha fazla: 23)"
+    verified: false
+    note: "INTERPRETATIONS: the printed bands '3-5' and '5-10' overlap, read as 3-5 and 6-10; the factor is applied to the installed power of the flats only, other loads (common area, lift) are added with their own demand; 1-2 flats have no band (flats add their own demand). Owner to confirm."

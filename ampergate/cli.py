@@ -129,6 +129,9 @@ def rules_show(
         value = "" if r.value is None else f" {fmt_number(r.value)} {r.unit}"
         flag = t("rules.verified" if r.verified else "rules.unverified", lang)
         typer.echo(f"{r.id}  {r.key}{value}  {flag}  {r.source}")
+    for m in prof.demand_methods:
+        flag = t("rules.verified" if m.verified else "rules.unverified", lang)
+        typer.echo(f"{m.id}  demand:{m.method} ({m.kind})  {flag}  {m.source}")
 
 
 def _spec_language(path: Path) -> str:
