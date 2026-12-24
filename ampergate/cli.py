@@ -16,6 +16,7 @@ from ampergate.data import DataPackError, list_packs, load_pack, load_pack_dir
 from ampergate.drawing import describe as describe_drawing
 from ampergate.drawing import read_agd, write_agd
 from ampergate.i18n import LANGUAGES, t
+from ampergate.layout.compensation import layout_compensation
 from ampergate.layout.riser import layout_riser
 from ampergate.layout.tables import build_tables, layout_tables
 from ampergate.render import render_dxf, render_svg
@@ -271,6 +272,29 @@ def riser(
         (out / f"riser.{lang}.svg").write_text(render_svg(drawing, lang), encoding="utf-8")
         (out / f"riser.{lang}.dxf").write_text(render_dxf(drawing, lang, spec_json=spec_json), encoding="utf-8")
     typer.echo(t("cli.wrote", lang or loaded.project.language, path=out / "riser.agd.json"))
+
+
+@app.command()
+def compensation(
+    spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
+    out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
+    lang: LangOption = None,
+) -> None:
+    """Compensation panel diagram; write compensation.agd.json, SVG and DXF (en, tr)."""
+    _check_lang(lang)
+    loaded = _load(spec, lang)
+    language = lang or loaded.project.language
+    drawing = layout_compensation(loaded, calculate(loaded))
+    if drawing is None:
+        typer.echo(t("cli.no_compensation", language))
+        raise typer.Exit(1)
+    out.mkdir(parents=True, exist_ok=True)
+    write_agd(drawing, out / "compensation.agd.json")
+    spec_json = canonical_json(loaded)
+    for code in LANGUAGES:
+        (out / f"compensation.{code}.svg").write_text(render_svg(drawing, code), encoding="utf-8")
+        (out / f"compensation.{code}.dxf").write_text(render_dxf(drawing, code, spec_json=spec_json), encoding="utf-8")
+    typer.echo(t("cli.wrote", language, path=out / "compensation.agd.json"))
 
 
 @app.command()

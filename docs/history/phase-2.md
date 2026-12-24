@@ -46,3 +46,9 @@ Older handoff notes.
 - Run: uv run pytest -q tests/test_template.py
 - Decision: D-045; BEDAŞ required fields = EİTPHY 2003 Md. 11 minimum; others optional (docs/research/template-bedas.md)
 - Open/problem: BEDAŞ's own template not public (bedas.com.tr unreachable from container); XLSX has no title block
+
+### 06-phase2-gate — done (154af76)
+- What exists: scripts/gate_phase2.py (17 items, in CI) -> evals/phase2_gate.json PASS; examples/apartment-block-tr.yaml (tr-interior, TR demand rules, bedas template); docs/steps/phase-3/01..06; phase 2 phase-end report
+- Next step will use: reserved spec section `site` (D-045), data pack pattern for capacitor steps, `title_block` for new drawings
+- Run: uv run python scripts/gate_phase2.py --no-ci-check
+- Decision: 05 first audit deferred until the owner supplies an approved project; gate reports it as not run

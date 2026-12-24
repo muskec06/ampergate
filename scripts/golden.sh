@@ -26,5 +26,7 @@ cp "$tmp/t/load-schedule-1.agd.json" tests/golden/apartment-block.load-schedule-
 cp "$tmp/t/voltage-drop-1.agd.json" tests/golden/apartment-block.voltage-drop-1.agd.json
 sha256sum "$tmp/t/tables.tr.xlsx" | cut -d' ' -f1 > tests/golden/apartment-block.tables.tr.xlsx.sha256
 uv run python -c "from tests.titleblock_sample import title_block_text; open('tests/golden/apartment-block.bedas-title-block.json', 'w').write(title_block_text())"
+uv run ampergate compensation examples/apartment-block.yaml --out "$tmp/c" >/dev/null
+for f in compensation.agd.json compensation.en.svg compensation.tr.svg; do cp "$tmp/c/$f" "tests/golden/apartment-block.$f"; done
 rm -rf "$tmp"
 git status --short tests/golden

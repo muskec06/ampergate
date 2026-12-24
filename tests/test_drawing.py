@@ -92,7 +92,17 @@ def test_literal_takes_no_args() -> None:
 
 
 def test_symbol_library() -> None:
-    assert set(symbol_library()) == {"breaker", "rcd", "meter", "panel", "earth", "load"}
+    assert set(symbol_library()) == {
+        "breaker",
+        "rcd",
+        "meter",
+        "panel",
+        "earth",
+        "load",
+        "contactor",
+        "capacitor",
+        "relay",
+    }
 
 
 def test_text_width() -> None:

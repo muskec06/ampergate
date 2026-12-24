@@ -1,0 +1,718 @@
+{
+ "format": "agd",
+ "items": [
+  {
+   "h": 200.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 287.0,
+   "x": 5.0,
+   "y": 5.0
+  },
+  {
+   "h": 54.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 162.0,
+   "y": 5.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 162.0,
+   "y": 5.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 162.0,
+   "y": 11.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 162.0,
+   "y": 17.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 162.0,
+   "y": 23.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 162.0,
+   "y": 29.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 162.0,
+   "y": 35.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 162.0,
+   "y": 41.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 162.0,
+   "y": 47.0
+  },
+  {
+   "ref": "sheet",
+   "role": "frame",
+   "type": "line",
+   "x1": 202.0,
+   "x2": 202.0,
+   "y1": 17.0,
+   "y2": 53.0
+  },
+  {
+   "name": "relay",
+   "ref": "main",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 20.0,
+   "y": 130.0
+  },
+  {
+   "name": "capacitor",
+   "ref": "main",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 60.0,
+   "y": 108.0
+  },
+  {
+   "name": "contactor",
+   "ref": "main",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 60.0,
+   "y": 122.0
+  },
+  {
+   "name": "breaker",
+   "ref": "main",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 60.0,
+   "y": 140.0
+  },
+  {
+   "name": "breaker",
+   "ref": "main",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 60.0,
+   "y": 166.0
+  },
+  {
+   "ref": "main",
+   "role": "wire",
+   "type": "line",
+   "x1": 20.0,
+   "x2": 20.0,
+   "y1": 154.0,
+   "y2": 140.0
+  },
+  {
+   "ref": "main",
+   "role": "wire",
+   "type": "line",
+   "x1": 20.0,
+   "x2": 60.0,
+   "y1": 154.0,
+   "y2": 154.0
+  },
+  {
+   "ref": "main",
+   "role": "wire",
+   "type": "line",
+   "x1": 60.0,
+   "x2": 60.0,
+   "y1": 122.0,
+   "y2": 118.0
+  },
+  {
+   "ref": "main",
+   "role": "wire",
+   "type": "line",
+   "x1": 60.0,
+   "x2": 60.0,
+   "y1": 140.0,
+   "y2": 132.0
+  },
+  {
+   "ref": "main",
+   "role": "wire",
+   "type": "line",
+   "x1": 60.0,
+   "x2": 60.0,
+   "y1": 154.0,
+   "y2": 150.0
+  },
+  {
+   "ref": "main",
+   "role": "wire",
+   "type": "line",
+   "x1": 60.0,
+   "x2": 60.0,
+   "y1": 166.0,
+   "y2": 154.0
+  },
+  {
+   "ref": "main",
+   "role": "wire",
+   "type": "line",
+   "x1": 60.0,
+   "x2": 60.0,
+   "y1": 180.0,
+   "y2": 176.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 37.25,
+   "content": {
+    "args": {
+     "kvar": "5",
+     "pf": "0.98"
+    },
+    "key": "comp.total",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "main",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 10.0,
+   "y": 88.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 26.5,
+   "content": {
+    "args": {},
+    "key": "comp.relay",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "main",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 12.0,
+   "y": 125.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 8.63,
+   "content": {
+    "args": {
+     "kvar": "5"
+    },
+    "key": "comp.kvar",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "main",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 54.0,
+   "y": 95.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 11.88,
+   "content": {
+    "args": {
+     "n": "1"
+    },
+    "key": "comp.step",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "main",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 54.0,
+   "y": 100.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 20.5,
+   "content": {
+    "args": {
+     "panel": "main"
+    },
+    "key": "comp.incoming",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "main",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 64.0,
+   "y": 184.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 49.63,
+   "content": {
+    "args": {},
+    "key": "drawing.title.draft",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 163.0,
+   "y": 6.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 32.13,
+   "content": {
+    "args": {
+     "hash": "f0919c3d74b0"
+    },
+    "key": "drawing.title.hash",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 163.0,
+   "y": 12.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 10.88,
+   "content": {
+    "args": {},
+    "key": "tb.drawing.sheet",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 163.0,
+   "y": 18.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 6.63,
+   "content": {
+    "args": {},
+    "key": "tb.drawing.scale",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 163.0,
+   "y": 24.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 6.63,
+   "content": {
+    "args": {},
+    "key": "tb.document.date",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 163.0,
+   "y": 30.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 16.5,
+   "content": {
+    "args": {},
+    "key": "tb.document.designer.name",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 163.0,
+   "y": 36.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 13.13,
+   "content": {
+    "args": {},
+    "key": "tb.document.owner",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 163.0,
+   "y": 42.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 9.38,
+   "content": {
+    "args": {},
+    "key": "tb.project.name",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 163.0,
+   "y": 48.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 50.75,
+   "content": {
+    "args": {},
+    "key": "drawing.title.compensation",
+    "literal": null
+   },
+   "height": 3.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 163.0,
+   "y": 54.25
+  },
+  {
+   "anchor": "bl",
+   "box_w": 7.5,
+   "content": {
+    "args": {
+     "page": "1",
+     "pages": "1"
+    },
+    "key": "tb.sheet_of",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.0,
+   "y": 18.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 14.88,
+   "content": {
+    "args": {},
+    "key": "tb.scale.none",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.0,
+   "y": 24.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 15.0,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "2026-12-24"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.0,
+   "y": 30.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 21.88,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example Engineer"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.0,
+   "y": 36.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 19.25,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example Owner"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.0,
+   "y": 42.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 31.5,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example apartment block"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.0,
+   "y": 48.75
+  }
+ ],
+ "sheet": {
+  "height": 210.0,
+  "title": {
+   "drawing": {
+    "args": {},
+    "key": "drawing.title.compensation",
+    "literal": null
+   },
+   "project": {
+    "args": {},
+    "key": null,
+    "literal": "Example apartment block"
+   }
+  },
+  "width": 297.0
+ },
+ "spec_hash": "f0919c3d74b0b06aaaab91efba6b5ce46ffd744c7851dcaafe57ef88aedddccc",
+ "symbols": {
+  "breaker": {
+   "ports": {
+    "in": [
+     0.0,
+     10.0
+    ],
+    "out": [
+     0.0,
+     0.0
+    ]
+   },
+   "shapes": [
+    {
+     "type": "line",
+     "x1": 0.0,
+     "x2": 0.0,
+     "y1": 0.0,
+     "y2": 3.0
+    },
+    {
+     "type": "line",
+     "x1": 0.0,
+     "x2": -2.5,
+     "y1": 3.0,
+     "y2": 7.5
+    },
+    {
+     "type": "line",
+     "x1": 0.0,
+     "x2": 0.0,
+     "y1": 7.0,
+     "y2": 10.0
+    },
+    {
+     "type": "line",
+     "x1": -1.0,
+     "x2": 1.0,
+     "y1": 6.0,
+     "y2": 8.0
+    },
+    {
+     "type": "line",
+     "x1": -1.0,
+     "x2": 1.0,
+     "y1": 8.0,
+     "y2": 6.0
+    }
+   ]
+  },
+  "capacitor": {
+   "ports": {
+    "in": [
+     0.0,
+     10.0
+    ]
+   },
+   "shapes": [
+    {
+     "type": "line",
+     "x1": 0.0,
+     "x2": 0.0,
+     "y1": 10.0,
+     "y2": 6.0
+    },
+    {
+     "type": "line",
+     "x1": -3.0,
+     "x2": 3.0,
+     "y1": 6.0,
+     "y2": 6.0
+    },
+    {
+     "type": "line",
+     "x1": -3.0,
+     "x2": 3.0,
+     "y1": 4.0,
+     "y2": 4.0
+    },
+    {
+     "type": "line",
+     "x1": 0.0,
+     "x2": 0.0,
+     "y1": 4.0,
+     "y2": 0.0
+    }
+   ]
+  },
+  "contactor": {
+   "ports": {
+    "in": [
+     0.0,
+     10.0
+    ],
+    "out": [
+     0.0,
+     0.0
+    ]
+   },
+   "shapes": [
+    {
+     "type": "line",
+     "x1": 0.0,
+     "x2": 0.0,
+     "y1": 0.0,
+     "y2": 3.0
+    },
+    {
+     "type": "line",
+     "x1": 0.0,
+     "x2": -2.5,
+     "y1": 3.0,
+     "y2": 7.5
+    },
+    {
+     "type": "line",
+     "x1": 0.0,
+     "x2": 0.0,
+     "y1": 7.0,
+     "y2": 10.0
+    },
+    {
+     "cx": 0.0,
+     "cy": 7.8,
+     "r": 0.8,
+     "type": "circle"
+    }
+   ]
+  },
+  "relay": {
+   "ports": {
+    "in": [
+     0.0,
+     10.0
+    ]
+   },
+   "shapes": [
+    {
+     "h": 10.0,
+     "type": "rect",
+     "w": 16.0,
+     "x": -8.0,
+     "y": 0.0
+    },
+    {
+     "type": "line",
+     "x1": -8.0,
+     "x2": 8.0,
+     "y1": 0.0,
+     "y2": 10.0
+    }
+   ]
+  }
+ },
+ "version": 1
+}

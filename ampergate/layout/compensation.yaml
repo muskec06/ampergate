@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Compensation panel single-line diagram grid (mm). Offsets are measured downward from the top.
+margin: 10
+frame_inset: 5
+incoming_top: 20      # incoming line start, below the top margin
+breaker_offset: 34    # main breaker symbol bottom (spans 10 mm upward)
+bus_offset: 46        # step bus
+step_gap: 28          # horizontal distance between steps
+relay_gap: 40         # relay column left of the first step
+fuse_offset: 60       # step breaker bottom
+contactor_offset: 78  # contactor bottom
+capacitor_offset: 92  # capacitor bottom
+label_offsets: [100, 105]   # step label baselines
+label_x: 4
+text_height: 2.5

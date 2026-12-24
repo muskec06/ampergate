@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-3/03-compensation-diagram](steps/phase-3/03-compensation-diagram.md)
-**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-3/04-earth-resistance](steps/phase-3/04-earth-resistance.md)
+**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 2 phase-end](reports/2026-12-24-phase-2-phase-end.md)
 **Finished phases:** 0, 1, 2 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md))
 
@@ -28,7 +28,7 @@ Rules: CLAUDE.md -> "Session routine".
 | --- | --- | --- |
 | [01-site-compensation-spec](steps/phase-3/01-site-compensation-spec.md) | done | e8d21b4 |
 | [02-reactive-power](steps/phase-3/02-reactive-power.md) | done (draft, unverified) | 3dc97ee |
-| [03-compensation-diagram](steps/phase-3/03-compensation-diagram.md) | pending | |
+| [03-compensation-diagram](steps/phase-3/03-compensation-diagram.md) | done | (see note) |
 | [04-earth-resistance](steps/phase-3/04-earth-resistance.md) | pending | |
 | [05-earthing-drawing](steps/phase-3/05-earthing-drawing.md) | pending | |
 | [06-phase3-gate](steps/phase-3/06-phase3-gate.md) | pending | |
@@ -54,6 +54,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 03-compensation-diagram — done (see git log)
+- What exists: ampergate/layout/compensation.py (`layout_compensation(spec, calc) -> Drawing | None`), layout/compensation.yaml (grid), symbols contactor/capacitor/relay, CLI `compensation --out`, goldens tests/golden/apartment-block.compensation.*
+- Next step will use: same pattern (grid yaml + `title_block` + symbols) for the earthing drawing
+- Run: uv run ampergate compensation examples/apartment-block.yaml --out out/
+- Decision: all items ref the bank panel id (steps are not spec elements); relay drawn as a generic box
+
 ### 02-reactive-power — done, draft (3dc97ee)
 - What exists: ampergate/calc/compensation.py (`compensate`, `choose_steps`, CompResult; formula + source in docstring, unverified), CalcResult.compensation, pack `capacitor_series` (data/illustrative/capacitors.yaml), check `reactive_ratio_pct` with `min_va` bands (TR-REACT-SMALL 33 %, TR-REACT-LARGE 20 %), findings AG-COMP-001/002, compensation table (AGD pages + XLSX sheet)
 - Next step will use: `calc.compensation` (steps_var, bank_var, series, panel) for the compensation panel diagram
@@ -65,9 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `spec.compensation`, `calc.panels[panel].demand_w` and power factor; `spec.earthing.electrodes`, `spec.site.soil_resistivity`
 - Run: uv run pytest -q tests/test_spec.py -k site
 - Decision: D-046 (electrodes in `earthing`, not `site`)
-
-### 06-phase2-gate — done (154af76)
-- What exists: scripts/gate_phase2.py (17 items, in CI) -> evals/phase2_gate.json PASS; examples/apartment-block-tr.yaml (tr-interior, TR demand rules, bedas template); docs/steps/phase-3/01..06; phase 2 phase-end report
-- Next step will use: reserved spec section `site` (D-045), data pack pattern for capacitor steps, `title_block` for new drawings
-- Run: uv run python scripts/gate_phase2.py --no-ci-check
-- Decision: 05 first audit deferred until the owner supplies an approved project; gate reports it as not run
