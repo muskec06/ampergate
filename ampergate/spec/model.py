@@ -401,6 +401,30 @@ class Room(_Strict):
         return self
 
 
+class CitedCount(_Strict):
+    value: Annotated[int, Field(ge=1)]
+    source: Text
+    verified: bool = False
+
+
+class Lightning(_Strict):
+    """External lightning protection of a box-shaped building (D-052). The level-dependent values
+    (largest mesh width, largest mean down-conductor spacing, least number of down conductors)
+    are given by the engineer with their source; no standard table is shipped. `down_conductors`
+    and `mesh_m` are the designed values (default: the required count and the largest mesh)."""
+
+    protection_level: Literal["I", "II", "III", "IV"]
+    length_m: PositiveFloat
+    width_m: PositiveFloat
+    height_m: PositiveFloat
+    max_mesh_m: CitedValue
+    max_down_spacing_m: CitedValue
+    min_down_conductors: CitedCount
+    down_conductors: Annotated[int, Field(ge=1)] | None = None
+    mesh_m: PositiveFloat | None = None
+    electrodes: list[ElementId] = []
+
+
 class SpecFile(_Strict):
     """The spec file as written. Reserved sections are checked by the loader."""
 
@@ -411,6 +435,7 @@ class SpecFile(_Strict):
     earthing: Earthing = Earthing()
     compensation: Compensation | None = None
     rooms: list[Room] = []
+    lightning: Lightning | None = None
     limits: Limits = Limits()
     panel_templates: dict[ElementId, PanelTemplate] = {}
     panels: list[PanelEntry]
@@ -462,6 +487,7 @@ class Spec(_Strict):
     earthing: Earthing = Earthing()
     compensation: Compensation | None = None
     rooms: list[Room] = []
+    lightning: Lightning | None = None
     limits: Limits = Limits()
     limit_origins: dict[str, LimitOrigin] = {}
     demand_methods: dict[str, DemandMethod] = {}

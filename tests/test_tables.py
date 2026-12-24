@@ -32,10 +32,11 @@ def data() -> list[TableData]:
 
 
 def test_rows() -> None:
-    load, vd, comp, earth, light = data()
+    load, vd, comp, earth, light, lps = data()
     assert comp.name == "compensation" and comp.rows[0]["steps"] == "5 kvar"
     assert earth.name == "earthing" and [r["id"] for r in earth.rows] == ["e-found", "e-rod1"]
     assert light.name == "lighting" and [r["count"] for r in light.rows] == [8, 8]
+    assert lps.name == "lightning" and len(lps.rows) == 14
     assert (load.name, len(load.rows)) == ("load_schedule", 13 + 75)
     assert load.rows[0]["id"] == "main" and load.rows[0]["demand_w"] == pytest.approx(59784, abs=1)
     assert (vd.name, len(vd.rows)) == ("voltage_drop", 11 + 65)
@@ -71,12 +72,12 @@ def test_xlsx(lang: str, header: str, sheet: str) -> None:
     assert ws.cell(row=2, column=1).value == "main"
     assert isinstance(ws.cell(row=2, column=5).value, int | float)
     assert ws.cell(row=2, column=5).number_format == "0"
-    assert len(wb.sheetnames) == 5
+    assert len(wb.sheetnames) == 6
 
 
 def test_golden_and_cli(tmp_path: Path) -> None:
     spec = load_spec(EXAMPLE)
-    load, vd, _, _, _ = data()
+    load, vd, _, _, _, _ = data()
     assert dump_agd(layout_tables(spec, load)[0]) == (GOLDEN / "apartment-block.load-schedule-1.agd.json").read_text(
         encoding="utf-8"
     )

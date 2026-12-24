@@ -82,6 +82,11 @@ def collect_sources(spec: Spec, calc: CalcResult, checks: Report) -> list[Source
         add(calc.earthing.formula_source, calc.earthing.formula_verified, "formula.earthing")
     if calc.lighting is not None:
         add(calc.lighting.formula_source, calc.lighting.formula_verified, "formula.lighting")
+    lp = spec.lightning
+    if lp is not None:
+        for name in ("max_mesh_m", "max_down_spacing_m", "min_down_conductors"):
+            value = getattr(lp, name)
+            add(value.source, value.verified, f"lightning.{name}")
     for f in checks.findings:
         add(f.source, f.verified, f.rule_id)
     return [
@@ -92,7 +97,7 @@ def collect_sources(spec: Spec, calc: CalcResult, checks: Report) -> list[Source
 
 def build_report(spec: Spec, calc: CalcResult) -> CalcReport:
     checks = run_checks(spec, calc)
-    pending = ["report.pending.lightning"]
+    pending = [] if calc.lightning is not None else ["report.pending.lightning"]
     return CalcReport(
         spec_hash=spec_hash(spec),
         project=spec.project.name,

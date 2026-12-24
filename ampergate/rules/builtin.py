@@ -183,6 +183,45 @@ def _lighting(spec: Spec, calc: CalcResult) -> list[Finding]:
     return out
 
 
+def _lightning(spec: Spec, calc: CalcResult) -> list[Finding]:
+    """AG-LPS-001: fewer designed down conductors than required by the cited spacing and least
+    count. AG-LPS-002: designed roof mesh wider than the cited largest mesh."""
+    lr, lp = calc.lightning, spec.lightning
+    if lr is None or lp is None:
+        return []
+    out: list[Finding] = []
+    if lr.designed_down < lr.required_down:
+        spacing = lp.max_down_spacing_m
+        out.append(
+            Finding(
+                rule_id="AG-LPS-001",
+                severity="error",
+                element_id="lightning",
+                value=lr.designed_down,
+                limit=lr.required_down,
+                unit=None,
+                source=f"{spacing.source}; {lp.min_down_conductors.source}",
+                verified=spacing.verified and lp.min_down_conductors.verified,
+                limit_origin="spec",
+            )
+        )
+    if lr.mesh_m > lp.max_mesh_m.value:
+        out.append(
+            Finding(
+                rule_id="AG-LPS-002",
+                severity="error",
+                element_id="lightning",
+                value=lr.mesh_m,
+                limit=lp.max_mesh_m.value,
+                unit="m",
+                source=lp.max_mesh_m.source,
+                verified=lp.max_mesh_m.verified,
+                limit_origin="spec",
+            )
+        )
+    return out
+
+
 def _title_block(spec: Spec) -> list[Finding]:
     """AG-TPL-001: a title block field the drawing template requires is empty in the spec."""
     tpl = load_template(spec.project.template)
@@ -333,6 +372,7 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
     findings += _compensation(spec, calc, skipped)
     findings += _earthing(spec, calc, skipped)
     findings += _lighting(spec, calc)
+    findings += _lightning(spec, calc)
     findings = sort_findings(findings)
     pack_ref = None
     if spec.project.data_pack is not None:

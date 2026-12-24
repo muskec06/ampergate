@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/apartment-block.yaml
+fault: roof mesh of 20 m designed against a largest mesh of 15 m
+patch:
+  - {op: set, path: lightning/mesh_m, value: 20}
+expect: {rule: AG-LPS-002, element: lightning}

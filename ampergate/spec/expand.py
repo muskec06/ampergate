@@ -151,6 +151,7 @@ def expand(spec: SpecFile) -> Spec:
         earthing=spec.earthing,
         compensation=spec.compensation,
         rooms=spec.rooms,
+        lightning=spec.lightning,
         limits=spec.limits,
         panels=panels,
     )
@@ -173,6 +174,11 @@ def _check_site(spec: SpecFile, panels: list[Panel], errors: list[Msg]) -> None:
         seen.add(r.id)
         if r.panel is not None and r.panel not in {p.id for p in panels}:
             errors.append(msg(f"rooms[{r.id}].panel", "spec_unknown_panel", panel=r.panel))
+    if spec.lightning is not None:
+        electrodes = {e.id for e in spec.earthing.electrodes}
+        for eid in spec.lightning.electrodes:
+            if eid not in electrodes:
+                errors.append(msg("lightning.electrodes", "spec_unknown_electrode", id=eid))
     comp = spec.compensation
     if comp is not None and comp.panel not in {p.id for p in panels}:
         errors.append(msg("compensation.panel", "spec_unknown_panel", panel=comp.panel))

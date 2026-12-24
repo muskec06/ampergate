@@ -762,6 +762,20 @@
       }
     }
   },
+  "lightning": {
+    "designed_down": 5,
+    "down_conductor_m": 75.0,
+    "down_given": false,
+    "lines_along_length": 2,
+    "lines_along_width": 3,
+    "mean_spacing_m": 14.0,
+    "mesh_given": false,
+    "mesh_m": 15.0,
+    "perimeter_m": 70.0,
+    "protection_level": "III",
+    "required_down": 5,
+    "roof_conductor_m": 85.0
+  },
   "panels": {
     "common": {
       "current_a": 17.64,

@@ -163,13 +163,6 @@ def test_cycle() -> None:
     assert any("cycle" in line for line in errors(data))
 
 
-@pytest.mark.parametrize("section", ["lightning"])
-def test_reserved_sections(section: str) -> None:
-    data = base()
-    data[section] = {}
-    assert errors(data) == [f"{section}: section not supported yet"]
-
-
 def test_unknown_top_level_key() -> None:
     data = base()
     data["extra"] = 1

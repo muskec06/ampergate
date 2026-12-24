@@ -58,6 +58,16 @@ rooms:
     reflectances: {ceiling: 0.7, wall: 0.5, floor: 0.2}
     luminaire: led-downlight-demo
 
+lightning:
+  protection_level: "III"
+  length_m: 20
+  width_m: 15
+  height_m: 15
+  max_mesh_m: {value: 15, source: "örnek değer, tasarım değeri değildir (owner to supply source)"}
+  max_down_spacing_m: {value: 15, source: "örnek değer, tasarım değeri değildir (owner to supply source)"}
+  min_down_conductors: {value: 2, source: "örnek değer, tasarım değeri değildir (owner to supply source)"}
+  electrodes: [e-found]
+
 compensation:
   panel: main
   target_power_factor: 0.98

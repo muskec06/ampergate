@@ -66,3 +66,10 @@ tables:
       - {field: achieved_lux, header: table.col.e_avg, width: 18, format: int}
       - {field: power_w, header: table.col.power_w, width: 16, format: int}
       - {field: power_density_w_m2, header: table.col.w_m2, width: 16, format: "1f"}
+  lightning:
+    title: table.title.lightning
+    columns:
+      - {field: item, header: table.col.item, width: 80, format: text}
+      - {field: value, header: table.col.value, width: 30, format: text}
+      - {field: unit, header: table.col.unit, width: 14, format: text}
+      - {field: source, header: table.col.source, width: 110, format: text}

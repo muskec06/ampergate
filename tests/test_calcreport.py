@@ -43,6 +43,7 @@ def test_xlsx_sheets(tmp_path: Path) -> None:
         "Compensation",
         "Earthing",
         "Lighting",
+        "Lightning protection",
         "Sources",
     ]
 
@@ -55,5 +56,6 @@ def test_sources() -> None:
         assert key in used and not used[key].verified
     assert any(u.startswith("limits.voltage_drop_pct") for u in used)
     assert any(u.startswith("demand_methods.") for u in used)
-    assert report.pending == ["report.pending.lightning"]
+    assert report.pending == []
+    assert "lightning.max_mesh_m" in used
     assert report.cover[0].field == "project.name"

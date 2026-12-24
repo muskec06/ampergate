@@ -263,6 +263,35 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
         )
         lnotes += [TextContent(key="table.note.lux_source", args={"source": src}) for src in sources]
         tables.append(TableData(name="lighting", definition=cfg.tables["lighting"], rows=lrows, notes=lnotes))
+    ltr, lp = calc.lightning, spec.lightning
+    if ltr is not None and lp is not None:
+        quantities: list[tuple[str, float | int | str, str | None, str | None]] = [
+            ("protection_level", ltr.protection_level, None, None),
+            ("dimensions", f"{lp.length_m:g} x {lp.width_m:g} x {lp.height_m:g}", "m", None),
+            ("perimeter", ltr.perimeter_m, "m", None),
+            ("max_down_spacing", lp.max_down_spacing_m.value, "m", lp.max_down_spacing_m.source),
+            ("min_down", lp.min_down_conductors.value, None, lp.min_down_conductors.source),
+            ("required_down", ltr.required_down, None, None),
+            ("designed_down", ltr.designed_down, None, None),
+            ("mean_spacing", round(ltr.mean_spacing_m, 2), "m", None),
+            ("max_mesh", lp.max_mesh_m.value, "m", lp.max_mesh_m.source),
+            ("mesh", ltr.mesh_m, "m", None),
+            ("roof_lines", f"{ltr.lines_along_length} + {ltr.lines_along_width}", None, None),
+            ("roof_conductor", ltr.roof_conductor_m, "m", None),
+            ("down_conductor", ltr.down_conductor_m, "m", None),
+            ("electrodes", ", ".join(lp.electrodes) or "-", None, None),
+        ]
+        qrows: list[dict[str, Cell]] = [
+            {
+                "item": TextContent(key=f"lps.item.{key}"),
+                "value": value if isinstance(value, str) else f"{value:g}",
+                "unit": unit,
+                "source": src,
+            }
+            for key, value, unit, src in quantities
+        ]
+        qnotes = [TextContent(key="table.note.draft"), TextContent(key="table.note.lps_method")]
+        tables.append(TableData(name="lightning", definition=cfg.tables["lightning"], rows=qrows, notes=qnotes))
     return tables
 
 

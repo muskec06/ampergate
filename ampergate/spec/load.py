@@ -17,7 +17,7 @@ from ampergate.rules.profile import ProfileError, apply_profile, load_profile
 from ampergate.spec.expand import SpecError, expand
 from ampergate.spec.model import BreakerSpec, CableSpec, Spec, SpecFile
 
-RESERVED_SECTIONS = ("lightning",)
+RESERVED_SECTIONS: tuple[str, ...] = ()
 
 
 def _item(node: object, index: int) -> object:

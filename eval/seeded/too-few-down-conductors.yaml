@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/apartment-block.yaml
+fault: 3 down conductors designed where the perimeter and spacing need 5
+patch:
+  - {op: set, path: lightning/down_conductors, value: 3}
+expect: {rule: AG-LPS-001, element: lightning}

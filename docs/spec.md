@@ -24,8 +24,12 @@ source, verified}, reflectances: {ceiling, wall, floor}, luminaire}]`; `luminair
 pack's `luminaire_types`; the designer supplies required illuminance with its source (no standard table is
 shipped). Ids unique across the spec.
 
-Section `lightning` is reserved
-(rejected as "not supported yet"). Check a file: `ampergate validate spec.yaml`.
+**lightning** (D-052): `{protection_level: I|II|III|IV, length_m, width_m, height_m, max_mesh_m: {value,
+source, verified}, max_down_spacing_m: {value, source, verified}, min_down_conductors: {value, source,
+verified}, down_conductors (designed, optional), mesh_m (designed, optional), electrodes: [earth electrode
+ids]}`. The level-dependent values are typed by the engineer with their source; no standard table is shipped.
+
+Check a file: `ampergate validate spec.yaml`.
 
 **Top level:** `project`, `supply`, `limits` (optional), `panel_templates` (optional map name -> template), `panels` (list).
 
