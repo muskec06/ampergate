@@ -13,7 +13,7 @@ the package or CI; agents use the CLI or MCP tools and the engineer decides ever
 | 6/01 describe-patch | e47a063 | `spec describe/patch` by element id, validated before write. |
 | 6/02 nl-to-spec-skill | d9fb680 | Skill doc, `spec schema`, 3 NL cases with reference specs. |
 | 6/03 mcp-server | 153d343 | Standard-library stdio MCP server, 7 tools, no SDK dependency. |
-| 6/04 fix-loop | see STATUS | Fix hints as data, `fix-plan`, `fix-loop`, 7 seeded faults fixed. |
+| 6/04 fix-loop | aec83cd | Fix hints as data, `fix-plan`, `fix-loop`, 7 seeded faults fixed. |
 
 ## Measurements
 | Metric | Value | Previous | Target |

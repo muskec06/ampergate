@@ -29,7 +29,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [01-describe-patch](steps/phase-6/01-describe-patch.md) | done | e47a063 |
 | [02-nl-to-spec-skill](steps/phase-6/02-nl-to-spec-skill.md) | done | d9fb680 |
 | [03-mcp-server](steps/phase-6/03-mcp-server.md) | done | 153d343 |
-| [04-fix-loop](steps/phase-6/04-fix-loop.md) | done | (see note) |
+| [04-fix-loop](steps/phase-6/04-fix-loop.md) | done | aec83cd |
 | [05-phase6-gate](steps/phase-6/05-phase6-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 04-fix-loop — done (see git log)
+### 04-fix-loop — done (aec83cd)
 - What exists: rules/fix-hints.yaml, ampergate/evaluate/fix.py (`fix_plan`, `fix_loop`, `load_hints`, `element_kind`), CLI `fix-plan`, `fix-loop`, MCP tool `fix_plan`; tests/test_fix.py (7 seeded faults fixed and re-checked)
 - Next step will use: gate script over spec describe/patch, eval_nl, MCP, fix loop
 - Run: uv run ampergate fix-plan examples/apartment-block.yaml
