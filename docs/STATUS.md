@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 05-phase7-gate — done (see git log)
+### 05-phase7-gate — done (08c25ea)
 - What exists: scripts/gate_phase7.py (10 items, ~8 s, CI) -> evals/phase7_gate.json; docs/steps/phase-8/01..05
 - Next step will use: data pack schema (ampergate/data/model.py, data/README.md) for a catalogue section
 - Run: uv run python scripts/gate_phase7.py --no-ci-check

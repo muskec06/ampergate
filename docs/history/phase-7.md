@@ -22,5 +22,5 @@ Older handoff notes.
 | [02-dxf-extraction](steps/phase-7/02-dxf-extraction.md) | done | 9cfbb78 |
 | [03-draft-spec-confidence](steps/phase-7/03-draft-spec-confidence.md) | done | 920bce6 |
 | [04-diff-report](steps/phase-7/04-diff-report.md) | done | 3701036 |
-| [05-phase7-gate](steps/phase-7/05-phase7-gate.md) | done | (see note) |
+| [05-phase7-gate](steps/phase-7/05-phase7-gate.md) | done | 08c25ea |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |

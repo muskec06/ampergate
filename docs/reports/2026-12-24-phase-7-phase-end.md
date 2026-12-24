@@ -10,7 +10,7 @@ check, and `audit` lists drawing-vs-calculation differences. The phase 7 gate pa
 ## Finished steps (this period)
 | Step | Commit | One sentence |
 | --- | --- | --- |
-| 7/05 phase7-gate | see STATUS | Gate over round trip, extraction, draft gate, audit; phase 8 step files. |
+| 7/05 phase7-gate | 08c25ea | Gate over round trip, extraction, draft gate, audit; phase 8 step files. |
 | 7/01–7/04 | fa17a47..3701036 | See the phase 7 interim report. |
 
 ## Measurements
