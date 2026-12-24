@@ -13,7 +13,7 @@ enclosures are invented test data until the owner supplies catalogue data with a
 | 02-enclosure-selection | da95d9a | smallest pack enclosure or the fixed one; AG-ENC-001/002/003 |
 | 03-row-layout | a601280 | row rules in rows.yaml; spare fills row ends; AG-ROW-001 |
 | 04-panel-front-view | 469dd6d | schematic front view per panel (CLI `panels`) |
-| 05-bom-labels | see STATUS | BOM (breakers, meters, cables, enclosures) and label list |
+| 05-bom-labels | b358623 | BOM (breakers, meters, cables, enclosures) and label list |
 
 ## Measurements
 | Metric | Value | Previous | Target |

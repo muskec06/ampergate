@@ -30,7 +30,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [02-enclosure-selection](steps/phase-5/02-enclosure-selection.md) | done | da95d9a |
 | [03-row-layout](steps/phase-5/03-row-layout.md) | done | a601280 |
 | [04-panel-front-view](steps/phase-5/04-panel-front-view.md) | done | 469dd6d |
-| [05-bom-labels](steps/phase-5/05-bom-labels.md) | done | (see note) |
+| [05-bom-labels](steps/phase-5/05-bom-labels.md) | done | b358623 |
 | [06-phase5-gate](steps/phase-5/06-phase5-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -54,7 +54,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 05-bom-labels — done (see git log)
+### 05-bom-labels — done (b358623)
 - What exists: ampergate/layout/bom.py (`build_bom`: tables `bom`, `labels`), appended in `build_tables` when a data pack is set; i18n bom.*, label.*; tests in test_tables.py
 - Next step will use: CLI `panels`, `tables`, `report` outputs for the phase 5 gate
 - Run: uv run ampergate tables examples/apartment-block.yaml --out out/
