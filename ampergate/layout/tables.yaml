@@ -27,3 +27,16 @@ tables:
       - {field: drop_pct, header: table.col.drop_pct, width: 18, format: "2f"}
       - {field: cumulative_pct, header: table.col.cumulative_pct, width: 20, format: "2f"}
       - {field: limit_pct, header: table.col.limit_pct, width: 22, format: text}
+  compensation:
+    title: table.title.compensation
+    columns:
+      - {field: id, header: table.col.id, width: 26, format: text}
+      - {field: active_w, header: table.col.active_w, width: 22, format: int}
+      - {field: reactive_var, header: table.col.reactive_var, width: 22, format: int}
+      - {field: power_factor, header: table.col.power_factor, width: 14, format: "2f"}
+      - {field: target, header: table.col.target_pf, width: 18, format: "2f"}
+      - {field: required_var, header: table.col.required_var, width: 24, format: int}
+      - {field: steps, header: table.col.steps, width: 50, format: text}
+      - {field: bank_var, header: table.col.bank_var, width: 22, format: int}
+      - {field: power_factor_after, header: table.col.pf_after, width: 18, format: "2f"}
+      - {field: ratio_pct, header: table.col.ratio_pct, width: 20, format: "2f"}

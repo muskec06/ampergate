@@ -676,6 +676,27 @@
       "power_factor": 1.0
     }
   },
+  "compensation": {
+    "active_w": 59784,
+    "apparent_va": 62151.022,
+    "bank_var": 5000.0,
+    "existing_var": 0.0,
+    "formula_source": "Kaypmaz A., Engin B., Enerji Verimliliği ve Tasarrufu açısından Kompanzasyon ve Enerji Kalitesi Çalışmaları (EMO), eq. (1.1): Q_C = P (tan φ1 - tan φ2)",
+    "formula_verified": false,
+    "panel": "main",
+    "power_factor": 0.962,
+    "power_factor_after": 0.98,
+    "ratio_after_pct": 20.05,
+    "reached": true,
+    "reactive_after_var": 11988.906,
+    "reactive_var": 16988.906,
+    "required_var": 4849.247,
+    "series": "cap-demo",
+    "steps_var": [
+      5000.0
+    ],
+    "target_power_factor": 0.98
+  },
   "panels": {
     "common": {
       "current_a": 17.64,

@@ -165,6 +165,13 @@ class RuleRef(_Strict):
     verified: bool = False
 
 
+class ReactiveLimit(Limit):
+    """Most inductive reactive power, % of active power, for installations whose apparent power
+    is at least `min_va` (VA); the band with the largest `min_va` not above the power applies."""
+
+    min_va: Annotated[float, Field(ge=0)]
+
+
 class Limits(_Strict):
     """Limits for the built-in checks; a check without its limit is reported as not checked."""
 
@@ -172,6 +179,7 @@ class Limits(_Strict):
     cable_breaker_coordination: RuleRef | None = None
     min_cross_section_mm2: dict[Literal["feeder", "lighting", "socket", "fixed-load", "motor"], Limit] = {}
     voltage_drop_pct: dict[Literal["feeder", "lighting", "socket", "fixed-load", "motor", "final"], VdLimit] = {}
+    reactive_ratio_pct: list[ReactiveLimit] = []
 
 
 class CircuitEntry(_Strict):

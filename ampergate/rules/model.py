@@ -16,7 +16,13 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ampergate.i18n.errors import fail
 from ampergate.spec.model import DemandMethod
 
-Check = Literal["phase_imbalance_pct", "cable_breaker_coordination", "min_cross_section_mm2", "voltage_drop_pct"]
+Check = Literal[
+    "phase_imbalance_pct",
+    "cable_breaker_coordination",
+    "min_cross_section_mm2",
+    "voltage_drop_pct",
+    "reactive_ratio_pct",
+]
 Kind = Literal["feeder", "lighting", "socket", "fixed-load", "motor", "final"]
 
 UNITS: dict[str, str | None] = {
@@ -24,6 +30,7 @@ UNITS: dict[str, str | None] = {
     "cable_breaker_coordination": None,
     "min_cross_section_mm2": "mm2",
     "voltage_drop_pct": "%",
+    "reactive_ratio_pct": "%",
 }
 
 
@@ -51,6 +58,7 @@ class Rule(_M):
     value: float | None = None
     unit: str | None = None
     scope: Literal["segment", "cumulative"] | None = None
+    min_va: Annotated[float, Field(ge=0)] | None = None
     source: Annotated[str, Field(min_length=1)]
     verified: bool = False
     note: str | None = None  # what is still to confirm, how the value was read or interpreted
@@ -69,11 +77,14 @@ class Rule(_M):
         if self.unit != UNITS[self.check]:
             raise fail("rule_unit", check=self.check, unit=repr(UNITS[self.check]))
         need(self.scope is not None, self.check == "voltage_drop_pct", "scope")
+        need(self.min_va is not None, self.check == "reactive_ratio_pct", "min_va")
         return self
 
     @property
     def key(self) -> str:
         """Limit key: the check name, plus `.kind` for per-kind checks (e.g. voltage_drop_pct.final)."""
+        if self.min_va is not None:
+            return f"{self.check}.{self.min_va:g}"
         return self.check if self.applies_to is None else f"{self.check}.{self.applies_to}"
 
 

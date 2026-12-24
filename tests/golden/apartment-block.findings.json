@@ -43,6 +43,11 @@
     "status": "illustrative",
     "version": "1"
   },
-  "skipped": [],
-  "spec_hash": "9adc3ab50583cd5d9631cf7313079299ff08b51b155a804dc15c897f99b349a2"
+  "skipped": [
+    {
+      "reason": "no-limit",
+      "rule_id": "AG-COMP-001"
+    }
+  ],
+  "spec_hash": "f0919c3d74b0b06aaaab91efba6b5ce46ffd744c7851dcaafe57ef88aedddccc"
 }

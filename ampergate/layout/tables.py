@@ -171,6 +171,26 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
                 name="voltage_drop", definition=cfg.tables["voltage_drop"], rows=rows, notes=_notes(spec, calc, True)
             )
         )
+    comp = calc.compensation
+    if comp is not None:
+        steps = " + ".join(f"{v / 1000:g}" for v in comp.steps_var) + " kvar" if comp.steps_var else None
+        row: dict[str, Cell] = {
+            "id": comp.panel,
+            "active_w": comp.active_w,
+            "reactive_var": comp.reactive_var,
+            "power_factor": comp.power_factor,
+            "target": comp.target_power_factor,
+            "required_var": comp.required_var,
+            "steps": steps,
+            "bank_var": comp.bank_var,
+            "power_factor_after": comp.power_factor_after,
+            "ratio_pct": comp.ratio_after_pct,
+        }
+        notes = [
+            TextContent(key="table.note.draft"),
+            TextContent(key="table.note.comp_formula", args={"source": comp.formula_source}),
+        ]
+        tables.append(TableData(name="compensation", definition=cfg.tables["compensation"], rows=[row], notes=notes))
     return tables
 
 

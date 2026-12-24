@@ -57,6 +57,51 @@ def _empty_panels(spec: Spec) -> list[Finding]:
     ]
 
 
+def _compensation(spec: Spec, calc: CalcResult, skipped: list[Skipped]) -> list[Finding]:
+    """AG-COMP-001: reactive/active power after compensation above the profile's limit (band chosen
+    by the bank panel's apparent demand before compensation). AG-COMP-002: the target power factor
+    is not reached with the step series (or no series is given)."""
+    comp = calc.compensation
+    if comp is None or spec.compensation is None:
+        return []
+    out: list[Finding] = []
+    if not comp.reached:
+        out.append(
+            Finding(
+                rule_id="AG-COMP-002",
+                severity="warning",
+                element_id=comp.panel,
+                value=round(comp.required_var / 1000, 2),
+                limit=None,
+                unit="kvar",
+                source=spec.compensation.source,
+                verified=spec.compensation.verified,
+                limit_origin="spec",
+            )
+        )
+    bands = [r for r in spec.limits.reactive_ratio_pct if r.min_va <= comp.apparent_va]
+    if not bands:
+        skipped.append(Skipped(rule_id="AG-COMP-001", reason="no-limit"))
+        return out
+    lim = max(bands, key=lambda r: r.min_va)
+    ratio = round(comp.ratio_after_pct, 2)
+    if ratio > lim.value:
+        out.append(
+            Finding(
+                rule_id="AG-COMP-001",
+                severity="warning",
+                element_id=comp.panel,
+                value=ratio,
+                limit=lim.value,
+                unit="%",
+                source=lim.source,
+                verified=lim.verified,
+                limit_origin=spec.limit_origins.get(f"reactive_ratio_pct.{lim.min_va:g}", "spec"),
+            )
+        )
+    return out
+
+
 def _title_block(spec: Spec) -> list[Finding]:
     """AG-TPL-001: a title block field the drawing template requires is empty in the spec."""
     tpl = load_template(spec.project.template)
@@ -204,6 +249,7 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
     findings += _selection(spec, calc, skipped)
     findings += _voltage_drop(spec, calc, skipped)
     findings += _title_block(spec)
+    findings += _compensation(spec, calc, skipped)
     findings = sort_findings(findings)
     pack_ref = None
     if spec.project.data_pack is not None:

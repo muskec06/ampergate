@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-3/02-reactive-power](steps/phase-3/02-reactive-power.md) — target power factor source: gathered and flagged under D-043 unless the owner supplies one
-**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-3/03-compensation-diagram](steps/phase-3/03-compensation-diagram.md)
+**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 2 phase-end](reports/2026-12-24-phase-2-phase-end.md)
 **Finished phases:** 0, 1, 2 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md))
 
@@ -27,7 +27,7 @@ Rules: CLAUDE.md -> "Session routine".
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-site-compensation-spec](steps/phase-3/01-site-compensation-spec.md) | done | e8d21b4 |
-| [02-reactive-power](steps/phase-3/02-reactive-power.md) | pending | |
+| [02-reactive-power](steps/phase-3/02-reactive-power.md) | done (draft, unverified) | (see note) |
 | [03-compensation-diagram](steps/phase-3/03-compensation-diagram.md) | pending | |
 | [04-earth-resistance](steps/phase-3/04-earth-resistance.md) | pending | |
 | [05-earthing-drawing](steps/phase-3/05-earthing-drawing.md) | pending | |
@@ -54,6 +54,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 02-reactive-power — done, draft (see git log)
+- What exists: ampergate/calc/compensation.py (`compensate`, `choose_steps`, CompResult; formula + source in docstring, unverified), CalcResult.compensation, pack `capacitor_series` (data/illustrative/capacitors.yaml), check `reactive_ratio_pct` with `min_va` bands (TR-REACT-SMALL 33 %, TR-REACT-LARGE 20 %), findings AG-COMP-001/002, compensation table (AGD pages + XLSX sheet)
+- Next step will use: `calc.compensation` (steps_var, bank_var, series, panel) for the compensation panel diagram
+- Run: uv run pytest -q tests/test_compensation.py
+- Decision: D-047; reactive limits read from an EMO paper citing the repealed Müşteri Hizmetleri Yönetmeliği; current EPDK article to confirm; capacitive limit not checked
+
 ### 01-site-compensation-spec — done (e8d21b4)
 - What exists: spec `Site`/`SoilResistivity`, `Earthing`/`Electrode` (types rod, strip, plate, ring, foundation), `Compensation` (panel, target_power_factor + source, step_series, existing_kvar) in ampergate/spec/model.py; checks in expand.py `_check_site`; both examples carry illustrative values
 - Next step will use: `spec.compensation`, `calc.panels[panel].demand_w` and power factor; `spec.earthing.electrodes`, `spec.site.soil_resistivity`
@@ -65,10 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: reserved spec section `site` (D-045), data pack pattern for capacitor steps, `title_block` for new drawings
 - Run: uv run python scripts/gate_phase2.py --no-ci-check
 - Decision: 05 first audit deferred until the owner supplies an approved project; gate reports it as not run
-
-### 03-distribution-templates — done, draft (aec43a4)
-- What exists: ampergate/layout/template.py (`load_template`, `title_block`, `fit_sheet`, `missing_required`), templates generic.yaml + bedas.yaml (v0.1 draft), spec `document` section, `project.template`, finding AG-TPL-001
-- Next step will use: `title_block(spec, tpl, corner, filled, hash12)` for every new drawing
-- Run: uv run pytest -q tests/test_template.py
-- Decision: D-045; BEDAŞ required fields = EİTPHY 2003 Md. 11 minimum; others optional (docs/research/template-bedas.md)
-- Open/problem: BEDAŞ's own template not public (bedas.com.tr unreachable from container); XLSX has no title block

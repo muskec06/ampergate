@@ -19,7 +19,7 @@ from pydantic import ValidationError
 
 from ampergate.i18n.errors import AgError, Msg, dotted, from_validation, msg
 from ampergate.rules.model import Profile, ProfileHeader, Rule, RuleFile
-from ampergate.spec.model import DemandMethod, Limit, LimitOrigin, Limits, RuleRef, Spec, VdLimit
+from ampergate.spec.model import DemandMethod, Limit, LimitOrigin, Limits, ReactiveLimit, RuleRef, Spec, VdLimit
 
 REPO_RULES = Path(__file__).resolve().parents[2] / "rules"
 SHIPPED = Path(__file__).resolve().parents[1] / "_rules"
@@ -115,15 +115,18 @@ def apply_profile(spec: Spec, profile: Profile) -> Spec:
     coordination = own.cable_breaker_coordination
     min_cs = dict(own.min_cross_section_mm2)
     vd = dict(own.voltage_drop_pct)
+    reactive = list(own.reactive_ratio_pct)
     for key in (
         *(["phase_imbalance_pct"] if imbalance else []),
         *(["cable_breaker_coordination"] if coordination else []),
         *(f"min_cross_section_mm2.{k}" for k in min_cs),
         *(f"voltage_drop_pct.{k}" for k in vd),
+        *(f"reactive_ratio_pct.{r.min_va:g}" for r in reactive),
     ):
         origins[key] = "spec"
+    spec_reactive = bool(reactive)
     for r in profile.rules:
-        if r.key in origins:
+        if r.key in origins or (spec_reactive and r.check == "reactive_ratio_pct"):
             continue
         origins[r.key] = "profile"
         if r.check == "phase_imbalance_pct" and r.value is not None:
@@ -134,11 +137,14 @@ def apply_profile(spec: Spec, profile: Profile) -> Spec:
             min_cs[r.applies_to] = Limit(value=r.value, source=r.source, verified=r.verified)
         elif r.check == "voltage_drop_pct" and r.value is not None and r.applies_to and r.scope:
             vd[r.applies_to] = VdLimit(value=r.value, source=r.source, verified=r.verified, scope=r.scope)
+        elif r.check == "reactive_ratio_pct" and r.value is not None and r.min_va is not None:
+            reactive.append(ReactiveLimit(value=r.value, source=r.source, verified=r.verified, min_va=r.min_va))
     limits = Limits(
         phase_imbalance_pct=imbalance,
         cable_breaker_coordination=coordination,
         min_cross_section_mm2=dict(sorted(min_cs.items())),
         voltage_drop_pct=dict(sorted(vd.items())),
+        reactive_ratio_pct=sorted(reactive, key=lambda r: r.min_va),
     )
     project = spec.project
     if project.data_pack is None and profile.header.data_pack is not None:

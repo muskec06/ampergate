@@ -64,3 +64,14 @@ reactance term and by κ = 50 against the pack's resistance.
 - Official consolidated text of the regulation: https://www.mevzuat.gov.tr (search "Elektrik İç Tesisleri Yönetmeliği"), PDF export.
 - TS HD 60364-5-52 and TS HD 60364-4-43 (TSE, paid): only the articles named above are needed; values are cited, tables are not committed.
 - Cable manufacturer catalogue with ampacities and permission to use the values (data pack).
+
+## Reactive energy limits (phase 3 step 02)
+
+- Source read: Kaypmaz & Engin, EMO paper (eski.emo.org.tr/ekler/51c98a554a14c26_ek.pdf), citing the
+  Elektrik Piyasası Müşteri Hizmetleri Yönetmeliği: installed power under 50 kVA: inductive reactive
+  energy above 33 % or capacitive above 20 % of active energy is billed; 50 kVA and above: 20 % / 15 %.
+  The same paper gives Q_C = P (tan φ1 - tan φ2), eq. (1.1).
+- That regulation was replaced (Tüketici Hizmetleri Yönetmeliği 2014, then RG 30.05.2018/30436, amended
+  RG 14.01.2025/32782). To confirm: the current article and values; whether the 50 kVA class uses
+  installed or contracted power; checking an energy ratio as a power ratio at design demand.
+- In rules/tr-interior/limits.yaml as TR-REACT-SMALL / TR-REACT-LARGE (inductive only), unverified.

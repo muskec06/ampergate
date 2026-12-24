@@ -139,9 +139,11 @@ def test_cli_rules(lang: str) -> None:
 def test_tr_interior_profile_is_draft_and_cited() -> None:
     prof = load_profile("tr-interior")
     assert prof.header.status == "draft"
-    assert prof.counts() == (0, 12)
-    assert len(prof.rules) == 10 and len(prof.demand_methods) == 2
-    assert all("Elektrik İç Tesisleri Yönetmeliği" in r.source for r in prof.rules)
+    assert prof.counts() == (0, 14)
+    assert len(prof.rules) == 12 and len(prof.demand_methods) == 2
+    assert all(
+        ("Elektrik İç Tesisleri Yönetmeliği" in r.source) != (r.check == "reactive_ratio_pct") for r in prof.rules
+    )
     assert {r.key for r in prof.rules} >= {
         "voltage_drop_pct.lighting",
         "voltage_drop_pct.motor",
@@ -158,7 +160,7 @@ def test_example_under_tr_interior() -> None:
     data["project"]["profile"] = "tr-interior"
     spec = parse_spec(data)
     rep = run_checks(spec, calculate(spec))
-    assert rep.rule_profile is not None and rep.rule_profile.rules_total == 12
+    assert rep.rule_profile is not None and rep.rule_profile.rules_total == 14
     assert {s.rule_id for s in rep.skipped} == {"AG-BAL-001"}
     vd = [f for f in rep.findings if f.rule_id == "AG-VD-001"]
     assert vd and all(f.limit_origin == "profile" and not f.verified for f in vd)

@@ -36,7 +36,8 @@ earthing:
 
 compensation:
   panel: main
-  target_power_factor: 0.95
+  target_power_factor: 0.98
+  step_series: cap-demo
   source: "illustrative target for tests, not a design value"
 
 supply:

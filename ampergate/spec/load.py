@@ -113,6 +113,9 @@ def check_pack(spec: Spec, name: str) -> None:
         elif b.rated_a not in bs.rated_a:
             errors.append(msg(f"{where}.breaker.rated_a", "pack_no_rating", rated=f"{b.rated_a:g}", series=b.series))
 
+    comp = spec.compensation
+    if comp is not None and comp.step_series is not None and comp.step_series not in pack.capacitor_series:
+        errors.append(msg("compensation.step_series", "pack_no_key", key=comp.step_series, pack=name))
     d = spec.project.defaults
     if d is not None:
         for key in (d.cable_type_1ph, d.cable_type_3ph):

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# ILLUSTRATIVE: invented capacitor step series for tests (see pack.yaml).
+capacitor_series:
+  cap-demo: {description: "invented capacitor step series", step_var: [2500, 5000, 10000, 20000], max_steps: 6}

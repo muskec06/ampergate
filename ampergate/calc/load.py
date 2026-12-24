@@ -37,9 +37,11 @@ from typing import Literal, cast
 
 from pydantic import BaseModel, ConfigDict
 
+from ampergate.calc.compensation import CompResult, compensate
 from ampergate.calc.select import SelectionResult, select
 from ampergate.calc.vdrop import VdResult, voltage_drop
 from ampergate.data import load_pack
+from ampergate.data.model import DataPack
 from ampergate.spec.model import Circuit, DemandFactor, DemandMethod, Panel, Spec
 
 PHASES: tuple[Literal["L1", "L2", "L3"], ...] = ("L1", "L2", "L3")
@@ -89,6 +91,7 @@ class CalcResult(_Result):
     panels: dict[str, PanelResult]
     selection: SelectionResult | None = None
     voltage_drop: VdResult | None = None
+    compensation: CompResult | None = None
 
 
 def _q(p: float, pf: float) -> float:
@@ -305,8 +308,8 @@ def calculate(spec: Spec) -> CalcResult:
             circuits[c.id] = circuits[c.id].model_copy(update={"phase": pr.phase})
     selection = None
     vd = None
-    if spec.project.data_pack is not None:
-        pack = load_pack(spec.project.data_pack)
+    pack = load_pack(spec.project.data_pack) if spec.project.data_pack is not None else None
+    if pack is not None:
         design = {cid: c.current_a for cid, c in circuits.items()}
         for pid, pr in panels.items():
             design[pid] = max(pr.phase_current_a.values()) if pr.phases == 3 else pr.current_a
@@ -324,7 +327,15 @@ def calculate(spec: Spec) -> CalcResult:
         panels={p.id: panels[p.id] for p in spec.panels},
         selection=selection,
         voltage_drop=vd,
+        compensation=_compensation(spec, panels, pack),
     )
+
+
+def _compensation(spec: Spec, panels: dict[str, PanelResult], pack: DataPack | None) -> CompResult | None:
+    if spec.compensation is None:
+        return None
+    pr = panels[spec.compensation.panel]
+    return compensate(spec, pr.demand_w, pr.power_factor, pack)
 
 
 def _round(value: object, key: str = "") -> object:

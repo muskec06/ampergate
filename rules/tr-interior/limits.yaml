@@ -85,3 +85,19 @@ rules:
     note: "The regulation also selects breakers from conductor size by Çizelge-13 (not modelled; ampergate uses pack ampacities). I_2 <= 1.45 I_z (IEC 60364-4-43 433.1) is not checked; read only from secondary sources."
 # No phase-imbalance rule: no numeric limit was found in the regulation text read. AG-BAL-001 is
 # therefore reported as not checked under this profile until the owner names a source or practice.
+  - id: TR-REACT-SMALL
+    check: reactive_ratio_pct
+    min_va: 0
+    value: 33
+    unit: "%"
+    source: "Elektrik Piyasası Müşteri Hizmetleri Yönetmeliği (EPDK): kurulu gücü 50 kVA'nın altında olan tüketiciler için endüktif reaktif enerji aktif enerjinin yüzde otuz üçü; alıntı: Kaypmaz & Engin, EMO bildirisi (eski.emo.org.tr/ekler/51c98a554a14c26_ek.pdf)"
+    verified: false
+    note: "Read from a secondary source citing a repealed regulation; the current EPDK article (Tüketici Hizmetleri Yönetmeliği, RG 30.05.2018/30436, as amended) is to confirm. INTERPRETATION: an energy ratio over a billing period is checked as a power ratio at design demand; the 50 kVA class is chosen by the bank panel's apparent demand before compensation."
+  - id: TR-REACT-LARGE
+    check: reactive_ratio_pct
+    min_va: 50000
+    value: 20
+    unit: "%"
+    source: "Elektrik Piyasası Müşteri Hizmetleri Yönetmeliği (EPDK): kurulu gücü 50 kVA ve üzeri tüketiciler için endüktif reaktif enerji aktif enerjinin yüzde yirmisi; alıntı: Kaypmaz & Engin, EMO bildirisi (eski.emo.org.tr/ekler/51c98a554a14c26_ek.pdf)"
+    verified: false
+    note: "Same source and interpretations as TR-REACT-SMALL. The capacitive limit (15 % / 20 % of active energy fed back) is not checked yet."

@@ -39,3 +39,10 @@ Older handoff notes.
 - Next step will use: profile data pattern (docs/rules.md) for template fields; `rules show` lists demand rules
 - Run: uv run pytest -q tests/test_calc.py -k demand
 - Decision: D-044; interpretations flagged in demand.yaml notes and docs/research/limits-tr-eu.md
+
+### 03-distribution-templates — done, draft (aec43a4)
+- What exists: ampergate/layout/template.py (`load_template`, `title_block`, `fit_sheet`, `missing_required`), templates generic.yaml + bedas.yaml (v0.1 draft), spec `document` section, `project.template`, finding AG-TPL-001
+- Next step will use: `title_block(spec, tpl, corner, filled, hash12)` for every new drawing
+- Run: uv run pytest -q tests/test_template.py
+- Decision: D-045; BEDAŞ required fields = EİTPHY 2003 Md. 11 minimum; others optional (docs/research/template-bedas.md)
+- Open/problem: BEDAŞ's own template not public (bedas.com.tr unreachable from container); XLSX has no title block

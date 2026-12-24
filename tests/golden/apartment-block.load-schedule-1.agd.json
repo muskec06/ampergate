@@ -2136,10 +2136,10 @@
   },
   {
    "anchor": "bl",
-   "box_w": 32.0,
+   "box_w": 32.13,
    "content": {
     "args": {
-     "hash": "9adc3ab50583"
+     "hash": "f0919c3d74b0"
     },
     "key": "drawing.title.hash",
     "literal": null
@@ -2381,7 +2381,7 @@
   },
   "width": 594.0
  },
- "spec_hash": "9adc3ab50583cd5d9631cf7313079299ff08b51b155a804dc15c897f99b349a2",
+ "spec_hash": "f0919c3d74b0b06aaaab91efba6b5ce46ffd744c7851dcaafe57ef88aedddccc",
  "symbols": {},
  "version": 1
 }

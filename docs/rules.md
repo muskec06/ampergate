@@ -38,6 +38,12 @@ rules:
 for the number of counted panels below, applied to their installed power. Each with `id`,
 `source`, `verified`, `note`; they count in the profile's verified/total.
 
+**reactive_ratio_pct** (unit `%`, field `min_va` instead of `applies_to`): most inductive reactive
+power after compensation as % of active power; the rule with the largest `min_va` not above the
+bank panel's apparent demand applies (key `reactive_ratio_pct.<min_va>`). Spec `limits.reactive_ratio_pct`
+(a list) replaces all profile reactive rules. Findings AG-COMP-001 (above limit), AG-COMP-002
+(target power factor not reached with the step series).
+
 **Precedence:** a limit in the spec `limits` section replaces the profile rule with the same key
 (check, plus `.kind` for per-kind checks). Each finding carries `limit_origin`: `profile`, `spec`
 or `builtin` (structural checks without a limit).
