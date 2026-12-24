@@ -9,7 +9,7 @@
 | [03-row-layout](../steps/phase-5/03-row-layout.md) | done | a601280 |
 | [04-panel-front-view](../steps/phase-5/04-panel-front-view.md) | done | 469dd6d |
 | [05-bom-labels](../steps/phase-5/05-bom-labels.md) | done | b358623 |
-| [06-phase5-gate](../steps/phase-5/06-phase5-gate.md) | done | (see note) |
+| [06-phase5-gate](../steps/phase-5/06-phase5-gate.md) | done | 9174440 |
 | deferred: [phase-2/05-first-audit](../steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 Older handoff notes.

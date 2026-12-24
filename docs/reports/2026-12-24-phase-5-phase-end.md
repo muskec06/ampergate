@@ -9,7 +9,7 @@ outputs across two runs.
 ## Finished steps (this period)
 | Step | Commit | One sentence |
 | --- | --- | --- |
-| 06-phase5-gate | see STATUS | gate in CI, phase 6 step files, this report |
+| 06-phase5-gate | 9174440 | gate in CI, phase 6 step files, this report |
 
 ## Measurements
 | Metric | Value | Previous | Target |
