@@ -28,7 +28,7 @@ Rules: CLAUDE.md -> "Session routine".
 | --- | --- | --- |
 | [01-rule-engine](steps/phase-2/01-rule-engine.md) | done | 93390d5 |
 | [02-tr-profile](steps/phase-2/02-tr-profile.md) | done (draft, unverified) | 7654c19 |
-| [02b-tr-demand-factors](steps/phase-2/02b-tr-demand-factors.md) | done (draft, unverified) | (see note) |
+| [02b-tr-demand-factors](steps/phase-2/02b-tr-demand-factors.md) | done (draft, unverified) | 2b30ba8 |
 | [03-distribution-templates](steps/phase-2/03-distribution-templates.md) | deferred | waiting for owner input |
 | [04-seeded-faults](steps/phase-2/04-seeded-faults.md) | done | 8780bc0 |
 | [05-first-audit](steps/phase-2/05-first-audit.md) | pending | |
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 02b-tr-demand-factors — done, draft (see git log)
+### 02b-tr-demand-factors — done, draft (2b30ba8)
 - What exists: spec `DemandMethod`/`PowerBand`/`CountBand`, panel `demand_method`, rules/tr-interior/demand.yaml (TR-DEM-FLAT, TR-DEM-BUILDING), calc `_banded`, by-count demand, `PanelResult.demand_rule`, notes demand-minimum / demand-no-band, load-schedule note for unverified demand rules
 - Next step will use: profile data pattern (docs/rules.md) for template fields; `rules show` lists demand rules
 - Run: uv run pytest -q tests/test_calc.py -k demand

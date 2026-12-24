@@ -12,7 +12,7 @@ was not reachable); all 12 rules are cited and unverified. Validation errors are
 | 01-rule-engine | 93390d5 | limits as profile data under rules/, merged with spec limits, origin per finding |
 | 04-seeded-faults | 8780bc0 | 12 seeded faults, 12 detected, 0 false positives |
 | 02-tr-profile | 7654c19 | tr-interior: voltage drop 1.5 % / 3 %, minimum sections, coordination, all unverified |
-| 02b-tr-demand-factors | see STATUS | 8 kW 60 % / 40 % flat rule and building factor by number of flats |
+| 02b-tr-demand-factors | 2b30ba8 | 8 kW 60 % / 40 % flat rule and building factor by number of flats |
 
 ## Measurements
 | Metric | Value | Previous | Target |
