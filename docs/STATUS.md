@@ -28,7 +28,7 @@ Rules: CLAUDE.md -> "Session routine".
 | --- | --- | --- |
 | [01-module-counting](steps/phase-5/01-module-counting.md) | done | bf39dda |
 | [02-enclosure-selection](steps/phase-5/02-enclosure-selection.md) | done | da95d9a |
-| [03-row-layout](steps/phase-5/03-row-layout.md) | done | (see note) |
+| [03-row-layout](steps/phase-5/03-row-layout.md) | done | a601280 |
 | [04-panel-front-view](steps/phase-5/04-panel-front-view.md) | pending | |
 | [05-bom-labels](steps/phase-5/05-bom-labels.md) | pending | |
 | [06-phase5-gate](steps/phase-5/06-phase5-gate.md) | pending | |
@@ -54,7 +54,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 03-row-layout — done (see git log)
+### 03-row-layout — done (a601280)
 - What exists: ampergate/layout/rows.py (`layout_rows`, `place_units`, `PanelRows`, `Slot`), layout/rows.yaml rules; AG-ROW-001 (rules/builtin.py `_rows`); tests/test_rows.py
 - Next step will use: `layout_rows(spec, calc, pack)[panel_id].rows` (slots with start, modules, kind, element_id), `modules_per_row`, pack enclosure rows
 - Run: uv run pytest -q tests/test_rows.py
