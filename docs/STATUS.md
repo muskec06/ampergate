@@ -3,10 +3,10 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-5/06-phase5-gate](steps/phase-5/06-phase5-gate.md)
+**Next step:** [phase-6/01-describe-patch](steps/phase-6/01-describe-patch.md)
 **Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-24 phase 5 interim](reports/2026-12-24-phase-5-interim.md)
-**Finished phases:** 0, 1, 2, 3, 4 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md))
+**Last report:** [2026-12-24 phase 5 phase-end](reports/2026-12-24-phase-5-phase-end.md)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md))
 
 ## Phases
 
@@ -17,21 +17,20 @@ Rules: CLAUDE.md -> "Session routine".
 | 2 | Rule profile TR | 7 | done (05 deferred) |
 | 3 | Compensation and earthing | 6 | done |
 | 4 | Lighting and lightning protection | 6 | done |
-| 5 | Modular panel | 6 | active |
-| 6 | Agent interface | 5 | pending |
+| 5 | Modular panel | 6 | done |
+| 6 | Agent interface | 5 | active |
 | 7 | Import and audit | 5 | pending |
 | 8 | Main panel | 5 | pending |
 
-## Phase 5 — Modular panel
+## Phase 6 — Agent interface
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-module-counting](steps/phase-5/01-module-counting.md) | done | bf39dda |
-| [02-enclosure-selection](steps/phase-5/02-enclosure-selection.md) | done | da95d9a |
-| [03-row-layout](steps/phase-5/03-row-layout.md) | done | a601280 |
-| [04-panel-front-view](steps/phase-5/04-panel-front-view.md) | done | 469dd6d |
-| [05-bom-labels](steps/phase-5/05-bom-labels.md) | done | b358623 |
-| [06-phase5-gate](steps/phase-5/06-phase5-gate.md) | pending | |
+| [01-describe-patch](steps/phase-6/01-describe-patch.md) | pending | |
+| [02-nl-to-spec-skill](steps/phase-6/02-nl-to-spec-skill.md) | pending | |
+| [03-mcp-server](steps/phase-6/03-mcp-server.md) | pending | |
+| [04-fix-loop](steps/phase-6/04-fix-loop.md) | pending | |
+| [05-phase6-gate](steps/phase-6/05-phase6-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 ## Open items
@@ -54,6 +53,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 06-phase5-gate — done (see git log)
+- What exists: scripts/gate_phase5.py (14 items, in CI; describe in-process) -> evals/phase5_gate.json PASS; docs/steps/phase-6/01..05; phase 5 phase-end report
+- Next step will use: spec load/expand, eval/seeded patch operations (ampergate/evaluate/seeded.py `apply_patch`), describe
+- Run: uv run python scripts/gate_phase5.py --no-ci-check
+- Decision: phase 6 step 03 stops and asks before adding the MCP SDK dependency
+
 ### 05-bom-labels — done (b358623)
 - What exists: ampergate/layout/bom.py (`build_bom`: tables `bom`, `labels`), appended in `build_tables` when a data pack is set; i18n bom.*, label.*; tests in test_tables.py
 - Next step will use: CLI `panels`, `tables`, `report` outputs for the phase 5 gate
@@ -65,9 +70,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `calc.modules`, `layout_rows`, `calc.selection.items[id].breaker/cable` for the BOM
 - Run: uv run ampergate panels examples/apartment-block.yaml --out out/
 - Decision: front view is schematic (not to scale); labels vertical; rail drawn only where no device covers it
-
-### 03-row-layout — done (a601280)
-- What exists: ampergate/layout/rows.py (`layout_rows`, `place_units`, `PanelRows`, `Slot`), layout/rows.yaml rules; AG-ROW-001 (rules/builtin.py `_rows`); tests/test_rows.py
-- Next step will use: `layout_rows(spec, calc, pack)[panel_id].rows` (slots with start, modules, kind, element_id), `modules_per_row`, pack enclosure rows
-- Run: uv run pytest -q tests/test_rows.py
-- Decision: D-055

@@ -1,5 +1,17 @@
 # Phase 5 history
 
+## Phase 5 — Modular panel
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-module-counting](../steps/phase-5/01-module-counting.md) | done | bf39dda |
+| [02-enclosure-selection](../steps/phase-5/02-enclosure-selection.md) | done | da95d9a |
+| [03-row-layout](../steps/phase-5/03-row-layout.md) | done | a601280 |
+| [04-panel-front-view](../steps/phase-5/04-panel-front-view.md) | done | 469dd6d |
+| [05-bom-labels](../steps/phase-5/05-bom-labels.md) | done | b358623 |
+| [06-phase5-gate](../steps/phase-5/06-phase5-gate.md) | done | (see note) |
+| deferred: [phase-2/05-first-audit](../steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
+
 Older handoff notes.
 
 ### 01-module-counting — done (bf39dda)
@@ -13,3 +25,9 @@ Older handoff notes.
 - Next step will use: `calc.modules.panels[id]` (devices in order, enclosure), `pack.enclosures[key]` (rows, modules_per_row)
 - Run: uv run ampergate check examples/apartment-block.yaml --out out/
 - Decision: D-054
+
+### 03-row-layout — done (a601280)
+- What exists: ampergate/layout/rows.py (`layout_rows`, `place_units`, `PanelRows`, `Slot`), layout/rows.yaml rules; AG-ROW-001 (rules/builtin.py `_rows`); tests/test_rows.py
+- Next step will use: `layout_rows(spec, calc, pack)[panel_id].rows` (slots with start, modules, kind, element_id), `modules_per_row`, pack enclosure rows
+- Run: uv run pytest -q tests/test_rows.py
+- Decision: D-055

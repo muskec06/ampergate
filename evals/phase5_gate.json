@@ -1,0 +1,78 @@
+{
+  "gate": "phase-5",
+  "items": [
+    {
+      "detail": "",
+      "item": "apartment-block: one front view per panel (13), describe clean",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block: tables en include modules, BOM and labels",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block: tables tr include modules, BOM and labels",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block-tr: one front view per panel (13), describe clean",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block-tr: tables en include modules, BOM and labels",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block-tr: tables tr include modules, BOM and labels",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "DXF audit clean (108 files)",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "all 302 outputs identical across two runs",
+      "pass": true
+    },
+    {
+      "detail": "7, 2, enc-1x12-demo",
+      "item": "hand case: flat panel 7 x 1P = 7 modules, 20 % spare -> 2, enclosure 1 x 12",
+      "pass": true
+    },
+    {
+      "detail": "60, 12, enc-4x18-demo",
+      "item": "hand case: main panel 10 x (meter 4 + 1P) + meter 7 + 3P 3 = 60, spare 12, enclosure 4 x 18",
+      "pass": true
+    },
+    {
+      "detail": "23/23 detected, 0 false positives, 2 phase 5 seeds",
+      "item": "seeded faults incl. enclosure faults: all detected, no false positives",
+      "pass": true
+    },
+    {
+      "detail": "illustrative pack only; owner to supply catalogue data and spare-ratio source",
+      "item": "catalogue data (module widths, enclosures) from a licensed source",
+      "pass": null
+    },
+    {
+      "detail": "362 keys",
+      "item": "i18n key sets and placeholders equal",
+      "pass": true
+    },
+    {
+      "detail": "not checked (running in CI or --no-ci-check)",
+      "item": "CI green on main",
+      "pass": null
+    }
+  ],
+  "output_files": 302,
+  "result": "PASS",
+  "run_time_s": 16.6
+}
