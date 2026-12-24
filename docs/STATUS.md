@@ -26,7 +26,7 @@ Rules: CLAUDE.md -> "Session routine".
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-module-counting](steps/phase-5/01-module-counting.md) | done | (see note) |
+| [01-module-counting](steps/phase-5/01-module-counting.md) | done | bf39dda |
 | [02-enclosure-selection](steps/phase-5/02-enclosure-selection.md) | pending | |
 | [03-row-layout](steps/phase-5/03-row-layout.md) | pending | |
 | [04-panel-front-view](steps/phase-5/04-panel-front-view.md) | pending | |
@@ -54,7 +54,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 01-module-counting — done (see git log)
+### 01-module-counting — done (bf39dda)
 - What exists: ampergate/calc/modules.py (`count_modules`, `ModulesResult`, `PanelModules`), CalcResult.modules; pack `device_modules` (data/model.py `DeviceModules`, data/illustrative/modules.yaml); rule check `panel_spare_pct` (illustrative IL-SPARE 20 %); panel_modules table; tests/test_modules.py
 - Next step will use: `calc.modules.panels[id].total_modules`, `spec.limits.panel_spare_pct`
 - Run: uv run ampergate tables examples/apartment-block.yaml --out out/
