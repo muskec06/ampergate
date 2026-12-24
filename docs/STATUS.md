@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-6/02-nl-to-spec-skill](steps/phase-6/02-nl-to-spec-skill.md)
-**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-6/03-mcp-server](steps/phase-6/03-mcp-server.md) — STOP AND ASK before adding the MCP SDK dependency; 04 can go first
+**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 5 phase-end](reports/2026-12-24-phase-5-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md))
 
@@ -27,7 +27,7 @@ Rules: CLAUDE.md -> "Session routine".
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-describe-patch](steps/phase-6/01-describe-patch.md) | done | e47a063 |
-| [02-nl-to-spec-skill](steps/phase-6/02-nl-to-spec-skill.md) | pending | |
+| [02-nl-to-spec-skill](steps/phase-6/02-nl-to-spec-skill.md) | done | (see note) |
 | [03-mcp-server](steps/phase-6/03-mcp-server.md) | pending | |
 | [04-fix-loop](steps/phase-6/04-fix-loop.md) | pending | |
 | [05-phase6-gate](steps/phase-6/05-phase6-gate.md) | pending | |
@@ -53,6 +53,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 02-nl-to-spec-skill — done (see git log)
+- What exists: docs/skills/spec-writer.md (skill), CLI `spec schema`, eval/nl/cases.yaml + ref/*.yaml, scripts/eval_nl.py (`check`), tests/test_nl.py
+- Next step will use: CLI functions for MCP tools (03, needs dependency approval); findings + `apply_edits` for the fix loop (04)
+- Run: uv run python scripts/eval_nl.py
+- Decision: D-058
+
 ### 01-describe-patch — done (e47a063)
 - What exists: ampergate/spec/edit.py (`locate`, `apply_edits`, `parse_set`, `Edit`, `EditError`, `element_calc`, `dump_yaml`), CLI `spec describe <spec> <id>` (JSON) and `spec patch <spec> --out F --set id.field=v --remove id`; tests/test_edit.py
 - Next step will use: `ampergate spec describe/patch`, spec JSON schema from `SpecFile.model_json_schema()`
@@ -64,9 +70,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: spec load/expand, eval/seeded patch operations (ampergate/evaluate/seeded.py `apply_patch`), describe
 - Run: uv run python scripts/gate_phase5.py --no-ci-check
 - Decision: phase 6 step 03 stops and asks before adding the MCP SDK dependency
-
-### 05-bom-labels — done (b358623)
-- What exists: ampergate/layout/bom.py (`build_bom`: tables `bom`, `labels`), appended in `build_tables` when a data pack is set; i18n bom.*, label.*; tests in test_tables.py
-- Next step will use: CLI `panels`, `tables`, `report` outputs for the phase 5 gate
-- Run: uv run ampergate tables examples/apartment-block.yaml --out out/
-- Decision: D-056; interim report docs/reports/2026-12-24-phase-5-interim.md

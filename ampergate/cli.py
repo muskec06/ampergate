@@ -34,6 +34,7 @@ from ampergate.rules.builtin import canonical_json, run_checks
 from ampergate.rules.profile import ProfileError, list_profiles, load_profile, load_profile_dir
 from ampergate.spec import Spec, SpecError, load_spec
 from ampergate.spec.edit import Edit, EditError, apply_edits, dump_yaml, element_calc, get, locate, parse_set
+from ampergate.spec.model import SpecFile
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help="Electrical documents from a text spec.")
 
@@ -143,6 +144,12 @@ def rules_show(
     for m in prof.demand_methods:
         flag = t("rules.verified" if m.verified else "rules.unverified", lang)
         typer.echo(f"{m.id}  demand:{m.method} ({m.kind})  {flag}  {m.source}")
+
+
+@spec_app.command("schema")
+def spec_schema() -> None:
+    """JSON schema of the spec file, for agents that write specs."""
+    typer.echo(json.dumps(SpecFile.model_json_schema(), indent=2, sort_keys=True, ensure_ascii=False))
 
 
 @spec_app.command("describe")

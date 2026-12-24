@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Natural-language to spec cases (phase 6 step 02). A produced spec for case <id> is
+# <folder>/<id>.yaml; scripts/eval_nl.py checks that it validates and that the counts match.
+# ref/ holds specs written by the agent from these descriptions (illustrative values).
+cases:
+  - id: shop
+    description: >-
+      A small shop with a 230 V single-phase TN-S supply and one panel: four lighting circuits of
+      400 W each, three socket circuits of 1500 W each and one spare circuit.
+    expect: {panels: 1, circuits: 8, rooms: 0, lightning: false}
+  - id: duplex
+    description: >-
+      A two-flat house on a 400 V three-phase TN-C-S supply: a main panel and two identical flat
+      panels, each with two lighting circuits, two socket circuits and a 3 kW oven circuit.
+    expect: {panels: 3, circuits: 10, rooms: 0, lightning: false}
+  - id: office
+    description: >-
+      An office floor on a 400 V three-phase supply with one panel: two lighting circuits, two
+      socket circuits and a 5 kW three-phase air-conditioning circuit; two rooms of 5 x 4 m and
+      8 x 6 m, 2.8 m high, needing 500 lx.
+    expect: {panels: 1, circuits: 5, rooms: 2, lightning: false}

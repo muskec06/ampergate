@@ -37,3 +37,9 @@ Older handoff notes.
 - Next step will use: `calc.modules`, `layout_rows`, `calc.selection.items[id].breaker/cable` for the BOM
 - Run: uv run ampergate panels examples/apartment-block.yaml --out out/
 - Decision: front view is schematic (not to scale); labels vertical; rail drawn only where no device covers it
+
+### 05-bom-labels — done (b358623)
+- What exists: ampergate/layout/bom.py (`build_bom`: tables `bom`, `labels`), appended in `build_tables` when a data pack is set; i18n bom.*, label.*; tests in test_tables.py
+- Next step will use: CLI `panels`, `tables`, `report` outputs for the phase 5 gate
+- Run: uv run ampergate tables examples/apartment-block.yaml --out out/
+- Decision: D-056; interim report docs/reports/2026-12-24-phase-5-interim.md

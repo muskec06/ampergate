@@ -1,0 +1,37 @@
+---
+name: ampergate-spec-writer
+description: Turn a short description of a building's low-voltage installation into an ampergate spec (YAML), validate it and fix it from the error list. Use when asked to write or change an ampergate spec.
+---
+
+# Writing an ampergate spec
+
+You write and edit the spec only. Calculation, layout and drawings are deterministic code:
+never write coordinates, DXF or SVG, and never invent a limit, formula or table value.
+
+## Steps
+1. Read the schema: `uv run ampergate spec schema` (JSON schema of the spec file) and
+   `docs/spec.md`. Start from `examples/apartment-block.yaml` or the minimal example there.
+2. Write the YAML:
+   - `project` (name, language en|tr, profile `none` unless the user names one, power_factor),
+     `supply` (voltage_v, phases, system).
+   - Repeated panels (flats, offices) use one `panel_templates` entry and a panel entry with
+     `template` and `count` (or `ids`); do not copy circuits by hand.
+   - Every element gets a short, stable id (letters, digits, `-`). Circuit ids are local to the
+     panel; the global id is `<panel>-<circuit>`.
+   - Values the user did not give: leave the field out when it is optional. When a value is
+     needed to calculate, use a clearly marked placeholder and say so in your answer; a value
+     with a `source` field cites where it comes from, or says "assumed by the agent, to confirm".
+   - Design values with sources (required lux, maintenance factor, lightning level values, soil
+     resistivity) are the engineer's: ask for them or mark them as assumed and unverified.
+3. Validate: `uv run ampergate validate spec.yaml`. Fix every error line (each names its path)
+   and validate again until it prints OK.
+4. Check: `uv run ampergate check spec.yaml --out out/` and report the findings as calculated
+   against the cited limits. Never call the result "compliant" or "safe": it is a draft for a
+   licensed engineer.
+5. Small changes later: `uv run ampergate spec describe spec.yaml <id>` and
+   `uv run ampergate spec patch spec.yaml --out spec.yaml --set <id>.<field>=<value>`.
+
+## Do not
+- Do not add sections or keys that the schema does not have (validation rejects them).
+- Do not put regulation values into the spec without a source; do not edit rules/ or data/.
+- Do not draw on or read architectural plans.

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Written by the agent from eval/nl/cases.yaml; illustrative values, not a design.
+project: {name: Two-flat house, profile: none, power_factor: 0.9}
+supply: {voltage_v: 400, phases: 3, system: TN-C-S}
+panel_templates:
+  flat:
+    name: Flat
+    feeder: {length_m: 10, meter: {kind: single-phase}}
+    circuits:
+      - {id: l1, kind: lighting, power_w: 600}   # assumed by the agent, to confirm
+      - {id: l2, kind: lighting, power_w: 600}   # assumed by the agent, to confirm
+      - {id: s1, kind: socket, power_w: 1800}    # assumed by the agent, to confirm
+      - {id: s2, kind: socket, power_w: 1800}    # assumed by the agent, to confirm
+      - {id: k1, kind: fixed-load, power_w: 3000}
+panels:
+  - {id: main, name: Main panel}
+  - {id: flat, template: flat, parent: main, count: 2}

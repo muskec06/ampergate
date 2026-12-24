@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Written by the agent from eval/nl/cases.yaml; illustrative values, not a design.
+project: {name: Small shop, profile: none, power_factor: 0.9}
+supply: {voltage_v: 230, phases: 1, system: TN-S}
+panels:
+  - id: shop
+    name: Shop panel
+    circuits:
+      - {id: l1, kind: lighting, power_w: 400}
+      - {id: l2, kind: lighting, power_w: 400}
+      - {id: l3, kind: lighting, power_w: 400}
+      - {id: l4, kind: lighting, power_w: 400}
+      - {id: s1, kind: socket, power_w: 1500}
+      - {id: s2, kind: socket, power_w: 1500}
+      - {id: s3, kind: socket, power_w: 1500}
+      - {id: sp1, kind: spare}

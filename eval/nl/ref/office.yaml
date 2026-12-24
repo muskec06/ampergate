@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Written by the agent from eval/nl/cases.yaml; illustrative values, not a design.
+project: {name: Office floor, profile: none, power_factor: 0.9, data_pack: illustrative}
+supply: {voltage_v: 400, phases: 3, system: TN-S}
+rooms:
+  - id: r1
+    name: Office 1
+    length_m: 5
+    width_m: 4
+    height_m: 2.8
+    work_plane_m: 0.75
+    required_lux: {value: 500, source: "given in the description; source to confirm"}
+    maintenance_factor: {value: 0.8, source: "assumed by the agent, to confirm"}
+    reflectances: {ceiling: 0.7, wall: 0.5, floor: 0.2}
+    luminaire: led-panel-demo
+  - id: r2
+    name: Office 2
+    length_m: 8
+    width_m: 6
+    height_m: 2.8
+    work_plane_m: 0.75
+    required_lux: {value: 500, source: "given in the description; source to confirm"}
+    maintenance_factor: {value: 0.8, source: "assumed by the agent, to confirm"}
+    reflectances: {ceiling: 0.7, wall: 0.5, floor: 0.2}
+    luminaire: led-panel-demo
+panels:
+  - id: office
+    name: Office panel
+    circuits:
+      - {id: l1, kind: lighting, power_w: 500}   # assumed by the agent, to confirm
+      - {id: l2, kind: lighting, power_w: 500}   # assumed by the agent, to confirm
+      - {id: s1, kind: socket, power_w: 2000}    # assumed by the agent, to confirm
+      - {id: s2, kind: socket, power_w: 2000}    # assumed by the agent, to confirm
+      - {id: ac1, kind: fixed-load, power_w: 5000, phase: L123}
