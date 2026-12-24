@@ -30,7 +30,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [02-lumen-method](steps/phase-4/02-lumen-method.md) | done (draft, unverified) | ff04661 |
 | [03-lightning-method](steps/phase-4/03-lightning-method.md) | pending | |
 | [04-lightning-drawing](steps/phase-4/04-lightning-drawing.md) | pending | |
-| [05-calculation-report](steps/phase-4/05-calculation-report.md) | done (lightning section pending 03) | (see note) |
+| [05-calculation-report](steps/phase-4/05-calculation-report.md) | done (lightning section pending 03) | b718dc8 |
 | [06-phase4-gate](steps/phase-4/06-phase4-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -54,7 +54,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 05-calculation-report — done (see git log)
+### 05-calculation-report — done (b718dc8)
 - What exists: ampergate/report/calcreport.py (`build_report`, `CalcReport`, `collect_sources`), render/html.py (`render_report_html`), render/xlsx.py (`render_report_xlsx`), CLI `report --lang --out`, goldens tests/golden/*.report.*.html, tests/test_calcreport.py
 - Next step will use: add the lightning table to `build_tables` and drop "report.pending.lightning" in `build_report`
 - Run: uv run ampergate report examples/apartment-block.yaml --out out/
