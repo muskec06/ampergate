@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-6/01-describe-patch](steps/phase-6/01-describe-patch.md)
-**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-6/02-nl-to-spec-skill](steps/phase-6/02-nl-to-spec-skill.md)
+**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 5 phase-end](reports/2026-12-24-phase-5-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md))
 
@@ -26,7 +26,7 @@ Rules: CLAUDE.md -> "Session routine".
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-describe-patch](steps/phase-6/01-describe-patch.md) | pending | |
+| [01-describe-patch](steps/phase-6/01-describe-patch.md) | done | (see note) |
 | [02-nl-to-spec-skill](steps/phase-6/02-nl-to-spec-skill.md) | pending | |
 | [03-mcp-server](steps/phase-6/03-mcp-server.md) | pending | |
 | [04-fix-loop](steps/phase-6/04-fix-loop.md) | pending | |
@@ -53,6 +53,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 01-describe-patch — done (see git log)
+- What exists: ampergate/spec/edit.py (`locate`, `apply_edits`, `parse_set`, `Edit`, `EditError`, `element_calc`, `dump_yaml`), CLI `spec describe <spec> <id>` (JSON) and `spec patch <spec> --out F --set id.field=v --remove id`; tests/test_edit.py
+- Next step will use: `ampergate spec describe/patch`, spec JSON schema from `SpecFile.model_json_schema()`
+- Run: uv run ampergate spec describe examples/apartment-block.yaml common-l1
+- Decision: D-057 (canonical YAML, comments lost; template instances refused)
+
 ### 06-phase5-gate — done (9174440)
 - What exists: scripts/gate_phase5.py (14 items, in CI; describe in-process) -> evals/phase5_gate.json PASS; docs/steps/phase-6/01..05; phase 5 phase-end report
 - Next step will use: spec load/expand, eval/seeded patch operations (ampergate/evaluate/seeded.py `apply_patch`), describe
@@ -64,9 +70,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: CLI `panels`, `tables`, `report` outputs for the phase 5 gate
 - Run: uv run ampergate tables examples/apartment-block.yaml --out out/
 - Decision: D-056; interim report docs/reports/2026-12-24-phase-5-interim.md
-
-### 04-panel-front-view — done (469dd6d)
-- What exists: ampergate/layout/panel_front.py (`layout_panel_front`), layout/panel_front.yaml (schematic module width, row pitch), CLI `panels --out` (one AGD/SVG/DXF set per panel with an enclosure); goldens apartment-block.panel-main.*, panel-common.tr.svg
-- Next step will use: `calc.modules`, `layout_rows`, `calc.selection.items[id].breaker/cable` for the BOM
-- Run: uv run ampergate panels examples/apartment-block.yaml --out out/
-- Decision: front view is schematic (not to scale); labels vertical; rail drawn only where no device covers it

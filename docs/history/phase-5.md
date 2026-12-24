@@ -31,3 +31,9 @@ Older handoff notes.
 - Next step will use: `layout_rows(spec, calc, pack)[panel_id].rows` (slots with start, modules, kind, element_id), `modules_per_row`, pack enclosure rows
 - Run: uv run pytest -q tests/test_rows.py
 - Decision: D-055
+
+### 04-panel-front-view — done (469dd6d)
+- What exists: ampergate/layout/panel_front.py (`layout_panel_front`), layout/panel_front.yaml (schematic module width, row pitch), CLI `panels --out` (one AGD/SVG/DXF set per panel with an enclosure); goldens apartment-block.panel-main.*, panel-common.tr.svg
+- Next step will use: `calc.modules`, `layout_rows`, `calc.selection.items[id].breaker/cable` for the BOM
+- Run: uv run ampergate panels examples/apartment-block.yaml --out out/
+- Decision: front view is schematic (not to scale); labels vertical; rail drawn only where no device covers it

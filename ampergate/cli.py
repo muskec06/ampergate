@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Annotated, cast
 
@@ -32,6 +33,7 @@ from ampergate.report.write import fmt_number
 from ampergate.rules.builtin import canonical_json, run_checks
 from ampergate.rules.profile import ProfileError, list_profiles, load_profile, load_profile_dir
 from ampergate.spec import Spec, SpecError, load_spec
+from ampergate.spec.edit import Edit, EditError, apply_edits, dump_yaml, element_calc, get, locate, parse_set
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help="Electrical documents from a text spec.")
 
@@ -96,6 +98,8 @@ def data_show(
 
 rules_app = typer.Typer(no_args_is_help=True, help="Rule profiles (limits with sources).")
 app.add_typer(rules_app, name="rules")
+spec_app = typer.Typer(no_args_is_help=True, help="Read and change spec elements by id (for agents).")
+app.add_typer(spec_app, name="spec")
 
 
 @rules_app.command("list")
@@ -139,6 +143,53 @@ def rules_show(
     for m in prof.demand_methods:
         flag = t("rules.verified" if m.verified else "rules.unverified", lang)
         typer.echo(f"{m.id}  demand:{m.method} ({m.kind})  {flag}  {m.source}")
+
+
+@spec_app.command("describe")
+def spec_describe(
+    spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
+    element: Annotated[str, typer.Argument(help="Element id (panel, circuit, room, electrode, lightning, ...).")],
+) -> None:
+    """One element as JSON: its spec entry, calc results and findings."""
+    loaded = _load(spec)
+    data = yaml.safe_load(spec.read_text(encoding="utf-8"))
+    try:
+        path = locate(data, element)
+    except EditError as err:
+        for line in err.render(loaded.project.language):
+            typer.echo(line, err=True)
+        raise typer.Exit(2) from None
+    result = calculate(loaded)
+    findings = [f.model_dump(mode="json") for f in run_checks(loaded, result).findings if f.element_id == element]
+    out = {
+        "element": element,
+        "path": "/".join(str(p) for p in path),
+        "spec": get(data, path),
+        "calc": element_calc(result, element),
+        "findings": findings,
+    }
+    typer.echo(json.dumps(out, indent=2, sort_keys=True, ensure_ascii=False))
+
+
+@spec_app.command("patch")
+def spec_patch(
+    spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
+    out: Annotated[Path, typer.Option("--out", help="File to write (may be the input file).")],
+    set_: Annotated[list[str], typer.Option("--set", help="<id>.<field>=<yaml value>; repeatable.")] = [],  # noqa: B006
+    remove: Annotated[list[str], typer.Option("--remove", help="Element id to remove; repeatable.")] = [],  # noqa: B006
+) -> None:
+    """Change elements by id, validate the result, then write canonical YAML (comments are lost)."""
+    lang = _spec_language(spec)
+    data = yaml.safe_load(spec.read_text(encoding="utf-8"))
+    try:
+        edits = [parse_set(x) for x in set_] + [Edit(op="remove", element=x) for x in remove]
+        patched, _ = apply_edits(data, edits)
+    except (EditError, SpecError) as err:
+        for line in err.render(lang):
+            typer.echo(line, err=True)
+        raise typer.Exit(2) from None
+    out.write_text(dump_yaml(patched), encoding="utf-8")
+    typer.echo(t("cli.wrote", lang, path=out))
 
 
 def _spec_language(path: Path) -> str:
