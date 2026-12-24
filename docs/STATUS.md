@@ -26,7 +26,7 @@ Rules: CLAUDE.md -> "Session routine".
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-describe-patch](steps/phase-6/01-describe-patch.md) | done | (see note) |
+| [01-describe-patch](steps/phase-6/01-describe-patch.md) | done | e47a063 |
 | [02-nl-to-spec-skill](steps/phase-6/02-nl-to-spec-skill.md) | pending | |
 | [03-mcp-server](steps/phase-6/03-mcp-server.md) | pending | |
 | [04-fix-loop](steps/phase-6/04-fix-loop.md) | pending | |
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 01-describe-patch — done (see git log)
+### 01-describe-patch — done (e47a063)
 - What exists: ampergate/spec/edit.py (`locate`, `apply_edits`, `parse_set`, `Edit`, `EditError`, `element_calc`, `dump_yaml`), CLI `spec describe <spec> <id>` (JSON) and `spec patch <spec> --out F --set id.field=v --remove id`; tests/test_edit.py
 - Next step will use: `ampergate spec describe/patch`, spec JSON schema from `SpecFile.model_json_schema()`
 - Run: uv run ampergate spec describe examples/apartment-block.yaml common-l1
