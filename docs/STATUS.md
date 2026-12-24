@@ -27,7 +27,7 @@ Rules: CLAUDE.md -> "Session routine".
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-describe-patch](steps/phase-6/01-describe-patch.md) | done | e47a063 |
-| [02-nl-to-spec-skill](steps/phase-6/02-nl-to-spec-skill.md) | done | (see note) |
+| [02-nl-to-spec-skill](steps/phase-6/02-nl-to-spec-skill.md) | done | d9fb680 |
 | [03-mcp-server](steps/phase-6/03-mcp-server.md) | pending | |
 | [04-fix-loop](steps/phase-6/04-fix-loop.md) | pending | |
 | [05-phase6-gate](steps/phase-6/05-phase6-gate.md) | pending | |
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 02-nl-to-spec-skill — done (see git log)
+### 02-nl-to-spec-skill — done (d9fb680)
 - What exists: docs/skills/spec-writer.md (skill), CLI `spec schema`, eval/nl/cases.yaml + ref/*.yaml, scripts/eval_nl.py (`check`), tests/test_nl.py
 - Next step will use: CLI functions for MCP tools (03, needs dependency approval); findings + `apply_edits` for the fix loop (04)
 - Run: uv run python scripts/eval_nl.py
