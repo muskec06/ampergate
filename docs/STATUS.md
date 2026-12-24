@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-6/04-fix-loop](steps/phase-6/04-fix-loop.md)
-**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-6/05-phase6-gate](steps/phase-6/05-phase6-gate.md)
+**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 5 phase-end](reports/2026-12-24-phase-5-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md))
 
@@ -29,7 +29,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [01-describe-patch](steps/phase-6/01-describe-patch.md) | done | e47a063 |
 | [02-nl-to-spec-skill](steps/phase-6/02-nl-to-spec-skill.md) | done | d9fb680 |
 | [03-mcp-server](steps/phase-6/03-mcp-server.md) | done | 153d343 |
-| [04-fix-loop](steps/phase-6/04-fix-loop.md) | pending | |
+| [04-fix-loop](steps/phase-6/04-fix-loop.md) | done | (see note) |
 | [05-phase6-gate](steps/phase-6/05-phase6-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -53,6 +53,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 04-fix-loop — done (see git log)
+- What exists: rules/fix-hints.yaml, ampergate/evaluate/fix.py (`fix_plan`, `fix_loop`, `load_hints`, `element_kind`), CLI `fix-plan`, `fix-loop`, MCP tool `fix_plan`; tests/test_fix.py (7 seeded faults fixed and re-checked)
+- Next step will use: gate script over spec describe/patch, eval_nl, MCP, fix loop
+- Run: uv run ampergate fix-plan examples/apartment-block.yaml
+- Decision: D-060; interim report docs/reports/2026-12-24-phase6-interim.md
+
 ### 03-mcp-server — done (153d343)
 - What exists: ampergate/mcp_server.py (`handle`, `serve`, `TOOLS`), CLI `ampergate mcp`; tests/test_mcp.py (protocol, every tool, subprocess)
 - Next step will use: `run_checks` findings, `apply_edits`, eval/seeded patches for the fix loop
@@ -64,9 +70,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: CLI functions for MCP tools (03, needs dependency approval); findings + `apply_edits` for the fix loop (04)
 - Run: uv run python scripts/eval_nl.py
 - Decision: D-058
-
-### 01-describe-patch — done (e47a063)
-- What exists: ampergate/spec/edit.py (`locate`, `apply_edits`, `parse_set`, `Edit`, `EditError`, `element_calc`, `dump_yaml`), CLI `spec describe <spec> <id>` (JSON) and `spec patch <spec> --out F --set id.field=v --remove id`; tests/test_edit.py
-- Next step will use: `ampergate spec describe/patch`, spec JSON schema from `SpecFile.model_json_schema()`
-- Run: uv run ampergate spec describe examples/apartment-block.yaml common-l1
-- Decision: D-057 (canonical YAML, comments lost; template instances refused)

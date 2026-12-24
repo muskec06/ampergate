@@ -154,6 +154,38 @@ def mcp() -> None:
     serve()
 
 
+@app.command("fix-plan")
+def fix_plan_cmd(spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")]) -> None:
+    """Findings with the spec fields their rules read, as JSON; changes nothing."""
+    from ampergate.evaluate.fix import fix_plan
+
+    _load(spec)  # validation errors exit 2 like the other commands
+    data = yaml.safe_load(spec.read_text(encoding="utf-8"))
+    items = [i.model_dump(mode="json") for i in fix_plan(data)]
+    typer.echo(json.dumps(items, indent=2, sort_keys=True, ensure_ascii=False))
+
+
+@app.command("fix-loop")
+def fix_loop_cmd(
+    spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
+    set_: Annotated[list[str], typer.Option("--set", help="<id>.<field>=<yaml value>; repeatable.")] = [],  # noqa: B006
+    remove: Annotated[list[str], typer.Option("--remove", help="Element id to remove; repeatable.")] = [],  # noqa: B006
+) -> None:
+    """Apply edits in memory, re-check, print resolved and introduced findings as JSON; writes nothing."""
+    from ampergate.evaluate.fix import fix_loop
+
+    lang = _spec_language(spec)
+    data = yaml.safe_load(spec.read_text(encoding="utf-8"))
+    try:
+        edits = [parse_set(x) for x in set_] + [Edit(op="remove", element=x) for x in remove]
+        result = fix_loop(data, edits)
+    except (EditError, SpecError) as err:
+        for line in err.render(lang):
+            typer.echo(line, err=True)
+        raise typer.Exit(2) from None
+    typer.echo(json.dumps(result.model_dump(mode="json"), indent=2, sort_keys=True, ensure_ascii=False))
+
+
 @spec_app.command("schema")
 def spec_schema() -> None:
     """JSON schema of the spec file, for agents that write specs."""

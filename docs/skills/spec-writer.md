@@ -31,6 +31,11 @@ never write coordinates, DXF or SVG, and never invent a limit, formula or table 
 5. Small changes later: `uv run ampergate spec describe spec.yaml <id>` and
    `uv run ampergate spec patch spec.yaml --out spec.yaml --set <id>.<field>=<value>`.
 
+6. Findings: `uv run ampergate fix-plan spec.yaml` lists, per finding, the fields its rule reads.
+   Propose a change to the engineer; try it with `uv run ampergate fix-loop spec.yaml --set ...`
+   (writes nothing) and apply it with `spec patch` only when the engineer agrees. A field of a
+   template instance (`via_template`) is changed in the template or the panel entry.
+
 ## Do not
 - Do not add sections or keys that the schema does not have (validation rejects them).
 - Do not put regulation values into the spec without a source; do not edit rules/ or data/.
@@ -38,4 +43,4 @@ never write coordinates, DXF or SVG, and never invent a limit, formula or table 
 
 ## MCP
 `uv run ampergate mcp` serves the same functions as MCP tools over stdio: `validate`, `check`,
-`describe_element`, `patch_spec`, `spec_schema`, `write_report`.
+`describe_element`, `patch_spec`, `fix_plan`, `spec_schema`, `write_report`.

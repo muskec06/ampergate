@@ -40,6 +40,8 @@ def test_tools(tmp_path: Path) -> None:
     res = call("patch_spec", spec_path=EXAMPLE, out_path=str(out), set=["lightning.down_conductors=3"])
     assert not res["isError"] and out.is_file()
     assert "AG-LPS-001" in call("check", spec_path=str(out))["content"][0]["text"]
+    plan = json.loads(call("fix_plan", spec_path=str(out))["content"][0]["text"])
+    assert "lightning.down_conductors" in [c["target"] for i in plan for c in i["candidates"]]
     assert "properties" in json.loads(call("spec_schema")["content"][0]["text"])
     res = call("write_report", spec_path=EXAMPLE, out_dir=str(tmp_path / "r"), lang="en")
     assert not res["isError"] and (tmp_path / "r" / "report.en.html").is_file()

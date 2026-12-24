@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Fix hints (phase 6 step 04, D-060): for each rule id, the spec fields whose values the rule
+# reads. `ampergate fix-plan` lists them as `<id>.<field>` targets for `spec patch`; it never
+# chooses a value (the engineer decides). `kind` is the element kind the fields belong to; a hint
+# whose kind is a section (document, compensation, site, earthing, project) targets that section.
+hints:
+  AG-SPEC-001:
+    - {kind: panel, fields: [circuits, declared_power_w]}
+  AG-BAL-001:
+    - {kind: panel, fields: [circuits], note: phase of each single-phase circuit of the panel}
+  AG-SEL-001:
+    - {kind: circuit, fields: [breaker, power_w, unit_power_w, count, power_factor]}
+    - {kind: panel, fields: [feeder.breaker, demand_factor, demand_method, declared_power_w]}
+  AG-SEL-002:
+    - {kind: circuit, fields: [cable, breaker, installation]}
+    - {kind: panel, fields: [feeder.cable, feeder.breaker, feeder.installation]}
+  AG-SEL-003:
+    - {kind: circuit, fields: [breaker, power_w, unit_power_w, count]}
+    - {kind: panel, fields: [feeder.breaker, demand_factor, declared_power_w]}
+    - {kind: project, fields: [defaults.breaker_series]}
+  AG-SEL-004:
+    - {kind: circuit, fields: [cable]}
+    - {kind: panel, fields: [feeder.cable]}
+  AG-SEL-005:
+    - {kind: circuit, fields: [cable, installation, breaker]}
+    - {kind: panel, fields: [feeder.cable, feeder.installation, feeder.breaker]}
+    - {kind: project, fields: [defaults.cable_type_1ph, defaults.cable_type_3ph, defaults.installation]}
+  AG-VD-001:
+    - {kind: circuit, fields: [length_m, cable, power_w, unit_power_w, count]}
+    - {kind: panel, fields: [feeder.length_m, feeder.cable]}
+  AG-TPL-001:
+    - {kind: document, fields: [owner, address, stage, date, designer, drawn_by, checked_by]}
+  AG-COMP-001:
+    - {kind: compensation, fields: [target_power_factor, step_series, existing_kvar]}
+  AG-COMP-002:
+    - {kind: compensation, fields: [target_power_factor, step_series]}
+  AG-EARTH-001:
+    - {kind: electrode, fields: [length_m, width_m, diameter_mm, depth_m, area_m2]}
+    - {kind: earthing, fields: [electrodes]}
+    - {kind: site, fields: [soil_resistivity]}
+  AG-EARTH-002:
+    - {kind: electrode, fields: [length_m, width_m, diameter_mm, depth_m, area_m2]}
+    - {kind: earthing, fields: [electrodes]}
+  AG-EARTH-003:
+    - {kind: electrode, fields: [type]}
+    - {kind: site, fields: [soil_resistivity]}
+  AG-LUX-001:
+    - {kind: room, fields: [count, luminaire, maintenance_factor, reflectances, mounting_m]}
+  AG-LUX-002:
+    - {kind: room, fields: [reflectances, luminaire, length_m, width_m, height_m, work_plane_m, mounting_m]}
+  AG-LPS-001:
+    - {kind: lightning, fields: [down_conductors, max_down_spacing_m, min_down_conductors]}
+  AG-LPS-002:
+    - {kind: lightning, fields: [mesh_m, max_mesh_m]}
+  AG-ENC-001:
+    - {kind: panel, fields: [enclosure, circuits]}
+  AG-ENC-002:
+    - {kind: panel, fields: [enclosure, circuits]}
+  AG-ENC-003:
+    - {kind: panel, fields: [enclosure, circuits]}
+  AG-ROW-001:
+    - {kind: panel, fields: [enclosure, circuits]}

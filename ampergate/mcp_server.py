@@ -78,6 +78,15 @@ def _patch(args: dict[str, Any]) -> str:
     return f"wrote {out}"
 
 
+def _fix_plan(args: dict[str, Any]) -> str:
+    from ampergate.evaluate.fix import fix_plan
+
+    path = Path(args["spec_path"])
+    load_spec(path)
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    return json.dumps([i.model_dump(mode="json") for i in fix_plan(data)], indent=2, sort_keys=True, ensure_ascii=False)
+
+
 def _schema_tool(_args: dict[str, Any]) -> str:
     return json.dumps(SpecFile.model_json_schema(), indent=2, sort_keys=True, ensure_ascii=False)
 
@@ -124,6 +133,11 @@ TOOLS: dict[str, Tool] = {
             ["spec_path", "out_path"],
         ),
         _patch,
+    ),
+    "fix_plan": (
+        "Findings with the spec fields their rules read (candidates for patch_spec); changes nothing.",
+        _schema(SPEC_ARG, ["spec_path"]),
+        _fix_plan,
     ),
     "spec_schema": ("JSON schema of the spec file.", _schema({}, []), _schema_tool),
     "write_report": (
