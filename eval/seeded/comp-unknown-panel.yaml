@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/apartment-block.yaml
+fault: compensation bank in a panel that does not exist
+patch:
+  - {op: set, path: compensation/panel, value: nope}
+expect: {spec_error: "no panel with id"}

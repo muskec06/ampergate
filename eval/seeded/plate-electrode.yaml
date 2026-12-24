@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/apartment-block.yaml
+fault: plate electrode, for which the earthing regulation annex gives no formula
+patch:
+  - {op: append, path: earthing/electrodes, value: {id: e-plate, type: plate, length_m: 1, width_m: 0.5}}
+expect: {rule: AG-EARTH-003, element: e-plate}

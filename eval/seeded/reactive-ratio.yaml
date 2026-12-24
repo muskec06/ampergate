@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/apartment-block.yaml
+fault: project reactive limit of 10 % while the bank leaves Q/P at about 20 %
+patch:
+  - op: set
+    path: limits
+    value: {reactive_ratio_pct: [{min_va: 0, value: 10, source: "seeded test limit, not a design value"}]}
+expect: {rule: AG-COMP-001, element: main}

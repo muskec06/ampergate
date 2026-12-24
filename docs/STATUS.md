@@ -3,10 +3,10 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-3/06-phase3-gate](steps/phase-3/06-phase3-gate.md)
-**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-24 phase 3 interim](reports/2026-12-24-phase-3-interim.md)
-**Finished phases:** 0, 1, 2 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md))
+**Next step:** [phase-4/01-rooms-luminaires](steps/phase-4/01-rooms-luminaires.md) — required-illuminance source: gathered and flagged under D-043 unless the owner supplies one
+**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Last report:** [2026-12-24 phase 3 phase-end](reports/2026-12-24-phase-3-phase-end.md)
+**Finished phases:** 0, 1, 2, 3 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md))
 
 ## Phases
 
@@ -15,23 +15,23 @@ Rules: CLAUDE.md -> "Session routine".
 | 0 | Foundation | 6 | done |
 | 1 | Riser diagram | 7 | done |
 | 2 | Rule profile TR | 7 | done (05 deferred) |
-| 3 | Compensation and earthing | 6 | active |
-| 4 | Lighting and lightning protection | 6 | pending |
+| 3 | Compensation and earthing | 6 | done |
+| 4 | Lighting and lightning protection | 6 | active |
 | 5 | Modular panel | 6 | pending |
 | 6 | Agent interface | 5 | pending |
 | 7 | Import and audit | 5 | pending |
 | 8 | Main panel | 5 | pending |
 
-## Phase 3 — Compensation and earthing
+## Phase 4 — Lighting and lightning protection
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-site-compensation-spec](steps/phase-3/01-site-compensation-spec.md) | done | e8d21b4 |
-| [02-reactive-power](steps/phase-3/02-reactive-power.md) | done (draft, unverified) | 3dc97ee |
-| [03-compensation-diagram](steps/phase-3/03-compensation-diagram.md) | done | 34ed2ff |
-| [04-earth-resistance](steps/phase-3/04-earth-resistance.md) | done (draft, unverified) | 6c5f84d |
-| [05-earthing-drawing](steps/phase-3/05-earthing-drawing.md) | done | 967f52e |
-| [06-phase3-gate](steps/phase-3/06-phase3-gate.md) | pending | |
+| [01-rooms-luminaires](steps/phase-4/01-rooms-luminaires.md) | pending | |
+| [02-lumen-method](steps/phase-4/02-lumen-method.md) | pending | |
+| [03-lightning-method](steps/phase-4/03-lightning-method.md) | pending | |
+| [04-lightning-drawing](steps/phase-4/04-lightning-drawing.md) | pending | |
+| [05-calculation-report](steps/phase-4/05-calculation-report.md) | pending | |
+| [06-phase4-gate](steps/phase-4/06-phase4-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 ## Open items
@@ -54,6 +54,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 06-phase3-gate — done (see git log)
+- What exists: scripts/gate_phase3.py (18 items, in CI) -> evals/phase3_gate.json PASS; 5 new seeds (17/17 detected), eval/reports/2026-12-24-seeded.md; docs/steps/phase-4/01..06; phase 3 phase-end report
+- Next step will use: reserved spec section `rooms`, data pack pattern (luminaire_types), profile rule data, table builder
+- Run: uv run python scripts/gate_phase3.py --no-ci-check
+- Decision: phase 4 steps 01 and 03 stop and ask only for sources D-043 does not cover (copyrighted tables, lightning method choice)
+
 ### 05-earthing-drawing — done (967f52e)
 - What exists: ampergate/layout/earthing.py (`layout_earthing`), layout/earthing.yaml, symbol `terminal`, CLI `earthing --out`, earthing table (AGD pages + XLSX sheet, notes: formula and soil source, bounds, limit), describe knows electrode ids; goldens tests/golden/apartment-block.earthing.*
 - Next step will use: CLI `compensation`, `earthing`, `tables` outputs for the phase 3 gate
@@ -65,9 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `calc.earthing.electrodes[id]` (formula, d_m, resistance_ohm), lower_bound_ohm, best_single_ohm, soil source
 - Run: uv run pytest -q tests/test_earthing.py
 - Decision: D-048; no TR earth-resistance limit found (AG-EARTH-001 skipped under tr-interior)
-
-### 03-compensation-diagram — done (34ed2ff)
-- What exists: ampergate/layout/compensation.py (`layout_compensation(spec, calc) -> Drawing | None`), layout/compensation.yaml (grid), symbols contactor/capacitor/relay, CLI `compensation --out`, goldens tests/golden/apartment-block.compensation.*
-- Next step will use: same pattern (grid yaml + `title_block` + symbols) for the earthing drawing
-- Run: uv run ampergate compensation examples/apartment-block.yaml --out out/
-- Decision: all items ref the bank panel id (steps are not spec elements); relay drawn as a generic box

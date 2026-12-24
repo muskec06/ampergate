@@ -1,0 +1,98 @@
+{
+  "gate": "phase-3",
+  "items": [
+    {
+      "detail": "",
+      "item": "apartment-block: check runs, calc has compensation and earthing",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block: compensation drawing written, describe clean",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block: earthing drawing written, describe clean",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block: tables en include compensation and earthing",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block: tables tr include compensation and earthing",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block-tr: check runs, calc has compensation and earthing",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block-tr: compensation drawing written, describe clean",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block-tr: earthing drawing written, describe clean",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block-tr: tables en include compensation and earthing",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block-tr: tables tr include compensation and earthing",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "DXF audit clean (36 files)",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "all 114 outputs identical across two runs",
+      "pass": true
+    },
+    {
+      "detail": "42131.6 var, [20000, 20000, 2500]",
+      "item": "hand case: 100 kW, cos 0.8 -> 0.95 needs 42131.6 var, steps 20+20+2.5 kvar",
+      "pass": true
+    },
+    {
+      "detail": "60.519011677497176, 2.215567313631895",
+      "item": "hand case: rod 1.5 m, d 20 mm, 100 ohm m -> 60.52 ohm; foundation 400 m2 -> 2.22 ohm",
+      "pass": true
+    },
+    {
+      "detail": "17/17 detected, 0 false positives, 4 phase 3 seeds",
+      "item": "seeded faults incl. compensation/earthing: all detected, no false positives",
+      "pass": true
+    },
+    {
+      "detail": "0/14 verified; formulas (compensation, earthing) unverified (D-043)",
+      "item": "rules verified by the owner (tr-interior)",
+      "pass": null
+    },
+    {
+      "detail": "245 keys",
+      "item": "i18n key sets and placeholders equal",
+      "pass": true
+    },
+    {
+      "detail": "not checked (running in CI or --no-ci-check)",
+      "item": "CI green on main",
+      "pass": null
+    }
+  ],
+  "output_files": 114,
+  "result": "PASS",
+  "run_time_s": 21.1
+}

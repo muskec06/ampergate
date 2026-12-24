@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/apartment-block.yaml
+fault: compensation without a capacitor step series, so the target power factor is not reached
+patch:
+  - {op: remove, path: compensation/step_series}
+expect: {rule: AG-COMP-002, element: main}
