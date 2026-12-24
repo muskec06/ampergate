@@ -29,7 +29,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [01-rule-engine](steps/phase-2/01-rule-engine.md) | done | 93390d5 |
 | [02-tr-profile](steps/phase-2/02-tr-profile.md) | done (draft, unverified) | 7654c19 |
 | [02b-tr-demand-factors](steps/phase-2/02b-tr-demand-factors.md) | done (draft, unverified) | 2b30ba8 |
-| [03-distribution-templates](steps/phase-2/03-distribution-templates.md) | done (draft, unverified) | (see note) |
+| [03-distribution-templates](steps/phase-2/03-distribution-templates.md) | done (draft, unverified) | aec43a4 |
 | [04-seeded-faults](steps/phase-2/04-seeded-faults.md) | done | 8780bc0 |
 | [05-first-audit](steps/phase-2/05-first-audit.md) | pending | |
 | [06-phase2-gate](steps/phase-2/06-phase2-gate.md) | pending | |
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 03-distribution-templates — done, draft (see git log)
+### 03-distribution-templates — done, draft (aec43a4)
 - What exists: ampergate/layout/template.py (`load_template`, `title_block`, `fit_sheet`, `missing_required`), templates generic.yaml + bedas.yaml (v0.1 draft), spec `document` section, `project.template`, finding AG-TPL-001
 - Next step will use: `title_block(spec, tpl, corner, filled, hash12)` for every new drawing
 - Run: uv run pytest -q tests/test_template.py
