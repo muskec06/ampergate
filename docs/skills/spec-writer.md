@@ -35,3 +35,7 @@ never write coordinates, DXF or SVG, and never invent a limit, formula or table 
 - Do not add sections or keys that the schema does not have (validation rejects them).
 - Do not put regulation values into the spec without a source; do not edit rules/ or data/.
 - Do not draw on or read architectural plans.
+
+## MCP
+`uv run ampergate mcp` serves the same functions as MCP tools over stdio: `validate`, `check`,
+`describe_element`, `patch_spec`, `spec_schema`, `write_report`.

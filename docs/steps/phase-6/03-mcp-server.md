@@ -3,7 +3,7 @@
 **Goal:** The CLI functions are available as MCP tools (validate, calc, check, describe, patch, render, report).
 
 **To do**
-- STOP AND ASK before adding the MCP SDK dependency (licence must be MIT/BSD/Apache-2.0/PSF; record it).
+- No SDK dependency: a minimal stdio JSON-RPC server in the standard library (D-059); adding the MCP SDK later would need its licence and transitive licences recorded.
 - Thin server module calling the same functions as the CLI; no new logic; stdio transport.
 - Tests that call each tool in-process.
 

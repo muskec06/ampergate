@@ -146,6 +146,14 @@ def rules_show(
         typer.echo(f"{m.id}  demand:{m.method} ({m.kind})  {flag}  {m.source}")
 
 
+@app.command()
+def mcp() -> None:
+    """Run the MCP server on stdin/stdout (tools: validate, check, describe_element, patch_spec, ...)."""
+    from ampergate.mcp_server import serve
+
+    serve()
+
+
 @spec_app.command("schema")
 def spec_schema() -> None:
     """JSON schema of the spec file, for agents that write specs."""
