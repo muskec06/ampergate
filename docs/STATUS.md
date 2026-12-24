@@ -28,7 +28,7 @@ Rules: CLAUDE.md -> "Session routine".
 | --- | --- | --- |
 | [01-rooms-luminaires](steps/phase-4/01-rooms-luminaires.md) | done | 7fd261f |
 | [02-lumen-method](steps/phase-4/02-lumen-method.md) | done (draft, unverified) | ff04661 |
-| [03-lightning-method](steps/phase-4/03-lightning-method.md) | done (option A, D-052) | (see note) |
+| [03-lightning-method](steps/phase-4/03-lightning-method.md) | done (option A, D-052) | a58d996 |
 | [04-lightning-drawing](steps/phase-4/04-lightning-drawing.md) | pending | |
 | [05-calculation-report](steps/phase-4/05-calculation-report.md) | done (lightning section pending 03) | b718dc8 |
 | [06-phase4-gate](steps/phase-4/06-phase4-gate.md) | pending | |
@@ -54,7 +54,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 03-lightning-method — done (see git log)
+### 03-lightning-method — done (a58d996)
 - What exists: spec `Lightning`, `CitedCount` (spec/model.py), electrode refs checked in expand; ampergate/calc/lightning.py (`lightning`, `LightningResult`), CalcResult.lightning; AG-LPS-001/002 (rules/builtin.py `_lightning`); lightning table; report includes it (pending list now empty); seeds 21/21
 - Next step will use: `calc.lightning` (designed_down, mesh_m, lines_along_length/width), `spec.lightning` (length_m, width_m, electrodes)
 - Run: uv run ampergate tables examples/apartment-block.yaml --out out/
