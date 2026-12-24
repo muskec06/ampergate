@@ -45,6 +45,8 @@ def test_xlsx_sheets(tmp_path: Path) -> None:
         "Lighting",
         "Lightning protection",
         "Panel modules",
+        "Bill of materials",
+        "Labels",
         "Sources",
     ]
 

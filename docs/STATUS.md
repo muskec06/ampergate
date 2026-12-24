@@ -3,9 +3,9 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-5/05-bom-labels](steps/phase-5/05-bom-labels.md)
-**Report counter:** 4/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-24 phase 4 phase-end](reports/2026-12-24-phase-4-phase-end.md)
+**Next step:** [phase-5/06-phase5-gate](steps/phase-5/06-phase5-gate.md)
+**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Last report:** [2026-12-24 phase 5 interim](reports/2026-12-24-phase-5-interim.md)
 **Finished phases:** 0, 1, 2, 3, 4 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md))
 
 ## Phases
@@ -30,7 +30,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [02-enclosure-selection](steps/phase-5/02-enclosure-selection.md) | done | da95d9a |
 | [03-row-layout](steps/phase-5/03-row-layout.md) | done | a601280 |
 | [04-panel-front-view](steps/phase-5/04-panel-front-view.md) | done | 469dd6d |
-| [05-bom-labels](steps/phase-5/05-bom-labels.md) | pending | |
+| [05-bom-labels](steps/phase-5/05-bom-labels.md) | done | (see note) |
 | [06-phase5-gate](steps/phase-5/06-phase5-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -54,6 +54,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 05-bom-labels — done (see git log)
+- What exists: ampergate/layout/bom.py (`build_bom`: tables `bom`, `labels`), appended in `build_tables` when a data pack is set; i18n bom.*, label.*; tests in test_tables.py
+- Next step will use: CLI `panels`, `tables`, `report` outputs for the phase 5 gate
+- Run: uv run ampergate tables examples/apartment-block.yaml --out out/
+- Decision: D-056; interim report docs/reports/2026-12-24-phase-5-interim.md
+
 ### 04-panel-front-view — done (469dd6d)
 - What exists: ampergate/layout/panel_front.py (`layout_panel_front`), layout/panel_front.yaml (schematic module width, row pitch), CLI `panels --out` (one AGD/SVG/DXF set per panel with an enclosure); goldens apartment-block.panel-main.*, panel-common.tr.svg
 - Next step will use: `calc.modules`, `layout_rows`, `calc.selection.items[id].breaker/cable` for the BOM
@@ -65,9 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `layout_rows(spec, calc, pack)[panel_id].rows` (slots with start, modules, kind, element_id), `modules_per_row`, pack enclosure rows
 - Run: uv run pytest -q tests/test_rows.py
 - Decision: D-055
-
-### 02-enclosure-selection — done (da95d9a)
-- What exists: pack `enclosures` (data/model.py `Enclosure`, data/illustrative/enclosures.yaml), panel/template `enclosure` key checked against the pack; calc/modules.py `choose_enclosure`, PanelModules.enclosure/capacity/enclosure_given; AG-ENC-001/002/003 (rules/builtin.py `_enclosures`); table columns; seeds 23/23
-- Next step will use: `calc.modules.panels[id]` (devices in order, enclosure), `pack.enclosures[key]` (rows, modules_per_row)
-- Run: uv run ampergate check examples/apartment-block.yaml --out out/
-- Decision: D-054

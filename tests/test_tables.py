@@ -16,7 +16,7 @@ from typer.testing import CliRunner
 from ampergate.calc import calculate
 from ampergate.cli import app
 from ampergate.drawing import describe, dump_agd
-from ampergate.drawing.model import Table
+from ampergate.drawing.model import Table, TextContent
 from ampergate.layout.tables import TableData, build_tables, layout_tables
 from ampergate.render.xlsx import render_xlsx
 from ampergate.spec import load_spec
@@ -32,12 +32,19 @@ def data() -> list[TableData]:
 
 
 def test_rows() -> None:
-    load, vd, comp, earth, light, lps, mods = data()
+    load, vd, comp, earth, light, lps, mods, bom, labels = data()
     assert comp.name == "compensation" and comp.rows[0]["steps"] == "5 kvar"
     assert earth.name == "earthing" and [r["id"] for r in earth.rows] == ["e-found", "e-rod1"]
     assert light.name == "lighting" and [r["count"] for r in light.rows] == [8, 8]
     assert lps.name == "lightning" and len(lps.rows) == 14
     main = next(r for r in mods.rows if r["panel"] == "main")
+    assert bom.name == "bom" and labels.name == "labels"
+    meters = [r for r in bom.rows if isinstance(r["item"], TextContent) and r["item"].key == "bom.item.meter"]
+    assert [r["quantity"] for r in meters] == [10, 1]
+    spec = load_spec(EXAMPLE)
+    modules = calculate(spec).modules
+    assert modules is not None
+    assert len(labels.rows) == sum(len(pm.devices) for pm in modules.panels.values())
     assert mods.name == "panel_modules" and main["modules"] == 10 * (4 + 1) + 7 + 3 and main["spare_modules"] == 12
     assert (load.name, len(load.rows)) == ("load_schedule", 13 + 75)
     assert load.rows[0]["id"] == "main" and load.rows[0]["demand_w"] == pytest.approx(59784, abs=1)
@@ -74,12 +81,12 @@ def test_xlsx(lang: str, header: str, sheet: str) -> None:
     assert ws.cell(row=2, column=1).value == "main"
     assert isinstance(ws.cell(row=2, column=5).value, int | float)
     assert ws.cell(row=2, column=5).number_format == "0"
-    assert len(wb.sheetnames) == 7
+    assert len(wb.sheetnames) == 9
 
 
 def test_golden_and_cli(tmp_path: Path) -> None:
     spec = load_spec(EXAMPLE)
-    load, vd, _, _, _, _, _ = data()
+    load, vd, *_ = data()
     assert dump_agd(layout_tables(spec, load)[0]) == (GOLDEN / "apartment-block.load-schedule-1.agd.json").read_text(
         encoding="utf-8"
     )

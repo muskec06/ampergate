@@ -86,3 +86,18 @@ tables:
       - {field: total_modules, header: table.col.total_modules, width: 16, format: int}
       - {field: enclosure, header: table.col.enclosure, width: 34, format: text}
       - {field: capacity, header: table.col.capacity, width: 18, format: int}
+  bom:
+    title: table.title.bom
+    columns:
+      - {field: item, header: table.col.item, width: 34, format: text}
+      - {field: description, header: table.col.description, width: 110, format: text}
+      - {field: unit, header: table.col.unit, width: 14, format: text}
+      - {field: quantity, header: table.col.quantity, width: 20, format: int}
+  labels:
+    title: table.title.labels
+    columns:
+      - {field: panel, header: table.col.panel, width: 30, format: text}
+      - {field: row, header: table.col.row, width: 12, format: int}
+      - {field: id, header: table.col.id, width: 30, format: text}
+      - {field: text, header: table.col.label_text, width: 50, format: text}
+      - {field: rating, header: table.col.rating, width: 36, format: text}

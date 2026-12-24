@@ -16,6 +16,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict
 
 from ampergate.calc.load import CalcResult
+from ampergate.data import load_pack
 from ampergate.drawing.model import Column, Drawing, Item, Rect, Sheet, Table, Text, TextContent
 from ampergate.drawing.textwidth import box_width
 from ampergate.layout.template import block_height, fit_sheet, load_template, title_block
@@ -319,6 +320,10 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
         else:
             mnotes.append(TextContent(key="table.note.spare_none"))
         tables.append(TableData(name="panel_modules", definition=cfg.tables["panel_modules"], rows=mrows, notes=mnotes))
+    if spec.project.data_pack is not None:
+        from ampergate.layout.bom import build_bom
+
+        tables += build_bom(spec, calc, load_pack(spec.project.data_pack))
     return tables
 
 
