@@ -1,3 +1,19 @@
+# Phase 2 history
+
+## Phase 2 — Rule profile TR
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-rule-engine](../steps/phase-2/01-rule-engine.md) | done | 93390d5 |
+| [02-tr-profile](../steps/phase-2/02-tr-profile.md) | done (draft, unverified) | 7654c19 |
+| [02b-tr-demand-factors](../steps/phase-2/02b-tr-demand-factors.md) | done (draft, unverified) | 2b30ba8 |
+| [03-distribution-templates](../steps/phase-2/03-distribution-templates.md) | done (draft, unverified) | aec43a4 |
+| [04-seeded-faults](../steps/phase-2/04-seeded-faults.md) | done | 8780bc0 |
+| [05-first-audit](../steps/phase-2/05-first-audit.md) | deferred (no approved project) | |
+| [06-phase2-gate](../steps/phase-2/06-phase2-gate.md) | done | (see note) |
+
+Older handoff notes.
+
 
 ### 01-rule-engine — done (93390d5)
 - What exists: ampergate/rules/model.py (`Rule`, `ProfileHeader`, `Profile`), rules/profile.py (`load_profile`, `list_profiles`, `apply_profile`), rules/none, rules/illustrative, CLI `rules list|show`, docs/rules.md; `Spec.limit_origins`, `Finding.limit_origin`
@@ -10,3 +26,10 @@
 - Next step will use: seed format (base, patch set/remove/append by id path, expect, also) to turn audit differences into regression seeds; `evaluate_all` for the phase 2 gate
 - Run: uv run python scripts/eval_seeded.py
 - Decision: D-041; 02 and 03 deferred (owner input pending), 04 done out of order
+
+### 02-tr-profile — done, draft (7654c19)
+- What exists: rules/tr-interior (10 rules from Elektrik İç Tesisleri Yönetmeliği Md. 52, 57; all unverified, each with `note`), `Rule.note`, Report.rule_profile (`ProfileRef`, shown in summary), docs/research/limits-tr-eu.md (sources, TR vs IEC values, 8 owner questions, documents to supply)
+- Next step will use: Md. 57 a.2 demand factors listed in docs/research/limits-tr-eu.md; profile rule files (docs/rules.md)
+- Run: uv run ampergate rules show tr-interior --lang tr
+- Decision: D-043 (agent gathers cited values, owner confirms at the end); no phase-imbalance rule (no limit found); fixed loads under 1.5 % (interpretation, flagged)
+- Open/problem: official mevzuat.gov.tr text not reachable from the container (timeout); read from the EMO-hosted copy

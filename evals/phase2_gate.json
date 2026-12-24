@@ -1,0 +1,107 @@
+{
+  "gate": "phase-2",
+  "items": [
+    {
+      "detail": "tamam: 13 pano, 75 linye",
+      "item": "TR example validates",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "check en runs and writes findings",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "tables en exits 0",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "check tr runs and writes findings",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "tables tr exits 0",
+      "pass": true
+    },
+    {
+      "detail": "{\"name\": \"tr-interior\", \"rules_total\": 12, \"rules_verified\": 0, \"status\": \"draft\", \"version\": \"0.1\"}",
+      "item": "findings name the tr-interior profile",
+      "pass": true
+    },
+    {
+      "detail": "32 of 32 findings use a profile limit",
+      "item": "profile findings are cited and flagged unverified",
+      "pass": true
+    },
+    {
+      "detail": "TR-DEM-BUILDING, TR-DEM-FLAT",
+      "item": "TR demand rules used",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "riser exits 0",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "riser describe: refs, sheet, text boxes",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "DXF audit clean (12 files)",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "all 43 outputs identical across two runs",
+      "pass": true
+    },
+    {
+      "detail": "12/12 detected, 0 false positives",
+      "item": "seeded faults: all detected, no false positives, baseline as listed",
+      "pass": true
+    },
+    {
+      "detail": "0/12 verified; owner confirms at the end (D-043)",
+      "item": "rules verified by the owner (tr-interior)",
+      "pass": null
+    },
+    {
+      "detail": "187 keys",
+      "item": "i18n key sets and placeholders equal",
+      "pass": true
+    },
+    {
+      "detail": "deferred: no approved project supplied (step 05)",
+      "item": "first audit of a real project",
+      "pass": null
+    },
+    {
+      "detail": "not checked (running in CI or --no-ci-check)",
+      "item": "CI green on main",
+      "pass": null
+    }
+  ],
+  "output_files": 43,
+  "result": "PASS",
+  "rule_counts": {
+    "illustrative": {
+      "total": 4,
+      "verified": 0
+    },
+    "none": {
+      "total": 0,
+      "verified": 0
+    },
+    "tr-interior": {
+      "total": 12,
+      "verified": 0
+    }
+  },
+  "run_time_s": 8.9
+}

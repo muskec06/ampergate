@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Example: the apartment block of apartment-block.yaml under the draft Turkish rule profile
+# (tr-interior: limits and demand rules, all unverified) and the draft BEDAŞ drawing template.
+# ILLUSTRATIVE VALUES ONLY: powers, lengths and power factors are made up for
+# tests and documentation. They are not design values and cite no source.
+project:
+  name: Example apartment block
+  language: tr
+  profile: tr-interior    # draft, unverified (D-043)
+  template: bedas
+  power_factor: 0.9
+  data_pack: illustrative
+  defaults:
+    cable_type_1ph: cu-demo-3c
+    cable_type_3ph: cu-demo-5c
+    breaker_series: [mcb-demo-c, mccb-demo]
+    installation: demo-b
+
+document:                 # title block data (made up)
+  owner: Example Owner
+  address: Example Street 1
+  stage: Kesin proje
+  date: "2026-12-24"
+  designer: {name: Example Engineer, title: Elektrik Mühendisi}
+  drawn_by: Example Drafter
+  checked_by: Example Checker
+
+supply:
+  voltage_v: 400
+  phases: 3
+  system: TN-C-S
+
+panel_templates:
+  flat:
+    name: Flat
+    demand_method: tr-flat
+    feeder:
+      length_m: 10
+      meter: {kind: single-phase}
+      installation: demo-b
+    circuits:
+      - {id: l1, kind: lighting, count: 10, unit_power_w: 60, length_m: 15, installation: demo-b}
+      - {id: l2, kind: lighting, count: 8, unit_power_w: 60, length_m: 18, installation: demo-b}
+      - {id: s1, kind: socket, count: 6, unit_power_w: 300, length_m: 20, installation: demo-b}
+      - {id: s2, kind: socket, count: 6, unit_power_w: 300, length_m: 22, installation: demo-b}
+      - {id: k1, kind: fixed-load, power_w: 2000, length_m: 12, installation: demo-b, power_factor: 1.0}
+      - {id: w1, kind: fixed-load, power_w: 2200, length_m: 14, installation: demo-b, power_factor: 1.0}
+      - {id: sp1, kind: spare}
+
+panels:
+  - id: main
+    name: Main panel
+    demand_method: tr-building
+  - id: floor1
+    name: Floor 1 flat
+    template: flat
+    parent: main
+    count: 2
+    feeder: {length_m: 6, meter: {kind: single-phase}, installation: demo-b}
+  - id: floor2
+    name: Floor 2 flat
+    template: flat
+    parent: main
+    count: 2
+    feeder: {length_m: 9, meter: {kind: single-phase}, installation: demo-b}
+  - id: floor3
+    name: Floor 3 flat
+    template: flat
+    parent: main
+    count: 2
+    feeder: {length_m: 12, meter: {kind: single-phase}, installation: demo-b}
+  - id: floor4
+    name: Floor 4 flat
+    template: flat
+    parent: main
+    count: 2
+    feeder: {length_m: 15, meter: {kind: single-phase}, installation: demo-b}
+  - id: floor5
+    name: Floor 5 flat
+    template: flat
+    parent: main
+    count: 2
+    feeder: {length_m: 18, meter: {kind: single-phase}, installation: demo-b}
+  - id: common
+    name: Common area panel
+    parent: main
+    feeder:
+      length_m: 5
+      meter: {kind: three-phase}
+      installation: demo-a
+    circuits:
+      - {id: l1, kind: lighting, count: 20, unit_power_w: 20, phase: L2, length_m: 40, installation: demo-b}
+      - {id: l2, kind: lighting, count: 6, unit_power_w: 40, phase: L3, length_m: 25, installation: demo-b}
+      - {id: s1, kind: socket, count: 4, unit_power_w: 300, phase: L2, length_m: 30, installation: demo-b}
+      - {id: pump, kind: motor, power_w: 1500, phase: L123, length_m: 15, installation: demo-b, power_factor: 0.8}
+      - {id: sp1, kind: spare}
+  - id: lift
+    name: Lift panel
+    parent: common
+    feeder: {length_m: 30, installation: demo-a}
+    declared_power_w: 7500
