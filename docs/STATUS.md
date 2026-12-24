@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-4/01-rooms-luminaires](steps/phase-4/01-rooms-luminaires.md) — required-illuminance source: gathered and flagged under D-043 unless the owner supplies one
-**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-4/02-lumen-method](steps/phase-4/02-lumen-method.md)
+**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 3 phase-end](reports/2026-12-24-phase-3-phase-end.md)
 **Finished phases:** 0, 1, 2, 3 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md))
 
@@ -26,7 +26,7 @@ Rules: CLAUDE.md -> "Session routine".
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-rooms-luminaires](steps/phase-4/01-rooms-luminaires.md) | pending | |
+| [01-rooms-luminaires](steps/phase-4/01-rooms-luminaires.md) | done | (see note) |
 | [02-lumen-method](steps/phase-4/02-lumen-method.md) | pending | |
 | [03-lightning-method](steps/phase-4/03-lightning-method.md) | pending | |
 | [04-lightning-drawing](steps/phase-4/04-lightning-drawing.md) | pending | |
@@ -54,6 +54,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 01-rooms-luminaires — done (see git log)
+- What exists: spec `Room`, `CitedValue`, `Reflectances` (spec/model.py), `rooms` in SpecFile/Spec; id and panel checks in expand `_check_site`; pack `luminaire_types` (data/model.py `LuminaireType`, `UfTable`), data/illustrative/luminaires.yaml; check_pack validates room luminaire keys; both examples have r-office and r-corridor
+- Next step will use: `spec.rooms`, `pack.luminaire_types[key]` (flux_lm, power_w, utilisation.points [room index, UF])
+- Run: uv run ampergate validate examples/apartment-block.yaml
+- Decision: D-049 (required lux and MF are cited spec values; no standard table shipped)
+
 ### 06-phase3-gate — done (74a042c)
 - What exists: scripts/gate_phase3.py (18 items, in CI) -> evals/phase3_gate.json PASS; 5 new seeds (17/17 detected), eval/reports/2026-12-24-seeded.md; docs/steps/phase-4/01..06; phase 3 phase-end report
 - Next step will use: reserved spec section `rooms`, data pack pattern (luminaire_types), profile rule data, table builder
@@ -65,9 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: CLI `compensation`, `earthing`, `tables` outputs for the phase 3 gate
 - Run: uv run ampergate earthing examples/apartment-block.yaml --out out/
 - Decision: scheme is schematic (no conductor sizes: the spec has none yet)
-
-### 04-earth-resistance — done, draft (6c5f84d)
-- What exists: ampergate/calc/earthing.py (`earth_resistance`, `electrode_resistance`, EarthResult; ETTY Ek-K formulas in docstring, unverified), CalcResult.earthing, Electrode.area_m2 (foundation), check `earth_resistance_ohm`, findings AG-EARTH-001/002/003
-- Next step will use: `calc.earthing.electrodes[id]` (formula, d_m, resistance_ohm), lower_bound_ohm, best_single_ohm, soil source
-- Run: uv run pytest -q tests/test_earthing.py
-- Decision: D-048; no TR earth-resistance limit found (AG-EARTH-001 skipped under tr-interior)

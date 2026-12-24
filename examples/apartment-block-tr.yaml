@@ -34,6 +34,30 @@ earthing:
     - {id: e-found, type: foundation, length_m: 80, depth_m: 0.8, area_m2: 400}
     - {id: e-rod1, type: rod, length_m: 1.5, diameter_mm: 20}
 
+rooms:
+  - id: r-office
+    name: "Yönetici odası"
+    panel: common
+    length_m: 6
+    width_m: 4
+    height_m: 2.8
+    work_plane_m: 0.75
+    required_lux: {value: 500, source: "örnek değer, tasarım değeri değildir (owner to supply source)"}
+    maintenance_factor: {value: 0.8, source: "örnek değer, tasarım değeri değildir"}
+    reflectances: {ceiling: 0.7, wall: 0.5, floor: 0.2}
+    luminaire: led-panel-demo
+  - id: r-corridor
+    name: "Zemin kat koridoru"
+    panel: common
+    length_m: 12
+    width_m: 1.8
+    height_m: 2.8
+    work_plane_m: 0
+    required_lux: {value: 100, source: "örnek değer, tasarım değeri değildir (owner to supply source)"}
+    maintenance_factor: {value: 0.8, source: "örnek değer, tasarım değeri değildir"}
+    reflectances: {ceiling: 0.7, wall: 0.5, floor: 0.2}
+    luminaire: led-downlight-demo
+
 compensation:
   panel: main
   target_power_factor: 0.98

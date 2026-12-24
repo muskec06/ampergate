@@ -356,6 +356,50 @@ class Compensation(_Strict):
     existing_kvar: Annotated[float, Field(ge=0)] = 0.0
 
 
+Fraction = Annotated[float, Field(ge=0, le=1)]
+
+
+class CitedValue(_Strict):
+    """A design input value with its source (e.g. required illuminance, maintenance factor)."""
+
+    value: PositiveFloat
+    source: Text
+    verified: bool = False
+
+
+class Reflectances(_Strict):
+    ceiling: Fraction
+    wall: Fraction
+    floor: Fraction
+
+
+class Room(_Strict):
+    """A room for the lumen method (D-049). Dimensions m; `work_plane_m` above the floor;
+    `required_lux` and `maintenance_factor` cite their sources; `luminaire` is a data pack key."""
+
+    id: ElementId
+    name: Text
+    panel: ElementId | None = None
+    length_m: PositiveFloat
+    width_m: PositiveFloat
+    height_m: PositiveFloat
+    work_plane_m: Annotated[float, Field(ge=0)]
+    mounting_m: Annotated[float, Field(ge=0)] | None = None
+    required_lux: CitedValue
+    maintenance_factor: CitedValue
+    reflectances: Reflectances
+    luminaire: ElementId
+
+    @model_validator(mode="after")
+    def _heights(self) -> Self:
+        top = self.mounting_m if self.mounting_m is not None else self.height_m
+        if top > self.height_m or top <= self.work_plane_m:
+            raise fail("room_heights")
+        if self.maintenance_factor.value > 1:
+            raise fail("room_maintenance_factor")
+        return self
+
+
 class SpecFile(_Strict):
     """The spec file as written. Reserved sections are checked by the loader."""
 
@@ -365,6 +409,7 @@ class SpecFile(_Strict):
     site: Site = Site()
     earthing: Earthing = Earthing()
     compensation: Compensation | None = None
+    rooms: list[Room] = []
     limits: Limits = Limits()
     panel_templates: dict[ElementId, PanelTemplate] = {}
     panels: list[PanelEntry]
@@ -415,6 +460,7 @@ class Spec(_Strict):
     site: Site = Site()
     earthing: Earthing = Earthing()
     compensation: Compensation | None = None
+    rooms: list[Room] = []
     limits: Limits = Limits()
     limit_origins: dict[str, LimitOrigin] = {}
     demand_methods: dict[str, DemandMethod] = {}

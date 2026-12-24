@@ -80,6 +80,29 @@ class CapacitorTables(_M):
     capacitor_series: dict[Key, CapacitorSeries]
 
 
+UfPoint = Annotated[list[Annotated[float, Field(gt=0)]], Field(min_length=2, max_length=2)]
+
+
+class UfTable(_M):
+    """Utilisation factors by room index for one reflectance combination (ceiling, wall, floor)."""
+
+    reflectances: Annotated[list[Annotated[float, Field(ge=0, le=1)]], Field(min_length=3, max_length=3)]
+    points: Annotated[
+        list[Annotated[list[Annotated[float, Field(gt=0)]], Field(min_length=2, max_length=2)]], Field(min_length=1)
+    ]
+
+
+class LuminaireType(_M):
+    description: Annotated[str, Field(min_length=1)]
+    flux_lm: Annotated[float, Field(gt=0)]
+    power_w: Annotated[float, Field(gt=0)]
+    utilisation: UfTable
+
+
+class LuminaireTables(_M):
+    luminaire_types: dict[Key, LuminaireType]
+
+
 class CableTables(_M):
     installation_methods: dict[Key, InstallationMethod]
     cable_types: dict[Key, CableType]
@@ -95,6 +118,7 @@ class DataPack(_M):
     cable_types: dict[str, CableType] = {}
     breaker_series: dict[str, BreakerSeries] = {}
     capacitor_series: dict[str, CapacitorSeries] = {}
+    luminaire_types: dict[str, LuminaireType] = {}
 
     @model_validator(mode="after")
     def _methods(self) -> Self:

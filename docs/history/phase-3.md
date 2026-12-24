@@ -32,3 +32,9 @@ Older handoff notes.
 - Next step will use: same pattern (grid yaml + `title_block` + symbols) for the earthing drawing
 - Run: uv run ampergate compensation examples/apartment-block.yaml --out out/
 - Decision: all items ref the bank panel id (steps are not spec elements); relay drawn as a generic box
+
+### 04-earth-resistance — done, draft (6c5f84d)
+- What exists: ampergate/calc/earthing.py (`earth_resistance`, `electrode_resistance`, EarthResult; ETTY Ek-K formulas in docstring, unverified), CalcResult.earthing, Electrode.area_m2 (foundation), check `earth_resistance_ohm`, findings AG-EARTH-001/002/003
+- Next step will use: `calc.earthing.electrodes[id]` (formula, d_m, resistance_ohm), lower_bound_ohm, best_single_ohm, soil source
+- Run: uv run pytest -q tests/test_earthing.py
+- Decision: D-048; no TR earth-resistance limit found (AG-EARTH-001 skipped under tr-interior)

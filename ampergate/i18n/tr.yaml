@@ -246,3 +246,5 @@ table.note.soil_unverified: "Toprak özdirenci kaynağı: {source} (doğrulanmad
 table.note.soil_verified: "Toprak özdirenci kaynağı: {source}."
 table.note.earth_limit: "Sınır {value} Ω; kaynak: {source}."
 cli.no_earthing: "spec içinde topraklayıcı yok"
+err.room_heights: "work_plane_m < mounting_m (veya height_m) <= height_m olmalı"
+err.room_maintenance_factor: "maintenance_factor en fazla 1 olabilir"

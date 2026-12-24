@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# ILLUSTRATIVE: invented luminaires and utilisation factors for tests (see pack.yaml).
+# Utilisation points are [room index, factor], made-up round numbers, not from any catalogue.
+luminaire_types:
+  led-panel-demo:
+    description: "invented recessed LED panel"
+    flux_lm: 3600
+    power_w: 36
+    utilisation: {reflectances: [0.7, 0.5, 0.2], points: [[0.6, 0.40], [1.0, 0.50], [1.5, 0.58], [2.0, 0.63], [3.0, 0.70], [5.0, 0.76]]}
+  led-downlight-demo:
+    description: "invented LED downlight"
+    flux_lm: 1200
+    power_w: 12
+    utilisation: {reflectances: [0.7, 0.5, 0.2], points: [[0.6, 0.35], [1.0, 0.45], [2.0, 0.58], [3.0, 0.65], [5.0, 0.72]]}

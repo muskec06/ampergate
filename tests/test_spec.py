@@ -163,7 +163,7 @@ def test_cycle() -> None:
     assert any("cycle" in line for line in errors(data))
 
 
-@pytest.mark.parametrize("section", ["rooms", "lightning"])
+@pytest.mark.parametrize("section", ["lightning"])
 def test_reserved_sections(section: str) -> None:
     data = base()
     data[section] = {}
@@ -232,3 +232,38 @@ def test_site_errors() -> None:
     data = _site(base())
     data["compensation"]["target_power_factor"] = 1.2
     assert len(errors(data)) == 1
+
+
+def _room(**over: object) -> dict[str, object]:
+    room: dict[str, object] = {
+        "id": "r1",
+        "name": "Office",
+        "length_m": 6,
+        "width_m": 4,
+        "height_m": 2.8,
+        "work_plane_m": 0.75,
+        "required_lux": {"value": 500, "source": "test"},
+        "maintenance_factor": {"value": 0.8, "source": "test"},
+        "reflectances": {"ceiling": 0.7, "wall": 0.5, "floor": 0.2},
+        "luminaire": "led-panel-demo",
+    }
+    room.update(over)
+    return room
+
+
+def test_rooms_parse_and_validate() -> None:
+    base = yaml.safe_load(EXAMPLE.read_text(encoding="utf-8"))
+    spec = parse_spec(base)
+    assert [r.id for r in spec.rooms] == ["r-office", "r-corridor"]
+    for bad, key in (
+        (_room(work_plane_m=3), "work_plane_m"),
+        (_room(maintenance_factor={"value": 1.2, "source": "x"}), "maintenance_factor"),
+        (_room(luminaire="nope"), "nope"),
+        (_room(id="main"), "duplicate"),
+        (_room(panel="nope"), "nope"),
+    ):
+        data = copy.deepcopy(base)
+        data["rooms"] = [bad]
+        with pytest.raises(SpecError) as err:
+            parse_spec(data)
+        assert key in "\n".join(err.value.lines)

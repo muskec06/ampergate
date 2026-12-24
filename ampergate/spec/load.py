@@ -17,7 +17,7 @@ from ampergate.rules.profile import ProfileError, apply_profile, load_profile
 from ampergate.spec.expand import SpecError, expand
 from ampergate.spec.model import BreakerSpec, CableSpec, Spec, SpecFile
 
-RESERVED_SECTIONS = ("rooms", "lightning")
+RESERVED_SECTIONS = ("lightning",)
 
 
 def _item(node: object, index: int) -> object:
@@ -113,6 +113,9 @@ def check_pack(spec: Spec, name: str) -> None:
         elif b.rated_a not in bs.rated_a:
             errors.append(msg(f"{where}.breaker.rated_a", "pack_no_rating", rated=f"{b.rated_a:g}", series=b.series))
 
+    for r in spec.rooms:
+        if r.luminaire not in pack.luminaire_types:
+            errors.append(msg(f"rooms[{r.id}].luminaire", "pack_no_key", key=r.luminaire, pack=name))
     comp = spec.compensation
     if comp is not None and comp.step_series is not None and comp.step_series not in pack.capacitor_series:
         errors.append(msg("compensation.step_series", "pack_no_key", key=comp.step_series, pack=name))

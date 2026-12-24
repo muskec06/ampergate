@@ -18,7 +18,13 @@ only, required there), diameter_mm, thickness_mm, depth_m}]`; ids unique across 
 **compensation**: `{panel, target_power_factor, source, verified, step_series, existing_kvar}`;
 `panel` must exist. Calculations come in phase 3 steps 02 and 04.
 
-Sections `rooms`, `lightning` are reserved
+**rooms** (lumen method, D-049): `[{id, name, panel (optional), length_m, width_m, height_m, work_plane_m,
+mounting_m (optional, default height_m), required_lux: {value, source, verified}, maintenance_factor: {value,
+source, verified}, reflectances: {ceiling, wall, floor}, luminaire}]`; `luminaire` is a key of the data
+pack's `luminaire_types`; the designer supplies required illuminance with its source (no standard table is
+shipped). Ids unique across the spec.
+
+Section `lightning` is reserved
 (rejected as "not supported yet"). Check a file: `ampergate validate spec.yaml`.
 
 **Top level:** `project`, `supply`, `limits` (optional), `panel_templates` (optional map name -> template), `panels` (list).
