@@ -30,7 +30,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [02-reactive-power](steps/phase-3/02-reactive-power.md) | done (draft, unverified) | 3dc97ee |
 | [03-compensation-diagram](steps/phase-3/03-compensation-diagram.md) | done | 34ed2ff |
 | [04-earth-resistance](steps/phase-3/04-earth-resistance.md) | done (draft, unverified) | 6c5f84d |
-| [05-earthing-drawing](steps/phase-3/05-earthing-drawing.md) | done | (see note) |
+| [05-earthing-drawing](steps/phase-3/05-earthing-drawing.md) | done | 967f52e |
 | [06-phase3-gate](steps/phase-3/06-phase3-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -54,7 +54,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 05-earthing-drawing — done (see git log)
+### 05-earthing-drawing — done (967f52e)
 - What exists: ampergate/layout/earthing.py (`layout_earthing`), layout/earthing.yaml, symbol `terminal`, CLI `earthing --out`, earthing table (AGD pages + XLSX sheet, notes: formula and soil source, bounds, limit), describe knows electrode ids; goldens tests/golden/apartment-block.earthing.*
 - Next step will use: CLI `compensation`, `earthing`, `tables` outputs for the phase 3 gate
 - Run: uv run ampergate earthing examples/apartment-block.yaml --out out/
