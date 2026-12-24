@@ -4,7 +4,6 @@
 
 from __future__ import annotations
 
-import copy
 import json
 import re
 from pathlib import Path
@@ -16,8 +15,7 @@ from pydantic import BaseModel
 from typer.testing import CliRunner
 
 from ampergate.cli import app
-from ampergate.evaluate.fix import fix_loop, fix_plan, load_hints
-from ampergate.evaluate.seeded import Seed, apply_patch
+from ampergate.evaluate.fix import fix_loop, fix_plan, load_fixes, load_hints, seeded_data
 from ampergate.rules import builtin
 from ampergate.spec import model
 from ampergate.spec.edit import dump_yaml, parse_set
@@ -60,27 +58,15 @@ def test_hints_cover_rules_and_name_real_fields() -> None:
 
 
 def _seeded(name: str) -> Any:
-    seed = Seed.model_validate(yaml.safe_load((ROOT / "eval" / "seeded" / f"{name}.yaml").read_text(encoding="utf-8")))
-    data = copy.deepcopy(yaml.safe_load((ROOT / seed.base).read_text(encoding="utf-8")))
-    for p in seed.patch:
-        apply_patch(data, p)
-    return data
+    return seeded_data(ROOT / "eval" / "seeded" / f"{name}.yaml", ROOT)
 
 
-FIXES = {
-    "too-few-down-conductors": ("AG-LPS-001 lightning", ["lightning.down_conductors=5"]),
-    "wide-roof-mesh": ("AG-LPS-002 lightning", ["lightning.mesh_m=10"]),
-    "long-final-circuit": ("AG-VD-001 common-l1", ["common-l1.length_m=25"]),
-    "too-few-luminaires": ("AG-LUX-001 r-office", ["r-office.count=null"]),
-    "enclosure-too-small": ("AG-ENC-002 main", ["main.enclosure=null"]),
-    "undersized-cable": ("AG-SEL-002 common-pump", ["common-pump.cable=null"]),
-    "oversized-breaker": ("AG-SEL-002 common-s1", ["common-s1.breaker=null"]),
-}
+FIXES = load_fixes(ROOT / "eval" / "fix" / "fixes.yaml")
 
 
 @pytest.mark.parametrize("name", sorted(FIXES))
 def test_fix_loop_on_seeds(name: str) -> None:
-    key, sets = FIXES[name]
+    key, sets = FIXES[name].finding, FIXES[name].set
     data = _seeded(name)
     rule, element = key.split()
     plan = [i for i in fix_plan(data) if i.rule_id == rule and i.element_id == element]

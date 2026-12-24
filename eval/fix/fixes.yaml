@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Scripted fixes for seeded faults (phase 6 step 04): applying `set` to the faulty spec of seed
+# <name> resolves `finding` and introduces no other finding. Test data, not design advice.
+fixes:
+  too-few-down-conductors: {finding: AG-LPS-001 lightning, set: [lightning.down_conductors=5]}
+  wide-roof-mesh: {finding: AG-LPS-002 lightning, set: [lightning.mesh_m=10]}
+  long-final-circuit: {finding: AG-VD-001 common-l1, set: [common-l1.length_m=25]}
+  too-few-luminaires: {finding: AG-LUX-001 r-office, set: [r-office.count=null]}
+  enclosure-too-small: {finding: AG-ENC-002 main, set: [main.enclosure=null]}
+  undersized-cable: {finding: AG-SEL-002 common-pump, set: [common-pump.cable=null]}
+  oversized-breaker: {finding: AG-SEL-002 common-s1, set: [common-s1.breaker=null]}

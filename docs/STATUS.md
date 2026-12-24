@@ -3,10 +3,10 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-6/05-phase6-gate](steps/phase-6/05-phase6-gate.md)
+**Next step:** [phase-7/01-own-dxf-roundtrip](steps/phase-7/01-own-dxf-roundtrip.md)
 **Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-24 phase 5 phase-end](reports/2026-12-24-phase-5-phase-end.md)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md))
+**Last report:** [2026-12-24 phase 6 phase-end](reports/2026-12-24-phase-6-phase-end.md)
+**Finished phases:** 0, 1, 2, 3, 4, 5, 6 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md))
 
 ## Phases
 
@@ -18,19 +18,19 @@ Rules: CLAUDE.md -> "Session routine".
 | 3 | Compensation and earthing | 6 | done |
 | 4 | Lighting and lightning protection | 6 | done |
 | 5 | Modular panel | 6 | done |
-| 6 | Agent interface | 5 | active |
-| 7 | Import and audit | 5 | pending |
+| 6 | Agent interface | 5 | done |
+| 7 | Import and audit | 5 | active |
 | 8 | Main panel | 5 | pending |
 
-## Phase 6 — Agent interface
+## Phase 7 — Import and audit
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-describe-patch](steps/phase-6/01-describe-patch.md) | done | e47a063 |
-| [02-nl-to-spec-skill](steps/phase-6/02-nl-to-spec-skill.md) | done | d9fb680 |
-| [03-mcp-server](steps/phase-6/03-mcp-server.md) | done | 153d343 |
-| [04-fix-loop](steps/phase-6/04-fix-loop.md) | done | aec83cd |
-| [05-phase6-gate](steps/phase-6/05-phase6-gate.md) | pending | |
+| [01-own-dxf-roundtrip](steps/phase-7/01-own-dxf-roundtrip.md) | pending | |
+| [02-dxf-extraction](steps/phase-7/02-dxf-extraction.md) | pending | |
+| [03-draft-spec-confidence](steps/phase-7/03-draft-spec-confidence.md) | pending | |
+| [04-diff-report](steps/phase-7/04-diff-report.md) | pending | |
+| [05-phase7-gate](steps/phase-7/05-phase7-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 ## Open items
@@ -53,6 +53,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 05-phase6-gate — done (see git log)
+- What exists: scripts/gate_phase6.py (13 items, ~5 s, CI) -> evals/phase6_gate.json; eval/fix/fixes.yaml (`load_fixes`, `seeded_data`); docs/steps/phase-7/01..05
+- Next step will use: ezdxf reading in ampergate/importer/dxf.py; AGD model (ampergate/drawing) as the import target
+- Run: uv run python scripts/gate_phase6.py --no-ci-check
+- Decision: none new; phase 7 DWG reading needs a converter -> stop and ask about its licence
+
 ### 04-fix-loop — done (aec83cd)
 - What exists: rules/fix-hints.yaml, ampergate/evaluate/fix.py (`fix_plan`, `fix_loop`, `load_hints`, `element_kind`), CLI `fix-plan`, `fix-loop`, MCP tool `fix_plan`; tests/test_fix.py (7 seeded faults fixed and re-checked)
 - Next step will use: gate script over spec describe/patch, eval_nl, MCP, fix loop
@@ -64,9 +70,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `run_checks` findings, `apply_edits`, eval/seeded patches for the fix loop
 - Run: printf '{"jsonrpc":"2.0","id":1,"method":"tools/list"}\n' | uv run ampergate mcp
 - Decision: D-059 (no SDK dependency)
-
-### 02-nl-to-spec-skill — done (d9fb680)
-- What exists: docs/skills/spec-writer.md (skill), CLI `spec schema`, eval/nl/cases.yaml + ref/*.yaml, scripts/eval_nl.py (`check`), tests/test_nl.py
-- Next step will use: CLI functions for MCP tools (03, needs dependency approval); findings + `apply_edits` for the fix loop (04)
-- Run: uv run python scripts/eval_nl.py
-- Decision: D-058

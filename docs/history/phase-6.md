@@ -13,3 +13,20 @@ Older handoff notes.
 - Next step will use: `ampergate spec describe/patch`, spec JSON schema from `SpecFile.model_json_schema()`
 - Run: uv run ampergate spec describe examples/apartment-block.yaml common-l1
 - Decision: D-057 (canonical YAML, comments lost; template instances refused)
+
+### 02-nl-to-spec-skill — done (d9fb680)
+- What exists: docs/skills/spec-writer.md (skill), CLI `spec schema`, eval/nl/cases.yaml + ref/*.yaml, scripts/eval_nl.py (`check`), tests/test_nl.py
+- Next step will use: CLI functions for MCP tools (03, needs dependency approval); findings + `apply_edits` for the fix loop (04)
+- Run: uv run python scripts/eval_nl.py
+- Decision: D-058
+
+## Phase 6 — Agent interface
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-describe-patch](steps/phase-6/01-describe-patch.md) | done | e47a063 |
+| [02-nl-to-spec-skill](steps/phase-6/02-nl-to-spec-skill.md) | done | d9fb680 |
+| [03-mcp-server](steps/phase-6/03-mcp-server.md) | done | 153d343 |
+| [04-fix-loop](steps/phase-6/04-fix-loop.md) | done | aec83cd |
+| [05-phase6-gate](steps/phase-6/05-phase6-gate.md) | done | (see note) |
+| deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |

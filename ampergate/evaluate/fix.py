@@ -64,6 +64,30 @@ class LoopResult(_M):
     introduced: list[str]
 
 
+class ScriptedFix(_M):
+    finding: str
+    set: list[str]
+
+
+class FixFile(_M):
+    fixes: dict[str, ScriptedFix]
+
+
+def load_fixes(path: Path) -> dict[str, ScriptedFix]:
+    return FixFile.model_validate(yaml.safe_load(path.read_text(encoding="utf-8"))).fixes
+
+
+def seeded_data(seed_path: Path, root: Path) -> Any:
+    """The faulty spec of one seed, as parsed YAML."""
+    from ampergate.evaluate.seeded import Seed, apply_patch
+
+    seed = Seed.model_validate(yaml.safe_load(seed_path.read_text(encoding="utf-8")))
+    data = yaml.safe_load((root / seed.base).read_text(encoding="utf-8"))
+    for p in seed.patch:
+        apply_patch(data, p)
+    return data
+
+
 def hints_path() -> Path:
     return next(p for p in (REPO_RULES / "fix-hints.yaml", SHIPPED / "fix-hints.yaml") if p.is_file())
 
