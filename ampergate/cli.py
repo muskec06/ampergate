@@ -18,6 +18,7 @@ from ampergate.drawing import read_agd, write_agd
 from ampergate.i18n import LANGUAGES, t
 from ampergate.layout.compensation import layout_compensation
 from ampergate.layout.earthing import layout_earthing
+from ampergate.layout.lightning import layout_lightning
 from ampergate.layout.riser import layout_riser
 from ampergate.layout.tables import build_tables, layout_tables
 from ampergate.render import render_dxf, render_svg
@@ -230,6 +231,8 @@ def describe(
     if spec is not None:
         s = _load(spec)
         ids = {p.id for p in s.panels} | {c.id for c in s.circuits} | {e.id for e in s.earthing.electrodes}
+        if s.lightning is not None:
+            ids.add("lightning")
     typer.echo(describe_drawing(loaded, ids), nl=False)
 
 
@@ -321,6 +324,29 @@ def earthing(
         (out / f"earthing.{code}.svg").write_text(render_svg(drawing, code), encoding="utf-8")
         (out / f"earthing.{code}.dxf").write_text(render_dxf(drawing, code, spec_json=spec_json), encoding="utf-8")
     typer.echo(t("cli.wrote", language, path=out / "earthing.agd.json"))
+
+
+@app.command()
+def lightning(
+    spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
+    out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
+    lang: LangOption = None,
+) -> None:
+    """Lightning protection scheme; write lightning.agd.json, SVG and DXF (en, tr)."""
+    _check_lang(lang)
+    loaded = _load(spec, lang)
+    language = lang or loaded.project.language
+    drawing = layout_lightning(loaded, calculate(loaded))
+    if drawing is None:
+        typer.echo(t("cli.no_lightning", language))
+        raise typer.Exit(1)
+    out.mkdir(parents=True, exist_ok=True)
+    write_agd(drawing, out / "lightning.agd.json")
+    spec_json = canonical_json(loaded)
+    for code in LANGUAGES:
+        (out / f"lightning.{code}.svg").write_text(render_svg(drawing, code), encoding="utf-8")
+        (out / f"lightning.{code}.dxf").write_text(render_dxf(drawing, code, spec_json=spec_json), encoding="utf-8")
+    typer.echo(t("cli.wrote", language, path=out / "lightning.agd.json"))
 
 
 @app.command()

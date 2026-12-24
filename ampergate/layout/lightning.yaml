@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Lightning protection roof plan grid (mm). The plan is drawn to the first scale that fits the area.
+margin: 10
+frame_inset: 5
+scales: [50, 100, 200, 250, 500, 1000, 2000]
+plan_max_w: 200
+plan_max_h: 130
+plan_left: 30            # plan x offset from the margin
+plan_gap: 30             # space between the title block top and the plan bottom (legend lives here)
+legend_offsets: [10, 16]  # legend lines below the plan bottom
+down_r: 1.5              # down conductor marker radius
+label_gap: 3
+top_space: 15
+text_height: 2.5

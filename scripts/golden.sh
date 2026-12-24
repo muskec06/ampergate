@@ -34,5 +34,7 @@ uv run ampergate report examples/apartment-block.yaml --lang en --out "$tmp/r" >
 uv run ampergate report examples/apartment-block-tr.yaml --lang tr --out "$tmp/r" >/dev/null
 cp "$tmp/r/report.en.html" tests/golden/apartment-block.report.en.html
 cp "$tmp/r/report.tr.html" tests/golden/apartment-block-tr.report.tr.html
+uv run ampergate lightning examples/apartment-block.yaml --out "$tmp/l" >/dev/null
+for f in lightning.agd.json lightning.en.svg lightning.tr.svg; do cp "$tmp/l/$f" "tests/golden/apartment-block.$f"; done
 rm -rf "$tmp"
 git status --short tests/golden

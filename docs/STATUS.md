@@ -3,9 +3,9 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-4/04-lightning-drawing](steps/phase-4/04-lightning-drawing.md)
-**Report counter:** 4/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-24 phase 3 phase-end](reports/2026-12-24-phase-3-phase-end.md)
+**Next step:** [phase-4/06-phase4-gate](steps/phase-4/06-phase4-gate.md)
+**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Last report:** [2026-12-24 phase 4 interim](reports/2026-12-24-phase-4-interim.md)
 **Finished phases:** 0, 1, 2, 3 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md))
 
 ## Phases
@@ -29,7 +29,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [01-rooms-luminaires](steps/phase-4/01-rooms-luminaires.md) | done | 7fd261f |
 | [02-lumen-method](steps/phase-4/02-lumen-method.md) | done (draft, unverified) | ff04661 |
 | [03-lightning-method](steps/phase-4/03-lightning-method.md) | done (option A, D-052) | a58d996 |
-| [04-lightning-drawing](steps/phase-4/04-lightning-drawing.md) | pending | |
+| [04-lightning-drawing](steps/phase-4/04-lightning-drawing.md) | done | (see note) |
 | [05-calculation-report](steps/phase-4/05-calculation-report.md) | done (lightning section pending 03) | b718dc8 |
 | [06-phase4-gate](steps/phase-4/06-phase4-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
@@ -54,6 +54,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 04-lightning-drawing — done (see git log)
+- What exists: ampergate/layout/lightning.py (`layout_lightning`, `perimeter_point`), layout/lightning.yaml (scale list, plan area), CLI `lightning --out`, describe knows ref "lightning"; goldens tests/golden/apartment-block.lightning.*
+- Next step will use: CLI `lightning`, `report`, `tables` for the phase 4 gate
+- Run: uv run ampergate lightning examples/apartment-block.yaml --out out/
+- Decision: roof plan drawn to the first scale in the list that fits; down conductors evenly along the perimeter from the lower-left corner
+
 ### 03-lightning-method — done (a58d996)
 - What exists: spec `Lightning`, `CitedCount` (spec/model.py), electrode refs checked in expand; ampergate/calc/lightning.py (`lightning`, `LightningResult`), CalcResult.lightning; AG-LPS-001/002 (rules/builtin.py `_lightning`); lightning table; report includes it (pending list now empty); seeds 21/21
 - Next step will use: `calc.lightning` (designed_down, mesh_m, lines_along_length/width), `spec.lightning` (length_m, width_m, electrodes)
@@ -65,9 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: add the lightning table to `build_tables` and drop "report.pending.lightning" in `build_report`
 - Run: uv run ampergate report examples/apartment-block.yaml --out out/
 - Decision: D-051 (HTML + XLSX, no PDF dependency); done out of order because 03 waits for the owner
-
-### 02-lumen-method — done (ff04661)
-- What exists: ampergate/calc/lighting.py (`lighting`, `light_room`, `room_index`, `utilisation`, `LightingResult`), CalcResult.lighting, Room.count, findings AG-LUX-001/002 (rules/builtin.py `_lighting`), lighting table (AGD + XLSX sheet), tests/test_lighting.py, seeds too-few-luminaires and uf-reflectance-mismatch (19/19)
-- Next step will use: CalcResult pattern; the 03 step must first get the lightning-protection method from the owner
-- Run: uv run ampergate tables examples/apartment-block.yaml --out out/
-- Decision: D-050; formula reference unconfirmed (candidate: İTÜ EUT339 "Lumen Method" notes, password-protected PDF)

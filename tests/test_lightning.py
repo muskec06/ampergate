@@ -60,3 +60,33 @@ def test_unknown_electrode() -> None:
     with pytest.raises(SpecError) as err:
         parse_spec(bad)
     assert "nope" in "\n".join(err.value.lines)
+
+
+def test_perimeter_point() -> None:
+    from ampergate.layout.lightning import perimeter_point
+
+    assert perimeter_point(0, 20, 15) == (0, 0, "b")
+    assert perimeter_point(25, 20, 15) == (20, 5, "r")
+    assert perimeter_point(40, 20, 15) == (15, 15, "t")
+    assert perimeter_point(60, 20, 15) == (0, 10, "l")
+
+
+def test_scheme_golden_and_cli(tmp_path: Path) -> None:
+    import io
+
+    import ezdxf
+    from typer.testing import CliRunner
+
+    from ampergate.cli import app
+
+    golden = Path(__file__).parent / "golden"
+    result = CliRunner().invoke(app, ["lightning", str(EXAMPLE), "--out", str(tmp_path)])
+    assert result.exit_code == 0, result.output
+    for name in ("lightning.agd.json", "lightning.en.svg", "lightning.tr.svg"):
+        assert (tmp_path / name).read_bytes() == (golden / f"apartment-block.{name}").read_bytes()
+    doc = ezdxf.read(io.StringIO((tmp_path / "lightning.en.dxf").read_text(encoding="utf-8")))  # pyright: ignore
+    assert not doc.audit().has_errors
+    result = CliRunner().invoke(app, ["describe", str(tmp_path / "lightning.agd.json"), "--spec", str(EXAMPLE)])
+    assert "refs not in spec: none" in result.output and "text over box: none" in result.output
+    agd = (tmp_path / "lightning.agd.json").read_text(encoding="utf-8")
+    assert agd.count('"type": "circle"') == 5
