@@ -102,6 +102,7 @@ def test_symbol_library() -> None:
         "contactor",
         "capacitor",
         "relay",
+        "terminal",
     }
 
 

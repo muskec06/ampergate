@@ -1,0 +1,630 @@
+{
+ "format": "agd",
+ "items": [
+  {
+   "h": 200.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 287.0,
+   "x": 5.0,
+   "y": 5.0
+  },
+  {
+   "h": 54.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 162.0,
+   "y": 5.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 162.0,
+   "y": 5.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 162.0,
+   "y": 11.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 162.0,
+   "y": 17.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 162.0,
+   "y": 23.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 162.0,
+   "y": 29.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 162.0,
+   "y": 35.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 162.0,
+   "y": 41.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 162.0,
+   "y": 47.0
+  },
+  {
+   "ref": "sheet",
+   "role": "frame",
+   "type": "line",
+   "x1": 202.0,
+   "x2": 202.0,
+   "y1": 17.0,
+   "y2": 53.0
+  },
+  {
+   "name": "earth",
+   "ref": "e-found",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 40.0,
+   "y": 140.0
+  },
+  {
+   "name": "earth",
+   "ref": "e-rod1",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 85.0,
+   "y": 140.0
+  },
+  {
+   "name": "terminal",
+   "ref": "sheet",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 40.0,
+   "y": 180.0
+  },
+  {
+   "ref": "e-found",
+   "role": "wire",
+   "type": "line",
+   "x1": 40.0,
+   "x2": 40.0,
+   "y1": 160.0,
+   "y2": 140.0
+  },
+  {
+   "ref": "e-rod1",
+   "role": "wire",
+   "type": "line",
+   "x1": 85.0,
+   "x2": 85.0,
+   "y1": 160.0,
+   "y2": 140.0
+  },
+  {
+   "ref": "sheet",
+   "role": "wire",
+   "type": "line",
+   "x1": 40.0,
+   "x2": 85.0,
+   "y1": 160.0,
+   "y2": 160.0
+  },
+  {
+   "ref": "sheet",
+   "role": "wire",
+   "type": "line",
+   "x1": 40.0,
+   "x2": 40.0,
+   "y1": 180.0,
+   "y2": 160.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 12.88,
+   "content": {
+    "args": {
+     "r": "2.22"
+    },
+    "key": "earth.r",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "e-found",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 30.0,
+   "y": 118.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 26.13,
+   "content": {
+    "args": {},
+    "key": "earth.type.foundation",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "e-found",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 30.0,
+   "y": 123.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 9.75,
+   "content": {
+    "args": {
+     "id": "e-found"
+    },
+    "key": "earth.id",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "e-found",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 30.0,
+   "y": 128.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 14.38,
+   "content": {
+    "args": {
+     "r": "60.52"
+    },
+    "key": "earth.r",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "e-rod1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 75.0,
+   "y": 118.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 22.75,
+   "content": {
+    "args": {},
+    "key": "earth.type.rod",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "e-rod1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 75.0,
+   "y": 123.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 8.5,
+   "content": {
+    "args": {
+     "id": "e-rod1"
+    },
+    "key": "earth.id",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "e-rod1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 75.0,
+   "y": 128.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 137.13,
+   "content": {
+    "args": {
+     "high": "2.22",
+     "low": "2.14"
+    },
+    "key": "earth.bounds",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 10.0,
+   "y": 111.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 28.5,
+   "content": {
+    "args": {},
+    "key": "earth.met",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 57.0,
+   "y": 181.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 49.63,
+   "content": {
+    "args": {},
+    "key": "drawing.title.draft",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 163.0,
+   "y": 6.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 32.38,
+   "content": {
+    "args": {
+     "hash": "772666bf8209"
+    },
+    "key": "drawing.title.hash",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 163.0,
+   "y": 12.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 10.88,
+   "content": {
+    "args": {},
+    "key": "tb.drawing.sheet",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 163.0,
+   "y": 18.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 6.63,
+   "content": {
+    "args": {},
+    "key": "tb.drawing.scale",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 163.0,
+   "y": 24.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 6.63,
+   "content": {
+    "args": {},
+    "key": "tb.document.date",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 163.0,
+   "y": 30.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 16.5,
+   "content": {
+    "args": {},
+    "key": "tb.document.designer.name",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 163.0,
+   "y": 36.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 13.13,
+   "content": {
+    "args": {},
+    "key": "tb.document.owner",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 163.0,
+   "y": 42.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 9.38,
+   "content": {
+    "args": {},
+    "key": "tb.project.name",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 163.0,
+   "y": 48.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 33.25,
+   "content": {
+    "args": {},
+    "key": "drawing.title.earthing",
+    "literal": null
+   },
+   "height": 3.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 163.0,
+   "y": 54.25
+  },
+  {
+   "anchor": "bl",
+   "box_w": 7.5,
+   "content": {
+    "args": {
+     "page": "1",
+     "pages": "1"
+    },
+    "key": "tb.sheet_of",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.0,
+   "y": 18.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 14.88,
+   "content": {
+    "args": {},
+    "key": "tb.scale.none",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.0,
+   "y": 24.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 15.0,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "2026-12-24"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.0,
+   "y": 30.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 21.88,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example Engineer"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.0,
+   "y": 36.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 19.25,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example Owner"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.0,
+   "y": 42.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 31.5,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example apartment block"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.0,
+   "y": 48.75
+  }
+ ],
+ "sheet": {
+  "height": 210.0,
+  "title": {
+   "drawing": {
+    "args": {},
+    "key": "drawing.title.earthing",
+    "literal": null
+   },
+   "project": {
+    "args": {},
+    "key": null,
+    "literal": "Example apartment block"
+   }
+  },
+  "width": 297.0
+ },
+ "spec_hash": "772666bf8209902bcd0b308230f8e03b623b5616649a2ddfcfbf2b27d14c448d",
+ "symbols": {
+  "earth": {
+   "ports": {
+    "in": [
+     0.0,
+     0.0
+    ]
+   },
+   "shapes": [
+    {
+     "type": "line",
+     "x1": 0.0,
+     "x2": 0.0,
+     "y1": 0.0,
+     "y2": -3.0
+    },
+    {
+     "type": "line",
+     "x1": -3.0,
+     "x2": 3.0,
+     "y1": -3.0,
+     "y2": -3.0
+    },
+    {
+     "type": "line",
+     "x1": -2.0,
+     "x2": 2.0,
+     "y1": -4.0,
+     "y2": -4.0
+    },
+    {
+     "type": "line",
+     "x1": -1.0,
+     "x2": 1.0,
+     "y1": -5.0,
+     "y2": -5.0
+    }
+   ]
+  },
+  "terminal": {
+   "ports": {
+    "in": [
+     0.0,
+     4.0
+    ],
+    "out": [
+     0.0,
+     0.0
+    ]
+   },
+   "shapes": [
+    {
+     "h": 4.0,
+     "type": "rect",
+     "w": 30.0,
+     "x": -15.0,
+     "y": 0.0
+    }
+   ]
+  }
+ },
+ "version": 1
+}

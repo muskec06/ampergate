@@ -28,5 +28,7 @@ sha256sum "$tmp/t/tables.tr.xlsx" | cut -d' ' -f1 > tests/golden/apartment-block
 uv run python -c "from tests.titleblock_sample import title_block_text; open('tests/golden/apartment-block.bedas-title-block.json', 'w').write(title_block_text())"
 uv run ampergate compensation examples/apartment-block.yaml --out "$tmp/c" >/dev/null
 for f in compensation.agd.json compensation.en.svg compensation.tr.svg; do cp "$tmp/c/$f" "tests/golden/apartment-block.$f"; done
+uv run ampergate earthing examples/apartment-block.yaml --out "$tmp/e" >/dev/null
+for f in earthing.agd.json earthing.en.svg earthing.tr.svg; do cp "$tmp/e/$f" "tests/golden/apartment-block.$f"; done
 rm -rf "$tmp"
 git status --short tests/golden

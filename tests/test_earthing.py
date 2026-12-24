@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import math
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -88,3 +89,23 @@ def test_bounds_and_findings() -> None:
 def test_foundation_needs_area() -> None:
     with pytest.raises(SpecError, match="area_m2"):
         _spec([{"id": "f", "type": "foundation", "length_m": 80}])
+
+
+def test_scheme_golden_and_cli(tmp_path: Path) -> None:
+    import io
+
+    import ezdxf
+    from typer.testing import CliRunner
+
+    from ampergate.cli import app
+
+    golden = Path(__file__).parent / "golden"
+    example = Path(__file__).parent.parent / "examples" / "apartment-block.yaml"
+    result = CliRunner().invoke(app, ["earthing", str(example), "--out", str(tmp_path)])
+    assert result.exit_code == 0, result.output
+    for name in ("earthing.agd.json", "earthing.en.svg", "earthing.tr.svg"):
+        assert (tmp_path / name).read_bytes() == (golden / f"apartment-block.{name}").read_bytes()
+    doc = ezdxf.read(io.StringIO((tmp_path / "earthing.en.dxf").read_text(encoding="utf-8")))  # pyright: ignore
+    assert not doc.audit().has_errors
+    result = CliRunner().invoke(app, ["describe", str(tmp_path / "earthing.agd.json"), "--spec", str(example)])
+    assert "refs not in spec: none" in result.output and "text over box: none" in result.output

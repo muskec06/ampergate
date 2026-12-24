@@ -191,6 +191,47 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
             TextContent(key="table.note.comp_formula", args={"source": comp.formula_source}),
         ]
         tables.append(TableData(name="compensation", definition=cfg.tables["compensation"], rows=[row], notes=notes))
+    er = calc.earthing
+    if er is not None:
+        by_id = {e.id: e for e in spec.earthing.electrodes}
+        erows: list[dict[str, Cell]] = []
+        for res in er.electrodes.values():
+            e = by_id[res.id]
+            d: Cell = None
+            if res.d_m is not None:
+                d = TextContent(key="table.d_assumed" if res.d_assumed else "table.d_given", args={"d": f"{res.d_m:g}"})
+            erows.append(
+                {
+                    "id": res.id,
+                    "type": TextContent(key=f"earth.type.{res.type}"),
+                    "length_m": e.length_m,
+                    "area_m2": e.area_m2,
+                    "d_m": d,
+                    "rho": er.soil_resistivity_ohm_m,
+                    "formula": None if res.formula is None else TextContent(key=f"earth.formula.{res.formula}"),
+                    "resistance_ohm": res.resistance_ohm,
+                }
+            )
+        enotes = [
+            TextContent(key="table.note.draft"),
+            TextContent(key="table.note.earth_formula", args={"source": er.formula_source}),
+        ]
+        if er.soil_source is not None:
+            flag = "verified" if er.soil_verified else "unverified"
+            enotes.append(TextContent(key=f"table.note.soil_{flag}", args={"source": er.soil_source}))
+        if er.lower_bound_ohm is not None and er.best_single_ohm is not None:
+            enotes.append(
+                TextContent(
+                    key="earth.bounds",
+                    args={"low": f"{er.lower_bound_ohm:.2f}", "high": f"{er.best_single_ohm:.2f}"},
+                )
+            )
+        lim = spec.limits.earth_resistance_ohm
+        if lim is not None:
+            enotes.append(
+                TextContent(key="table.note.earth_limit", args={"value": f"{lim.value:g}", "source": lim.source})
+            )
+        tables.append(TableData(name="earthing", definition=cfg.tables["earthing"], rows=erows, notes=enotes))
     return tables
 
 

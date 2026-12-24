@@ -17,6 +17,7 @@ from ampergate.drawing import describe as describe_drawing
 from ampergate.drawing import read_agd, write_agd
 from ampergate.i18n import LANGUAGES, t
 from ampergate.layout.compensation import layout_compensation
+from ampergate.layout.earthing import layout_earthing
 from ampergate.layout.riser import layout_riser
 from ampergate.layout.tables import build_tables, layout_tables
 from ampergate.render import render_dxf, render_svg
@@ -226,7 +227,7 @@ def describe(
     ids: set[str] | None = None
     if spec is not None:
         s = _load(spec)
-        ids = {p.id for p in s.panels} | {c.id for c in s.circuits}
+        ids = {p.id for p in s.panels} | {c.id for c in s.circuits} | {e.id for e in s.earthing.electrodes}
     typer.echo(describe_drawing(loaded, ids), nl=False)
 
 
@@ -295,6 +296,29 @@ def compensation(
         (out / f"compensation.{code}.svg").write_text(render_svg(drawing, code), encoding="utf-8")
         (out / f"compensation.{code}.dxf").write_text(render_dxf(drawing, code, spec_json=spec_json), encoding="utf-8")
     typer.echo(t("cli.wrote", language, path=out / "compensation.agd.json"))
+
+
+@app.command()
+def earthing(
+    spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
+    out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
+    lang: LangOption = None,
+) -> None:
+    """Earthing scheme; write earthing.agd.json, SVG and DXF (en, tr)."""
+    _check_lang(lang)
+    loaded = _load(spec, lang)
+    language = lang or loaded.project.language
+    drawing = layout_earthing(loaded, calculate(loaded))
+    if drawing is None:
+        typer.echo(t("cli.no_earthing", language))
+        raise typer.Exit(1)
+    out.mkdir(parents=True, exist_ok=True)
+    write_agd(drawing, out / "earthing.agd.json")
+    spec_json = canonical_json(loaded)
+    for code in LANGUAGES:
+        (out / f"earthing.{code}.svg").write_text(render_svg(drawing, code), encoding="utf-8")
+        (out / f"earthing.{code}.dxf").write_text(render_dxf(drawing, code, spec_json=spec_json), encoding="utf-8")
+    typer.echo(t("cli.wrote", language, path=out / "earthing.agd.json"))
 
 
 @app.command()

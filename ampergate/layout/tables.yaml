@@ -40,3 +40,14 @@ tables:
       - {field: bank_var, header: table.col.bank_var, width: 22, format: int}
       - {field: power_factor_after, header: table.col.pf_after, width: 18, format: "2f"}
       - {field: ratio_pct, header: table.col.ratio_pct, width: 20, format: "2f"}
+  earthing:
+    title: table.title.earthing
+    columns:
+      - {field: id, header: table.col.id, width: 26, format: text}
+      - {field: type, header: table.col.electrode_type, width: 30, format: text}
+      - {field: length_m, header: table.col.length_m, width: 16, format: "1f"}
+      - {field: area_m2, header: table.col.area_m2, width: 18, format: "1f"}
+      - {field: d_m, header: table.col.d_m, width: 18, format: text}
+      - {field: rho, header: table.col.rho, width: 20, format: int}
+      - {field: formula, header: table.col.formula, width: 26, format: text}
+      - {field: resistance_ohm, header: table.col.resistance_ohm, width: 20, format: "2f"}

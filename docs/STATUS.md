@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-3/05-earthing-drawing](steps/phase-3/05-earthing-drawing.md)
-**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-3/06-phase3-gate](steps/phase-3/06-phase3-gate.md)
+**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 3 interim](reports/2026-12-24-phase-3-interim.md)
 **Finished phases:** 0, 1, 2 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md))
 
@@ -30,7 +30,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [02-reactive-power](steps/phase-3/02-reactive-power.md) | done (draft, unverified) | 3dc97ee |
 | [03-compensation-diagram](steps/phase-3/03-compensation-diagram.md) | done | 34ed2ff |
 | [04-earth-resistance](steps/phase-3/04-earth-resistance.md) | done (draft, unverified) | 6c5f84d |
-| [05-earthing-drawing](steps/phase-3/05-earthing-drawing.md) | pending | |
+| [05-earthing-drawing](steps/phase-3/05-earthing-drawing.md) | done | (see note) |
 | [06-phase3-gate](steps/phase-3/06-phase3-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -54,6 +54,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 05-earthing-drawing — done (see git log)
+- What exists: ampergate/layout/earthing.py (`layout_earthing`), layout/earthing.yaml, symbol `terminal`, CLI `earthing --out`, earthing table (AGD pages + XLSX sheet, notes: formula and soil source, bounds, limit), describe knows electrode ids; goldens tests/golden/apartment-block.earthing.*
+- Next step will use: CLI `compensation`, `earthing`, `tables` outputs for the phase 3 gate
+- Run: uv run ampergate earthing examples/apartment-block.yaml --out out/
+- Decision: scheme is schematic (no conductor sizes: the spec has none yet)
+
 ### 04-earth-resistance — done, draft (6c5f84d)
 - What exists: ampergate/calc/earthing.py (`earth_resistance`, `electrode_resistance`, EarthResult; ETTY Ek-K formulas in docstring, unverified), CalcResult.earthing, Electrode.area_m2 (foundation), check `earth_resistance_ohm`, findings AG-EARTH-001/002/003
 - Next step will use: `calc.earthing.electrodes[id]` (formula, d_m, resistance_ohm), lower_bound_ohm, best_single_ohm, soil source
@@ -65,9 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: same pattern (grid yaml + `title_block` + symbols) for the earthing drawing
 - Run: uv run ampergate compensation examples/apartment-block.yaml --out out/
 - Decision: all items ref the bank panel id (steps are not spec elements); relay drawn as a generic box
-
-### 02-reactive-power — done, draft (3dc97ee)
-- What exists: ampergate/calc/compensation.py (`compensate`, `choose_steps`, CompResult; formula + source in docstring, unverified), CalcResult.compensation, pack `capacitor_series` (data/illustrative/capacitors.yaml), check `reactive_ratio_pct` with `min_va` bands (TR-REACT-SMALL 33 %, TR-REACT-LARGE 20 %), findings AG-COMP-001/002, compensation table (AGD pages + XLSX sheet)
-- Next step will use: `calc.compensation` (steps_var, bank_var, series, panel) for the compensation panel diagram
-- Run: uv run pytest -q tests/test_compensation.py
-- Decision: D-047; reactive limits read from an EMO paper citing the repealed Müşteri Hizmetleri Yönetmeliği; current EPDK article to confirm; capacitive limit not checked

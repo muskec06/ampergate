@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Earthing scheme grid (mm). Offsets are measured downward from the top margin.
+margin: 10
+frame_inset: 5
+terminal_offset: 20     # main earthing terminal bottom (symbol spans 4 mm upward)
+bus_offset: 40          # electrode bus
+electrode_gap: 45       # horizontal distance between electrodes
+electrode_offset: 60    # electrode (earth symbol) connection point
+label_offsets: [72, 77, 82]
+label_x: -10
+text_height: 2.5

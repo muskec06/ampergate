@@ -61,3 +61,7 @@ relay:
   shapes:
     - {type: rect, x: -8, y: 0, w: 16, h: 10}
     - {type: line, x1: -8, y1: 0, x2: 8, y2: 10}
+terminal:
+  ports: {in: [0, 4], out: [0, 0]}
+  shapes:
+    - {type: rect, x: -15, y: 0, w: 30, h: 4}
