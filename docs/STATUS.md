@@ -27,7 +27,7 @@ Rules: CLAUDE.md -> "Session routine".
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-module-counting](steps/phase-5/01-module-counting.md) | done | bf39dda |
-| [02-enclosure-selection](steps/phase-5/02-enclosure-selection.md) | done | (see note) |
+| [02-enclosure-selection](steps/phase-5/02-enclosure-selection.md) | done | da95d9a |
 | [03-row-layout](steps/phase-5/03-row-layout.md) | pending | |
 | [04-panel-front-view](steps/phase-5/04-panel-front-view.md) | pending | |
 | [05-bom-labels](steps/phase-5/05-bom-labels.md) | pending | |
@@ -54,7 +54,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 02-enclosure-selection — done (see git log)
+### 02-enclosure-selection — done (da95d9a)
 - What exists: pack `enclosures` (data/model.py `Enclosure`, data/illustrative/enclosures.yaml), panel/template `enclosure` key checked against the pack; calc/modules.py `choose_enclosure`, PanelModules.enclosure/capacity/enclosure_given; AG-ENC-001/002/003 (rules/builtin.py `_enclosures`); table columns; seeds 23/23
 - Next step will use: `calc.modules.panels[id]` (devices in order, enclosure), `pack.enclosures[key]` (rows, modules_per_row)
 - Run: uv run ampergate check examples/apartment-block.yaml --out out/
