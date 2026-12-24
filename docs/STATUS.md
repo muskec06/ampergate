@@ -28,7 +28,7 @@ Rules: CLAUDE.md -> "Session routine".
 | --- | --- | --- |
 | [01-site-compensation-spec](steps/phase-3/01-site-compensation-spec.md) | done | e8d21b4 |
 | [02-reactive-power](steps/phase-3/02-reactive-power.md) | done (draft, unverified) | 3dc97ee |
-| [03-compensation-diagram](steps/phase-3/03-compensation-diagram.md) | done | (see note) |
+| [03-compensation-diagram](steps/phase-3/03-compensation-diagram.md) | done | 34ed2ff |
 | [04-earth-resistance](steps/phase-3/04-earth-resistance.md) | pending | |
 | [05-earthing-drawing](steps/phase-3/05-earthing-drawing.md) | pending | |
 | [06-phase3-gate](steps/phase-3/06-phase3-gate.md) | pending | |
@@ -54,7 +54,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 03-compensation-diagram — done (see git log)
+### 03-compensation-diagram — done (34ed2ff)
 - What exists: ampergate/layout/compensation.py (`layout_compensation(spec, calc) -> Drawing | None`), layout/compensation.yaml (grid), symbols contactor/capacitor/relay, CLI `compensation --out`, goldens tests/golden/apartment-block.compensation.*
 - Next step will use: same pattern (grid yaml + `title_block` + symbols) for the earthing drawing
 - Run: uv run ampergate compensation examples/apartment-block.yaml --out out/
