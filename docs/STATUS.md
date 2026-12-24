@@ -28,7 +28,7 @@ Rules: CLAUDE.md -> "Session routine".
 | --- | --- | --- |
 | [01-describe-patch](steps/phase-6/01-describe-patch.md) | done | e47a063 |
 | [02-nl-to-spec-skill](steps/phase-6/02-nl-to-spec-skill.md) | done | d9fb680 |
-| [03-mcp-server](steps/phase-6/03-mcp-server.md) | done | (see note) |
+| [03-mcp-server](steps/phase-6/03-mcp-server.md) | done | 153d343 |
 | [04-fix-loop](steps/phase-6/04-fix-loop.md) | pending | |
 | [05-phase6-gate](steps/phase-6/05-phase6-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 03-mcp-server — done (see git log)
+### 03-mcp-server — done (153d343)
 - What exists: ampergate/mcp_server.py (`handle`, `serve`, `TOOLS`), CLI `ampergate mcp`; tests/test_mcp.py (protocol, every tool, subprocess)
 - Next step will use: `run_checks` findings, `apply_edits`, eval/seeded patches for the fix loop
 - Run: printf '{"jsonrpc":"2.0","id":1,"method":"tools/list"}\n' | uv run ampergate mcp
