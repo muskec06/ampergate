@@ -21,3 +21,7 @@ attributes:
   name: [NAME, AD, ADI]
   rated_a: [IN, AKIM, CURRENT]
   power_w: [P, GUC, POWER]
+# Grouping for draft specs (phase 7 step 03): texts and blocks whose x lies within column_mm of
+# each other form one circuit column; each column belongs to the nearest panel block by x.
+group:
+  column_mm: 15

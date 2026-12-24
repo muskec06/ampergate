@@ -17,6 +17,7 @@ import yaml
 
 from ampergate import __version__
 from ampergate.calc import calculate
+from ampergate.i18n import t
 from ampergate.i18n.errors import AgError
 from ampergate.layout.tables import build_tables
 from ampergate.render.html import render_report_html
@@ -44,6 +45,8 @@ def _validate(args: dict[str, Any]) -> str:
 
 def _check(args: dict[str, Any]) -> str:
     spec = load_spec(Path(args["spec_path"]))
+    if spec.project.import_status == "draft":
+        raise ValueError(t("err.import_unconfirmed", args.get("lang", "en")))
     report = run_checks(spec, calculate(spec))
     if args.get("format") == "json":
         return findings_json(report)

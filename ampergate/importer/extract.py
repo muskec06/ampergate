@@ -37,10 +37,15 @@ class BlockRule(_M):
     pattern: str
 
 
+class Group(_M):
+    column_mm: float
+
+
 class Rules(_M):
     texts: list[TextRule]
     blocks: list[BlockRule]
     attributes: dict[str, list[str]]
+    group: Group
 
 
 class Match(_M):

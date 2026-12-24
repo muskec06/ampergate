@@ -34,6 +34,7 @@ from ampergate.rules.builtin import canonical_json, run_checks
 from ampergate.rules.profile import ProfileError, list_profiles, load_profile, load_profile_dir
 from ampergate.spec import Spec, SpecError, load_spec
 from ampergate.spec.edit import Edit, EditError, apply_edits, dump_yaml, element_calc, get, locate, parse_set
+from ampergate.spec.load import parse_spec
 from ampergate.spec.model import SpecFile
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help="Electrical documents from a text spec.")
@@ -193,6 +194,31 @@ def extract_dxf(
     typer.echo(t("cli.extracted", "en", items=len(result.items), counts=counts, path=out))
 
 
+@app.command("draft-spec")
+def draft_spec(
+    dxf: Annotated[Path, typer.Argument(help="DXF riser diagram (any source).")],
+    out: Annotated[Path, typer.Option("--out", help="Draft spec file (YAML); <name>.sources.json goes next to it.")],
+) -> None:
+    """Draft a spec from a DXF; every value has a source and confidence; confirm before check."""
+    from ampergate.importer.draft import build_draft
+    from ampergate.importer.dxf import read_dxf
+    from ampergate.importer.extract import extract
+
+    draft = build_draft(extract(read_dxf(dxf)), name=dxf.stem)
+    try:
+        parse_spec(draft.spec)
+    except SpecError as err:
+        for line in err.render("en"):
+            typer.echo(line, err=True)
+        raise typer.Exit(2) from None
+    out.write_text(dump_yaml(draft.spec), encoding="utf-8")
+    side = out.with_name(out.name.removesuffix(".yaml") + ".sources.json")
+    body = draft.model_dump(mode="json", exclude={"spec"})
+    side.write_text(json.dumps(body, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    counts = ", ".join(f"{k} {v}" for k, v in draft.counts().items())
+    typer.echo(t("cli.drafted", "en", counts=counts, path=out, sources=side))
+
+
 @app.command("fix-plan")
 def fix_plan_cmd(spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")]) -> None:
     """Findings with the spec fields their rules read, as JSON; changes nothing."""
@@ -278,6 +304,13 @@ def spec_patch(
     typer.echo(t("cli.wrote", lang, path=out))
 
 
+def _require_confirmed(spec: Spec, lang: str) -> None:
+    """Imported drafts are not checked until the engineer sets project.import_status: confirmed."""
+    if spec.project.import_status == "draft":
+        typer.echo(t("err.import_unconfirmed", lang), err=True)
+        raise typer.Exit(2)
+
+
 def _spec_language(path: Path) -> str:
     """project.language of a spec that may not validate; en when it cannot be read."""
     try:
@@ -344,6 +377,7 @@ def check(
     _check_lang(lang)
     loaded = _load(spec, lang)
     language = lang or loaded.project.language
+    _require_confirmed(loaded, language)
     calc_result = calculate(loaded)
     report = run_checks(loaded, calc_result)
     out.mkdir(parents=True, exist_ok=True)

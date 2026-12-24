@@ -50,6 +50,8 @@ class Project(_Strict):
     data_pack: ElementId | None = None
     defaults: SelectionDefaults | None = None
     template: ElementId = "generic"
+    import_status: Literal["draft", "confirmed"] | None = None
+    """Set by `draft-spec` (phase 7, D-063): `check` refuses a draft until the engineer sets confirmed."""
 
 
 class CableSpec(_Strict):

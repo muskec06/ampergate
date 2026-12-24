@@ -42,3 +42,9 @@ Older handoff notes.
 - Next step will use: gate script over spec describe/patch, eval_nl, MCP, fix loop
 - Run: uv run ampergate fix-plan examples/apartment-block.yaml
 - Decision: D-060; interim report docs/reports/2026-12-24-phase6-interim.md
+
+### 05-phase6-gate — done (54d8d89)
+- What exists: scripts/gate_phase6.py (13 items, ~5 s, CI) -> evals/phase6_gate.json; eval/fix/fixes.yaml (`load_fixes`, `seeded_data`); docs/steps/phase-7/01..05
+- Next step will use: ezdxf reading in ampergate/importer/dxf.py; AGD model (ampergate/drawing) as the import target
+- Run: uv run python scripts/gate_phase6.py --no-ci-check
+- Decision: none new; phase 7 DWG reading needs a converter -> stop and ask about its licence
