@@ -43,7 +43,7 @@ Rules: CLAUDE.md -> "Session routine".
 - Owner to supply: one approved real project (riser diagram, load schedule, voltage-drop table); phase 1 gate ran synthetic only; needed by phase 2 step 05 (first audit).
 - Owner to supply: sample cable ampacity values with their source (catalogue or document name); needed by phase 1 step 01.
 - Owner to decide: lightning-protection method and lighting input data source; needed by phase 4.
-- Owner to name: who confirms regulation limits (`verified` flag) and which distribution company's templates come first; needed by phase 2 steps 02 and 03 (both stop and ask).
+- Owner to confirm: regulation limits and demand rules (D-043, docs/research/limits-tr-eu.md) and the BEDAŞ title block (docs/research/template-bedas.md, 4 questions; a sample approved sheet settles it).
 
 States: pending · partial · done · skipped · deferred
 
