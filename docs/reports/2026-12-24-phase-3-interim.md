@@ -12,7 +12,7 @@ cited and unverified. No Turkish earth-resistance limit for a consumer installat
 | 01-site-compensation-spec | e8d21b4 | `site` (soil resistivity), `earthing` (electrodes), `compensation` sections |
 | 02-reactive-power | 3dc97ee | Q = P(tan φ1 − tan φ2), smallest step set, reactive ratio rule 33 % / 20 % |
 | 03-compensation-diagram | 34ed2ff | single-line diagram: breaker, relay, steps with contactor and capacitor |
-| 04-earth-resistance | see STATUS | ETTY Ek-K rod/strip/ring/mesh formulas; bounds for several electrodes |
+| 04-earth-resistance | 6c5f84d | ETTY Ek-K rod/strip/ring/mesh formulas; bounds for several electrodes |
 
 ## Measurements
 | Metric | Value | Previous | Target |
