@@ -28,7 +28,7 @@ Rules: CLAUDE.md -> "Session routine".
 | --- | --- | --- |
 | [01-own-dxf-roundtrip](steps/phase-7/01-own-dxf-roundtrip.md) | done | fa17a47 |
 | [02-dxf-extraction](steps/phase-7/02-dxf-extraction.md) | done | 9cfbb78 |
-| [03-draft-spec-confidence](steps/phase-7/03-draft-spec-confidence.md) | done | (see note) |
+| [03-draft-spec-confidence](steps/phase-7/03-draft-spec-confidence.md) | done | 920bce6 |
 | [04-diff-report](steps/phase-7/04-diff-report.md) | pending | |
 | [05-phase7-gate](steps/phase-7/05-phase7-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 03-draft-spec-confidence — done (see git log)
+### 03-draft-spec-confidence — done (920bce6)
 - What exists: ampergate/importer/draft.py (`build_draft`, `Draft`, `SourceEntry`, `Stated`), `Project.import_status`, `_require_confirmed` in CLI check and MCP check, CLI `draft-spec` (spec + .sources.json); tests/dxf_fixtures.py (`riser_dxf`), tests/test_draft.py
 - Next step will use: `Draft.stated` (element, kind, values) vs calc selection/voltage_drop for the diff
 - Run: uv run ampergate draft-spec <file.dxf> --out out/draft.yaml
