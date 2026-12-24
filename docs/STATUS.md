@@ -27,7 +27,7 @@ Rules: CLAUDE.md -> "Session routine".
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-site-compensation-spec](steps/phase-3/01-site-compensation-spec.md) | done | e8d21b4 |
-| [02-reactive-power](steps/phase-3/02-reactive-power.md) | done (draft, unverified) | (see note) |
+| [02-reactive-power](steps/phase-3/02-reactive-power.md) | done (draft, unverified) | 3dc97ee |
 | [03-compensation-diagram](steps/phase-3/03-compensation-diagram.md) | pending | |
 | [04-earth-resistance](steps/phase-3/04-earth-resistance.md) | pending | |
 | [05-earthing-drawing](steps/phase-3/05-earthing-drawing.md) | pending | |
@@ -54,7 +54,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 02-reactive-power — done, draft (see git log)
+### 02-reactive-power — done, draft (3dc97ee)
 - What exists: ampergate/calc/compensation.py (`compensate`, `choose_steps`, CompResult; formula + source in docstring, unverified), CalcResult.compensation, pack `capacitor_series` (data/illustrative/capacitors.yaml), check `reactive_ratio_pct` with `min_va` bands (TR-REACT-SMALL 33 %, TR-REACT-LARGE 20 %), findings AG-COMP-001/002, compensation table (AGD pages + XLSX sheet)
 - Next step will use: `calc.compensation` (steps_var, bank_var, series, panel) for the compensation panel diagram
 - Run: uv run pytest -q tests/test_compensation.py
