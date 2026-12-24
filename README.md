@@ -17,7 +17,10 @@ unverified: the output is not usable for design yet.
 ```bash
 uv run ampergate check examples/apartment-block.yaml --out out/    # calc + findings
 uv run ampergate riser examples/apartment-block.yaml --out out/    # riser diagram
-uv run ampergate tables examples/apartment-block.yaml --out out/   # load schedule, voltage drop
+uv run ampergate tables examples/apartment-block.yaml --out out/   # all tables (AGD, SVG, DXF, XLSX)
+uv run ampergate compensation examples/apartment-block.yaml --out out/  # compensation diagram
+uv run ampergate earthing examples/apartment-block.yaml --out out/ # earthing scheme
+uv run ampergate report examples/apartment-block.yaml --out out/   # calculation report (HTML, XLSX)
 uv run ampergate rules list                                        # rule profiles
 ```
 

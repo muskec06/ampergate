@@ -30,5 +30,9 @@ uv run ampergate compensation examples/apartment-block.yaml --out "$tmp/c" >/dev
 for f in compensation.agd.json compensation.en.svg compensation.tr.svg; do cp "$tmp/c/$f" "tests/golden/apartment-block.$f"; done
 uv run ampergate earthing examples/apartment-block.yaml --out "$tmp/e" >/dev/null
 for f in earthing.agd.json earthing.en.svg earthing.tr.svg; do cp "$tmp/e/$f" "tests/golden/apartment-block.$f"; done
+uv run ampergate report examples/apartment-block.yaml --lang en --out "$tmp/r" >/dev/null
+uv run ampergate report examples/apartment-block-tr.yaml --lang tr --out "$tmp/r" >/dev/null
+cp "$tmp/r/report.en.html" tests/golden/apartment-block.report.en.html
+cp "$tmp/r/report.tr.html" tests/golden/apartment-block-tr.report.tr.html
 rm -rf "$tmp"
 git status --short tests/golden

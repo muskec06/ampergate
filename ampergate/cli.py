@@ -21,8 +21,10 @@ from ampergate.layout.earthing import layout_earthing
 from ampergate.layout.riser import layout_riser
 from ampergate.layout.tables import build_tables, layout_tables
 from ampergate.render import render_dxf, render_svg
-from ampergate.render.xlsx import render_xlsx
+from ampergate.render.html import render_report_html
+from ampergate.render.xlsx import render_report_xlsx, render_xlsx
 from ampergate.report import findings_json, summary_text
+from ampergate.report.calcreport import build_report
 from ampergate.report.write import fmt_number
 from ampergate.rules.builtin import canonical_json, run_checks
 from ampergate.rules.profile import ProfileError, list_profiles, load_profile, load_profile_dir
@@ -319,6 +321,24 @@ def earthing(
         (out / f"earthing.{code}.svg").write_text(render_svg(drawing, code), encoding="utf-8")
         (out / f"earthing.{code}.dxf").write_text(render_dxf(drawing, code, spec_json=spec_json), encoding="utf-8")
     typer.echo(t("cli.wrote", language, path=out / "earthing.agd.json"))
+
+
+@app.command()
+def report(
+    spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
+    lang: Annotated[str | None, typer.Option("--lang", help="en or tr (default: project.language).")] = None,
+    out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
+) -> None:
+    """Calculation report: cover, findings, every table and sources, as HTML and XLSX."""
+    _check_lang(lang)
+    loaded = _load(spec, lang)
+    language = lang or loaded.project.language
+    data = build_report(loaded, calculate(loaded))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"report.{language}.html").write_text(render_report_html(data, language), encoding="utf-8")
+    target = out / f"report.{language}.xlsx"
+    target.write_bytes(render_report_xlsx(data, language))
+    typer.echo(t("cli.wrote", language, path=out / f"report.{language}.html"))
 
 
 @app.command()

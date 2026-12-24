@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-4/03-lightning-method](steps/phase-4/03-lightning-method.md) — STOP AND ASK the owner for the method and documents first
-**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-4/03-lightning-method](steps/phase-4/03-lightning-method.md) — waits for the owner (method and documents); 04 and 06 follow it
+**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 3 phase-end](reports/2026-12-24-phase-3-phase-end.md)
 **Finished phases:** 0, 1, 2, 3 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md))
 
@@ -30,7 +30,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [02-lumen-method](steps/phase-4/02-lumen-method.md) | done (draft, unverified) | ff04661 |
 | [03-lightning-method](steps/phase-4/03-lightning-method.md) | pending | |
 | [04-lightning-drawing](steps/phase-4/04-lightning-drawing.md) | pending | |
-| [05-calculation-report](steps/phase-4/05-calculation-report.md) | pending | |
+| [05-calculation-report](steps/phase-4/05-calculation-report.md) | done (lightning section pending 03) | (see note) |
 | [06-phase4-gate](steps/phase-4/06-phase4-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -54,6 +54,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 05-calculation-report — done (see git log)
+- What exists: ampergate/report/calcreport.py (`build_report`, `CalcReport`, `collect_sources`), render/html.py (`render_report_html`), render/xlsx.py (`render_report_xlsx`), CLI `report --lang --out`, goldens tests/golden/*.report.*.html, tests/test_calcreport.py
+- Next step will use: add the lightning table to `build_tables` and drop "report.pending.lightning" in `build_report`
+- Run: uv run ampergate report examples/apartment-block.yaml --out out/
+- Decision: D-051 (HTML + XLSX, no PDF dependency); done out of order because 03 waits for the owner
+
 ### 02-lumen-method — done (ff04661)
 - What exists: ampergate/calc/lighting.py (`lighting`, `light_room`, `room_index`, `utilisation`, `LightingResult`), CalcResult.lighting, Room.count, findings AG-LUX-001/002 (rules/builtin.py `_lighting`), lighting table (AGD + XLSX sheet), tests/test_lighting.py, seeds too-few-luminaires and uf-reflectance-mismatch (19/19)
 - Next step will use: CalcResult pattern; the 03 step must first get the lightning-protection method from the owner
@@ -65,9 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `spec.rooms`, `pack.luminaire_types[key]` (flux_lm, power_w, utilisation.points [room index, UF])
 - Run: uv run ampergate validate examples/apartment-block.yaml
 - Decision: D-049 (required lux and MF are cited spec values; no standard table shipped)
-
-### 06-phase3-gate — done (74a042c)
-- What exists: scripts/gate_phase3.py (18 items, in CI) -> evals/phase3_gate.json PASS; 5 new seeds (17/17 detected), eval/reports/2026-12-24-seeded.md; docs/steps/phase-4/01..06; phase 3 phase-end report
-- Next step will use: reserved spec section `rooms`, data pack pattern (luminaire_types), profile rule data, table builder
-- Run: uv run python scripts/gate_phase3.py --no-ci-check
-- Decision: phase 4 steps 01 and 03 stop and ask only for sources D-043 does not cover (copyrighted tables, lightning method choice)
