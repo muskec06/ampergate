@@ -27,7 +27,7 @@ Rules: CLAUDE.md -> "Session routine".
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-rule-engine](steps/phase-2/01-rule-engine.md) | done | 93390d5 |
-| [02-tr-profile](steps/phase-2/02-tr-profile.md) | done (draft, unverified) | (see note) |
+| [02-tr-profile](steps/phase-2/02-tr-profile.md) | done (draft, unverified) | 7654c19 |
 | [02b-tr-demand-factors](steps/phase-2/02b-tr-demand-factors.md) | pending | |
 | [03-distribution-templates](steps/phase-2/03-distribution-templates.md) | deferred | waiting for owner input |
 | [04-seeded-faults](steps/phase-2/04-seeded-faults.md) | done | 8780bc0 |
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 02-tr-profile — done, draft (see git log)
+### 02-tr-profile — done, draft (7654c19)
 - What exists: rules/tr-interior (10 rules from Elektrik İç Tesisleri Yönetmeliği Md. 52, 57; all unverified, each with `note`), `Rule.note`, Report.rule_profile (`ProfileRef`, shown in summary), docs/research/limits-tr-eu.md (sources, TR vs IEC values, 8 owner questions, documents to supply)
 - Next step will use: Md. 57 a.2 demand factors listed in docs/research/limits-tr-eu.md; profile rule files (docs/rules.md)
 - Run: uv run ampergate rules show tr-interior --lang tr
