@@ -31,7 +31,7 @@ site:                     # ILLUSTRATIVE: assumed value, not a measurement
 
 earthing:
   electrodes:
-    - {id: e-found, type: foundation, length_m: 80, depth_m: 0.8}
+    - {id: e-found, type: foundation, length_m: 80, depth_m: 0.8, area_m2: 400}
     - {id: e-rod1, type: rod, length_m: 1.5, diameter_mm: 20}
 
 compensation:

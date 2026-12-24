@@ -75,3 +75,17 @@ reactance term and by κ = 50 against the pack's resistance.
   RG 14.01.2025/32782). To confirm: the current article and values; whether the 50 kVA class uses
   installed or contracted power; checking an energy ratio as a power ratio at design demand.
 - In rules/tr-interior/limits.yaml as TR-REACT-SMALL / TR-REACT-LARGE (inductive only), unverified.
+
+## Earth resistance (phase 3 step 04)
+
+- Formulas: Elektrik Tesislerinde Topraklamalar Yönetmeliği (RG 21.08.2001/24500), Ek-K, read from
+  web.itu.edu.tr/ozverenf/documents/yonetmelik.pdf: strip ρ/(πL)·ln(2L/d), ring ρ/(π²D)·ln(2πD/d),
+  deep rod ρ/(2πL)·ln(4L/d), mesh ρ/(2D). Chart values d = 0.015 m (strip/ring), 0.02 m (rod).
+- Interpretations to confirm: foundation electrode computed with the mesh formula over its area
+  (Ek-K: "can be treated as an electrode buried in soil"); Ek-K defines d for a strip as half the
+  strip thickness (as printed; possibly width); plate has no formula; no combination method for
+  several electrodes (bounds reported instead).
+- Limit: none found for a consumer installation in TN systems. TT: RA × Ia ≤ 50 V (Md. 8) needs the
+  protective device's Ia (not in the spec yet). Md. 10 c6.1.5's 2 Ω concerns overhead-line networks
+  (operator's responsibility). tr-interior has no earth-resistance rule; AG-EARTH-001 is skipped
+  until the owner names a limit (e.g. a distribution company requirement).

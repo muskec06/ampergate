@@ -697,6 +697,33 @@
     ],
     "target_power_factor": 0.98
   },
+  "earthing": {
+    "best_single_ohm": 2.216,
+    "electrodes": {
+      "e-found": {
+        "d_assumed": false,
+        "d_m": null,
+        "formula": "mesh",
+        "id": "e-found",
+        "resistance_ohm": 2.216,
+        "type": "foundation"
+      },
+      "e-rod1": {
+        "d_assumed": false,
+        "d_m": 0.02,
+        "formula": "rod",
+        "id": "e-rod1",
+        "resistance_ohm": 60.519,
+        "type": "rod"
+      }
+    },
+    "formula_source": "Elektrik Tesislerinde Topraklamalar Yönetmeliği (RG 21.08.2001/24500), Ek-K",
+    "formula_verified": false,
+    "lower_bound_ohm": 2.137,
+    "soil_resistivity_ohm_m": 100.0,
+    "soil_source": "illustrative assumed value, not a measurement",
+    "soil_verified": false
+  },
   "panels": {
     "common": {
       "current_a": 17.64,

@@ -112,12 +112,14 @@ def apply_profile(spec: Spec, profile: Profile) -> Spec:
     own = spec.limits
     origins: dict[str, LimitOrigin] = {}
     imbalance = own.phase_imbalance_pct
+    earth = own.earth_resistance_ohm
     coordination = own.cable_breaker_coordination
     min_cs = dict(own.min_cross_section_mm2)
     vd = dict(own.voltage_drop_pct)
     reactive = list(own.reactive_ratio_pct)
     for key in (
         *(["phase_imbalance_pct"] if imbalance else []),
+        *(["earth_resistance_ohm"] if earth else []),
         *(["cable_breaker_coordination"] if coordination else []),
         *(f"min_cross_section_mm2.{k}" for k in min_cs),
         *(f"voltage_drop_pct.{k}" for k in vd),
@@ -131,6 +133,8 @@ def apply_profile(spec: Spec, profile: Profile) -> Spec:
         origins[r.key] = "profile"
         if r.check == "phase_imbalance_pct" and r.value is not None:
             imbalance = Limit(value=r.value, source=r.source, verified=r.verified)
+        elif r.check == "earth_resistance_ohm" and r.value is not None:
+            earth = Limit(value=r.value, source=r.source, verified=r.verified)
         elif r.check == "cable_breaker_coordination":
             coordination = RuleRef(source=r.source, verified=r.verified)
         elif r.check == "min_cross_section_mm2" and r.value is not None and r.applies_to not in (None, "final"):
@@ -145,6 +149,7 @@ def apply_profile(spec: Spec, profile: Profile) -> Spec:
         min_cross_section_mm2=dict(sorted(min_cs.items())),
         voltage_drop_pct=dict(sorted(vd.items())),
         reactive_ratio_pct=sorted(reactive, key=lambda r: r.min_va),
+        earth_resistance_ohm=earth,
     )
     project = spec.project
     if project.data_pack is None and profile.header.data_pack is not None:

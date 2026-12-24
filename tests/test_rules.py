@@ -161,7 +161,7 @@ def test_example_under_tr_interior() -> None:
     spec = parse_spec(data)
     rep = run_checks(spec, calculate(spec))
     assert rep.rule_profile is not None and rep.rule_profile.rules_total == 14
-    assert {s.rule_id for s in rep.skipped} == {"AG-BAL-001"}
+    assert {s.rule_id for s in rep.skipped} == {"AG-BAL-001", "AG-EARTH-001"}
     vd = [f for f in rep.findings if f.rule_id == "AG-VD-001"]
     assert vd and all(f.limit_origin == "profile" and not f.verified for f in vd)
 

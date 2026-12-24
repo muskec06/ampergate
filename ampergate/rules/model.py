@@ -22,6 +22,7 @@ Check = Literal[
     "min_cross_section_mm2",
     "voltage_drop_pct",
     "reactive_ratio_pct",
+    "earth_resistance_ohm",
 ]
 Kind = Literal["feeder", "lighting", "socket", "fixed-load", "motor", "final"]
 
@@ -31,6 +32,7 @@ UNITS: dict[str, str | None] = {
     "min_cross_section_mm2": "mm2",
     "voltage_drop_pct": "%",
     "reactive_ratio_pct": "%",
+    "earth_resistance_ohm": "ohm",
 }
 
 

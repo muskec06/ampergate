@@ -22,9 +22,9 @@ from typing import Literal
 from ampergate.calc.load import CalcResult
 from ampergate.data import load_pack
 from ampergate.layout.template import load_template, missing_required
-from ampergate.report.model import Finding, PackRef, ProfileRef, Report, Skipped, sort_findings
+from ampergate.report.model import Finding, PackRef, ProfileRef, Report, Severity, Skipped, sort_findings
 from ampergate.rules.profile import load_profile
-from ampergate.spec.model import Spec
+from ampergate.spec.model import Limit, Spec
 
 STRUCTURAL_SOURCE = "ampergate structural check (no regulation value)"
 
@@ -99,6 +99,45 @@ def _compensation(spec: Spec, calc: CalcResult, skipped: list[Skipped]) -> list[
                 limit_origin=spec.limit_origins.get(f"reactive_ratio_pct.{lim.min_va:g}", "spec"),
             )
         )
+    return out
+
+
+def _earthing(spec: Spec, calc: CalcResult, skipped: list[Skipped]) -> list[Finding]:
+    """AG-EARTH-001: even the no-coupling parallel value of all electrodes is above the limit.
+    AG-EARTH-002: the smallest single electrode is above the limit while the lower bound is not;
+    the combined value depends on mutual coupling (not calculated). AG-EARTH-003: no soil
+    resistivity, or an electrode without a formula."""
+    er = calc.earthing
+    if er is None:
+        return []
+    out: list[Finding] = []
+
+    def finding(rule: str, sev: Severity, eid: str, value: float | None, lim: Limit | None) -> Finding:
+        return Finding(
+            rule_id=rule,
+            severity=sev,
+            element_id=eid,
+            value=None if value is None else round(value, 2),
+            limit=None if lim is None else lim.value,
+            unit=None if value is None else "ohm",
+            source=lim.source if lim is not None else er.formula_source,
+            verified=lim.verified if lim is not None else er.formula_verified,
+            limit_origin=_origin(spec, "earth_resistance_ohm") if lim is not None else "builtin",
+        )
+
+    for e in er.electrodes.values():
+        if e.resistance_ohm is None:
+            out.append(finding("AG-EARTH-003", "info", e.id, None, None))
+    lim = spec.limits.earth_resistance_ohm
+    if lim is None:
+        skipped.append(Skipped(rule_id="AG-EARTH-001", reason="no-limit"))
+        return out
+    if er.lower_bound_ohm is None or er.best_single_ohm is None:
+        return out
+    if round(er.lower_bound_ohm, 2) > lim.value:
+        out.append(finding("AG-EARTH-001", "error", "earthing", er.lower_bound_ohm, lim))
+    elif round(er.best_single_ohm, 2) > lim.value:
+        out.append(finding("AG-EARTH-002", "warning", "earthing", er.best_single_ohm, lim))
     return out
 
 
@@ -250,6 +289,7 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
     findings += _voltage_drop(spec, calc, skipped)
     findings += _title_block(spec)
     findings += _compensation(spec, calc, skipped)
+    findings += _earthing(spec, calc, skipped)
     findings = sort_findings(findings)
     pack_ref = None
     if spec.project.data_pack is not None:

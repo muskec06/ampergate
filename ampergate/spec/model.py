@@ -180,6 +180,7 @@ class Limits(_Strict):
     min_cross_section_mm2: dict[Literal["feeder", "lighting", "socket", "fixed-load", "motor"], Limit] = {}
     voltage_drop_pct: dict[Literal["feeder", "lighting", "socket", "fixed-load", "motor", "final"], VdLimit] = {}
     reactive_ratio_pct: list[ReactiveLimit] = []
+    earth_resistance_ohm: Limit | None = None
 
 
 class CircuitEntry(_Strict):
@@ -327,9 +328,12 @@ class Electrode(_Strict):
     diameter_mm: PositiveFloat | None = None
     thickness_mm: PositiveFloat | None = None
     depth_m: Annotated[float, Field(ge=0)] | None = None
+    area_m2: PositiveFloat | None = None
 
     @model_validator(mode="after")
     def _dims(self) -> Self:
+        if self.type == "foundation" and self.area_m2 is None:
+            raise fail("electrode_foundation_area")
         if self.type == "plate" and self.width_m is None:
             raise fail("electrode_plate_width")
         if self.type != "plate" and self.width_m is not None:
