@@ -1,5 +1,17 @@
 # Phase 4 history
 
+## Phase 4 — Lighting and lightning protection
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-rooms-luminaires](../steps/phase-4/01-rooms-luminaires.md) | done | 7fd261f |
+| [02-lumen-method](../steps/phase-4/02-lumen-method.md) | done (draft, unverified) | ff04661 |
+| [03-lightning-method](../steps/phase-4/03-lightning-method.md) | done (option A, D-052) | a58d996 |
+| [04-lightning-drawing](../steps/phase-4/04-lightning-drawing.md) | done | 3deb04a |
+| [05-calculation-report](../steps/phase-4/05-calculation-report.md) | done (lightning section pending 03) | b718dc8 |
+| [06-phase4-gate](../steps/phase-4/06-phase4-gate.md) | done | (see note) |
+| deferred: [phase-2/05-first-audit](../steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
+
 Older handoff notes.
 
 ### 01-rooms-luminaires — done (7fd261f)
@@ -13,3 +25,9 @@ Older handoff notes.
 - Next step will use: CalcResult pattern; the 03 step must first get the lightning-protection method from the owner
 - Run: uv run ampergate tables examples/apartment-block.yaml --out out/
 - Decision: D-050; formula reference unconfirmed (candidate: İTÜ EUT339 "Lumen Method" notes, password-protected PDF)
+
+### 05-calculation-report — done (b718dc8)
+- What exists: ampergate/report/calcreport.py (`build_report`, `CalcReport`, `collect_sources`), render/html.py (`render_report_html`), render/xlsx.py (`render_report_xlsx`), CLI `report --lang --out`, goldens tests/golden/*.report.*.html, tests/test_calcreport.py
+- Next step will use: add the lightning table to `build_tables` and drop "report.pending.lightning" in `build_report`
+- Run: uv run ampergate report examples/apartment-block.yaml --out out/
+- Decision: D-051 (HTML + XLSX, no PDF dependency); done out of order because 03 waits for the owner

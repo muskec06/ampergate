@@ -1,0 +1,108 @@
+{
+  "gate": "phase-4",
+  "items": [
+    {
+      "detail": "",
+      "item": "apartment-block: check runs, calc has lighting and lightning",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block: lightning drawing written, describe clean",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block: tables en include lighting and lightning",
+      "pass": true
+    },
+    {
+      "detail": "9 sheets",
+      "item": "apartment-block: report en written (HTML, XLSX with 9 sheets)",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block: tables tr include lighting and lightning",
+      "pass": true
+    },
+    {
+      "detail": "9 sheets",
+      "item": "apartment-block: report tr written (HTML, XLSX with 9 sheets)",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block-tr: check runs, calc has lighting and lightning",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block-tr: lightning drawing written, describe clean",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block-tr: tables en include lighting and lightning",
+      "pass": true
+    },
+    {
+      "detail": "9 sheets",
+      "item": "apartment-block-tr: report en written (HTML, XLSX with 9 sheets)",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block-tr: tables tr include lighting and lightning",
+      "pass": true
+    },
+    {
+      "detail": "9 sheets",
+      "item": "apartment-block-tr: report tr written (HTML, XLSX with 9 sheets)",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "DXF audit clean (40 files)",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "all 136 outputs identical across two runs",
+      "pass": true
+    },
+    {
+      "detail": "N 8, E 506.2 lx, UF 0.5273",
+      "item": "hand case: office 6 x 4 m, k 1.17, UF 0.527, 8 luminaires, 506 lx",
+      "pass": true
+    },
+    {
+      "detail": "5, 85.0 m, 75.0 m",
+      "item": "hand case: roof 20 x 15 m, spacing 15 m -> 5 down conductors; mesh 15 m -> 85 m roof conductor",
+      "pass": true
+    },
+    {
+      "detail": "21/21 detected, 0 false positives, 4 phase 4 seeds",
+      "item": "seeded faults incl. lighting/lightning: all detected, no false positives",
+      "pass": true
+    },
+    {
+      "detail": "lumen-method reference, required lux, protection-level values all unverified (D-043, D-052)",
+      "item": "design values and formulas confirmed by the owner",
+      "pass": null
+    },
+    {
+      "detail": "313 keys",
+      "item": "i18n key sets and placeholders equal",
+      "pass": true
+    },
+    {
+      "detail": "not checked (running in CI or --no-ci-check)",
+      "item": "CI green on main",
+      "pass": null
+    }
+  ],
+  "output_files": 136,
+  "result": "PASS",
+  "run_time_s": 26.8
+}
