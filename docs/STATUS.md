@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-5/04-panel-front-view](steps/phase-5/04-panel-front-view.md)
-**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-5/05-bom-labels](steps/phase-5/05-bom-labels.md)
+**Report counter:** 4/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 4 phase-end](reports/2026-12-24-phase-4-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md))
 
@@ -29,7 +29,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [01-module-counting](steps/phase-5/01-module-counting.md) | done | bf39dda |
 | [02-enclosure-selection](steps/phase-5/02-enclosure-selection.md) | done | da95d9a |
 | [03-row-layout](steps/phase-5/03-row-layout.md) | done | a601280 |
-| [04-panel-front-view](steps/phase-5/04-panel-front-view.md) | pending | |
+| [04-panel-front-view](steps/phase-5/04-panel-front-view.md) | done | (see note) |
 | [05-bom-labels](steps/phase-5/05-bom-labels.md) | pending | |
 | [06-phase5-gate](steps/phase-5/06-phase5-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
@@ -54,6 +54,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 04-panel-front-view — done (see git log)
+- What exists: ampergate/layout/panel_front.py (`layout_panel_front`), layout/panel_front.yaml (schematic module width, row pitch), CLI `panels --out` (one AGD/SVG/DXF set per panel with an enclosure); goldens apartment-block.panel-main.*, panel-common.tr.svg
+- Next step will use: `calc.modules`, `layout_rows`, `calc.selection.items[id].breaker/cable` for the BOM
+- Run: uv run ampergate panels examples/apartment-block.yaml --out out/
+- Decision: front view is schematic (not to scale); labels vertical; rail drawn only where no device covers it
+
 ### 03-row-layout — done (a601280)
 - What exists: ampergate/layout/rows.py (`layout_rows`, `place_units`, `PanelRows`, `Slot`), layout/rows.yaml rules; AG-ROW-001 (rules/builtin.py `_rows`); tests/test_rows.py
 - Next step will use: `layout_rows(spec, calc, pack)[panel_id].rows` (slots with start, modules, kind, element_id), `modules_per_row`, pack enclosure rows
@@ -65,9 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `calc.modules.panels[id]` (devices in order, enclosure), `pack.enclosures[key]` (rows, modules_per_row)
 - Run: uv run ampergate check examples/apartment-block.yaml --out out/
 - Decision: D-054
-
-### 01-module-counting — done (bf39dda)
-- What exists: ampergate/calc/modules.py (`count_modules`, `ModulesResult`, `PanelModules`), CalcResult.modules; pack `device_modules` (data/model.py `DeviceModules`, data/illustrative/modules.yaml); rule check `panel_spare_pct` (illustrative IL-SPARE 20 %); panel_modules table; tests/test_modules.py
-- Next step will use: `calc.modules.panels[id].total_modules`, `spec.limits.panel_spare_pct`
-- Run: uv run ampergate tables examples/apartment-block.yaml --out out/
-- Decision: D-053; tr-interior has no spare rule (no source yet)

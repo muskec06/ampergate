@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Panel front view grid (mm). Schematic: one DIN module is drawn `module_w` wide, not to scale.
+margin: 10
+frame_inset: 5
+module_w: 9
+row_pitch: 40
+device_h: 28
+pad: 8              # enclosure border around the rows
+label_h: 2.2        # device label text height (written vertically)
+text_height: 2.5
+title_gap: 8        # panel caption above the enclosure
+block_gap: 20       # space between the title block top and the enclosure bottom

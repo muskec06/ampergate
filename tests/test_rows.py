@@ -58,3 +58,23 @@ def test_overflow_finding() -> None:
     found = {(f.rule_id, f.element_id) for f in run_checks(spec, calculate(spec)).findings}
     # 36 places for 60 device modules: AG-ENC-002; AG-ROW-001 is not repeated for the same panel
     assert ("AG-ENC-002", "main") in found and ("AG-ROW-001", "main") not in found
+
+
+def test_front_view_golden_and_cli(tmp_path: Path) -> None:
+    import io
+
+    import ezdxf
+    from typer.testing import CliRunner
+
+    from ampergate.cli import app
+
+    golden = Path(__file__).parent / "golden"
+    result = CliRunner().invoke(app, ["panels", str(EXAMPLE), "--out", str(tmp_path)])
+    assert result.exit_code == 0, result.output
+    assert len(list(tmp_path.glob("panel-*.agd.json"))) == len(load_spec(EXAMPLE).panels)
+    for name in ("panel-main.agd.json", "panel-main.en.svg", "panel-common.tr.svg"):
+        assert (tmp_path / name).read_bytes() == (golden / f"apartment-block.{name}").read_bytes()
+    doc = ezdxf.read(io.StringIO((tmp_path / "panel-main.en.dxf").read_text(encoding="utf-8")))  # pyright: ignore
+    assert not doc.audit().has_errors
+    result = CliRunner().invoke(app, ["describe", str(tmp_path / "panel-main.agd.json"), "--spec", str(EXAMPLE)])
+    assert "refs not in spec: none" in result.output and "text over box: none" in result.output

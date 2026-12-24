@@ -21,6 +21,8 @@ uv run ampergate tables examples/apartment-block.yaml --out out/   # all tables 
 uv run ampergate compensation examples/apartment-block.yaml --out out/  # compensation diagram
 uv run ampergate earthing examples/apartment-block.yaml --out out/ # earthing scheme
 uv run ampergate report examples/apartment-block.yaml --out out/   # calculation report (HTML, XLSX)
+uv run ampergate lightning examples/apartment-block.yaml --out out/  # lightning protection scheme
+uv run ampergate panels examples/apartment-block.yaml --out out/   # panel front views
 uv run ampergate rules list                                        # rule profiles
 ```
 

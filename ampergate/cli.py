@@ -19,7 +19,9 @@ from ampergate.i18n import LANGUAGES, t
 from ampergate.layout.compensation import layout_compensation
 from ampergate.layout.earthing import layout_earthing
 from ampergate.layout.lightning import layout_lightning
+from ampergate.layout.panel_front import layout_panel_front
 from ampergate.layout.riser import layout_riser
+from ampergate.layout.rows import layout_rows
 from ampergate.layout.tables import build_tables, layout_tables
 from ampergate.render import render_dxf, render_svg
 from ampergate.render.html import render_report_html
@@ -347,6 +349,34 @@ def lightning(
         (out / f"lightning.{code}.svg").write_text(render_svg(drawing, code), encoding="utf-8")
         (out / f"lightning.{code}.dxf").write_text(render_dxf(drawing, code, spec_json=spec_json), encoding="utf-8")
     typer.echo(t("cli.wrote", language, path=out / "lightning.agd.json"))
+
+
+@app.command()
+def panels(
+    spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
+    out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
+    lang: LangOption = None,
+) -> None:
+    """Panel front views; write panel-<id>.agd.json, SVG and DXF (en, tr) per panel."""
+    _check_lang(lang)
+    loaded = _load(spec, lang)
+    language = lang or loaded.project.language
+    result = calculate(loaded)
+    pack = load_pack(loaded.project.data_pack) if loaded.project.data_pack is not None else None
+    rows = layout_rows(loaded, result, pack)
+    if pack is None or not rows:
+        typer.echo(t("cli.no_panel_front", language))
+        raise typer.Exit(1)
+    out.mkdir(parents=True, exist_ok=True)
+    spec_json = canonical_json(loaded)
+    for pid, panel_rows in rows.items():
+        drawing = layout_panel_front(loaded, result, pack, panel_rows)
+        write_agd(drawing, out / f"panel-{pid}.agd.json")
+        for code in LANGUAGES:
+            (out / f"panel-{pid}.{code}.svg").write_text(render_svg(drawing, code), encoding="utf-8")
+            dxf = render_dxf(drawing, code, spec_json=spec_json)
+            (out / f"panel-{pid}.{code}.dxf").write_text(dxf, encoding="utf-8")
+    typer.echo(t("cli.wrote", language, path=out))
 
 
 @app.command()

@@ -36,5 +36,7 @@ cp "$tmp/r/report.en.html" tests/golden/apartment-block.report.en.html
 cp "$tmp/r/report.tr.html" tests/golden/apartment-block-tr.report.tr.html
 uv run ampergate lightning examples/apartment-block.yaml --out "$tmp/l" >/dev/null
 for f in lightning.agd.json lightning.en.svg lightning.tr.svg; do cp "$tmp/l/$f" "tests/golden/apartment-block.$f"; done
+uv run ampergate panels examples/apartment-block.yaml --out "$tmp/p" >/dev/null
+for f in panel-main.agd.json panel-main.en.svg panel-common.tr.svg; do cp "$tmp/p/$f" "tests/golden/apartment-block.$f"; done
 rm -rf "$tmp"
 git status --short tests/golden
