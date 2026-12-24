@@ -29,7 +29,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [01-module-counting](steps/phase-5/01-module-counting.md) | done | bf39dda |
 | [02-enclosure-selection](steps/phase-5/02-enclosure-selection.md) | done | da95d9a |
 | [03-row-layout](steps/phase-5/03-row-layout.md) | done | a601280 |
-| [04-panel-front-view](steps/phase-5/04-panel-front-view.md) | done | (see note) |
+| [04-panel-front-view](steps/phase-5/04-panel-front-view.md) | done | 469dd6d |
 | [05-bom-labels](steps/phase-5/05-bom-labels.md) | pending | |
 | [06-phase5-gate](steps/phase-5/06-phase5-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
@@ -54,7 +54,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 04-panel-front-view — done (see git log)
+### 04-panel-front-view — done (469dd6d)
 - What exists: ampergate/layout/panel_front.py (`layout_panel_front`), layout/panel_front.yaml (schematic module width, row pitch), CLI `panels --out` (one AGD/SVG/DXF set per panel with an enclosure); goldens apartment-block.panel-main.*, panel-common.tr.svg
 - Next step will use: `calc.modules`, `layout_rows`, `calc.selection.items[id].breaker/cable` for the BOM
 - Run: uv run ampergate panels examples/apartment-block.yaml --out out/
