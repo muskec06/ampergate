@@ -776,6 +776,715 @@
     "required_down": 5,
     "roof_conductor_m": 85.0
   },
+  "modules": {
+    "pack": "illustrative",
+    "panels": {
+      "common": {
+        "devices": [
+          {
+            "element_id": "common-l1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "common-l2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "common-s1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "common-pump",
+            "kind": "breaker",
+            "modules": 3,
+            "poles": 3
+          },
+          {
+            "element_id": "common-sp1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "lift",
+            "kind": "breaker",
+            "modules": 3,
+            "poles": 3
+          }
+        ],
+        "id": "common",
+        "modules": 10,
+        "spare_modules": 2,
+        "spare_pct": 20.0,
+        "total_modules": 12
+      },
+      "floor1-1": {
+        "devices": [
+          {
+            "element_id": "floor1-1-l1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor1-1-l2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor1-1-s1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor1-1-s2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor1-1-k1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor1-1-w1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor1-1-sp1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          }
+        ],
+        "id": "floor1-1",
+        "modules": 7,
+        "spare_modules": 2,
+        "spare_pct": 20.0,
+        "total_modules": 9
+      },
+      "floor1-2": {
+        "devices": [
+          {
+            "element_id": "floor1-2-l1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor1-2-l2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor1-2-s1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor1-2-s2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor1-2-k1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor1-2-w1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor1-2-sp1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          }
+        ],
+        "id": "floor1-2",
+        "modules": 7,
+        "spare_modules": 2,
+        "spare_pct": 20.0,
+        "total_modules": 9
+      },
+      "floor2-1": {
+        "devices": [
+          {
+            "element_id": "floor2-1-l1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor2-1-l2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor2-1-s1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor2-1-s2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor2-1-k1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor2-1-w1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor2-1-sp1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          }
+        ],
+        "id": "floor2-1",
+        "modules": 7,
+        "spare_modules": 2,
+        "spare_pct": 20.0,
+        "total_modules": 9
+      },
+      "floor2-2": {
+        "devices": [
+          {
+            "element_id": "floor2-2-l1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor2-2-l2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor2-2-s1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor2-2-s2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor2-2-k1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor2-2-w1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor2-2-sp1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          }
+        ],
+        "id": "floor2-2",
+        "modules": 7,
+        "spare_modules": 2,
+        "spare_pct": 20.0,
+        "total_modules": 9
+      },
+      "floor3-1": {
+        "devices": [
+          {
+            "element_id": "floor3-1-l1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor3-1-l2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor3-1-s1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor3-1-s2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor3-1-k1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor3-1-w1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor3-1-sp1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          }
+        ],
+        "id": "floor3-1",
+        "modules": 7,
+        "spare_modules": 2,
+        "spare_pct": 20.0,
+        "total_modules": 9
+      },
+      "floor3-2": {
+        "devices": [
+          {
+            "element_id": "floor3-2-l1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor3-2-l2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor3-2-s1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor3-2-s2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor3-2-k1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor3-2-w1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor3-2-sp1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          }
+        ],
+        "id": "floor3-2",
+        "modules": 7,
+        "spare_modules": 2,
+        "spare_pct": 20.0,
+        "total_modules": 9
+      },
+      "floor4-1": {
+        "devices": [
+          {
+            "element_id": "floor4-1-l1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor4-1-l2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor4-1-s1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor4-1-s2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor4-1-k1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor4-1-w1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor4-1-sp1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          }
+        ],
+        "id": "floor4-1",
+        "modules": 7,
+        "spare_modules": 2,
+        "spare_pct": 20.0,
+        "total_modules": 9
+      },
+      "floor4-2": {
+        "devices": [
+          {
+            "element_id": "floor4-2-l1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor4-2-l2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor4-2-s1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor4-2-s2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor4-2-k1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor4-2-w1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor4-2-sp1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          }
+        ],
+        "id": "floor4-2",
+        "modules": 7,
+        "spare_modules": 2,
+        "spare_pct": 20.0,
+        "total_modules": 9
+      },
+      "floor5-1": {
+        "devices": [
+          {
+            "element_id": "floor5-1-l1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor5-1-l2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor5-1-s1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor5-1-s2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor5-1-k1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor5-1-w1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor5-1-sp1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          }
+        ],
+        "id": "floor5-1",
+        "modules": 7,
+        "spare_modules": 2,
+        "spare_pct": 20.0,
+        "total_modules": 9
+      },
+      "floor5-2": {
+        "devices": [
+          {
+            "element_id": "floor5-2-l1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor5-2-l2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor5-2-s1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor5-2-s2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor5-2-k1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor5-2-w1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor5-2-sp1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          }
+        ],
+        "id": "floor5-2",
+        "modules": 7,
+        "spare_modules": 2,
+        "spare_pct": 20.0,
+        "total_modules": 9
+      },
+      "lift": {
+        "devices": [],
+        "id": "lift",
+        "modules": 0,
+        "spare_modules": 0,
+        "spare_pct": 20.0,
+        "total_modules": 0
+      },
+      "main": {
+        "devices": [
+          {
+            "element_id": "floor1-1",
+            "kind": "meter",
+            "modules": 4,
+            "poles": null
+          },
+          {
+            "element_id": "floor1-1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor1-2",
+            "kind": "meter",
+            "modules": 4,
+            "poles": null
+          },
+          {
+            "element_id": "floor1-2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor2-1",
+            "kind": "meter",
+            "modules": 4,
+            "poles": null
+          },
+          {
+            "element_id": "floor2-1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor2-2",
+            "kind": "meter",
+            "modules": 4,
+            "poles": null
+          },
+          {
+            "element_id": "floor2-2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor3-1",
+            "kind": "meter",
+            "modules": 4,
+            "poles": null
+          },
+          {
+            "element_id": "floor3-1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor3-2",
+            "kind": "meter",
+            "modules": 4,
+            "poles": null
+          },
+          {
+            "element_id": "floor3-2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor4-1",
+            "kind": "meter",
+            "modules": 4,
+            "poles": null
+          },
+          {
+            "element_id": "floor4-1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor4-2",
+            "kind": "meter",
+            "modules": 4,
+            "poles": null
+          },
+          {
+            "element_id": "floor4-2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor5-1",
+            "kind": "meter",
+            "modules": 4,
+            "poles": null
+          },
+          {
+            "element_id": "floor5-1",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "floor5-2",
+            "kind": "meter",
+            "modules": 4,
+            "poles": null
+          },
+          {
+            "element_id": "floor5-2",
+            "kind": "breaker",
+            "modules": 1,
+            "poles": 1
+          },
+          {
+            "element_id": "common",
+            "kind": "meter",
+            "modules": 7,
+            "poles": null
+          },
+          {
+            "element_id": "common",
+            "kind": "breaker",
+            "modules": 3,
+            "poles": 3
+          }
+        ],
+        "id": "main",
+        "modules": 60,
+        "spare_modules": 12,
+        "spare_pct": 20.0,
+        "total_modules": 72
+      }
+    }
+  },
   "panels": {
     "common": {
       "current_a": 17.64,

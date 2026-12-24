@@ -44,6 +44,10 @@ bank panel's apparent demand applies (key `reactive_ratio_pct.<min_va>`). Spec `
 (a list) replaces all profile reactive rules. Findings AG-COMP-001 (above limit), AG-COMP-002
 (target power factor not reached with the step series).
 
+**earth_resistance_ohm** (unit `ohm`): limit for AG-EARTH-001/002. **panel_spare_pct** (unit `%`):
+spare DIN-rail modules added per panel in the module count (phase 5); spec `limits.panel_spare_pct`
+replaces it.
+
 **Precedence:** a limit in the spec `limits` section replaces the profile rule with the same key
 (check, plus `.kind` for per-kind checks). Each finding carries `limit_origin`: `profile`, `spec`
 or `builtin` (structural checks without a limit).

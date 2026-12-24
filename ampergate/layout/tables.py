@@ -292,6 +292,31 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
         ]
         qnotes = [TextContent(key="table.note.draft"), TextContent(key="table.note.lps_method")]
         tables.append(TableData(name="lightning", definition=cfg.tables["lightning"], rows=qrows, notes=qnotes))
+    mr = calc.modules
+    if mr is not None:
+        mrows: list[dict[str, Cell]] = []
+        for pm in mr.panels.values():
+            breakers = [d for d in pm.devices if d.kind == "breaker"]
+            mrows.append(
+                {
+                    "panel": pm.id,
+                    "breakers_1p": sum(1 for d in breakers if d.poles == 1),
+                    "breakers_3p": sum(1 for d in breakers if d.poles == 3),
+                    "meters": sum(1 for d in pm.devices if d.kind == "meter"),
+                    "modules": pm.modules,
+                    "spare_pct": pm.spare_pct,
+                    "spare_modules": pm.spare_modules,
+                    "total_modules": pm.total_modules,
+                }
+            )
+        mnotes = [TextContent(key="table.note.draft"), TextContent(key="table.note.modules", args={"pack": mr.pack})]
+        lim = spec.limits.panel_spare_pct
+        if lim is not None:
+            sargs: dict[str, str | int] = {"value": f"{lim.value:g}", "source": lim.source}
+            mnotes.append(TextContent(key="table.note.spare_limit", args=sargs))
+        else:
+            mnotes.append(TextContent(key="table.note.spare_none"))
+        tables.append(TableData(name="panel_modules", definition=cfg.tables["panel_modules"], rows=mrows, notes=mnotes))
     return tables
 
 

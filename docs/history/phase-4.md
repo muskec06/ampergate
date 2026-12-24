@@ -31,3 +31,9 @@ Older handoff notes.
 - Next step will use: add the lightning table to `build_tables` and drop "report.pending.lightning" in `build_report`
 - Run: uv run ampergate report examples/apartment-block.yaml --out out/
 - Decision: D-051 (HTML + XLSX, no PDF dependency); done out of order because 03 waits for the owner
+
+### 03-lightning-method — done (a58d996)
+- What exists: spec `Lightning`, `CitedCount` (spec/model.py), electrode refs checked in expand; ampergate/calc/lightning.py (`lightning`, `LightningResult`), CalcResult.lightning; AG-LPS-001/002 (rules/builtin.py `_lightning`); lightning table; report includes it (pending list now empty); seeds 21/21
+- Next step will use: `calc.lightning` (designed_down, mesh_m, lines_along_length/width), `spec.lightning` (length_m, width_m, electrodes)
+- Run: uv run ampergate tables examples/apartment-block.yaml --out out/
+- Decision: D-052 (option A decided by the agent at the owner's request; values cited in spec, geometry only)

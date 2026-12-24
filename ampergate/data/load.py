@@ -16,7 +16,15 @@ from typing import cast
 import yaml
 from pydantic import ValidationError
 
-from ampergate.data.model import BreakerTables, CableTables, CapacitorTables, DataPack, LuminaireTables, PackHeader
+from ampergate.data.model import (
+    BreakerTables,
+    CableTables,
+    CapacitorTables,
+    DataPack,
+    LuminaireTables,
+    ModuleTables,
+    PackHeader,
+)
 from ampergate.i18n.errors import AgError, Msg, dotted, from_validation, msg
 
 REPO_DATA = Path(__file__).resolve().parents[2] / "data"
@@ -79,6 +87,11 @@ def load_pack_dir(folder: Path) -> DataPack:
             if (folder / "luminaires.yaml").is_file()
             else None
         )
+        modules = (
+            ModuleTables.model_validate(_read(folder / "modules.yaml")).device_modules
+            if (folder / "modules.yaml").is_file()
+            else None
+        )
         if header.name != name:
             raise DataPackError([msg(f"pack {name}", "name_mismatch", file="pack.yaml", name=header.name)])
         return DataPack(
@@ -88,6 +101,7 @@ def load_pack_dir(folder: Path) -> DataPack:
             breaker_series=breakers.breaker_series if breakers else {},
             capacitor_series=capacitors.capacitor_series if capacitors else {},
             luminaire_types=luminaires.luminaire_types if luminaires else {},
+            device_modules=modules,
         )
     except ValidationError as err:
         raise DataPackError(_errors(f"pack {name}: ", err)) from None

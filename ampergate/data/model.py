@@ -99,6 +99,17 @@ class LuminaireType(_M):
     utilisation: UfTable
 
 
+class DeviceModules(_M):
+    """DIN-rail module widths (one module = 17.5 mm in the usual convention) by number of poles."""
+
+    breaker: dict[str, Annotated[int, Field(ge=1)]]
+    meter: dict[str, Annotated[int, Field(ge=1)]]
+
+
+class ModuleTables(_M):
+    device_modules: DeviceModules
+
+
 class LuminaireTables(_M):
     luminaire_types: dict[Key, LuminaireType]
 
@@ -119,6 +130,7 @@ class DataPack(_M):
     breaker_series: dict[str, BreakerSeries] = {}
     capacitor_series: dict[str, CapacitorSeries] = {}
     luminaire_types: dict[str, LuminaireType] = {}
+    device_modules: DeviceModules | None = None
 
     @model_validator(mode="after")
     def _methods(self) -> Self:

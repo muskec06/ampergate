@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# ILLUSTRATIVE: invented module widths for tests (see pack.yaml); not from any catalogue.
+# Keys: breaker by poles ("1", "3"); meter by meter kind ("single-phase", "three-phase").
+device_modules:
+  breaker: {"1": 1, "3": 3}
+  meter: {"single-phase": 4, "three-phase": 7}

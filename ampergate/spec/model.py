@@ -181,6 +181,7 @@ class Limits(_Strict):
     voltage_drop_pct: dict[Literal["feeder", "lighting", "socket", "fixed-load", "motor", "final"], VdLimit] = {}
     reactive_ratio_pct: list[ReactiveLimit] = []
     earth_resistance_ohm: Limit | None = None
+    panel_spare_pct: Limit | None = None
 
 
 class CircuitEntry(_Strict):

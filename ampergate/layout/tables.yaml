@@ -73,3 +73,14 @@ tables:
       - {field: value, header: table.col.value, width: 30, format: text}
       - {field: unit, header: table.col.unit, width: 14, format: text}
       - {field: source, header: table.col.source, width: 110, format: text}
+  panel_modules:
+    title: table.title.panel_modules
+    columns:
+      - {field: panel, header: table.col.panel, width: 30, format: text}
+      - {field: breakers_1p, header: table.col.breakers_1p, width: 22, format: int}
+      - {field: breakers_3p, header: table.col.breakers_3p, width: 22, format: int}
+      - {field: meters, header: table.col.meters, width: 18, format: int}
+      - {field: modules, header: table.col.modules, width: 18, format: int}
+      - {field: spare_pct, header: table.col.spare_pct, width: 18, format: int}
+      - {field: spare_modules, header: table.col.spare_modules, width: 16, format: int}
+      - {field: total_modules, header: table.col.total_modules, width: 16, format: int}

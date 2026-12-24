@@ -68,8 +68,8 @@ def one_pass(out: Path) -> tuple[list[dict[str, object]], dict[str, str]]:
             xlsx = base / f"report-{lang}" / f"report.{lang}.xlsx"
             html = base / f"report-{lang}" / f"report.{lang}.html"
             sheets = openpyxl.load_workbook(io.BytesIO(xlsx.read_bytes())).sheetnames if xlsx.is_file() else []
-            ok = code == 0 and html.is_file() and len(sheets) == 9
-            item(f"{tag}: report {lang} written (HTML, XLSX with 9 sheets)", ok, f"{len(sheets)} sheets")
+            ok = code == 0 and html.is_file() and len(sheets) >= 9
+            item(f"{tag}: report {lang} written (HTML, XLSX with at least 9 sheets)", ok, f"{len(sheets)} sheets")
     files = sorted(p for p in out.rglob("*") if p.is_file())
     dxfs = [p for p in files if p.suffix == ".dxf"]
     bad = [p.name for p in dxfs if not dxf_audit_ok(p)]

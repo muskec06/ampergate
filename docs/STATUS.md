@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-5/01-module-counting](steps/phase-5/01-module-counting.md)
-**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-5/02-enclosure-selection](steps/phase-5/02-enclosure-selection.md)
+**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 4 phase-end](reports/2026-12-24-phase-4-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md))
 
@@ -26,7 +26,7 @@ Rules: CLAUDE.md -> "Session routine".
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-module-counting](steps/phase-5/01-module-counting.md) | pending | |
+| [01-module-counting](steps/phase-5/01-module-counting.md) | done | (see note) |
 | [02-enclosure-selection](steps/phase-5/02-enclosure-selection.md) | pending | |
 | [03-row-layout](steps/phase-5/03-row-layout.md) | pending | |
 | [04-panel-front-view](steps/phase-5/04-panel-front-view.md) | pending | |
@@ -54,6 +54,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 01-module-counting — done (see git log)
+- What exists: ampergate/calc/modules.py (`count_modules`, `ModulesResult`, `PanelModules`), CalcResult.modules; pack `device_modules` (data/model.py `DeviceModules`, data/illustrative/modules.yaml); rule check `panel_spare_pct` (illustrative IL-SPARE 20 %); panel_modules table; tests/test_modules.py
+- Next step will use: `calc.modules.panels[id].total_modules`, `spec.limits.panel_spare_pct`
+- Run: uv run ampergate tables examples/apartment-block.yaml --out out/
+- Decision: D-053; tr-interior has no spare rule (no source yet)
+
 ### 06-phase4-gate — done (b8b35cb)
 - What exists: scripts/gate_phase4.py (20 items, in CI) -> evals/phase4_gate.json PASS; docs/steps/phase-5/01..06; phase 4 phase-end report
 - Next step will use: panel/circuit device data in the spec (breakers, RCDs, poles), data pack pattern, table builder
@@ -65,9 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: CLI `lightning`, `report`, `tables` for the phase 4 gate
 - Run: uv run ampergate lightning examples/apartment-block.yaml --out out/
 - Decision: roof plan drawn to the first scale in the list that fits; down conductors evenly along the perimeter from the lower-left corner
-
-### 03-lightning-method — done (a58d996)
-- What exists: spec `Lightning`, `CitedCount` (spec/model.py), electrode refs checked in expand; ampergate/calc/lightning.py (`lightning`, `LightningResult`), CalcResult.lightning; AG-LPS-001/002 (rules/builtin.py `_lightning`); lightning table; report includes it (pending list now empty); seeds 21/21
-- Next step will use: `calc.lightning` (designed_down, mesh_m, lines_along_length/width), `spec.lightning` (length_m, width_m, electrodes)
-- Run: uv run ampergate tables examples/apartment-block.yaml --out out/
-- Decision: D-052 (option A decided by the agent at the owner's request; values cited in spec, geometry only)

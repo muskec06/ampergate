@@ -44,6 +44,7 @@ def test_xlsx_sheets(tmp_path: Path) -> None:
         "Earthing",
         "Lighting",
         "Lightning protection",
+        "Panel modules",
         "Sources",
     ]
 

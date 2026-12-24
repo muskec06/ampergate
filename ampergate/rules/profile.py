@@ -113,6 +113,7 @@ def apply_profile(spec: Spec, profile: Profile) -> Spec:
     origins: dict[str, LimitOrigin] = {}
     imbalance = own.phase_imbalance_pct
     earth = own.earth_resistance_ohm
+    spare = own.panel_spare_pct
     coordination = own.cable_breaker_coordination
     min_cs = dict(own.min_cross_section_mm2)
     vd = dict(own.voltage_drop_pct)
@@ -120,6 +121,7 @@ def apply_profile(spec: Spec, profile: Profile) -> Spec:
     for key in (
         *(["phase_imbalance_pct"] if imbalance else []),
         *(["earth_resistance_ohm"] if earth else []),
+        *(["panel_spare_pct"] if spare else []),
         *(["cable_breaker_coordination"] if coordination else []),
         *(f"min_cross_section_mm2.{k}" for k in min_cs),
         *(f"voltage_drop_pct.{k}" for k in vd),
@@ -135,6 +137,8 @@ def apply_profile(spec: Spec, profile: Profile) -> Spec:
             imbalance = Limit(value=r.value, source=r.source, verified=r.verified)
         elif r.check == "earth_resistance_ohm" and r.value is not None:
             earth = Limit(value=r.value, source=r.source, verified=r.verified)
+        elif r.check == "panel_spare_pct" and r.value is not None:
+            spare = Limit(value=r.value, source=r.source, verified=r.verified)
         elif r.check == "cable_breaker_coordination":
             coordination = RuleRef(source=r.source, verified=r.verified)
         elif r.check == "min_cross_section_mm2" and r.value is not None and r.applies_to not in (None, "final"):
@@ -150,6 +154,7 @@ def apply_profile(spec: Spec, profile: Profile) -> Spec:
         voltage_drop_pct=dict(sorted(vd.items())),
         reactive_ratio_pct=sorted(reactive, key=lambda r: r.min_va),
         earth_resistance_ohm=earth,
+        panel_spare_pct=spare,
     )
     project = spec.project
     if project.data_pack is None and profile.header.data_pack is not None:

@@ -38,7 +38,7 @@
   "project": "Example apartment block",
   "rule_profile": {
     "name": "illustrative",
-    "rules_total": 4,
+    "rules_total": 5,
     "rules_verified": 0,
     "status": "illustrative",
     "version": "1"
@@ -53,5 +53,5 @@
       "rule_id": "AG-EARTH-001"
     }
   ],
-  "spec_hash": "293823112a9f494f9850b948ed19083efbdcbd274497de06e3a6c133556a83b9"
+  "spec_hash": "099a3654b8ddccf81d5061a65ef8d8495f8a83e333fca00d6ed2f4418872e30e"
 }

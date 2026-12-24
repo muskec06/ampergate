@@ -28,3 +28,9 @@ rules:
     scope: cumulative
     source: "illustrative value for tests, not a design value"
     verified: false
+  - id: IL-SPARE
+    check: panel_spare_pct
+    value: 20
+    unit: "%"
+    source: "illustrative value for tests, not a design value"
+    verified: false
