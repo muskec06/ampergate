@@ -27,7 +27,7 @@ Rules: CLAUDE.md -> "Session routine".
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-own-dxf-roundtrip](steps/phase-7/01-own-dxf-roundtrip.md) | done | fa17a47 |
-| [02-dxf-extraction](steps/phase-7/02-dxf-extraction.md) | done | (see note) |
+| [02-dxf-extraction](steps/phase-7/02-dxf-extraction.md) | done | 9cfbb78 |
 | [03-draft-spec-confidence](steps/phase-7/03-draft-spec-confidence.md) | pending | |
 | [04-diff-report](steps/phase-7/04-diff-report.md) | pending | |
 | [05-phase7-gate](steps/phase-7/05-phase7-gate.md) | pending | |
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 02-dxf-extraction — done (see git log)
+### 02-dxf-extraction — done (9cfbb78)
 - What exists: ampergate/importer/extract.py (`extract`, `match_text`, `load_rules`, `Extraction`, `Extracted`, `Match`) + extract.yaml; ImportedInsert.attribs; CLI `extract-dxf`; tests/test_extract.py (synthetic fixture built in the test)
 - Next step will use: `Extraction.items` (kind, values, x/y, layer) to group values per circuit for a draft spec
 - Run: uv run ampergate extract-dxf <file.dxf> --out out/x.json
