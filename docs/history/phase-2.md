@@ -10,7 +10,7 @@
 | [03-distribution-templates](../steps/phase-2/03-distribution-templates.md) | done (draft, unverified) | aec43a4 |
 | [04-seeded-faults](../steps/phase-2/04-seeded-faults.md) | done | 8780bc0 |
 | [05-first-audit](../steps/phase-2/05-first-audit.md) | deferred (no approved project) | |
-| [06-phase2-gate](../steps/phase-2/06-phase2-gate.md) | done | (see note) |
+| [06-phase2-gate](../steps/phase-2/06-phase2-gate.md) | done | 154af76 |
 
 Older handoff notes.
 

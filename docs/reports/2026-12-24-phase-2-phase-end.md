@@ -10,7 +10,7 @@ passed 17 items; no rule is verified by the owner yet (D-043: owner confirms at 
 | Step | Commit | One sentence |
 | --- | --- | --- |
 | 03-distribution-templates | aec43a4 | ISO A sheets, title block from `document` data, BEDAŞ draft with EİTPHY Md. 11 fields |
-| 06-phase2-gate | see STATUS | gate script in CI, Turkish example, phase 3 step files, this report |
+| 06-phase2-gate | 154af76 | gate script in CI, Turkish example, phase 3 step files, this report |
 
 ## Measurements
 | Metric | Value | Previous | Target |

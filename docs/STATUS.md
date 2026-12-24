@@ -54,7 +54,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 06-phase2-gate — done (see git log)
+### 06-phase2-gate — done (154af76)
 - What exists: scripts/gate_phase2.py (17 items, in CI) -> evals/phase2_gate.json PASS; examples/apartment-block-tr.yaml (tr-interior, TR demand rules, bedas template); docs/steps/phase-3/01..06; phase 2 phase-end report
 - Next step will use: reserved spec section `site` (D-045), data pack pattern for capacitor steps, `title_block` for new drawings
 - Run: uv run python scripts/gate_phase2.py --no-ci-check
