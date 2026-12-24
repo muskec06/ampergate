@@ -26,7 +26,7 @@ Rules: CLAUDE.md -> "Session routine".
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-own-dxf-roundtrip](steps/phase-7/01-own-dxf-roundtrip.md) | done | (see note) |
+| [01-own-dxf-roundtrip](steps/phase-7/01-own-dxf-roundtrip.md) | done | fa17a47 |
 | [02-dxf-extraction](steps/phase-7/02-dxf-extraction.md) | pending | |
 | [03-draft-spec-confidence](steps/phase-7/03-draft-spec-confidence.md) | pending | |
 | [04-diff-report](steps/phase-7/04-diff-report.md) | pending | |
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 01-own-dxf-roundtrip — done (see git log)
+### 01-own-dxf-roundtrip — done (fa17a47)
 - What exists: ampergate/importer/dxf.py (`read_dxf`, `read_doc`, `ImportedSheet`, `round_trip_diff`, `expected_content`), XDATA ref on every DXF entity (render/dxf.py `APPID`), CLI `import-dxf`; tests/test_import_dxf.py (all sheets of both examples, en+tr)
 - Next step will use: `read_doc` output for third-party DXF; extraction rules as data
 - Run: uv run ampergate import-dxf out/riser.en.dxf --out out/riser.import.json
