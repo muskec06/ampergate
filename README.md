@@ -27,6 +27,7 @@ uv run ampergate rules list                                        # rule profil
 uv run ampergate spec describe examples/apartment-block.yaml common-l1   # one element as JSON
 uv run ampergate fix-plan examples/apartment-block.yaml            # findings with candidate fields
 uv run ampergate mcp                                               # MCP server (stdio) for agents
+uv run ampergate import-dxf out/riser.en.dxf --out out/riser.import.json  # read a DXF back
 ```
 
 Agents write the spec with docs/skills/spec-writer.md.

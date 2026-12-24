@@ -154,6 +154,30 @@ def mcp() -> None:
     serve()
 
 
+@app.command("import-dxf")
+def import_dxf(
+    dxf: Annotated[Path, typer.Argument(help="DXF file.")],
+    out: Annotated[Path, typer.Option("--out", help="JSON file for the imported sheet.")],
+) -> None:
+    """Read a DXF into an imported sheet (texts, blocks, element ids, embedded spec) as JSON."""
+    from ampergate.importer.dxf import read_dxf
+
+    sheet = read_dxf(dxf)
+    out.write_text(json.dumps(sheet.model_dump(mode="json"), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    with_ref = sum(t.ref is not None for t in sheet.texts) + sum(i.ref is not None for i in sheet.inserts)
+    typer.echo(
+        t(
+            "cli.imported",
+            "en",
+            texts=len(sheet.texts),
+            blocks=len(sheet.inserts),
+            refs=with_ref,
+            spec="yes" if sheet.spec_json else "no",
+            path=out,
+        )
+    )
+
+
 @app.command("fix-plan")
 def fix_plan_cmd(spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")]) -> None:
     """Findings with the spec fields their rules read, as JSON; changes nothing."""

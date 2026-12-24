@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-7/01-own-dxf-roundtrip](steps/phase-7/01-own-dxf-roundtrip.md)
-**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-7/02-dxf-extraction](steps/phase-7/02-dxf-extraction.md)
+**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 6 phase-end](reports/2026-12-24-phase-6-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md))
 
@@ -26,7 +26,7 @@ Rules: CLAUDE.md -> "Session routine".
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-own-dxf-roundtrip](steps/phase-7/01-own-dxf-roundtrip.md) | pending | |
+| [01-own-dxf-roundtrip](steps/phase-7/01-own-dxf-roundtrip.md) | done | (see note) |
 | [02-dxf-extraction](steps/phase-7/02-dxf-extraction.md) | pending | |
 | [03-draft-spec-confidence](steps/phase-7/03-draft-spec-confidence.md) | pending | |
 | [04-diff-report](steps/phase-7/04-diff-report.md) | pending | |
@@ -53,6 +53,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 01-own-dxf-roundtrip — done (see git log)
+- What exists: ampergate/importer/dxf.py (`read_dxf`, `read_doc`, `ImportedSheet`, `round_trip_diff`, `expected_content`), XDATA ref on every DXF entity (render/dxf.py `APPID`), CLI `import-dxf`; tests/test_import_dxf.py (all sheets of both examples, en+tr)
+- Next step will use: `read_doc` output for third-party DXF; extraction rules as data
+- Run: uv run ampergate import-dxf out/riser.en.dxf --out out/riser.import.json
+- Decision: D-061 (flat ImportedSheet, not AGD); DXF golden hashes updated for the XDATA
+
 ### 05-phase6-gate — done (54d8d89)
 - What exists: scripts/gate_phase6.py (13 items, ~5 s, CI) -> evals/phase6_gate.json; eval/fix/fixes.yaml (`load_fixes`, `seeded_data`); docs/steps/phase-7/01..05
 - Next step will use: ezdxf reading in ampergate/importer/dxf.py; AGD model (ampergate/drawing) as the import target
@@ -64,9 +70,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: gate script over spec describe/patch, eval_nl, MCP, fix loop
 - Run: uv run ampergate fix-plan examples/apartment-block.yaml
 - Decision: D-060; interim report docs/reports/2026-12-24-phase6-interim.md
-
-### 03-mcp-server — done (153d343)
-- What exists: ampergate/mcp_server.py (`handle`, `serve`, `TOOLS`), CLI `ampergate mcp`; tests/test_mcp.py (protocol, every tool, subprocess)
-- Next step will use: `run_checks` findings, `apply_edits`, eval/seeded patches for the fix loop
-- Run: printf '{"jsonrpc":"2.0","id":1,"method":"tools/list"}\n' | uv run ampergate mcp
-- Decision: D-059 (no SDK dependency)

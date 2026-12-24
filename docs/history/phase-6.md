@@ -30,3 +30,9 @@ Older handoff notes.
 | [04-fix-loop](steps/phase-6/04-fix-loop.md) | done | aec83cd |
 | [05-phase6-gate](steps/phase-6/05-phase6-gate.md) | done | 54d8d89 |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
+
+### 03-mcp-server — done (153d343)
+- What exists: ampergate/mcp_server.py (`handle`, `serve`, `TOOLS`), CLI `ampergate mcp`; tests/test_mcp.py (protocol, every tool, subprocess)
+- Next step will use: `run_checks` findings, `apply_edits`, eval/seeded patches for the fix loop
+- Run: printf '{"jsonrpc":"2.0","id":1,"method":"tools/list"}\n' | uv run ampergate mcp
+- Decision: D-059 (no SDK dependency)

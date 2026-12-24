@@ -3,6 +3,7 @@
 # Flat keys; placeholders in {braces}. en.yaml must have the same keys and placeholders.
 cli.validate.ok: "tamam: {panels} pano, {circuits} linye"
 cli.wrote: "yazıldı: {path}"
+cli.imported: "{texts} yazı, {blocks} blok okundu ({refs} eleman kimlikli), gömülü spec: {spec}; yazıldı: {path}"
 summary.title: "ampergate kontrol: {project}"
 summary.counts: "{errors} hata, {warnings} uyarı, {infos} bilgi"
 summary.none: "bulgu yok"
