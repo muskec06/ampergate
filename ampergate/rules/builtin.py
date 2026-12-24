@@ -222,6 +222,59 @@ def _lightning(spec: Spec, calc: CalcResult) -> list[Finding]:
     return out
 
 
+def _enclosures(spec: Spec, calc: CalcResult) -> list[Finding]:
+    """AG-ENC-001: no pack enclosure holds the modules plus spare. AG-ENC-002: the spec's fixed
+    enclosure holds fewer modules than the devices need. AG-ENC-003: it holds the devices but not
+    the spare (limit and source from `panel_spare_pct`)."""
+    mr = calc.modules
+    if mr is None:
+        return []
+    out: list[Finding] = []
+    spare = spec.limits.panel_spare_pct
+    for pm in mr.panels.values():
+        if pm.enclosure is None:
+            out.append(
+                Finding(
+                    rule_id="AG-ENC-001",
+                    severity="error",
+                    element_id=pm.id,
+                    value=pm.total_modules,
+                    limit=None,
+                    unit=None,
+                    source=f"data pack {mr.pack}",
+                    verified=False,
+                )
+            )
+        elif pm.capacity is not None and pm.capacity < pm.modules:
+            out.append(
+                Finding(
+                    rule_id="AG-ENC-002",
+                    severity="error",
+                    element_id=pm.id,
+                    value=pm.capacity,
+                    limit=pm.modules,
+                    unit=None,
+                    source=f"data pack {mr.pack}",
+                    verified=False,
+                )
+            )
+        elif pm.capacity is not None and pm.capacity < pm.total_modules and spare is not None:
+            out.append(
+                Finding(
+                    rule_id="AG-ENC-003",
+                    severity="warning",
+                    element_id=pm.id,
+                    value=pm.capacity,
+                    limit=pm.total_modules,
+                    unit=None,
+                    source=spare.source,
+                    verified=spare.verified,
+                    limit_origin=_origin(spec, "panel_spare_pct"),
+                )
+            )
+    return out
+
+
 def _title_block(spec: Spec) -> list[Finding]:
     """AG-TPL-001: a title block field the drawing template requires is empty in the spec."""
     tpl = load_template(spec.project.template)
@@ -373,6 +426,7 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
     findings += _earthing(spec, calc, skipped)
     findings += _lighting(spec, calc)
     findings += _lightning(spec, calc)
+    findings += _enclosures(spec, calc)
     findings = sort_findings(findings)
     pack_ref = None
     if spec.project.data_pack is not None:

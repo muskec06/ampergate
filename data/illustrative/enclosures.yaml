@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# ILLUSTRATIVE: invented enclosures for tests (see pack.yaml); not from any catalogue.
+enclosures:
+  enc-1x12-demo: {description: "invented 1-row enclosure", rows: 1, modules_per_row: 12, mounting: flush, ip: "IP40"}
+  enc-2x12-demo: {description: "invented 2-row enclosure", rows: 2, modules_per_row: 12, mounting: flush, ip: "IP40"}
+  enc-3x12-demo: {description: "invented 3-row enclosure", rows: 3, modules_per_row: 12, mounting: surface, ip: "IP40"}
+  enc-4x18-demo: {description: "invented 4-row enclosure", rows: 4, modules_per_row: 18, mounting: surface, ip: "IP54"}
+  enc-6x24-demo: {description: "invented 6-row enclosure", rows: 6, modules_per_row: 24, mounting: surface, ip: "IP54"}

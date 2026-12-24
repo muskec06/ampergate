@@ -113,6 +113,9 @@ def check_pack(spec: Spec, name: str) -> None:
         elif b.rated_a not in bs.rated_a:
             errors.append(msg(f"{where}.breaker.rated_a", "pack_no_rating", rated=f"{b.rated_a:g}", series=b.series))
 
+    for p in spec.panels:
+        if p.enclosure is not None and p.enclosure not in pack.enclosures:
+            errors.append(msg(f"panels[{p.id}].enclosure", "pack_no_key", key=p.enclosure, pack=name))
     for r in spec.rooms:
         if r.luminaire not in pack.luminaire_types:
             errors.append(msg(f"rooms[{r.id}].luminaire", "pack_no_key", key=r.luminaire, pack=name))

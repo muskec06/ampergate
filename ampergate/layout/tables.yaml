@@ -84,3 +84,5 @@ tables:
       - {field: spare_pct, header: table.col.spare_pct, width: 18, format: int}
       - {field: spare_modules, header: table.col.spare_modules, width: 16, format: int}
       - {field: total_modules, header: table.col.total_modules, width: 16, format: int}
+      - {field: enclosure, header: table.col.enclosure, width: 34, format: text}
+      - {field: capacity, header: table.col.capacity, width: 18, format: int}

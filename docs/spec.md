@@ -60,6 +60,7 @@ or `ids` (explicit list). Optional `name` (prefix; default: template name) and `
 
 **demand_factor** (panel, template or instance group): `{value: 0 < f <= 1, source: text, verified: bool}`;
 or **demand_method**: name of a demand rule in the rule profile (e.g. `tr-flat`, `tr-building`), not both.
+**enclosure** (panel or template, optional): data pack enclosure key fixed by the designer; without it the smallest pack enclosure holding modules plus spare is chosen (AG-ENC-001/002/003).
 Demand = f x installed power of the panel's subtree. Without it demand = own circuits + child demands.
 
 | feeder | | circuit | |

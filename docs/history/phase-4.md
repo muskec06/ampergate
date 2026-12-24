@@ -37,3 +37,9 @@ Older handoff notes.
 - Next step will use: `calc.lightning` (designed_down, mesh_m, lines_along_length/width), `spec.lightning` (length_m, width_m, electrodes)
 - Run: uv run ampergate tables examples/apartment-block.yaml --out out/
 - Decision: D-052 (option A decided by the agent at the owner's request; values cited in spec, geometry only)
+
+### 04-lightning-drawing — done (3deb04a)
+- What exists: ampergate/layout/lightning.py (`layout_lightning`, `perimeter_point`), layout/lightning.yaml (scale list, plan area), CLI `lightning --out`, describe knows ref "lightning"; goldens tests/golden/apartment-block.lightning.*
+- Next step will use: CLI `lightning`, `report`, `tables` for the phase 4 gate
+- Run: uv run ampergate lightning examples/apartment-block.yaml --out out/
+- Decision: roof plan drawn to the first scale in the list that fits; down conductors evenly along the perimeter from the lower-left corner

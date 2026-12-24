@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-5/02-enclosure-selection](steps/phase-5/02-enclosure-selection.md)
-**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-5/03-row-layout](steps/phase-5/03-row-layout.md)
+**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 4 phase-end](reports/2026-12-24-phase-4-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md))
 
@@ -27,7 +27,7 @@ Rules: CLAUDE.md -> "Session routine".
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-module-counting](steps/phase-5/01-module-counting.md) | done | bf39dda |
-| [02-enclosure-selection](steps/phase-5/02-enclosure-selection.md) | pending | |
+| [02-enclosure-selection](steps/phase-5/02-enclosure-selection.md) | done | (see note) |
 | [03-row-layout](steps/phase-5/03-row-layout.md) | pending | |
 | [04-panel-front-view](steps/phase-5/04-panel-front-view.md) | pending | |
 | [05-bom-labels](steps/phase-5/05-bom-labels.md) | pending | |
@@ -54,6 +54,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 02-enclosure-selection — done (see git log)
+- What exists: pack `enclosures` (data/model.py `Enclosure`, data/illustrative/enclosures.yaml), panel/template `enclosure` key checked against the pack; calc/modules.py `choose_enclosure`, PanelModules.enclosure/capacity/enclosure_given; AG-ENC-001/002/003 (rules/builtin.py `_enclosures`); table columns; seeds 23/23
+- Next step will use: `calc.modules.panels[id]` (devices in order, enclosure), `pack.enclosures[key]` (rows, modules_per_row)
+- Run: uv run ampergate check examples/apartment-block.yaml --out out/
+- Decision: D-054
+
 ### 01-module-counting — done (bf39dda)
 - What exists: ampergate/calc/modules.py (`count_modules`, `ModulesResult`, `PanelModules`), CalcResult.modules; pack `device_modules` (data/model.py `DeviceModules`, data/illustrative/modules.yaml); rule check `panel_spare_pct` (illustrative IL-SPARE 20 %); panel_modules table; tests/test_modules.py
 - Next step will use: `calc.modules.panels[id].total_modules`, `spec.limits.panel_spare_pct`
@@ -65,9 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: panel/circuit device data in the spec (breakers, RCDs, poles), data pack pattern, table builder
 - Run: uv run python scripts/gate_phase4.py --no-ci-check
 - Decision: phase 5 module widths and enclosures start as illustrative pack data; real catalogue data needs the owner (licence)
-
-### 04-lightning-drawing — done (3deb04a)
-- What exists: ampergate/layout/lightning.py (`layout_lightning`, `perimeter_point`), layout/lightning.yaml (scale list, plan area), CLI `lightning --out`, describe knows ref "lightning"; goldens tests/golden/apartment-block.lightning.*
-- Next step will use: CLI `lightning`, `report`, `tables` for the phase 4 gate
-- Run: uv run ampergate lightning examples/apartment-block.yaml --out out/
-- Decision: roof plan drawn to the first scale in the list that fits; down conductors evenly along the perimeter from the lower-left corner

@@ -6,7 +6,8 @@ A panel holds one outgoing breaker per circuit (spare circuits included) and per
 feeder, sized by its poles (the selection's phases, else the circuit or child panel phases),
 plus the meter of each child feeder that names one (meter and breaker sit at the feeder's
 origin). Widths come from the data pack's `device_modules`; spare modules = ceil(modules * spare % / 100)
-with the cited spare limit.
+with the cited spare limit. Enclosure (step 02): the spec's fixed one, else the smallest pack
+enclosure holding modules plus spare (`choose_enclosure`).
 """
 
 from __future__ import annotations
@@ -38,6 +39,9 @@ class PanelModules(BaseModel):
     spare_pct: float | None
     spare_modules: int
     total_modules: int
+    enclosure: str | None
+    enclosure_given: bool
+    capacity: int | None
 
 
 class ModulesResult(BaseModel):
@@ -48,6 +52,16 @@ class ModulesResult(BaseModel):
 
 def _breaker(eid: str, poles: int, widths: DeviceModules) -> ModuleDevice:
     return ModuleDevice(element_id=eid, kind="breaker", poles=poles, modules=widths.breaker[str(poles)])
+
+
+def choose_enclosure(modules: int, pack: DataPack) -> str | None:
+    """Smallest enclosure (rows x modules per row) holding `modules`; ties: fewer rows, then key."""
+    fits = [
+        (e.rows * e.modules_per_row, e.rows, key)
+        for key, e in pack.enclosures.items()
+        if e.rows * e.modules_per_row >= modules
+    ]
+    return min(fits)[2] if fits else None
 
 
 def count_modules(spec: Spec, calc: CalcResult, pack: DataPack | None) -> ModulesResult | None:
@@ -75,7 +89,21 @@ def count_modules(spec: Spec, calc: CalcResult, pack: DataPack | None) -> Module
         n = sum(d.modules for d in devices)
         pct = spare.value if spare is not None else None
         extra = math.ceil(round(n * pct / 100, 9)) if pct is not None else 0
+        given = p.enclosure is not None
+        key = p.enclosure if given else choose_enclosure(n + extra, pack)
+        cap = None
+        if key is not None:
+            enc = pack.enclosures[key]
+            cap = enc.rows * enc.modules_per_row
         panels[p.id] = PanelModules(
-            id=p.id, devices=devices, modules=n, spare_pct=pct, spare_modules=extra, total_modules=n + extra
+            id=p.id,
+            devices=devices,
+            modules=n,
+            spare_pct=pct,
+            spare_modules=extra,
+            total_modules=n + extra,
+            enclosure=key,
+            enclosure_given=given,
+            capacity=cap,
         )
     return ModulesResult(pack=pack.header.name, panels=panels)

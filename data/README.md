@@ -26,6 +26,7 @@ software. A pack without `source` and `license` does not load.
 | capacitors.yaml | `capacitor_series` (key -> description, step_var: unit step sizes in var, max_steps) |
 | luminaires.yaml | `luminaire_types` (key -> description, flux_lm, power_w, utilisation: reflectances [ceiling, wall, floor] and points [room index, factor]) |
 | modules.yaml | `device_modules` (breaker: poles -> modules, meter: meter kind -> modules) |
+| enclosures.yaml | `enclosures` (key -> description, rows, modules_per_row, mounting surface\|flush, ip) |
 
 Search path (first match wins): `AMPERGATE_DATA_PATH`, packs shipped in the wheel, this folder.
 A spec selects a pack with `project.data_pack`; its `installation` keys must exist in the pack.

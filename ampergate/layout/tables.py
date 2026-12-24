@@ -307,6 +307,8 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
                     "spare_pct": pm.spare_pct,
                     "spare_modules": pm.spare_modules,
                     "total_modules": pm.total_modules,
+                    "enclosure": pm.enclosure,
+                    "capacity": pm.capacity,
                 }
             )
         mnotes = [TextContent(key="table.note.draft"), TextContent(key="table.note.modules", args={"pack": mr.pack})]

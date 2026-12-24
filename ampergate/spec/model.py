@@ -228,6 +228,7 @@ class PanelTemplate(_Strict):
     demand_factor: DemandFactor | None = None
     demand_method: ElementId | None = None
     declared_power_w: Annotated[float, Field(ge=0)] | None = None
+    enclosure: ElementId | None = None
     circuits: list[CircuitEntry] = []
 
     @model_validator(mode="after")
@@ -247,6 +248,7 @@ class PanelEntry(_Strict):
     demand_factor: DemandFactor | None = None
     demand_method: ElementId | None = None
     declared_power_w: Annotated[float, Field(ge=0)] | None = None
+    enclosure: ElementId | None = None
     circuits: list[CircuitEntry] = []
     template: ElementId | None = None
     count: Annotated[int, Field(ge=1, le=999)] | None = None
@@ -470,6 +472,7 @@ class Panel(_Strict):
     demand_factor: DemandFactor | None = None
     demand_method: str | None = None
     declared_power_w: float | None
+    enclosure: str | None = None
     template: str | None = None
     circuits: list[Circuit] = []
 

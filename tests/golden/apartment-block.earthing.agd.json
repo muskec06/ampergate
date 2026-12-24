@@ -323,7 +323,7 @@
    "box_w": 32.13,
    "content": {
     "args": {
-     "hash": "099a3654b8dd"
+     "hash": "d1167968d1ef"
     },
     "key": "drawing.title.hash",
     "literal": null
@@ -564,7 +564,7 @@
   },
   "width": 297.0
  },
- "spec_hash": "099a3654b8ddccf81d5061a65ef8d8495f8a83e333fca00d6ed2f4418872e30e",
+ "spec_hash": "d1167968d1ef7557f966afb150d3927391a96e1dc98fbb055c72ea1b5b295729",
  "symbols": {
   "earth": {
    "ports": {

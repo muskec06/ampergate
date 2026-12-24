@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/apartment-block.yaml
+fault: main panel fixed to a 12-module enclosure while its devices need 60 modules
+patch:
+  - {op: set, path: panels/main/enclosure, value: enc-1x12-demo}
+expect: {rule: AG-ENC-002, element: main}

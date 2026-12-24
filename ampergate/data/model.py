@@ -110,6 +110,18 @@ class ModuleTables(_M):
     device_modules: DeviceModules
 
 
+class Enclosure(_M):
+    description: Annotated[str, Field(min_length=1)]
+    rows: Annotated[int, Field(ge=1)]
+    modules_per_row: Annotated[int, Field(ge=1)]
+    mounting: Literal["surface", "flush"]
+    ip: Annotated[str, Field(min_length=1)]
+
+
+class EnclosureTables(_M):
+    enclosures: dict[Key, Enclosure]
+
+
 class LuminaireTables(_M):
     luminaire_types: dict[Key, LuminaireType]
 
@@ -131,6 +143,7 @@ class DataPack(_M):
     capacitor_series: dict[str, CapacitorSeries] = {}
     luminaire_types: dict[str, LuminaireType] = {}
     device_modules: DeviceModules | None = None
+    enclosures: dict[str, Enclosure] = {}
 
     @model_validator(mode="after")
     def _methods(self) -> Self:

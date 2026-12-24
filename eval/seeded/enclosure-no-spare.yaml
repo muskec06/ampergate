@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/apartment-block.yaml
+fault: common panel fixed to a 12-module enclosure under a 50 % spare ratio; 10 modules fit, 15 with spare do not
+patch:
+  - op: set
+    path: limits
+    value: {panel_spare_pct: {value: 50, source: "seeded test limit, not a design value"}}
+  - {op: set, path: panels/common/enclosure, value: enc-1x12-demo}
+expect: {rule: AG-ENC-003, element: common}
