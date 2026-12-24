@@ -29,7 +29,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [01-rooms-luminaires](steps/phase-4/01-rooms-luminaires.md) | done | 7fd261f |
 | [02-lumen-method](steps/phase-4/02-lumen-method.md) | done (draft, unverified) | ff04661 |
 | [03-lightning-method](steps/phase-4/03-lightning-method.md) | done (option A, D-052) | a58d996 |
-| [04-lightning-drawing](steps/phase-4/04-lightning-drawing.md) | done | (see note) |
+| [04-lightning-drawing](steps/phase-4/04-lightning-drawing.md) | done | 3deb04a |
 | [05-calculation-report](steps/phase-4/05-calculation-report.md) | done (lightning section pending 03) | b718dc8 |
 | [06-phase4-gate](steps/phase-4/06-phase4-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
@@ -54,7 +54,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 04-lightning-drawing — done (see git log)
+### 04-lightning-drawing — done (3deb04a)
 - What exists: ampergate/layout/lightning.py (`layout_lightning`, `perimeter_point`), layout/lightning.yaml (scale list, plan area), CLI `lightning --out`, describe knows ref "lightning"; goldens tests/golden/apartment-block.lightning.*
 - Next step will use: CLI `lightning`, `report`, `tables` for the phase 4 gate
 - Run: uv run ampergate lightning examples/apartment-block.yaml --out out/

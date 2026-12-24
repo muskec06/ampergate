@@ -14,7 +14,7 @@ Every design value and formula stays unverified until the owner confirms (D-043)
 | 02-lumen-method | ff04661 | lumen method, AG-LUX-001/002, lighting table |
 | 05-calculation-report | b718dc8 | report command: HTML and XLSX with cover, findings, tables, sources |
 | 03-lightning-method | a58d996 | lightning section, geometric quantities, AG-LPS-001/002, table |
-| 04-lightning-drawing | see STATUS | roof-plan scheme with mesh and down conductors |
+| 04-lightning-drawing | 3deb04a | roof-plan scheme with mesh and down conductors |
 
 ## Measurements
 | Metric | Value | Previous | Target |
