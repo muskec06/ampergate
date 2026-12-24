@@ -157,4 +157,4 @@ Before stopping because context is nearly full or a problem cannot be solved:
 - Reply to the user in Turkish.
 
 ## Current phase
-Phase 7 — Import and audit.
+Phase 8 — Main panel.

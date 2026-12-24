@@ -3,10 +3,10 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-7/05-phase7-gate](steps/phase-7/05-phase7-gate.md)
+**Next step:** [phase-8/01-catalogue-model](steps/phase-8/01-catalogue-model.md) — STOP AND ASK about vendor data source and licence first
 **Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-24 phase 7 interim](reports/2026-12-24-phase7-interim.md)
-**Finished phases:** 0, 1, 2, 3, 4, 5, 6 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md))
+**Last report:** [2026-12-24 phase 7 phase-end](reports/2026-12-24-phase-7-phase-end.md)
+**Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md))
 
 ## Phases
 
@@ -19,18 +19,18 @@ Rules: CLAUDE.md -> "Session routine".
 | 4 | Lighting and lightning protection | 6 | done |
 | 5 | Modular panel | 6 | done |
 | 6 | Agent interface | 5 | done |
-| 7 | Import and audit | 5 | active |
-| 8 | Main panel | 5 | pending |
+| 7 | Import and audit | 5 | done |
+| 8 | Main panel | 5 | active |
 
-## Phase 7 — Import and audit
+## Phase 8 — Main panel
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-own-dxf-roundtrip](steps/phase-7/01-own-dxf-roundtrip.md) | done | fa17a47 |
-| [02-dxf-extraction](steps/phase-7/02-dxf-extraction.md) | done | 9cfbb78 |
-| [03-draft-spec-confidence](steps/phase-7/03-draft-spec-confidence.md) | done | 920bce6 |
-| [04-diff-report](steps/phase-7/04-diff-report.md) | done | 3701036 |
-| [05-phase7-gate](steps/phase-7/05-phase7-gate.md) | pending | |
+| [01-catalogue-model](steps/phase-8/01-catalogue-model.md) | pending | |
+| [02-mccb-dimensions](steps/phase-8/02-mccb-dimensions.md) | pending | |
+| [03-busbar-heat](steps/phase-8/03-busbar-heat.md) | pending | |
+| [04-main-panel-layout](steps/phase-8/04-main-panel-layout.md) | pending | |
+| [05-phase8-gate](steps/phase-8/05-phase8-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 ## Open items
@@ -53,6 +53,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 05-phase7-gate — done (see git log)
+- What exists: scripts/gate_phase7.py (10 items, ~8 s, CI) -> evals/phase7_gate.json; docs/steps/phase-8/01..05
+- Next step will use: data pack schema (ampergate/data/model.py, data/README.md) for a catalogue section
+- Run: uv run python scripts/gate_phase7.py --no-ci-check
+- Open: 8/01 needs the owner's vendor-data and licence decision before real data
+
 ### 04-diff-report — done (3701036)
 - What exists: ampergate/importer/diff.py (`audit`, `audit_table`, `DiffRow`, `QUANTITIES`), table `audit` in layout/tables.yaml, CLI `audit <dxf> --spec <confirmed>`; tests/test_audit.py
 - Next step will use: tests/dxf_fixtures.py `riser_dxf`, `read_dxf`, `extract`, `build_draft`, `audit` for the gate
@@ -64,9 +70,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `Draft.stated` (element, kind, values) vs calc selection/voltage_drop for the diff
 - Run: uv run ampergate draft-spec <file.dxf> --out out/draft.yaml
 - Decision: D-063
-
-### 02-dxf-extraction — done (9cfbb78)
-- What exists: ampergate/importer/extract.py (`extract`, `match_text`, `load_rules`, `Extraction`, `Extracted`, `Match`) + extract.yaml; ImportedInsert.attribs; CLI `extract-dxf`; tests/test_extract.py (synthetic fixture built in the test)
-- Next step will use: `Extraction.items` (kind, values, x/y, layer) to group values per circuit for a draft spec
-- Run: uv run ampergate extract-dxf <file.dxf> --out out/x.json
-- Decision: D-062; `describe` is not used on imports (no AGD, D-061): the extraction counts serve instead

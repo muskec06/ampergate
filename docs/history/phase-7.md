@@ -7,3 +7,20 @@ Older handoff notes.
 - Next step will use: `read_doc` output for third-party DXF; extraction rules as data
 - Run: uv run ampergate import-dxf out/riser.en.dxf --out out/riser.import.json
 - Decision: D-061 (flat ImportedSheet, not AGD); DXF golden hashes updated for the XDATA
+
+### 02-dxf-extraction — done (9cfbb78)
+- What exists: ampergate/importer/extract.py (`extract`, `match_text`, `load_rules`, `Extraction`, `Extracted`, `Match`) + extract.yaml; ImportedInsert.attribs; CLI `extract-dxf`; tests/test_extract.py (synthetic fixture built in the test)
+- Next step will use: `Extraction.items` (kind, values, x/y, layer) to group values per circuit for a draft spec
+- Run: uv run ampergate extract-dxf <file.dxf> --out out/x.json
+- Decision: D-062; `describe` is not used on imports (no AGD, D-061): the extraction counts serve instead
+
+## Phase 7 — Import and audit
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-own-dxf-roundtrip](steps/phase-7/01-own-dxf-roundtrip.md) | done | fa17a47 |
+| [02-dxf-extraction](steps/phase-7/02-dxf-extraction.md) | done | 9cfbb78 |
+| [03-draft-spec-confidence](steps/phase-7/03-draft-spec-confidence.md) | done | 920bce6 |
+| [04-diff-report](steps/phase-7/04-diff-report.md) | done | 3701036 |
+| [05-phase7-gate](steps/phase-7/05-phase7-gate.md) | done | (see note) |
+| deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |

@@ -1,0 +1,57 @@
+{
+  "gate": "phase-7",
+  "items": [
+    {
+      "detail": "",
+      "item": "apartment-block: 31 sheets x 2 languages read back with same texts, blocks, ids",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block-tr: 31 sheets x 2 languages read back with same texts, blocks, ids",
+      "pass": true
+    },
+    {
+      "detail": "{\"breaker\": 4, \"cable\": 4, \"length\": 3, \"panel\": 2, \"power\": 3, \"unknown\": 2, \"voltage_drop\": 1}",
+      "item": "extraction counts on the synthetic third-party riser",
+      "pass": true
+    },
+    {
+      "detail": "{\"attribute\": 2, \"guessed\": 10, \"pattern\": 6, \"stated\": 9, \"unmapped\": 2}",
+      "item": "draft spec validates (2 panels, 4 circuits), sources per value, deterministic",
+      "pass": true
+    },
+    {
+      "detail": "draft 2, confirmed 0",
+      "item": "check refuses the draft (exit 2) and runs on the confirmed spec",
+      "pass": true
+    },
+    {
+      "detail": "9 rows, 7 compared, 7 differ",
+      "item": "audit compares stated breaker, cable and voltage drop; seeded differences reported",
+      "pass": true
+    },
+    {
+      "detail": "audit-1.agd.json, audit-1.en.svg, audit.en.xlsx, audit.json",
+      "item": "audit CLI writes JSON, AGD, SVG and XLSX",
+      "pass": true
+    },
+    {
+      "detail": "synthetic fixture only; owner to supply real riser DXF files",
+      "item": "extraction and audit on real third-party drawings",
+      "pass": null
+    },
+    {
+      "detail": "385 keys",
+      "item": "i18n key sets and placeholders equal",
+      "pass": true
+    },
+    {
+      "detail": "not checked (running in CI or --no-ci-check)",
+      "item": "CI green on main",
+      "pass": null
+    }
+  ],
+  "result": "PASS",
+  "run_time_s": 5.9
+}
