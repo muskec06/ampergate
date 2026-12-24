@@ -21,7 +21,8 @@ from typing import Literal
 
 from ampergate.calc.load import CalcResult
 from ampergate.data import load_pack
-from ampergate.report.model import Finding, PackRef, Report, Skipped, sort_findings
+from ampergate.report.model import Finding, PackRef, ProfileRef, Report, Skipped, sort_findings
+from ampergate.rules.profile import load_profile
 from ampergate.spec.model import Spec
 
 STRUCTURAL_SOURCE = "ampergate structural check (no regulation value)"
@@ -152,6 +153,13 @@ def _voltage_drop(spec: Spec, calc: CalcResult, skipped: list[Skipped]) -> list[
     return out
 
 
+def _profile_ref(name: str) -> ProfileRef:
+    prof = load_profile(name)
+    verified, total = prof.counts()
+    h = prof.header
+    return ProfileRef(name=h.name, version=h.version, status=h.status, rules_verified=verified, rules_total=total)
+
+
 def run_checks(spec: Spec, calc: CalcResult) -> Report:
     findings = _empty_panels(spec)
     skipped: list[Skipped] = []
@@ -186,6 +194,7 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
         spec_hash=spec_hash(spec),
         project=spec.project.name,
         profile=spec.project.profile,
+        rule_profile=_profile_ref(spec.project.profile),
         findings=findings,
         not_calculated=calc.voltage_drop.not_calculated if calc.voltage_drop is not None else [],
         skipped=skipped,

@@ -52,6 +52,7 @@ class Rule(_M):
     scope: Literal["segment", "cumulative"] | None = None
     source: Annotated[str, Field(min_length=1)]
     verified: bool = False
+    note: str | None = None  # what is still to confirm, how the value was read or interpreted
 
     @model_validator(mode="after")
     def _shape(self) -> Rule:

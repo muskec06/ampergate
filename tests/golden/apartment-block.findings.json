@@ -36,6 +36,13 @@
   "not_calculated": [],
   "profile": "illustrative",
   "project": "Example apartment block",
+  "rule_profile": {
+    "name": "illustrative",
+    "rules_total": 4,
+    "rules_verified": 0,
+    "status": "illustrative",
+    "version": "1"
+  },
   "skipped": [],
   "spec_hash": "1aa4b5d7e0c4bb2d7e90f57f3ec32e13d5a6c10840290101f4fbcaf6eb585562"
 }

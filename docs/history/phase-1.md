@@ -43,6 +43,12 @@ Older handoff notes.
 - Decision: D-038, D-039
 - Preview (tr, voltage-drop page 2): title with page 2/2, 9 columns with Turkish headers, 36 rows, four notes (draft, illustrative pack, formula unverified, limits unverified)
 
+### 07-phase1-gate — done (cf9033c)
+- What exists: scripts/gate_phase1.py (25 items, in CI), evals/phase1_gate.json (PASS, reference project: synthetic only), docs/steps/phase-2/01..06, phase-end report
+- Next step will use: rules/builtin.py `run_checks`, spec `limits` (D-026), Finding fields, profile name in `project.profile`
+- Run: uv run python scripts/gate_phase1.py
+- Decision: none new; phase 2 steps 02, 03, 05 stop and ask the owner
+
 ## Phase 1 — Riser diagram
 
 | Step | State | Commit |

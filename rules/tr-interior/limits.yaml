@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Source text read: EMO-hosted copy of the regulation with amendments up to RG 16.06.2004/25494
+# (https://eski.emo.org.tr/ekler/cc5a85842d8d326_ek.pdf). The official consolidated text on
+# mevzuat.gov.tr was not reachable from the build machine. Research notes: docs/research/limits-tr-eu.md
+rules:
+  - id: TR-VD-LIGHTING
+    check: voltage_drop_pct
+    applies_to: lighting
+    value: 1.5
+    unit: "%"
+    scope: cumulative
+    source: "Elektrik İç Tesisleri Yönetmeliği (RG 04.11.1984/18565), Madde 57 a.3-i (değişik RG 30.11.1995/22479): yapı bağlantı kutusu ile tüketim araçları arasında, aydınlatma ve priz devreleri için %1,5"
+    verified: false
+    note: "Regulation measures from the building connection box (yapı bağlantı kutusu); ampergate measures from the root panel. Confirm the root panel may stand for the box, or model the service line."
+  - id: TR-VD-SOCKET
+    check: voltage_drop_pct
+    applies_to: socket
+    value: 1.5
+    unit: "%"
+    scope: cumulative
+    source: "Elektrik İç Tesisleri Yönetmeliği (RG 04.11.1984/18565), Madde 57 a.3-i (değişik RG 30.11.1995/22479): aydınlatma ve priz devreleri için %1,5"
+    verified: false
+    note: "Same reference point question as TR-VD-LIGHTING."
+  - id: TR-VD-MOTOR
+    check: voltage_drop_pct
+    applies_to: motor
+    value: 3
+    unit: "%"
+    scope: cumulative
+    source: "Elektrik İç Tesisleri Yönetmeliği (RG 04.11.1984/18565), Madde 57 a.3-i (değişik RG 30.11.1995/22479): motor devreleri için %3"
+    verified: false
+  - id: TR-VD-FINAL
+    check: voltage_drop_pct
+    applies_to: final
+    value: 1.5
+    unit: "%"
+    scope: cumulative
+    source: "Elektrik İç Tesisleri Yönetmeliği (RG 04.11.1984/18565), Madde 57 a.3-i: aydınlatma ve priz devreleri için %1,5 (applied by the agent to other final circuits)"
+    verified: false
+    note: "INTERPRETATION: the article names only lighting/socket (1.5 %) and motor (3 %) circuits; fixed loads (oven, water heater) are given the stricter 1.5 %. Owner to decide."
+  - id: TR-CS-FEEDER
+    check: min_cross_section_mm2
+    applies_to: feeder
+    value: 4
+    unit: mm2
+    source: "Elektrik İç Tesisleri Yönetmeliği (RG 04.11.1984/18565), Madde 52 d-viii: kolon hatları için bakır iletken kesiti en az 4 mm2"
+    verified: false
+    note: "Applies to riser (kolon) lines; the service line (yapı bağlantı hattı) needs at least 6 mm2 Cu (Madde 52 d-vii), which ampergate does not model yet."
+  - id: TR-CS-LIGHTING
+    check: min_cross_section_mm2
+    applies_to: lighting
+    value: 2.5
+    unit: mm2
+    source: "Elektrik İç Tesisleri Yönetmeliği (RG 04.11.1984/18565), Madde 52 d-ix: aydınlatma sortileri için en az 1,5 mm2, aydınlatma linyeleri için en az 2,5 mm2 bakır"
+    verified: false
+    note: "INTERPRETATION: an ampergate lighting circuit is the linye (panel to first outlet), so 2.5 mm2; outlets (sorti) at 1.5 mm2 are not modelled. Common practice may differ; owner to confirm."
+  - id: TR-CS-SOCKET
+    check: min_cross_section_mm2
+    applies_to: socket
+    value: 2.5
+    unit: mm2
+    source: "Elektrik İç Tesisleri Yönetmeliği (RG 04.11.1984/18565), Madde 52 d-x: priz sortiler ve linyeleri için en az 2,5 mm2 yalıtılmış bakır"
+    verified: false
+  - id: TR-CS-FIXED
+    check: min_cross_section_mm2
+    applies_to: fixed-load
+    value: 1.5
+    unit: mm2
+    source: "Elektrik İç Tesisleri Yönetmeliği (RG 04.11.1984/18565), Madde 57 a.1, Çizelge-8 no 1: sabit ve korunmuş olarak döşenmiş iletkenler en küçük kesit 1,5 mm2"
+    verified: false
+    note: "General mechanical minimum; the article sets no separate value for fixed loads."
+  - id: TR-CS-MOTOR
+    check: min_cross_section_mm2
+    applies_to: motor
+    value: 1.5
+    unit: mm2
+    source: "Elektrik İç Tesisleri Yönetmeliği (RG 04.11.1984/18565), Madde 57 a.1, Çizelge-8 no 1: sabit ve korunmuş olarak döşenmiş iletkenler en küçük kesit 1,5 mm2"
+    verified: false
+    note: "General mechanical minimum; the article sets no separate value for motor circuits."
+  - id: TR-SEL
+    check: cable_breaker_coordination
+    source: "Elektrik İç Tesisleri Yönetmeliği (RG 04.11.1984/18565), Madde 57 b.1-iii.3: aşırı akım koruma aygıtlarının anma akımları, kablolar için izin verilen sürekli yük akımlarından daha büyük olmamalıdır (I_n <= I_z); I_B <= I_n as in IEC 60364-4-43, 433.1"
+    verified: false
+    note: "The regulation also selects breakers from conductor size by Çizelge-13 (not modelled; ampergate uses pack ampacities). I_2 <= 1.45 I_z (IEC 60364-4-43 433.1) is not checked; read only from secondary sources."
+# No phase-imbalance rule: no numeric limit was found in the regulation text read. AG-BAL-001 is
+# therefore reported as not checked under this profile until the owner names a source or practice.

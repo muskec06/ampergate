@@ -2,5 +2,6 @@ ampergate kontrol: Example apartment block
 Yetkili mühendisin incelemesi için taslaktır; değerler hesaplanmıştır, onaylı değildir.
 0 hata, 2 uyarı, 0 bilgi
 veri paketi: illustrative v1 (örnek değerler, doğrulanmadı)
+kural profili: illustrative v1 (örnek: uydurma limitler, tasarımda kullanılmaz); 4 kuraldan 0 doğrulanmış
 UYARI AG-BAL-001 common panosu: faz dengesizliği 27.31 %, sınırın üzerinde [sınır 10 %; kaynak: illustrative value for tests, not a design value; (doğrulanmadı)]
 UYARI AG-BAL-001 main panosu: faz dengesizliği 15.98 %, sınırın üzerinde [sınır 10 %; kaynak: illustrative value for tests, not a design value; (doğrulanmadı)]

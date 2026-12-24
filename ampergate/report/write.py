@@ -53,6 +53,19 @@ def summary_text(report: Report, lang: str) -> str:
         pk = report.data_pack
         status = t(f"pack.status.{pk.status}", lang)
         head.append(t("summary.data_pack", lang, name=pk.name, version=pk.version, status=status).rstrip())
+    if report.rule_profile is not None:
+        rp = report.rule_profile
+        head.append(
+            t(
+                "summary.rule_profile",
+                lang,
+                name=rp.name,
+                version=rp.version,
+                status=t(f"rules.status.{rp.status}", lang),
+                verified=rp.rules_verified,
+                total=rp.rules_total,
+            )
+        )
     if report.not_calculated:
         ids = report.not_calculated
         shown = ", ".join(ids[:5]) + (", ..." if len(ids) > 5 else "")

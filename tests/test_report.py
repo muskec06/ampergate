@@ -49,7 +49,7 @@ def test_empty_panel_and_skip() -> None:
     r = report(None)
     assert [(f.rule_id, f.element_id) for f in r.findings] == [("AG-SPEC-001", "empty")]
     assert [s.rule_id for s in r.skipped] == ["AG-BAL-001", "AG-SEL", "AG-VD-001"]
-    assert "not checked: AG-BAL-001 (no limit in spec)" in summary_text(r, "en")
+    assert "not checked: AG-BAL-001 (no limit in the rule profile or the spec)" in summary_text(r, "en")
 
 
 def test_imbalance_finding() -> None:

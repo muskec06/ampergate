@@ -46,11 +46,22 @@ class PackRef(_Model):
     status: Literal["illustrative", "unverified", "verified"]
 
 
+class ProfileRef(_Model):
+    """The rule profile used, with how many of its rules are verified."""
+
+    name: str
+    version: str
+    status: Literal["illustrative", "draft", "verified"]
+    rules_verified: int
+    rules_total: int
+
+
 class Report(_Model):
     spec_hash: str
     project: str
     profile: str
     data_pack: PackRef | None = None
+    rule_profile: ProfileRef | None = None
     findings: list[Finding]
     skipped: list[Skipped]
     not_calculated: list[str] = []

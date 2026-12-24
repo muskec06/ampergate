@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# DRAFT: limits gathered by the agent from the Turkish interior-installations regulation (D-043).
+# Every rule is unverified until the owner checks it against the official consolidated text.
+name: tr-interior
+version: "0.1"
+description: Turkish interior installations (Elektrik İç Tesisleri Yönetmeliği), draft, unverified.
+status: draft
+rule_files: [limits.yaml]

@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+import yaml
 from pydantic import ValidationError
 from typer.testing import CliRunner
 
@@ -133,3 +134,30 @@ def test_cli_rules(lang: str) -> None:
     assert res.exit_code == 0
     assert "IL-VD-FINAL  voltage_drop_pct.final 4 %" in res.output
     assert runner.invoke(app, ["rules", "show", "missing"]).exit_code == 2
+
+
+def test_tr_interior_profile_is_draft_and_cited() -> None:
+    prof = load_profile("tr-interior")
+    assert prof.header.status == "draft"
+    assert prof.counts() == (0, 10)
+    assert all("Elektrik İç Tesisleri Yönetmeliği" in r.source for r in prof.rules)
+    assert {r.key for r in prof.rules} >= {
+        "voltage_drop_pct.lighting",
+        "voltage_drop_pct.motor",
+        "cable_breaker_coordination",
+    }
+    assert all(r.check != "phase_imbalance_pct" for r in prof.rules)
+
+
+def test_example_under_tr_interior() -> None:
+    root = Path(__file__).parent.parent
+    data: dict[str, Any] = json.loads(
+        json.dumps(yaml.safe_load((root / "examples" / "apartment-block.yaml").read_text()))
+    )
+    data["project"]["profile"] = "tr-interior"
+    spec = parse_spec(data)
+    rep = run_checks(spec, calculate(spec))
+    assert rep.rule_profile is not None and rep.rule_profile.rules_total == 10
+    assert {s.rule_id for s in rep.skipped} == {"AG-BAL-001"}
+    vd = [f for f in rep.findings if f.rule_id == "AG-VD-001"]
+    assert vd and all(f.limit_origin == "profile" and not f.verified for f in vd)

@@ -41,7 +41,8 @@ when there is none, whichever side (spec or profile) sets them. A spec `final` t
 not override a profile `socket` rule; to override it, set `socket` in the spec as well.
 
 **Shipped profiles:** `none` (no rules; only structural checks run unless the spec gives limits),
-`illustrative` (invented values for tests and examples, all unverified). A Turkish profile with
-cited, owner-verified limits comes in phase 2 step 02.
+`illustrative` (invented values for tests and examples, all unverified). 
 
-**Owner form:** docs/owner/tr-interior-limits.yaml lists every limit the Turkish profile needs, with empty value and source; step 02 converts the filled form into `rules/tr-interior/`.
+**Turkish profile:** `rules/tr-interior/` (draft, D-043): limits from Elektrik İç Tesisleri
+Yönetmeliği, each unverified with a `note` on what to confirm; research and the confirmation
+list: docs/research/limits-tr-eu.md.
