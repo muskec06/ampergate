@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Extraction rules for third-party DXF riser diagrams (phase 7 step 02, D-062). Data, not code:
+# offices label drawings differently, so patterns are edited here. Named regex groups become
+# values; `scale` multiplies a group (kW -> W); decimal commas are read as points.
+# Every text or block that no rule matches is listed as unknown, never dropped.
+texts:
+  - {kind: breaker, pattern: '(?i)\b(?P<curve>[BCD])\s?(?P<rated_a>\d{1,4})\s*A?\b'}
+  - {kind: breaker, pattern: '(?i)\b(?P<rated_a>\d{1,4})\s*A\b'}
+  - {kind: cable, pattern: '(?i)\b(?P<cores>\d)\s*[x×]\s*(?P<mm2>\d+(?:[.,]\d+)?)(?:\s*\+\s*(?P<pe_mm2>\d+(?:[.,]\d+)?))?\s*(?:mm2|mm²)?'}
+  - {kind: power, pattern: '(?i)\b(?P<power_w>\d+(?:[.,]\d+)?)\s*kW\b', scale: {power_w: 1000}}
+  - {kind: power, pattern: '(?i)\b(?P<power_w>\d+(?:[.,]\d+)?)\s*W\b'}
+  - {kind: length, pattern: '(?i)\bL\s*=\s*(?P<length_m>\d+(?:[.,]\d+)?)\s*m\b'}
+  - {kind: voltage_drop, pattern: '(?i)(?:%\s*e\s*=\s*|e\s*%\s*=\s*)(?P<pct>\d+(?:[.,]\d+)?)'}
+blocks:
+  - {kind: breaker, pattern: '(?i)(mcb|breaker|sigorta|otomat)'}
+  - {kind: panel, pattern: '(?i)(panel|pano|tablo)'}
+  - {kind: meter, pattern: '(?i)(meter|saya[cç]|kwh)'}
+attributes:
+  id: [ID, "NO", TAG]
+  name: [NAME, AD, ADI]
+  rated_a: [IN, AKIM, CURRENT]
+  power_w: [P, GUC, POWER]

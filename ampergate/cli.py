@@ -178,6 +178,21 @@ def import_dxf(
     )
 
 
+@app.command("extract-dxf")
+def extract_dxf(
+    dxf: Annotated[Path, typer.Argument(help="DXF file (any source).")],
+    out: Annotated[Path, typer.Option("--out", help="JSON file for the extracted items.")],
+) -> None:
+    """Extract breakers, cables, powers, lengths and blocks from a DXF (rules: importer/extract.yaml)."""
+    from ampergate.importer.dxf import read_dxf
+    from ampergate.importer.extract import extract
+
+    result = extract(read_dxf(dxf))
+    out.write_text(json.dumps(result.model_dump(mode="json"), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    counts = ", ".join(f"{k} {v}" for k, v in result.counts.items())
+    typer.echo(t("cli.extracted", "en", items=len(result.items), counts=counts, path=out))
+
+
 @app.command("fix-plan")
 def fix_plan_cmd(spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")]) -> None:
     """Findings with the spec fields their rules read, as JSON; changes nothing."""

@@ -4,6 +4,7 @@
 cli.validate.ok: "ok: {panels} panels, {circuits} circuits"
 cli.wrote: "wrote {path}"
 cli.imported: "read {texts} texts, {blocks} blocks ({refs} with element ids), embedded spec: {spec}; wrote {path}"
+cli.extracted: "{items} items ({counts}); wrote {path}"
 summary.title: "ampergate check: {project}"
 summary.counts: "{errors} errors, {warnings} warnings, {infos} info"
 summary.none: "no findings"

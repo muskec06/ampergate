@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-7/02-dxf-extraction](steps/phase-7/02-dxf-extraction.md)
-**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-7/03-draft-spec-confidence](steps/phase-7/03-draft-spec-confidence.md)
+**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 6 phase-end](reports/2026-12-24-phase-6-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md))
 
@@ -27,7 +27,7 @@ Rules: CLAUDE.md -> "Session routine".
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-own-dxf-roundtrip](steps/phase-7/01-own-dxf-roundtrip.md) | done | fa17a47 |
-| [02-dxf-extraction](steps/phase-7/02-dxf-extraction.md) | pending | |
+| [02-dxf-extraction](steps/phase-7/02-dxf-extraction.md) | done | (see note) |
 | [03-draft-spec-confidence](steps/phase-7/03-draft-spec-confidence.md) | pending | |
 | [04-diff-report](steps/phase-7/04-diff-report.md) | pending | |
 | [05-phase7-gate](steps/phase-7/05-phase7-gate.md) | pending | |
@@ -53,6 +53,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 02-dxf-extraction — done (see git log)
+- What exists: ampergate/importer/extract.py (`extract`, `match_text`, `load_rules`, `Extraction`, `Extracted`, `Match`) + extract.yaml; ImportedInsert.attribs; CLI `extract-dxf`; tests/test_extract.py (synthetic fixture built in the test)
+- Next step will use: `Extraction.items` (kind, values, x/y, layer) to group values per circuit for a draft spec
+- Run: uv run ampergate extract-dxf <file.dxf> --out out/x.json
+- Decision: D-062; `describe` is not used on imports (no AGD, D-061): the extraction counts serve instead
+
 ### 01-own-dxf-roundtrip — done (fa17a47)
 - What exists: ampergate/importer/dxf.py (`read_dxf`, `read_doc`, `ImportedSheet`, `round_trip_diff`, `expected_content`), XDATA ref on every DXF entity (render/dxf.py `APPID`), CLI `import-dxf`; tests/test_import_dxf.py (all sheets of both examples, en+tr)
 - Next step will use: `read_doc` output for third-party DXF; extraction rules as data
@@ -64,9 +70,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: ezdxf reading in ampergate/importer/dxf.py; AGD model (ampergate/drawing) as the import target
 - Run: uv run python scripts/gate_phase6.py --no-ci-check
 - Decision: none new; phase 7 DWG reading needs a converter -> stop and ask about its licence
-
-### 04-fix-loop — done (aec83cd)
-- What exists: rules/fix-hints.yaml, ampergate/evaluate/fix.py (`fix_plan`, `fix_loop`, `load_hints`, `element_kind`), CLI `fix-plan`, `fix-loop`, MCP tool `fix_plan`; tests/test_fix.py (7 seeded faults fixed and re-checked)
-- Next step will use: gate script over spec describe/patch, eval_nl, MCP, fix loop
-- Run: uv run ampergate fix-plan examples/apartment-block.yaml
-- Decision: D-060; interim report docs/reports/2026-12-24-phase6-interim.md

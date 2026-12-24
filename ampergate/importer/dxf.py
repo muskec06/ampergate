@@ -16,7 +16,7 @@ from __future__ import annotations
 import io
 from collections import Counter
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import ezdxf
 from ezdxf.document import Drawing as DxfDocument
@@ -51,6 +51,7 @@ class ImportedInsert(_M):
     x: float
     y: float
     rotation: float
+    attribs: dict[str, str] = {}
 
 
 class ImportedSheet(_M):
@@ -101,6 +102,7 @@ def read_doc(doc: DxfDocument, style: Style | None = None) -> ImportedSheet:
                     x=round(float(e.dxf.insert[0]), 3),
                     y=round(float(e.dxf.insert[1]), 3),
                     rotation=float(e.dxf.rotation),
+                    attribs={str(a.dxf.tag): str(a.dxf.text) for a in cast(Any, e).attribs},
                 )
             )
         else:

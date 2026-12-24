@@ -36,3 +36,9 @@ Older handoff notes.
 - Next step will use: `run_checks` findings, `apply_edits`, eval/seeded patches for the fix loop
 - Run: printf '{"jsonrpc":"2.0","id":1,"method":"tools/list"}\n' | uv run ampergate mcp
 - Decision: D-059 (no SDK dependency)
+
+### 04-fix-loop — done (aec83cd)
+- What exists: rules/fix-hints.yaml, ampergate/evaluate/fix.py (`fix_plan`, `fix_loop`, `load_hints`, `element_kind`), CLI `fix-plan`, `fix-loop`, MCP tool `fix_plan`; tests/test_fix.py (7 seeded faults fixed and re-checked)
+- Next step will use: gate script over spec describe/patch, eval_nl, MCP, fix loop
+- Run: uv run ampergate fix-plan examples/apartment-block.yaml
+- Decision: D-060; interim report docs/reports/2026-12-24-phase6-interim.md
