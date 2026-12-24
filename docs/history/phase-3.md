@@ -38,3 +38,9 @@ Older handoff notes.
 - Next step will use: `calc.earthing.electrodes[id]` (formula, d_m, resistance_ohm), lower_bound_ohm, best_single_ohm, soil source
 - Run: uv run pytest -q tests/test_earthing.py
 - Decision: D-048; no TR earth-resistance limit found (AG-EARTH-001 skipped under tr-interior)
+
+### 05-earthing-drawing — done (967f52e)
+- What exists: ampergate/layout/earthing.py (`layout_earthing`), layout/earthing.yaml, symbol `terminal`, CLI `earthing --out`, earthing table (AGD pages + XLSX sheet, notes: formula and soil source, bounds, limit), describe knows electrode ids; goldens tests/golden/apartment-block.earthing.*
+- Next step will use: CLI `compensation`, `earthing`, `tables` outputs for the phase 3 gate
+- Run: uv run ampergate earthing examples/apartment-block.yaml --out out/
+- Decision: scheme is schematic (no conductor sizes: the spec has none yet)

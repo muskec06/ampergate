@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-4/02-lumen-method](steps/phase-4/02-lumen-method.md)
-**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-4/03-lightning-method](steps/phase-4/03-lightning-method.md) — STOP AND ASK the owner for the method and documents first
+**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 3 phase-end](reports/2026-12-24-phase-3-phase-end.md)
 **Finished phases:** 0, 1, 2, 3 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md))
 
@@ -27,7 +27,7 @@ Rules: CLAUDE.md -> "Session routine".
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-rooms-luminaires](steps/phase-4/01-rooms-luminaires.md) | done | 7fd261f |
-| [02-lumen-method](steps/phase-4/02-lumen-method.md) | pending | |
+| [02-lumen-method](steps/phase-4/02-lumen-method.md) | done (draft, unverified) | (see note) |
 | [03-lightning-method](steps/phase-4/03-lightning-method.md) | pending | |
 | [04-lightning-drawing](steps/phase-4/04-lightning-drawing.md) | pending | |
 | [05-calculation-report](steps/phase-4/05-calculation-report.md) | pending | |
@@ -54,6 +54,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 02-lumen-method — done (see git log)
+- What exists: ampergate/calc/lighting.py (`lighting`, `light_room`, `room_index`, `utilisation`, `LightingResult`), CalcResult.lighting, Room.count, findings AG-LUX-001/002 (rules/builtin.py `_lighting`), lighting table (AGD + XLSX sheet), tests/test_lighting.py, seeds too-few-luminaires and uf-reflectance-mismatch (19/19)
+- Next step will use: CalcResult pattern; the 03 step must first get the lightning-protection method from the owner
+- Run: uv run ampergate tables examples/apartment-block.yaml --out out/
+- Decision: D-050; formula reference unconfirmed (candidate: İTÜ EUT339 "Lumen Method" notes, password-protected PDF)
+
 ### 01-rooms-luminaires — done (7fd261f)
 - What exists: spec `Room`, `CitedValue`, `Reflectances` (spec/model.py), `rooms` in SpecFile/Spec; id and panel checks in expand `_check_site`; pack `luminaire_types` (data/model.py `LuminaireType`, `UfTable`), data/illustrative/luminaires.yaml; check_pack validates room luminaire keys; both examples have r-office and r-corridor
 - Next step will use: `spec.rooms`, `pack.luminaire_types[key]` (flux_lm, power_w, utilisation.points [room index, UF])
@@ -65,9 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: reserved spec section `rooms`, data pack pattern (luminaire_types), profile rule data, table builder
 - Run: uv run python scripts/gate_phase3.py --no-ci-check
 - Decision: phase 4 steps 01 and 03 stop and ask only for sources D-043 does not cover (copyrighted tables, lightning method choice)
-
-### 05-earthing-drawing — done (967f52e)
-- What exists: ampergate/layout/earthing.py (`layout_earthing`), layout/earthing.yaml, symbol `terminal`, CLI `earthing --out`, earthing table (AGD pages + XLSX sheet, notes: formula and soil source, bounds, limit), describe knows electrode ids; goldens tests/golden/apartment-block.earthing.*
-- Next step will use: CLI `compensation`, `earthing`, `tables` outputs for the phase 3 gate
-- Run: uv run ampergate earthing examples/apartment-block.yaml --out out/
-- Decision: scheme is schematic (no conductor sizes: the spec has none yet)

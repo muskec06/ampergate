@@ -141,6 +141,48 @@ def _earthing(spec: Spec, calc: CalcResult, skipped: list[Skipped]) -> list[Find
     return out
 
 
+def _lighting(spec: Spec, calc: CalcResult) -> list[Finding]:
+    """AG-LUX-001: achieved average illuminance below the room's required value (limit and source
+    from the spec room). AG-LUX-002: the utilisation factor was read outside the pack's room-index
+    range or for other reflectances than the pack's table."""
+    lr = calc.lighting
+    if lr is None:
+        return []
+    out: list[Finding] = []
+    rooms = {r.id: r for r in spec.rooms}
+    for res in lr.rooms.values():
+        req = rooms[res.id].required_lux
+        if round(res.achieved_lux) < req.value:
+            out.append(
+                Finding(
+                    rule_id="AG-LUX-001",
+                    severity="error",
+                    element_id=res.id,
+                    value=round(res.achieved_lux),
+                    limit=req.value,
+                    unit="lx",
+                    source=req.source,
+                    verified=req.verified,
+                    limit_origin="spec",
+                )
+            )
+        if res.uf_clamped or res.uf_reflectance_mismatch:
+            out.append(
+                Finding(
+                    rule_id="AG-LUX-002",
+                    severity="warning",
+                    element_id=res.id,
+                    value=round(res.utilisation, 2),
+                    limit=None,
+                    unit=None,
+                    source=lr.formula_source,
+                    verified=lr.formula_verified,
+                    limit_origin="builtin",
+                )
+            )
+    return out
+
+
 def _title_block(spec: Spec) -> list[Finding]:
     """AG-TPL-001: a title block field the drawing template requires is empty in the spec."""
     tpl = load_template(spec.project.template)
@@ -290,6 +332,7 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
     findings += _title_block(spec)
     findings += _compensation(spec, calc, skipped)
     findings += _earthing(spec, calc, skipped)
+    findings += _lighting(spec, calc)
     findings = sort_findings(findings)
     pack_ref = None
     if spec.project.data_pack is not None:

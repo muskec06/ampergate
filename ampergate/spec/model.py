@@ -389,6 +389,7 @@ class Room(_Strict):
     maintenance_factor: CitedValue
     reflectances: Reflectances
     luminaire: ElementId
+    count: Annotated[int, Field(ge=1)] | None = None
 
     @model_validator(mode="after")
     def _heights(self) -> Self:

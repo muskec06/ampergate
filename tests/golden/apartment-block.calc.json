@@ -724,6 +724,44 @@
     "soil_source": "illustrative assumed value, not a measurement",
     "soil_verified": false
   },
+  "lighting": {
+    "formula_source": "lumen method (room index, utilisation and maintenance factors); reference to be confirmed by the owner",
+    "formula_verified": false,
+    "rooms": {
+      "r-corridor": {
+        "achieved_lux": 112.98,
+        "area_m2": 24.0,
+        "count": 8,
+        "count_given": false,
+        "flux_lm": 1200.0,
+        "id": "r-corridor",
+        "maintenance_factor": 0.8,
+        "power_density_w_m2": 4.0,
+        "power_w": 96,
+        "required_lux": 100.0,
+        "room_index": 0.612,
+        "uf_clamped": false,
+        "uf_reflectance_mismatch": false,
+        "utilisation": 0.353
+      },
+      "r-office": {
+        "achieved_lux": 506.224,
+        "area_m2": 24.0,
+        "count": 8,
+        "count_given": false,
+        "flux_lm": 3600.0,
+        "id": "r-office",
+        "maintenance_factor": 0.8,
+        "power_density_w_m2": 12.0,
+        "power_w": 288,
+        "required_lux": 500.0,
+        "room_index": 1.171,
+        "uf_clamped": false,
+        "uf_reflectance_mismatch": false,
+        "utilisation": 0.527
+      }
+    }
+  },
   "panels": {
     "common": {
       "current_a": 17.64,

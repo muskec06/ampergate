@@ -50,7 +50,7 @@ rooms:
     name: "Zemin kat koridoru"
     panel: common
     length_m: 12
-    width_m: 1.8
+    width_m: 2
     height_m: 2.8
     work_plane_m: 0
     required_lux: {value: 100, source: "örnek değer, tasarım değeri değildir (owner to supply source)"}

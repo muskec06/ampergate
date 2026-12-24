@@ -39,6 +39,7 @@ from pydantic import BaseModel, ConfigDict
 
 from ampergate.calc.compensation import CompResult, compensate
 from ampergate.calc.earthing import EarthResult, earth_resistance
+from ampergate.calc.lighting import LightingResult, lighting
 from ampergate.calc.select import SelectionResult, select
 from ampergate.calc.vdrop import VdResult, voltage_drop
 from ampergate.data import load_pack
@@ -94,6 +95,7 @@ class CalcResult(_Result):
     voltage_drop: VdResult | None = None
     compensation: CompResult | None = None
     earthing: EarthResult | None = None
+    lighting: LightingResult | None = None
 
 
 def _q(p: float, pf: float) -> float:
@@ -331,6 +333,7 @@ def calculate(spec: Spec) -> CalcResult:
         voltage_drop=vd,
         compensation=_compensation(spec, panels, pack),
         earthing=earth_resistance(spec),
+        lighting=lighting(spec, pack),
     )
 
 

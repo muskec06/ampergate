@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/apartment-block.yaml
+fault: office lit by 2 luminaires fixed by the designer, far below the required 500 lx
+patch:
+  - {op: set, path: rooms/r-office/count, value: 2}
+expect: {rule: AG-LUX-001, element: r-office}

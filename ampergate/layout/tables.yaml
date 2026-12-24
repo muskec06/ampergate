@@ -51,3 +51,18 @@ tables:
       - {field: rho, header: table.col.rho, width: 20, format: int}
       - {field: formula, header: table.col.formula, width: 26, format: text}
       - {field: resistance_ohm, header: table.col.resistance_ohm, width: 20, format: "2f"}
+  lighting:
+    title: table.title.lighting
+    columns:
+      - {field: id, header: table.col.id, width: 24, format: text}
+      - {field: name, header: table.col.room, width: 40, format: text}
+      - {field: area_m2, header: table.col.area_m2, width: 16, format: "1f"}
+      - {field: room_index, header: table.col.room_index, width: 14, format: "2f"}
+      - {field: utilisation, header: table.col.uf, width: 14, format: "2f"}
+      - {field: maintenance_factor, header: table.col.mf, width: 14, format: "2f"}
+      - {field: luminaire, header: table.col.luminaire, width: 34, format: text}
+      - {field: count, header: table.col.count, width: 12, format: int}
+      - {field: required_lux, header: table.col.e_req, width: 18, format: int}
+      - {field: achieved_lux, header: table.col.e_avg, width: 18, format: int}
+      - {field: power_w, header: table.col.power_w, width: 16, format: int}
+      - {field: power_density_w_m2, header: table.col.w_m2, width: 16, format: "1f"}

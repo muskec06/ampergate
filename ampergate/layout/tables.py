@@ -232,6 +232,37 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
                 TextContent(key="table.note.earth_limit", args={"value": f"{lim.value:g}", "source": lim.source})
             )
         tables.append(TableData(name="earthing", definition=cfg.tables["earthing"], rows=erows, notes=enotes))
+    lr = calc.lighting
+    if lr is not None:
+        rooms = {r.id: r for r in spec.rooms}
+        lrows: list[dict[str, Cell]] = []
+        for res in lr.rooms.values():
+            room = rooms[res.id]
+            lrows.append(
+                {
+                    "id": res.id,
+                    "name": room.name,
+                    "area_m2": res.area_m2,
+                    "room_index": res.room_index,
+                    "utilisation": res.utilisation,
+                    "maintenance_factor": res.maintenance_factor,
+                    "luminaire": room.luminaire,
+                    "count": res.count,
+                    "required_lux": res.required_lux,
+                    "achieved_lux": res.achieved_lux,
+                    "power_w": res.power_w,
+                    "power_density_w_m2": res.power_density_w_m2,
+                }
+            )
+        lnotes = [
+            TextContent(key="table.note.draft"),
+            TextContent(key="table.note.lumen_formula", args={"source": lr.formula_source}),
+        ]
+        sources = sorted(
+            {r.required_lux.source for r in spec.rooms} | {r.maintenance_factor.source for r in spec.rooms}
+        )
+        lnotes += [TextContent(key="table.note.lux_source", args={"source": src}) for src in sources]
+        tables.append(TableData(name="lighting", definition=cfg.tables["lighting"], rows=lrows, notes=lnotes))
     return tables
 
 
