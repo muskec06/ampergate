@@ -11,7 +11,7 @@ owner's request (D-052).
 | Step | Commit | One sentence |
 | --- | --- | --- |
 | 04-lightning-drawing | 3deb04a | roof-plan scheme with mesh lines and down conductors |
-| 06-phase4-gate | see STATUS | gate in CI, phase 5 step files, this report |
+| 06-phase4-gate | b8b35cb | gate in CI, phase 5 step files, this report |
 
 ## Measurements
 | Metric | Value | Previous | Target |

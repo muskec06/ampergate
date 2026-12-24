@@ -9,7 +9,7 @@
 | [03-lightning-method](../steps/phase-4/03-lightning-method.md) | done (option A, D-052) | a58d996 |
 | [04-lightning-drawing](../steps/phase-4/04-lightning-drawing.md) | done | 3deb04a |
 | [05-calculation-report](../steps/phase-4/05-calculation-report.md) | done (lightning section pending 03) | b718dc8 |
-| [06-phase4-gate](../steps/phase-4/06-phase4-gate.md) | done | (see note) |
+| [06-phase4-gate](../steps/phase-4/06-phase4-gate.md) | done | b8b35cb |
 | deferred: [phase-2/05-first-audit](../steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 Older handoff notes.
