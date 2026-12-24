@@ -27,7 +27,7 @@ Rules: CLAUDE.md -> "Session routine".
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-rooms-luminaires](steps/phase-4/01-rooms-luminaires.md) | done | 7fd261f |
-| [02-lumen-method](steps/phase-4/02-lumen-method.md) | done (draft, unverified) | (see note) |
+| [02-lumen-method](steps/phase-4/02-lumen-method.md) | done (draft, unverified) | ff04661 |
 | [03-lightning-method](steps/phase-4/03-lightning-method.md) | pending | |
 | [04-lightning-drawing](steps/phase-4/04-lightning-drawing.md) | pending | |
 | [05-calculation-report](steps/phase-4/05-calculation-report.md) | pending | |
@@ -54,7 +54,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 02-lumen-method — done (see git log)
+### 02-lumen-method — done (ff04661)
 - What exists: ampergate/calc/lighting.py (`lighting`, `light_room`, `room_index`, `utilisation`, `LightingResult`), CalcResult.lighting, Room.count, findings AG-LUX-001/002 (rules/builtin.py `_lighting`), lighting table (AGD + XLSX sheet), tests/test_lighting.py, seeds too-few-luminaires and uf-reflectance-mismatch (19/19)
 - Next step will use: CalcResult pattern; the 03 step must first get the lightning-protection method from the owner
 - Run: uv run ampergate tables examples/apartment-block.yaml --out out/
