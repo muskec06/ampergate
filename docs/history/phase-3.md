@@ -9,7 +9,7 @@
 | [03-compensation-diagram](../steps/phase-3/03-compensation-diagram.md) | done | 34ed2ff |
 | [04-earth-resistance](../steps/phase-3/04-earth-resistance.md) | done (draft, unverified) | 6c5f84d |
 | [05-earthing-drawing](../steps/phase-3/05-earthing-drawing.md) | done | 967f52e |
-| [06-phase3-gate](../steps/phase-3/06-phase3-gate.md) | done | (see note) |
+| [06-phase3-gate](../steps/phase-3/06-phase3-gate.md) | done | 74a042c |
 | deferred: [phase-2/05-first-audit](../steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 Older handoff notes.

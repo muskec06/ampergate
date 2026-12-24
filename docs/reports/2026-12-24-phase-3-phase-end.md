@@ -10,7 +10,7 @@ runs. The gate passed 18 items; all formulas and limits stay unverified (D-043).
 | Step | Commit | One sentence |
 | --- | --- | --- |
 | 05-earthing-drawing | 967f52e | earthing scheme and table with formula/soil sources and bounds |
-| 06-phase3-gate | see STATUS | gate in CI, 5 new seeds (17/17), phase 4 step files, this report |
+| 06-phase3-gate | 74a042c | gate in CI, 5 new seeds (17/17), phase 4 step files, this report |
 
 ## Measurements
 | Metric | Value | Previous | Target |
