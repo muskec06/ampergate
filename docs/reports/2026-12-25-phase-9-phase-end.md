@@ -10,7 +10,7 @@ constants and the example fault level are unverified.
 ## Finished steps (this period)
 | Step | Commit | One sentence |
 | --- | --- | --- |
-| 9/05 phase9-gate | see STATUS | Gate over hand cases, phase 9 seeds and report determinism. |
+| 9/05 phase9-gate | c6c8226 | Gate over hand cases, phase 9 seeds and report determinism. |
 | 9/01–9/04 | feed023..6627059 | See the phase 9 interim report. |
 
 ## Measurements

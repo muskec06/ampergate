@@ -23,5 +23,5 @@ and plumbing riser diagrams, MV/transformer single-line diagram, generator sizin
 | [02-max-fault-currents](steps/phase-9/02-max-fault-currents.md) | done | 08b39f9 |
 | [03-min-fault-disconnection](steps/phase-9/03-min-fault-disconnection.md) | done | 166b942 |
 | [04-selectivity](steps/phase-9/04-selectivity.md) | done | 6627059 |
-| [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | done | (see note) |
+| [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | done | c6c8226 |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
