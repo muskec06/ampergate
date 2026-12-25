@@ -11,7 +11,20 @@ sheets:
   - {name: A2, width: 594, height: 420}
   - {name: A1, width: 841, height: 594}
   - {name: A0, width: 1189, height: 841}
-title_block: {width: 130, label_w: 40, row: 6, text_height: 2.5, title_text_height: 3.5}
+title_block:
+  width: 180
+  columns: 3           # field cells per row
+  logo_w: 45           # empty box for the design office's logo
+  band_h: 15           # project name band
+  cell_h: 8.5          # caption above value
+  title_h: 15          # drawing title band
+  foot_h: 5            # spec hash and draft notice
+  rev_h: 5             # revision table row
+  sheet_w: 42          # sheet number cell
+  caption: 2.0         # text heights
+  text: 2.5
+  project: 3.5
+  title: 5
 fields:
   - {field: project.name}
   - {field: document.owner}

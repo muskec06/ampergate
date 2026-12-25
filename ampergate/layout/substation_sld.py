@@ -146,7 +146,7 @@ def layout_substation_sld(spec: Spec, calc: CalcResult) -> Drawing | None:
     body_h += g.drop + g.feeder_h
     tpl = load_template(spec.project.template)
     x0 = g.margin + 10
-    y0 = g.margin + block_height(tpl) + g.block_gap
+    y0 = g.margin + block_height(spec, tpl) + g.block_gap
     width, height = fit_sheet(
         tpl,
         max(x0 + body_w + g.margin + 10, tpl.title_block.width + 2 * g.margin),

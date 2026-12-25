@@ -315,6 +315,15 @@ class Engineer(_Strict):
     diploma_no: Text | None = None
 
 
+class Revision(_Strict):
+    """One line of the revision table, oldest first in the list."""
+
+    rev: Annotated[str, Field(pattern=r"^[A-Za-z0-9]{1,4}$")]  # not "no": YAML reads that as false
+    date: Text
+    text: Text
+    by: Text | None = None
+
+
 class Document(_Strict):
     """Title block data (antet): who the project is for, where, by whom. All optional; a drawing
     template marks the fields it requires."""
@@ -329,10 +338,23 @@ class Document(_Strict):
     stage: Text | None = None
     date: Text | None = None
     revision: Text | None = None
+    revisions: list[Revision] = []
     drawing_prefix: Annotated[str, Field(pattern=r"^[A-Z0-9]{1,6}$")] | None = None
     designer: Engineer = Engineer()
     drawn_by: Text | None = None
     checked_by: Text | None = None
+
+    @model_validator(mode="after")
+    def _revisions(self) -> Self:
+        numbers = [r.rev for r in self.revisions]
+        if len(set(numbers)) != len(numbers):
+            raise fail("spec_revision_duplicate")
+        if self.revisions and self.revision is not None and self.revision != numbers[-1]:
+            raise fail("spec_revision_mismatch", last=numbers[-1])
+        return self
+
+    def current_revision(self) -> str | None:
+        return self.revisions[-1].rev if self.revisions else self.revision
 
 
 class Level(_Strict):

@@ -76,7 +76,7 @@ def tree_sheet(spec: Spec, rows: list[TreeRow], caption: TextContent, name: Text
     tpl = load_template(spec.project.template)
     th = g.text_height
     x0 = g.margin + 20
-    y0 = g.margin + block_height(tpl) + g.block_gap
+    y0 = g.margin + block_height(spec, tpl) + g.block_gap
     width, height = fit_sheet(
         tpl,
         max(x0 + body_w + g.margin, tpl.title_block.width + 2 * g.margin),

@@ -25,6 +25,9 @@ document:                 # title block data (made up)
   designer: {name: Example Engineer, title: Elektrik Mühendisi}
   drawn_by: Example Drafter
   checked_by: Example Checker
+  revisions:               # made up
+    - {rev: "0", date: "2026-12-24", text: "Taslak, ilk yayın", by: Example Engineer}
+    - {rev: "1", date: "2026-12-25", text: "Pano kat bilgileri eklendi", by: Example Engineer}
 
 site:                     # ILLUSTRATIVE: assumed value, not a measurement
   soil_resistivity: {value: 100, source: "illustrative assumed value, not a measurement"}

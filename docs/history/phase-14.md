@@ -35,3 +35,10 @@ Chosen by the owner (D-091).
 - Next step will use: `build_set`, `render_pdf_pages`, set.json
 - Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
 - Decision: D-094; apartment set PDF 46 pages (~390 kB), office 17
+
+### review-fixes — done (5f1464a)
+- What exists: embedded font in render/pdf.py (`missing_glyphs`), CLI `_clear_old_set`, rules `_without_pack`, tests/test_pack_gaps.py, seeds earth-single-above-limit and title-block-empty, docs/spec.md sections of phases 9-14
+- Next step will use: owner data for the open items (first real project, cable catalogue)
+- Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
+- Decision: D-095 (replaces D-093), D-096, D-097
+- Open: 6 rules have a unit test but no seeded fault (four need a gap in the pack)

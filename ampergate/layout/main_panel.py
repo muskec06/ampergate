@@ -94,7 +94,7 @@ def layout_main_panel(spec: Spec, calc: CalcResult) -> Drawing | None:
     ch = g.top_mm + bar_h + g.busbar_gap_mm + in_h + (g.row_gap_mm + row_h if outgoing else 0.0) + g.bottom_mm
     tpl = load_template(spec.project.template)
     x0 = g.margin + 20
-    y0 = g.margin + block_height(tpl) + g.block_gap
+    y0 = g.margin + block_height(spec, tpl) + g.block_gap
     th = g.text_height
     width, height = fit_sheet(
         tpl,

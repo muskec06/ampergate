@@ -565,7 +565,7 @@ def layout_tables(spec: Spec, table: TableData) -> list[Drawing]:
     note_w = [box_width(n.key, pg.text_height, **n.args) for n in table.notes if n.key is not None]
     title_w = box_width(d.title, pg.title_height, page="999", pages="999")
     tpl = load_template(spec.project.template)
-    tb_h = block_height(tpl)
+    tb_h = block_height(spec, tpl)
     content_w = max([sum(c.width for c in d.columns), title_w, *note_w, tpl.title_block.width]) + 2 * pg.margin
     chunks = [table.rows[i : i + pg.rows_per_page] for i in range(0, max(len(table.rows), 1), pg.rows_per_page)]
     drawings: list[Drawing] = []

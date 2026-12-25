@@ -259,7 +259,7 @@ def layout_riser(spec: Spec, calc: CalcResult) -> Drawing:
         return max(width + sum(len(inner[s, t]) * g.inner_pitch for t in tiers), main_half)
 
     tpl = load_template(spec.project.template)
-    strip = block_height(tpl)
+    strip = block_height(spec, tpl)
     weights = sum(rows)
     fixed = block + sum(g.empty_level for i, r in enumerate(rows) if r == 0 and i != root.level)
     need_w = 2 * g.margin + g.level_w + extent(-1) + extent(1)

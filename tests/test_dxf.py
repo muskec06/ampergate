@@ -43,7 +43,7 @@ def test_audit_and_layers() -> None:
     auditor = doc.audit()
     assert not auditor.has_errors and not auditor.has_fixes
     layers = Counter(e.dxf.layer for e in doc.modelspace())
-    want = {"AG-LABEL", "AG-HEADING", "AG-NOTE", "AG-DEVICE", "AG-WIRE", "AG-FRAME"}
+    want = {"AG-LABEL", "AG-HEADING", "AG-NOTE", "AG-DEVICE", "AG-WIRE", "AG-FRAME", "AG-TABLE"}
     assert set(layers) == want | {"AG-ZONE", "AG-GRID", "AG-BUS", "AG-NODE"}
     # A filled role is a solid hatch plus its outline.
     assert layers["AG-ZONE"] == 2 * 4 and layers["AG-GRID"] == 8 and layers["AG-BUS"] == 1

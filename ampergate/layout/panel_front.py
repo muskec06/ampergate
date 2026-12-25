@@ -64,7 +64,7 @@ def layout_panel_front(spec: Spec, calc: CalcResult, pack: DataPack, rows: Panel
     ew = rows.modules_per_row * g.module_w + 2 * g.pad
     eh = n_rows * g.row_pitch + g.pad
     x0 = g.margin + 20
-    y0 = g.margin + block_height(tpl) + g.block_gap
+    y0 = g.margin + block_height(spec, tpl) + g.block_gap
     width, height = fit_sheet(
         tpl,
         max(x0 + ew + 20 + g.margin, tpl.title_block.width + 2 * g.margin),

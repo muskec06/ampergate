@@ -3,101 +3,125 @@
 <desc>drawing: Panel front view: Main panel; project: Example apartment block</desc>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <g data-role="frame" stroke="#000000" stroke-width="0.5" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<rect data-ref="main" x="30" y="45" width="178" height="168"/>
+<rect data-ref="main" x="30" y="40.5" width="178" height="168"/>
 <rect data-ref="sheet" x="5" y="5" width="410" height="287"/>
-<rect data-ref="sheet" x="285" y="238" width="130" height="54"/>
-<rect data-ref="sheet" x="285" y="286" width="130" height="6"/>
-<rect data-ref="sheet" x="285" y="280" width="130" height="6"/>
-<rect data-ref="sheet" x="285" y="274" width="130" height="6"/>
-<rect data-ref="sheet" x="285" y="268" width="130" height="6"/>
-<rect data-ref="sheet" x="285" y="262" width="130" height="6"/>
-<rect data-ref="sheet" x="285" y="256" width="130" height="6"/>
-<rect data-ref="sheet" x="285" y="250" width="130" height="6"/>
-<rect data-ref="sheet" x="285" y="244" width="130" height="6"/>
-<line data-ref="sheet" x1="325" y1="280" x2="325" y2="244"/>
+<rect data-ref="sheet" x="235" y="233.5" width="180" height="58.5"/>
+<line data-ref="sheet" x1="235" y1="272" x2="415" y2="272"/>
+<line data-ref="sheet" x1="235" y1="248.5" x2="415" y2="248.5"/>
 </g>
 <g data-role="table" stroke="#000000" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<rect data-ref="main" x="173" y="175" width="27" height="28"/>
-<rect data-ref="main" x="173" y="135" width="27" height="28"/>
-<rect data-ref="main" x="173" y="95" width="27" height="28"/>
-<rect data-ref="main" x="173" y="55" width="27" height="28"/>
+<rect data-ref="main" x="173" y="170.5" width="27" height="28"/>
+<rect data-ref="main" x="173" y="130.5" width="27" height="28"/>
+<rect data-ref="main" x="173" y="90.5" width="27" height="28"/>
+<rect data-ref="main" x="173" y="50.5" width="27" height="28"/>
+<line data-ref="sheet" x1="235" y1="287" x2="415" y2="287"/>
+<line data-ref="sheet" x1="235" y1="263.5" x2="415" y2="263.5"/>
+<line data-ref="sheet" x1="235" y1="243.5" x2="415" y2="243.5"/>
+<line data-ref="sheet" x1="235" y1="238.5" x2="415" y2="238.5"/>
+<line data-ref="sheet" x1="247" y1="248.5" x2="247" y2="233.5"/>
+<line data-ref="sheet" x1="271" y1="248.5" x2="271" y2="233.5"/>
+<line data-ref="sheet" x1="280" y1="263.5" x2="280" y2="248.5"/>
+<line data-ref="sheet" x1="295" y1="272" x2="295" y2="263.5"/>
+<line data-ref="sheet" x1="343" y1="287" x2="343" y2="272"/>
+<line data-ref="sheet" x1="355" y1="272" x2="355" y2="263.5"/>
+<line data-ref="sheet" x1="373" y1="287" x2="373" y2="272"/>
+<line data-ref="sheet" x1="375" y1="248.5" x2="375" y2="233.5"/>
 </g>
 <g data-role="device" stroke="#000000" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<rect data-ref="common" x="83" y="175" width="63" height="28"/>
-<rect data-ref="common" x="146" y="175" width="27" height="28"/>
-<rect data-ref="floor1-1" x="38" y="55" width="36" height="28"/>
-<rect data-ref="floor1-1" x="74" y="55" width="9" height="28"/>
-<rect data-ref="floor1-2" x="83" y="55" width="36" height="28"/>
-<rect data-ref="floor1-2" x="119" y="55" width="9" height="28"/>
-<rect data-ref="floor2-1" x="128" y="55" width="36" height="28"/>
-<rect data-ref="floor2-1" x="164" y="55" width="9" height="28"/>
-<rect data-ref="floor2-2" x="38" y="95" width="36" height="28"/>
-<rect data-ref="floor2-2" x="74" y="95" width="9" height="28"/>
-<rect data-ref="floor3-1" x="83" y="95" width="36" height="28"/>
-<rect data-ref="floor3-1" x="119" y="95" width="9" height="28"/>
-<rect data-ref="floor3-2" x="128" y="95" width="36" height="28"/>
-<rect data-ref="floor3-2" x="164" y="95" width="9" height="28"/>
-<rect data-ref="floor4-1" x="38" y="135" width="36" height="28"/>
-<rect data-ref="floor4-1" x="74" y="135" width="9" height="28"/>
-<rect data-ref="floor4-2" x="83" y="135" width="36" height="28"/>
-<rect data-ref="floor4-2" x="119" y="135" width="9" height="28"/>
-<rect data-ref="floor5-1" x="128" y="135" width="36" height="28"/>
-<rect data-ref="floor5-1" x="164" y="135" width="9" height="28"/>
-<rect data-ref="floor5-2" x="38" y="175" width="36" height="28"/>
-<rect data-ref="floor5-2" x="74" y="175" width="9" height="28"/>
+<rect data-ref="common" x="83" y="170.5" width="63" height="28"/>
+<rect data-ref="common" x="146" y="170.5" width="27" height="28"/>
+<rect data-ref="floor1-1" x="38" y="50.5" width="36" height="28"/>
+<rect data-ref="floor1-1" x="74" y="50.5" width="9" height="28"/>
+<rect data-ref="floor1-2" x="83" y="50.5" width="36" height="28"/>
+<rect data-ref="floor1-2" x="119" y="50.5" width="9" height="28"/>
+<rect data-ref="floor2-1" x="128" y="50.5" width="36" height="28"/>
+<rect data-ref="floor2-1" x="164" y="50.5" width="9" height="28"/>
+<rect data-ref="floor2-2" x="38" y="90.5" width="36" height="28"/>
+<rect data-ref="floor2-2" x="74" y="90.5" width="9" height="28"/>
+<rect data-ref="floor3-1" x="83" y="90.5" width="36" height="28"/>
+<rect data-ref="floor3-1" x="119" y="90.5" width="9" height="28"/>
+<rect data-ref="floor3-2" x="128" y="90.5" width="36" height="28"/>
+<rect data-ref="floor3-2" x="164" y="90.5" width="9" height="28"/>
+<rect data-ref="floor4-1" x="38" y="130.5" width="36" height="28"/>
+<rect data-ref="floor4-1" x="74" y="130.5" width="9" height="28"/>
+<rect data-ref="floor4-2" x="83" y="130.5" width="36" height="28"/>
+<rect data-ref="floor4-2" x="119" y="130.5" width="9" height="28"/>
+<rect data-ref="floor5-1" x="128" y="130.5" width="36" height="28"/>
+<rect data-ref="floor5-1" x="164" y="130.5" width="9" height="28"/>
+<rect data-ref="floor5-2" x="38" y="170.5" width="36" height="28"/>
+<rect data-ref="floor5-2" x="74" y="170.5" width="9" height="28"/>
 </g>
 <g data-role="wire" stroke="#1f4e9c" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<line data-ref="main" x1="34" y1="189" x2="38" y2="189"/>
-<line data-ref="main" x1="34" y1="149" x2="38" y2="149"/>
-<line data-ref="main" x1="34" y1="109" x2="38" y2="109"/>
-<line data-ref="main" x1="34" y1="69" x2="38" y2="69"/>
-<line data-ref="main" x1="200" y1="189" x2="204" y2="189"/>
-<line data-ref="main" x1="200" y1="149" x2="204" y2="149"/>
-<line data-ref="main" x1="200" y1="109" x2="204" y2="109"/>
-<line data-ref="main" x1="200" y1="69" x2="204" y2="69"/>
+<line data-ref="main" x1="34" y1="184.5" x2="38" y2="184.5"/>
+<line data-ref="main" x1="34" y1="144.5" x2="38" y2="144.5"/>
+<line data-ref="main" x1="34" y1="104.5" x2="38" y2="104.5"/>
+<line data-ref="main" x1="34" y1="64.5" x2="38" y2="64.5"/>
+<line data-ref="main" x1="200" y1="184.5" x2="204" y2="184.5"/>
+<line data-ref="main" x1="200" y1="144.5" x2="204" y2="144.5"/>
+<line data-ref="main" x1="200" y1="104.5" x2="204" y2="104.5"/>
+<line data-ref="main" x1="200" y1="64.5" x2="204" y2="64.5"/>
 </g>
 <g data-role="label" stroke="#000000" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<text data-ref="common" transform="translate(115.16,202) rotate(-90)" x="6.99" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh common</text>
-<text data-ref="common" transform="translate(160.16,202) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">common mcb-demo-c 25 A</text>
-<text data-ref="floor1-1" transform="translate(56.66,82) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor1-1</text>
-<text data-ref="floor1-1" transform="translate(79.16,82) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor1-1 mcb-demo-c 40 A</text>
-<text data-ref="floor1-2" transform="translate(101.66,82) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor1-2</text>
-<text data-ref="floor1-2" transform="translate(124.16,82) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor1-2 mcb-demo-c 40 A</text>
-<text data-ref="floor2-1" transform="translate(146.66,82) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor2-1</text>
-<text data-ref="floor2-1" transform="translate(169.16,82) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor2-1 mcb-demo-c 40 A</text>
-<text data-ref="floor2-2" transform="translate(56.66,122) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor2-2</text>
-<text data-ref="floor2-2" transform="translate(79.16,122) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor2-2 mcb-demo-c 40 A</text>
-<text data-ref="floor3-1" transform="translate(101.66,122) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor3-1</text>
-<text data-ref="floor3-1" transform="translate(124.16,122) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor3-1 mcb-demo-c 40 A</text>
-<text data-ref="floor3-2" transform="translate(146.66,122) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor3-2</text>
-<text data-ref="floor3-2" transform="translate(169.16,122) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor3-2 mcb-demo-c 40 A</text>
-<text data-ref="floor4-1" transform="translate(56.66,162) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor4-1</text>
-<text data-ref="floor4-1" transform="translate(79.16,162) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor4-1 mcb-demo-c 40 A</text>
-<text data-ref="floor4-2" transform="translate(101.66,162) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor4-2</text>
-<text data-ref="floor4-2" transform="translate(124.16,162) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor4-2 mcb-demo-c 40 A</text>
-<text data-ref="floor5-1" transform="translate(146.66,162) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor5-1</text>
-<text data-ref="floor5-1" transform="translate(169.16,162) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor5-1 mcb-demo-c 40 A</text>
-<text data-ref="floor5-2" transform="translate(56.66,202) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor5-2</text>
-<text data-ref="floor5-2" transform="translate(79.16,202) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor5-2 mcb-demo-c 40 A</text>
-<text data-ref="main" x="30" y="36.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Enclosure enc-4x18-demo: 4 rows x 18 modules</text>
-<text data-ref="main" transform="translate(187.16,202) rotate(-90)" x="3.02" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">spare</text>
-<text data-ref="main" transform="translate(187.16,162) rotate(-90)" x="3.02" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">spare</text>
-<text data-ref="main" transform="translate(187.16,122) rotate(-90)" x="3.02" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">spare</text>
-<text data-ref="main" transform="translate(187.16,82) rotate(-90)" x="3.02" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">spare</text>
-<text data-ref="sheet" x="286" y="289.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Draft for review by a licensed engineer</text>
-<text data-ref="sheet" x="286" y="283.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Spec hash: 4fac1ff0cb4c</text>
-<text data-ref="sheet" x="286" y="277.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Sheet</text>
-<text data-ref="sheet" x="286" y="271.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Scale</text>
-<text data-ref="sheet" x="286" y="265.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Date</text>
-<text data-ref="sheet" x="286" y="259.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Designed by</text>
-<text data-ref="sheet" x="286" y="253.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Owner</text>
-<text data-ref="sheet" x="286" y="247.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Project</text>
-<text data-ref="sheet" x="286" y="242.05" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Panel front view: Main panel</text>
-<text data-ref="sheet" x="326" y="277.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">1 of 1</text>
-<text data-ref="sheet" x="326" y="271.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">not to scale</text>
-<text data-ref="sheet" x="326" y="265.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">2026-12-24</text>
-<text data-ref="sheet" x="326" y="259.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Engineer</text>
-<text data-ref="sheet" x="326" y="253.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Owner</text>
-<text data-ref="sheet" x="326" y="247.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example apartment block</text>
+<text data-ref="common" transform="translate(115.16,197.5) rotate(-90)" x="6.99" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh common</text>
+<text data-ref="common" transform="translate(160.16,197.5) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">common mcb-demo-c 25 A</text>
+<text data-ref="floor1-1" transform="translate(56.66,77.5) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor1-1</text>
+<text data-ref="floor1-1" transform="translate(79.16,77.5) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor1-1 mcb-demo-c 40 A</text>
+<text data-ref="floor1-2" transform="translate(101.66,77.5) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor1-2</text>
+<text data-ref="floor1-2" transform="translate(124.16,77.5) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor1-2 mcb-demo-c 40 A</text>
+<text data-ref="floor2-1" transform="translate(146.66,77.5) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor2-1</text>
+<text data-ref="floor2-1" transform="translate(169.16,77.5) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor2-1 mcb-demo-c 40 A</text>
+<text data-ref="floor2-2" transform="translate(56.66,117.5) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor2-2</text>
+<text data-ref="floor2-2" transform="translate(79.16,117.5) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor2-2 mcb-demo-c 40 A</text>
+<text data-ref="floor3-1" transform="translate(101.66,117.5) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor3-1</text>
+<text data-ref="floor3-1" transform="translate(124.16,117.5) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor3-1 mcb-demo-c 40 A</text>
+<text data-ref="floor3-2" transform="translate(146.66,117.5) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor3-2</text>
+<text data-ref="floor3-2" transform="translate(169.16,117.5) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor3-2 mcb-demo-c 40 A</text>
+<text data-ref="floor4-1" transform="translate(56.66,157.5) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor4-1</text>
+<text data-ref="floor4-1" transform="translate(79.16,157.5) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor4-1 mcb-demo-c 40 A</text>
+<text data-ref="floor4-2" transform="translate(101.66,157.5) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor4-2</text>
+<text data-ref="floor4-2" transform="translate(124.16,157.5) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor4-2 mcb-demo-c 40 A</text>
+<text data-ref="floor5-1" transform="translate(146.66,157.5) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor5-1</text>
+<text data-ref="floor5-1" transform="translate(169.16,157.5) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor5-1 mcb-demo-c 40 A</text>
+<text data-ref="floor5-2" transform="translate(56.66,197.5) rotate(-90)" x="7.32" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh floor5-2</text>
+<text data-ref="floor5-2" transform="translate(79.16,197.5) rotate(-90)" x="13" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none" textLength="26" lengthAdjust="spacingAndGlyphs">floor5-2 mcb-demo-c 40 A</text>
+<text data-ref="main" x="30" y="32" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Enclosure enc-4x18-demo: 4 rows x 18 modules</text>
+<text data-ref="main" transform="translate(187.16,197.5) rotate(-90)" x="3.02" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">spare</text>
+<text data-ref="main" transform="translate(187.16,157.5) rotate(-90)" x="3.02" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">spare</text>
+<text data-ref="main" transform="translate(187.16,117.5) rotate(-90)" x="3.02" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">spare</text>
+<text data-ref="main" transform="translate(187.16,77.5) rotate(-90)" x="3.02" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">spare</text>
+<text data-ref="sheet" x="236.5" y="290.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Draft for review by a licensed engineer</text>
+<text data-ref="sheet" x="236.5" y="270.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Owner</text>
+<text data-ref="sheet" x="236.5" y="246.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">0</text>
+<text data-ref="sheet" x="236.5" y="241.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">1</text>
+<text data-ref="sheet" x="248.5" y="246.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">2026-12-24</text>
+<text data-ref="sheet" x="248.5" y="241.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">2026-12-25</text>
+<text data-ref="sheet" x="272.5" y="246.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Draft, first issue</text>
+<text data-ref="sheet" x="272.5" y="241.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Storeys added to panels</text>
+<text data-ref="sheet" x="296.5" y="270.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Engineer</text>
+<text data-ref="sheet" x="344.5" y="282" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">not to scale</text>
+<text data-ref="sheet" x="356.5" y="270.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">2026-12-24</text>
+<text data-ref="sheet" x="376.5" y="246.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Engineer</text>
+<text data-ref="sheet" x="376.5" y="241.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Engineer</text>
+</g>
+<g data-role="heading" stroke="#000000" stroke-width="0.18" fill="none" font-weight="700" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<text data-ref="sheet" x="236.5" y="282.75" font-size="5" text-anchor="start" fill="#000000" stroke="none">Panel front view: Main panel</text>
+<text data-ref="sheet" x="281.5" y="258.8" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Example apartment block</text>
+<text data-ref="sheet" x="374.5" y="282.75" font-size="5" text-anchor="start" fill="#000000" stroke="none">1 of 1</text>
+</g>
+<g data-role="note" stroke="#5b6573" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<text data-ref="sheet" x="236.5" y="274.4" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Drawing</text>
+<text data-ref="sheet" x="236.5" y="265.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Owner</text>
+<text data-ref="sheet" x="236.5" y="250.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Design office</text>
+<text data-ref="sheet" x="236.5" y="236.6" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Rev.</text>
+<text data-ref="sheet" x="248.5" y="236.6" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Date</text>
+<text data-ref="sheet" x="272.5" y="236.6" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Revision</text>
+<text data-ref="sheet" x="281.5" y="250.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Project</text>
+<text data-ref="sheet" x="296.5" y="265.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Designed by</text>
+<text data-ref="sheet" x="344.5" y="274.4" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Scale</text>
+<text data-ref="sheet" x="356.5" y="265.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Date</text>
+<text data-ref="sheet" x="374.5" y="274.4" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Sheet</text>
+<text data-ref="sheet" x="376.5" y="236.6" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">By</text>
+<text data-ref="sheet" x="388" y="290.1" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Spec hash: bb1d18f262dd</text>
+<text data-ref="sheet" x="407.4" y="274.4" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Rev. 1</text>
 </g>
 </svg>

@@ -6,364 +6,471 @@
  "rows": [
   {
    "x": 10.0,
-   "y": 386.1,
+   "y": 382.67,
    "key": null,
    "args": {},
    "literal": "Roof"
   },
   {
    "x": 10.0,
-   "y": 381.6,
+   "y": 378.17,
    "key": null,
    "args": {},
    "literal": "+18.00 m"
   },
   {
    "x": 10.0,
-   "y": 355.7,
+   "y": 348.84,
    "key": null,
    "args": {},
    "literal": "Floor 5"
   },
   {
    "x": 10.0,
-   "y": 351.2,
+   "y": 344.34,
    "key": null,
    "args": {},
    "literal": "+15.00 m"
   },
   {
    "x": 10.0,
-   "y": 325.3,
+   "y": 315.01,
    "key": null,
    "args": {},
    "literal": "Floor 4"
   },
   {
    "x": 10.0,
-   "y": 320.8,
+   "y": 310.51,
    "key": null,
    "args": {},
    "literal": "+12.00 m"
   },
   {
    "x": 10.0,
-   "y": 294.9,
+   "y": 281.19,
    "key": null,
    "args": {},
    "literal": "Floor 3"
   },
   {
    "x": 10.0,
-   "y": 290.4,
+   "y": 276.69,
    "key": null,
    "args": {},
    "literal": "+9.00 m"
   },
   {
    "x": 10.0,
-   "y": 264.5,
+   "y": 247.36,
    "key": null,
    "args": {},
    "literal": "Floor 2"
   },
   {
    "x": 10.0,
-   "y": 260.0,
+   "y": 242.86,
    "key": null,
    "args": {},
    "literal": "+6.00 m"
   },
   {
    "x": 10.0,
-   "y": 234.1,
+   "y": 213.53,
    "key": null,
    "args": {},
    "literal": "Floor 1"
   },
   {
    "x": 10.0,
-   "y": 229.6,
+   "y": 209.03,
    "key": null,
    "args": {},
    "literal": "+3.00 m"
   },
   {
    "x": 10.0,
-   "y": 130.5,
+   "y": 106.5,
    "key": null,
    "args": {},
    "literal": "Ground floor"
   },
   {
    "x": 10.0,
-   "y": 126.0,
+   "y": 102.0,
    "key": null,
    "args": {},
    "literal": "±0.00 m"
   },
   {
    "x": 12.0,
-   "y": 110.0,
+   "y": 86.0,
    "key": "legend.title",
    "args": {},
    "literal": null
   },
   {
-   "x": 440.0,
-   "y": 108.25,
-   "key": "drawing.title.riser",
+   "x": 410.5,
+   "y": 85.5,
+   "key": "tb.rev.no",
    "args": {},
    "literal": null
   },
   {
-   "x": 440.0,
-   "y": 102.75,
-   "key": "tb.project.name",
+   "x": 422.5,
+   "y": 85.5,
+   "key": "tb.rev.date",
    "args": {},
    "literal": null
   },
   {
-   "x": 490.0,
-   "y": 102.75,
+   "x": 446.5,
+   "y": 85.5,
+   "key": "tb.rev.text",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 550.5,
+   "y": 85.5,
+   "key": "tb.rev.by",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 410.5,
+   "y": 80.25,
    "key": null,
    "args": {},
-   "literal": "Example apartment block"
+   "literal": "1"
   },
   {
-   "x": 440.0,
-   "y": 96.75,
-   "key": "tb.document.stage",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 490.0,
-   "y": 96.75,
+   "x": 422.5,
+   "y": 80.25,
    "key": null,
    "args": {},
-   "literal": "Kesin proje"
+   "literal": "2026-12-25"
   },
   {
-   "x": 36.0,
-   "y": 96.5,
-   "key": "legend.panel",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 440.0,
-   "y": 90.75,
-   "key": "tb.document.owner",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 490.0,
-   "y": 90.75,
+   "x": 446.5,
+   "y": 80.25,
    "key": null,
    "args": {},
-   "literal": "Example Owner"
+   "literal": "Storeys added to panels"
   },
   {
-   "x": 440.0,
-   "y": 84.75,
-   "key": "tb.document.address",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 490.0,
-   "y": 84.75,
-   "key": null,
-   "args": {},
-   "literal": "Example Street 1"
-  },
-  {
-   "x": 36.0,
-   "y": 81.5,
-   "key": "legend.breaker",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 440.0,
-   "y": 78.75,
-   "key": "tb.document.block",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 490.0,
-   "y": 78.75,
-   "key": "tb.missing",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 440.0,
-   "y": 72.75,
-   "key": "tb.document.parcel",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 490.0,
-   "y": 72.75,
-   "key": "tb.missing",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 440.0,
-   "y": 66.75,
-   "key": "tb.document.map_sheet",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 490.0,
-   "y": 66.75,
-   "key": "tb.missing",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 36.0,
-   "y": 66.5,
-   "key": "legend.meter",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 440.0,
-   "y": 60.75,
-   "key": "tb.document.designer.name",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 490.0,
-   "y": 60.75,
+   "x": 550.5,
+   "y": 80.25,
    "key": null,
    "args": {},
    "literal": "Example Engineer"
   },
   {
-   "x": 440.0,
-   "y": 54.75,
-   "key": "tb.document.designer.title",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 490.0,
-   "y": 54.75,
+   "x": 410.5,
+   "y": 75.25,
    "key": null,
    "args": {},
-   "literal": "Elektrik Mühendisi"
+   "literal": "0"
   },
   {
-   "x": 36.0,
-   "y": 51.5,
-   "key": "legend.earth",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 440.0,
-   "y": 48.75,
-   "key": "tb.document.designer.chamber_no",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 490.0,
-   "y": 48.75,
-   "key": "tb.missing",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 440.0,
-   "y": 42.75,
-   "key": "tb.document.drawn_by",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 490.0,
-   "y": 42.75,
-   "key": null,
-   "args": {},
-   "literal": "Example Drafter"
-  },
-  {
-   "x": 12.0,
-   "y": 42.0,
-   "key": "legend.note.riser_load",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 12.0,
-   "y": 37.9,
-   "key": "legend.note.riser_vd",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 440.0,
-   "y": 36.75,
-   "key": "tb.document.checked_by",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 490.0,
-   "y": 36.75,
-   "key": null,
-   "args": {},
-   "literal": "Example Checker"
-  },
-  {
-   "x": 440.0,
-   "y": 30.75,
-   "key": "tb.document.date",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 490.0,
-   "y": 30.75,
+   "x": 422.5,
+   "y": 75.25,
    "key": null,
    "args": {},
    "literal": "2026-12-24"
   },
   {
-   "x": 440.0,
-   "y": 24.75,
+   "x": 446.5,
+   "y": 75.25,
+   "key": null,
+   "args": {},
+   "literal": "Draft, first issue"
+  },
+  {
+   "x": 550.5,
+   "y": 75.25,
+   "key": null,
+   "args": {},
+   "literal": "Example Engineer"
+  },
+  {
+   "x": 36.0,
+   "y": 72.5,
+   "key": "legend.panel",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 410.5,
+   "y": 71.2,
+   "key": "tb.logo",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 455.5,
+   "y": 71.2,
+   "key": "tb.project.name",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 455.5,
+   "y": 63.0,
+   "key": null,
+   "args": {},
+   "literal": "Example apartment block"
+  },
+  {
+   "x": 36.0,
+   "y": 57.5,
+   "key": "legend.breaker",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 410.5,
+   "y": 56.2,
+   "key": "tb.document.stage",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 470.5,
+   "y": 56.2,
+   "key": "tb.document.owner",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 530.5,
+   "y": 56.2,
+   "key": "tb.document.address",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 410.5,
+   "y": 51.75,
+   "key": null,
+   "args": {},
+   "literal": "Kesin proje"
+  },
+  {
+   "x": 470.5,
+   "y": 51.75,
+   "key": null,
+   "args": {},
+   "literal": "Example Owner"
+  },
+  {
+   "x": 530.5,
+   "y": 51.75,
+   "key": null,
+   "args": {},
+   "literal": "Example Street 1"
+  },
+  {
+   "x": 410.5,
+   "y": 47.7,
+   "key": "tb.document.block",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 470.5,
+   "y": 47.7,
+   "key": "tb.document.parcel",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 530.5,
+   "y": 47.7,
+   "key": "tb.document.map_sheet",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 410.5,
+   "y": 43.25,
+   "key": null,
+   "args": {},
+   "literal": "-"
+  },
+  {
+   "x": 470.5,
+   "y": 43.25,
+   "key": null,
+   "args": {},
+   "literal": "-"
+  },
+  {
+   "x": 530.5,
+   "y": 43.25,
+   "key": null,
+   "args": {},
+   "literal": "-"
+  },
+  {
+   "x": 36.0,
+   "y": 42.5,
+   "key": "legend.meter",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 410.5,
+   "y": 39.2,
+   "key": "tb.document.designer.name",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 470.5,
+   "y": 39.2,
+   "key": "tb.document.designer.title",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 530.5,
+   "y": 39.2,
+   "key": "tb.document.designer.chamber_no",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 410.5,
+   "y": 34.75,
+   "key": null,
+   "args": {},
+   "literal": "Example Engineer"
+  },
+  {
+   "x": 470.5,
+   "y": 34.75,
+   "key": null,
+   "args": {},
+   "literal": "Elektrik Mühendisi"
+  },
+  {
+   "x": 530.5,
+   "y": 34.75,
+   "key": null,
+   "args": {},
+   "literal": "-"
+  },
+  {
+   "x": 410.5,
+   "y": 30.7,
+   "key": "tb.document.drawn_by",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 470.5,
+   "y": 30.7,
+   "key": "tb.document.checked_by",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 530.5,
+   "y": 30.7,
+   "key": "tb.document.date",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 36.0,
+   "y": 27.5,
+   "key": "legend.earth",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 410.5,
+   "y": 26.25,
+   "key": null,
+   "args": {},
+   "literal": "Example Drafter"
+  },
+  {
+   "x": 470.5,
+   "y": 26.25,
+   "key": null,
+   "args": {},
+   "literal": "Example Checker"
+  },
+  {
+   "x": 530.5,
+   "y": 26.25,
+   "key": null,
+   "args": {},
+   "literal": "2026-12-24"
+  },
+  {
+   "x": 410.5,
+   "y": 22.2,
+   "key": "tb.drawing.title",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 518.5,
+   "y": 22.2,
    "key": "tb.drawing.scale",
    "args": {},
    "literal": null
   },
   {
-   "x": 490.0,
-   "y": 24.75,
-   "key": "tb.scale.none",
-   "args": {},
-   "literal": null
-  },
-  {
-   "x": 440.0,
-   "y": 18.75,
+   "x": 548.5,
+   "y": 22.2,
    "key": "tb.drawing.sheet",
    "args": {},
    "literal": null
   },
   {
-   "x": 490.0,
-   "y": 18.75,
+   "x": 581.4,
+   "y": 22.2,
+   "key": "tb.rev",
+   "args": {
+    "no": "1"
+   },
+   "literal": null
+  },
+  {
+   "x": 12.0,
+   "y": 18.0,
+   "key": "legend.note.riser_load",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 518.5,
+   "y": 14.5,
+   "key": "tb.scale.none",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 12.0,
+   "y": 13.9,
+   "key": "legend.note.riser_vd",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 410.5,
+   "y": 13.25,
+   "key": "drawing.title.riser",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 548.5,
+   "y": 13.25,
    "key": "tb.sheet_of",
    "args": {
     "page": "1",
@@ -372,17 +479,17 @@
    "literal": null
   },
   {
-   "x": 440.0,
-   "y": 12.75,
+   "x": 561.9,
+   "y": 6.5,
    "key": "drawing.title.hash",
    "args": {
-    "hash": "b3c45cdce140"
+    "hash": "b9080efce520"
    },
    "literal": null
   },
   {
-   "x": 440.0,
-   "y": 6.75,
+   "x": 410.5,
+   "y": 6.25,
    "key": "drawing.title.draft",
    "args": {},
    "literal": null

@@ -65,7 +65,7 @@ def layout_compensation(spec: Spec, calc: CalcResult) -> Drawing | None:
     width, height = fit_sheet(
         tpl,
         max(content_w, tpl.title_block.width + 2 * g.margin),
-        g.margin + g.label_offsets[-1] + 3 * h + block_height(tpl) + 2 * g.margin,
+        g.margin + g.label_offsets[-1] + 3 * h + block_height(spec, tpl) + 2 * g.margin,
     )
 
     def y(offset: float) -> float:

@@ -11,94 +11,139 @@
    "y": 5.0
   },
   {
-   "h": 54.0,
+   "h": 58.5,
    "ref": "sheet",
    "role": "frame",
    "type": "rect",
-   "w": 130.0,
-   "x": 285.0,
+   "w": 180.0,
+   "x": 235.0,
    "y": 5.0
-  },
-  {
-   "h": 6.0,
-   "ref": "sheet",
-   "role": "frame",
-   "type": "rect",
-   "w": 130.0,
-   "x": 285.0,
-   "y": 5.0
-  },
-  {
-   "h": 6.0,
-   "ref": "sheet",
-   "role": "frame",
-   "type": "rect",
-   "w": 130.0,
-   "x": 285.0,
-   "y": 11.0
-  },
-  {
-   "h": 6.0,
-   "ref": "sheet",
-   "role": "frame",
-   "type": "rect",
-   "w": 130.0,
-   "x": 285.0,
-   "y": 17.0
-  },
-  {
-   "h": 6.0,
-   "ref": "sheet",
-   "role": "frame",
-   "type": "rect",
-   "w": 130.0,
-   "x": 285.0,
-   "y": 23.0
-  },
-  {
-   "h": 6.0,
-   "ref": "sheet",
-   "role": "frame",
-   "type": "rect",
-   "w": 130.0,
-   "x": 285.0,
-   "y": 29.0
-  },
-  {
-   "h": 6.0,
-   "ref": "sheet",
-   "role": "frame",
-   "type": "rect",
-   "w": 130.0,
-   "x": 285.0,
-   "y": 35.0
-  },
-  {
-   "h": 6.0,
-   "ref": "sheet",
-   "role": "frame",
-   "type": "rect",
-   "w": 130.0,
-   "x": 285.0,
-   "y": 41.0
-  },
-  {
-   "h": 6.0,
-   "ref": "sheet",
-   "role": "frame",
-   "type": "rect",
-   "w": 130.0,
-   "x": 285.0,
-   "y": 47.0
   },
   {
    "ref": "sheet",
    "role": "frame",
    "type": "line",
-   "x1": 325.0,
-   "x2": 325.0,
-   "y1": 17.0,
-   "y2": 53.0
+   "x1": 235.0,
+   "x2": 415.0,
+   "y1": 25.0,
+   "y2": 25.0
+  },
+  {
+   "ref": "sheet",
+   "role": "frame",
+   "type": "line",
+   "x1": 235.0,
+   "x2": 415.0,
+   "y1": 48.5,
+   "y2": 48.5
+  },
+  {
+   "ref": "sheet",
+   "role": "table",
+   "type": "line",
+   "x1": 235.0,
+   "x2": 415.0,
+   "y1": 10.0,
+   "y2": 10.0
+  },
+  {
+   "ref": "sheet",
+   "role": "table",
+   "type": "line",
+   "x1": 235.0,
+   "x2": 415.0,
+   "y1": 33.5,
+   "y2": 33.5
+  },
+  {
+   "ref": "sheet",
+   "role": "table",
+   "type": "line",
+   "x1": 235.0,
+   "x2": 415.0,
+   "y1": 53.5,
+   "y2": 53.5
+  },
+  {
+   "ref": "sheet",
+   "role": "table",
+   "type": "line",
+   "x1": 235.0,
+   "x2": 415.0,
+   "y1": 58.5,
+   "y2": 58.5
+  },
+  {
+   "ref": "sheet",
+   "role": "table",
+   "type": "line",
+   "x1": 247.0,
+   "x2": 247.0,
+   "y1": 48.5,
+   "y2": 63.5
+  },
+  {
+   "ref": "sheet",
+   "role": "table",
+   "type": "line",
+   "x1": 271.0,
+   "x2": 271.0,
+   "y1": 48.5,
+   "y2": 63.5
+  },
+  {
+   "ref": "sheet",
+   "role": "table",
+   "type": "line",
+   "x1": 280.0,
+   "x2": 280.0,
+   "y1": 33.5,
+   "y2": 48.5
+  },
+  {
+   "ref": "sheet",
+   "role": "table",
+   "type": "line",
+   "x1": 295.0,
+   "x2": 295.0,
+   "y1": 25.0,
+   "y2": 33.5
+  },
+  {
+   "ref": "sheet",
+   "role": "table",
+   "type": "line",
+   "x1": 343.0,
+   "x2": 343.0,
+   "y1": 10.0,
+   "y2": 25.0
+  },
+  {
+   "ref": "sheet",
+   "role": "table",
+   "type": "line",
+   "x1": 355.0,
+   "x2": 355.0,
+   "y1": 25.0,
+   "y2": 33.5
+  },
+  {
+   "ref": "sheet",
+   "role": "table",
+   "type": "line",
+   "x1": 373.0,
+   "x2": 373.0,
+   "y1": 10.0,
+   "y2": 25.0
+  },
+  {
+   "ref": "sheet",
+   "role": "table",
+   "type": "line",
+   "x1": 375.0,
+   "x2": 375.0,
+   "y1": 48.5,
+   "y2": 63.5
   },
   {
    "h": 14.0,
@@ -107,7 +152,7 @@
    "type": "rect",
    "w": 46.0,
    "x": 73.0,
-   "y": 92.0
+   "y": 96.5
   },
   {
    "h": 14.0,
@@ -116,7 +161,7 @@
    "type": "rect",
    "w": 46.0,
    "x": 73.0,
-   "y": 140.0
+   "y": 144.5
   },
   {
    "h": 14.0,
@@ -125,7 +170,7 @@
    "type": "rect",
    "w": 46.0,
    "x": 116.0,
-   "y": 188.0
+   "y": 192.5
   },
   {
    "h": 14.0,
@@ -134,7 +179,7 @@
    "type": "rect",
    "w": 46.0,
    "x": 30.0,
-   "y": 188.0
+   "y": 192.5
   },
   {
    "ref": "common",
@@ -142,8 +187,8 @@
    "type": "line",
    "x1": 96.0,
    "x2": 96.0,
-   "y1": 117.33,
-   "y2": 106.0
+   "y1": 121.83,
+   "y2": 110.5
   },
   {
    "ref": "gen",
@@ -151,8 +196,8 @@
    "type": "line",
    "x1": 96.0,
    "x2": 96.0,
-   "y1": 140.0,
-   "y2": 117.33
+   "y1": 144.5,
+   "y2": 121.83
   },
   {
    "ref": "gen",
@@ -160,8 +205,8 @@
    "type": "line",
    "x1": 139.0,
    "x2": 107.5,
-   "y1": 188.0,
-   "y2": 154.0
+   "y1": 192.5,
+   "y2": 158.5
   },
   {
    "ref": "main",
@@ -169,8 +214,8 @@
    "type": "line",
    "x1": 53.0,
    "x2": 84.5,
-   "y1": 188.0,
-   "y2": 154.0
+   "y1": 192.5,
+   "y2": 158.5
   },
   {
    "anchor": "mc",
@@ -189,7 +234,7 @@
    "rotation": 0,
    "type": "text",
    "x": 96.0,
-   "y": 99.0
+   "y": 103.5
   },
   {
    "anchor": "bl",
@@ -208,7 +253,7 @@
    "rotation": 0,
    "type": "text",
    "x": 30.0,
-   "y": 210.0
+   "y": 214.5
   },
   {
    "anchor": "mc",
@@ -224,7 +269,7 @@
    "rotation": 0,
    "type": "text",
    "x": 96.0,
-   "y": 147.0
+   "y": 151.5
   },
   {
    "anchor": "mc",
@@ -244,7 +289,7 @@
    "rotation": 0,
    "type": "text",
    "x": 139.0,
-   "y": 195.0
+   "y": 199.5
   },
   {
    "anchor": "mc",
@@ -262,7 +307,7 @@
    "rotation": 0,
    "type": "text",
    "x": 53.0,
-   "y": 195.0
+   "y": 199.5
   },
   {
    "anchor": "bl",
@@ -277,207 +322,8 @@
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 286.0,
-   "y": 6.75
-  },
-  {
-   "anchor": "bl",
-   "box_w": 31.63,
-   "content": {
-    "args": {
-     "hash": "4fac1ff0cb4c"
-    },
-    "key": "drawing.title.hash",
-    "literal": null
-   },
-   "height": 2.5,
-   "ref": "sheet",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 286.0,
-   "y": 12.75
-  },
-  {
-   "anchor": "bl",
-   "box_w": 10.88,
-   "content": {
-    "args": {},
-    "key": "tb.drawing.sheet",
-    "literal": null
-   },
-   "height": 2.5,
-   "ref": "sheet",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 286.0,
-   "y": 18.75
-  },
-  {
-   "anchor": "bl",
-   "box_w": 6.63,
-   "content": {
-    "args": {},
-    "key": "tb.drawing.scale",
-    "literal": null
-   },
-   "height": 2.5,
-   "ref": "sheet",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 286.0,
-   "y": 24.75
-  },
-  {
-   "anchor": "bl",
-   "box_w": 6.63,
-   "content": {
-    "args": {},
-    "key": "tb.document.date",
-    "literal": null
-   },
-   "height": 2.5,
-   "ref": "sheet",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 286.0,
-   "y": 30.75
-  },
-  {
-   "anchor": "bl",
-   "box_w": 16.5,
-   "content": {
-    "args": {},
-    "key": "tb.document.designer.name",
-    "literal": null
-   },
-   "height": 2.5,
-   "ref": "sheet",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 286.0,
-   "y": 36.75
-  },
-  {
-   "anchor": "bl",
-   "box_w": 13.13,
-   "content": {
-    "args": {},
-    "key": "tb.document.owner",
-    "literal": null
-   },
-   "height": 2.5,
-   "ref": "sheet",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 286.0,
-   "y": 42.75
-  },
-  {
-   "anchor": "bl",
-   "box_w": 9.38,
-   "content": {
-    "args": {},
-    "key": "tb.project.name",
-    "literal": null
-   },
-   "height": 2.5,
-   "ref": "sheet",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 286.0,
-   "y": 48.75
-  },
-  {
-   "anchor": "bl",
-   "box_w": 68.08,
-   "content": {
-    "args": {
-     "id": "gen"
-    },
-    "key": "drawing.title.generator_sld",
-    "literal": null
-   },
-   "height": 3.5,
-   "ref": "sheet",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 286.0,
-   "y": 54.25
-  },
-  {
-   "anchor": "bl",
-   "box_w": 7.5,
-   "content": {
-    "args": {
-     "page": "1",
-     "pages": "1"
-    },
-    "key": "tb.sheet_of",
-    "literal": null
-   },
-   "height": 2.5,
-   "ref": "sheet",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 326.0,
-   "y": 18.75
-  },
-  {
-   "anchor": "bl",
-   "box_w": 14.88,
-   "content": {
-    "args": {},
-    "key": "tb.scale.none",
-    "literal": null
-   },
-   "height": 2.5,
-   "ref": "sheet",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 326.0,
-   "y": 24.75
-  },
-  {
-   "anchor": "bl",
-   "box_w": 15.0,
-   "content": {
-    "args": {},
-    "key": null,
-    "literal": "2026-12-24"
-   },
-   "height": 2.5,
-   "ref": "sheet",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 326.0,
-   "y": 30.75
-  },
-  {
-   "anchor": "bl",
-   "box_w": 21.88,
-   "content": {
-    "args": {},
-    "key": null,
-    "literal": "Example Engineer"
-   },
-   "height": 2.5,
-   "ref": "sheet",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 326.0,
-   "y": 36.75
+   "x": 236.5,
+   "y": 6.25
   },
   {
    "anchor": "bl",
@@ -492,24 +338,465 @@
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 326.0,
-   "y": 42.75
+   "x": 236.5,
+   "y": 26.25
   },
   {
    "anchor": "bl",
-   "box_w": 31.5,
+   "box_w": 1.5,
    "content": {
     "args": {},
     "key": null,
-    "literal": "Example apartment block"
+    "literal": "0"
    },
    "height": 2.5,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 326.0,
-   "y": 48.75
+   "x": 236.5,
+   "y": 49.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 1.5,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "1"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 236.5,
+   "y": 54.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 15.0,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "2026-12-24"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 248.5,
+   "y": 49.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 15.0,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "2026-12-25"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 248.5,
+   "y": 54.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 22.25,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Draft, first issue"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 272.5,
+   "y": 49.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 29.88,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Storeys added to panels"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 272.5,
+   "y": 54.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 21.88,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example Engineer"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 296.5,
+   "y": 26.25
+  },
+  {
+   "anchor": "bl",
+   "box_w": 14.88,
+   "content": {
+    "args": {},
+    "key": "tb.scale.none",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 344.5,
+   "y": 14.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 15.0,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "2026-12-24"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 356.5,
+   "y": 26.25
+  },
+  {
+   "anchor": "bl",
+   "box_w": 21.88,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example Engineer"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 376.5,
+   "y": 49.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 21.88,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example Engineer"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 376.5,
+   "y": 54.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 102.93,
+   "content": {
+    "args": {
+     "id": "gen"
+    },
+    "key": "drawing.title.generator_sld",
+    "literal": null
+   },
+   "height": 4.9,
+   "ref": "sheet",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 236.5,
+   "y": 13.3
+  },
+  {
+   "anchor": "bl",
+   "box_w": 47.63,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example apartment block"
+   },
+   "height": 3.5,
+   "ref": "sheet",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 281.5,
+   "y": 37.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 16.2,
+   "content": {
+    "args": {
+     "page": "1",
+     "pages": "1"
+    },
+    "key": "tb.sheet_of",
+    "literal": null
+   },
+   "height": 5.0,
+   "ref": "sheet",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 374.5,
+   "y": 13.25
+  },
+  {
+   "anchor": "bl",
+   "box_w": 8.2,
+   "content": {
+    "args": {},
+    "key": "tb.drawing.title",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "sheet",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 236.5,
+   "y": 22.2
+  },
+  {
+   "anchor": "bl",
+   "box_w": 10.5,
+   "content": {
+    "args": {},
+    "key": "tb.document.owner",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "sheet",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 236.5,
+   "y": 30.7
+  },
+  {
+   "anchor": "bl",
+   "box_w": 13.2,
+   "content": {
+    "args": {},
+    "key": "tb.logo",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "sheet",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 236.5,
+   "y": 45.7
+  },
+  {
+   "anchor": "bl",
+   "box_w": 4.2,
+   "content": {
+    "args": {},
+    "key": "tb.rev.no",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "sheet",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 236.5,
+   "y": 60.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 5.3,
+   "content": {
+    "args": {},
+    "key": "tb.rev.date",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "sheet",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 248.5,
+   "y": 60.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 8.6,
+   "content": {
+    "args": {},
+    "key": "tb.rev.text",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "sheet",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 272.5,
+   "y": 60.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 7.5,
+   "content": {
+    "args": {},
+    "key": "tb.project.name",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "sheet",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 281.5,
+   "y": 45.7
+  },
+  {
+   "anchor": "bl",
+   "box_w": 13.2,
+   "content": {
+    "args": {},
+    "key": "tb.document.designer.name",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "sheet",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 296.5,
+   "y": 30.7
+  },
+  {
+   "anchor": "bl",
+   "box_w": 5.3,
+   "content": {
+    "args": {},
+    "key": "tb.drawing.scale",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "sheet",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 344.5,
+   "y": 22.2
+  },
+  {
+   "anchor": "bl",
+   "box_w": 5.3,
+   "content": {
+    "args": {},
+    "key": "tb.document.date",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "sheet",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 356.5,
+   "y": 30.7
+  },
+  {
+   "anchor": "bl",
+   "box_w": 8.7,
+   "content": {
+    "args": {},
+    "key": "tb.drawing.sheet",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "sheet",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 374.5,
+   "y": 22.2
+  },
+  {
+   "anchor": "bl",
+   "box_w": 5.8,
+   "content": {
+    "args": {},
+    "key": "tb.rev.by",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "sheet",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 376.5,
+   "y": 60.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 25.5,
+   "content": {
+    "args": {
+     "hash": "bb1d18f262dd"
+    },
+    "key": "drawing.title.hash",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "sheet",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 388.0,
+   "y": 6.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 6.1,
+   "content": {
+    "args": {
+     "no": "1"
+    },
+    "key": "tb.rev",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "sheet",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 407.4,
+   "y": 22.2
   }
  ],
  "sheet": {
@@ -530,7 +817,7 @@
   },
   "width": 420.0
  },
- "spec_hash": "4fac1ff0cb4c43b53cd5e2ace1bf678e641e157080ba3c747483c3aee7cd6bb0",
+ "spec_hash": "bb1d18f262ddb1ee0d13d06c930b9cf842c31ca0154e4efd4a09669505349c59",
  "symbols": {},
  "version": 1
 }

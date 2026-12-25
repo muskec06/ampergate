@@ -71,7 +71,7 @@ def layout_lightning(spec: Spec, calc: CalcResult) -> Drawing | None:
     )
     pw, ph = lp.length_m * 1000 / den, lp.width_m * 1000 / den
     x0 = g.margin + g.plan_left
-    y0 = g.margin + block_height(tpl) + g.plan_gap
+    y0 = g.margin + block_height(spec, tpl) + g.plan_gap
     width, height = fit_sheet(
         tpl,
         max(x0 + pw + g.plan_left + g.margin, tpl.title_block.width + 2 * g.margin),

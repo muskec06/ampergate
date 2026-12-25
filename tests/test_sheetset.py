@@ -37,8 +37,9 @@ def test_set_numbering_and_order() -> None:
     assert [s.key for s in sheets[:3]] == ["cover", "riser", "table-load_schedule-1"]
     assert sheets[-1].key == "pl-dr" and sheets[-1].number == "E-46"
     assert _sheet_fields(sheets) == [f"E-{i:02d} / 46" for i in range(1, 47)]
-    register = next(i for i in sheets[0].drawing.items if isinstance(i, Table))
-    assert [r[0].literal for r in register.rows] == [s.number for s in sheets[1:]]
+    register = [r for i in sheets[0].drawing.items if isinstance(i, Table) for r in i.rows]
+    assert [r[0].literal for r in register] == [s.number for s in sheets[1:]]
+    assert {r[2].literal for r in register} <= {"A4", "A3", "A2"}
 
 
 def test_office_set_and_prefix() -> None:

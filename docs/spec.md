@@ -8,7 +8,8 @@ and the title block fields; a required field left empty gives finding AG-TPL-001
 
 **document** (title block data, all optional text): `owner`, `address`, `province`, `district`,
 `block` (ada), `parcel`, `map_sheet` (pafta), `stage`, `date`, `revision`, `drawn_by`, `checked_by`,
-`designer: {name, title, chamber_no, diploma_no}`.
+`designer: {name, title, chamber_no, diploma_no}`. `revisions: [{rev, date, text, by (optional)}]`, oldest
+first: every title block lists the last four, the cover all of them; `revision` is then not needed.
 
 **building** (optional, D-098): `levels: [{id, name, elevation_m (optional)}]`, lowest storey first. A panel or
 instance group names its storey with `level: <id>`; without it the parent's storey counts; the root panel needs
