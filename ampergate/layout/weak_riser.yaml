@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Weak-current riser sheet (phase 11 step 03, D-082): one row per node of the panel tree below the
+# head end, indented by depth. Drawing mm.
+row_pitch: 14
+box_w: 56
+box_h: 9
+indent: 14
+trunk_offset: 5     # trunk x from the parent box's left edge
+length_gap: 4       # riser length label right of the box
+margin: 10
+frame_inset: 5
+text_height: 2.5
+label_h: 2.0
+title_gap: 8
+block_gap: 20

@@ -8,9 +8,13 @@ from pathlib import Path
 
 import pytest
 import yaml
+from typer.testing import CliRunner
 
 from ampergate.calc import calculate
+from ampergate.cli import app
+from ampergate.drawing.model import Rect
 from ampergate.i18n.errors import AgError
+from ampergate.layout.weak_riser import layout_weak_riser
 from ampergate.rules.builtin import run_checks
 from ampergate.spec import load_spec
 from ampergate.spec.load import parse_spec
@@ -69,3 +73,26 @@ def test_head_below_root_counts_from_head() -> None:
     systems = {w.id: w for w in calculate(parse_spec(data)).weak_current}
     boxes = {b.panel: b.riser_m for b in systems["tv"].boxes}
     assert boxes == {"common": 0, "lift": 30}
+
+
+def test_riser_golden_and_describe(tmp_path: Path) -> None:
+    res = CliRunner().invoke(app, ["weak-current", str(EXAMPLE), "--out", str(tmp_path)])
+    assert res.exit_code == 0, res.output
+    golden = EXAMPLE.parent.parent / "tests" / "golden"
+    for name in ("wc-tv.agd.json", "wc-data.tr.svg"):
+        assert (tmp_path / name).read_bytes() == (golden / f"apartment-block.{name}").read_bytes(), name
+    for system in ("tv", "data"):
+        res = CliRunner().invoke(app, ["describe", str(tmp_path / f"wc-{system}.agd.json"), "--spec", str(EXAMPLE)])
+        assert "refs not in spec: none" in res.output and "text over box: none" in res.output
+
+
+def test_riser_rows_follow_tree() -> None:
+    """Head below a junction: head common, space lift -> rows common (depth 0), lift (depth 1)."""
+    data = yaml.safe_load(EXAMPLE.read_text(encoding="utf-8"))
+    data["weak_current"]["systems"][0].update({"head": "common", "outlets": {"lift": 1}})
+    spec = parse_spec(data)
+    drawing = layout_weak_riser(spec, calculate(spec), "tv")
+    assert drawing is not None
+    boxes = [i.ref for i in drawing.items if isinstance(i, Rect) and i.role == "device"]
+    assert boxes == ["common", "lift"]
+    assert layout_weak_riser(spec, calculate(spec), "missing") is None

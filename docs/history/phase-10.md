@@ -37,3 +37,9 @@ and plumbing riser diagrams, MV/transformer single-line diagram.
 - Next step will use: `calc.generator`, `layout_generator_sld`, seeds gen-too-small / gen-motor-start
 - Run: uv run ampergate generator-diagram examples/apartment-block.yaml --out out/
 - Decision: D-078
+
+### 05-phase10-gate — done (94497d0)
+- What exists: scripts/gate_phase10.py (9 items, ~6 s, CI) -> evals/phase10_gate.json; STATUS "After phase 10"; phase-10 phase-end report
+- Next step will use: owner's choice of a later candidate, or real data for the open items
+- Run: uv run python scripts/gate_phase10.py --no-ci-check
+- Open: generator data and inputs are illustrative (D-075..D-077)

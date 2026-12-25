@@ -42,5 +42,7 @@ uv run ampergate main-panel examples/apartment-block.yaml --out "$tmp/m" >/dev/n
 for f in main-panel.agd.json main-panel.tr.svg; do cp "$tmp/m/$f" "tests/golden/apartment-block.$f"; done
 uv run ampergate generator-diagram examples/apartment-block.yaml --out "$tmp/gs" >/dev/null
 for f in generator-sld.agd.json generator-sld.tr.svg; do cp "$tmp/gs/$f" "tests/golden/apartment-block.$f"; done
+uv run ampergate weak-current examples/apartment-block.yaml --out "$tmp/wc" >/dev/null
+for f in wc-tv.agd.json wc-data.tr.svg; do cp "$tmp/wc/$f" "tests/golden/apartment-block.$f"; done
 rm -rf "$tmp"
 git status --short tests/golden
