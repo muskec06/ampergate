@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/apartment-block.yaml
+fault: earth resistance limit between the lower bound of all electrodes and the best single one
+patch:
+  - op: set
+    path: limits
+    value: {earth_resistance_ohm: {value: 2.18, source: "seeded test limit, not a design value"}}
+expect: {rule: AG-EARTH-002, element: earthing}
+also: []

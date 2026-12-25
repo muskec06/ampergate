@@ -29,9 +29,31 @@ source, verified}, max_down_spacing_m: {value, source, verified}, min_down_condu
 verified}, down_conductors (designed, optional), mesh_m (designed, optional), electrodes: [earth electrode
 ids]}`. The level-dependent values are typed by the engineer with their source; no standard table is shipped.
 
+**supply.source** (fault level, D-070): `{kind: network, ik_ka, source, verified}` or `{kind: transformer,
+sn_kva, uk_pct, pk_w (optional), source, verified}`. Without it short-circuit is not calculated.
+
+**substation** (own MV/LV substation, D-084; needs `supply.source` of kind transformer, which holds the
+ratings): `{id, name, primary_kv, transformer: {id, vector_group}, mv_cells: [{id, kind:
+incoming|metering|protection|coupling|transformer, label, rated_a (optional)}]}`; exactly one cell of kind
+transformer. Cells are drawn as given, not checked.
+
+**generator** (D-075): `{id, panels: [panel ids, with their subtree], circuits: [full circuit ids],
+derating: {value, source, verified}, motor_start_multiple: {value, source, verified}}`; at least one panel or
+circuit. Needs a data pack.
+
+**weak_current** (D-080): `systems: [{id, kind: data|phone|tv|intercom|fire-alarm|cctv, name, head,
+outlets: {<template or panel id>: count}, cable (label), outlet_allowance_m: {value, source, verified}}]`.
+A panel id wins over its template; `head` defaults to the root panel and must be above every space listed.
+
+**plumbing** (D-088): `risers: [{id, kind: cold-water|hot-water|drainage, name, head, fixtures: {<template
+or panel id>: {<fixture type>: count}}}]`; fixture types are keys of the data pack's `plumbing.yaml`; keys and
+`head` work as for weak current. Needs a data pack.
+
+**document.drawing_prefix** (optional, 1-6 capitals or digits, default `E`): sheet numbers in `project-set`.
+
 Check a file: `ampergate validate spec.yaml`.
 
-**Top level:** `project`, `supply`, `limits` (optional), `panel_templates` (optional map name -> template), `panels` (list).
+**Top level:** `project`, `supply`, `limits` (optional), the optional sections above, `panel_templates` (optional map name -> template), `panels` (list).
 
 **limits** (optional project overrides; the rule profile `project.profile` supplies the rest, docs/rules.md; a key here replaces the profile's): `phase_imbalance_pct: {value, source, verified}` for check
 AG-BAL-001; `cable_breaker_coordination: {source, verified}` enables cable/breaker selection (AG-SEL-*);
@@ -100,4 +122,4 @@ panels:
   - {id: lift, name: Lift, parent: main, feeder: {length_m: 30}, declared_power_w: 7500}
 ```
 
-Full example: `examples/apartment-block.yaml`.
+Full examples: `examples/apartment-block.yaml`, `examples/substation-office.yaml` (own substation).

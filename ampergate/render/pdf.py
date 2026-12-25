@@ -1,19 +1,26 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 Mustafa Keceli
-"""AGD -> PDF (stdlib only; phase 14 step 02, D-093). One AGD sheet per page, units mm.
+"""AGD -> PDF (phase 14 step 02, D-093, D-095). One AGD sheet per page, units mm.
 
 The page content is scaled by 72/25.4 so drawing coordinates stay in mm; AGD is y-up like PDF, so
-nothing is flipped. Strokes and text colours come from the renderer style, as for SVG. Text uses the
-two base-14 fonts, not embedded: Helvetica with WinAnsi plus a Differences array for the Turkish
-letters (Gbreve gbreve Idotaccent dotlessi Scedilla scedilla), and Symbol for the Greek letters and
-the radical sign. Placement follows the SVG rules: box from anchor, baseline at style.text.baseline
-x height, and when the width estimate exceeds the reserved box the run is squeezed with Tz.
-Characters outside both fonts print as '?'. Bytes are deterministic: no dates, no /ID.
+nothing is flipped. Strokes and text colours come from the renderer style, as for SVG. The font
+(fonts/Roboto-Regular-subset.ttf, Apache-2.0) is embedded, so every viewer shows the same glyphs,
+and has a ToUnicode map for search and copy. Text is placed by its real width: aligned in its
+reserved box, baseline at style.text.baseline x height, squeezed with Tz when it is wider than the
+box. A character the font lacks prints as '?'; `missing_glyphs` lists them so the CLI can say so.
+Bytes are deterministic: no dates, no /ID, no compression.
 """
 
 from __future__ import annotations
 
+import io
 import math
+from collections.abc import Callable
+from functools import cache
+from importlib.resources import files
+from typing import Any
+
+from fontTools.ttLib import TTFont  # pyright: ignore[reportMissingTypeStubs]
 
 from ampergate.drawing.io import normalize
 from ampergate.drawing.model import (
@@ -31,7 +38,6 @@ from ampergate.drawing.model import (
     Text,
     TextContent,
 )
-from ampergate.drawing.textwidth import text_width
 from ampergate.i18n import t
 from ampergate.render.style import Style, default_style
 
@@ -39,30 +45,6 @@ PT_PER_MM = 72 / 25.4
 _K = 0.5522847498  # cubic Bezier quarter-circle constant
 _ANCHOR = {"l": 0.0, "c": 0.5, "r": 1.0}
 _VALIGN = {"b": 0.0, "m": 0.5, "t": 1.0}
-# Helvetica: WinAnsi covers ASCII, Latin-1 (c, o, u with cedilla or diaeresis, superscript two,
-# middle dot) and the em dash; six Turkish letters are mapped onto unused WinAnsi codes through
-# /Differences.
-_TR = {
-    "\u011e": (0x81, "Gbreve"),
-    "\u011f": (0x8D, "gbreve"),
-    "\u0130": (0x8F, "Idotaccent"),
-    "\u0131": (0x90, "dotlessi"),
-    "\u015e": (0x9D, "Scedilla"),
-    "\u015f": (0x9E, "scedilla"),
-}
-_WIN = {"\u2014": 0x97, "\u2013": 0x96, "\u2022": 0x95, "\u20ac": 0x80, "\u2026": 0x85}
-# Symbol font codes (its built-in encoding).
-_SYM = {
-    "\u0394": 0x44,  # Delta
-    "\u03a3": 0x53,  # Sigma
-    "\u03a6": 0x46,  # Phi
-    "\u03a9": 0x57,  # Omega
-    "\u03c1": 0x72,  # rho
-    "\u03c6": 0x6A,  # phi
-    "\u221a": 0xD6,  # radical
-    "\u2264": 0xA3,  # less or equal
-    "\u2265": 0xB3,  # greater or equal
-}
 
 
 def n(v: float) -> str:
@@ -75,42 +57,32 @@ def _rgb(hexcolor: str) -> str:
     return f"{n(r)} {n(g)} {n(b)}"
 
 
-def _byte(ch: str) -> tuple[str, int]:
-    """(font, code) for one character."""
-    if ch in _TR:
-        return "F1", _TR[ch][0]
-    if ch in _WIN:
-        return "F1", _WIN[ch]
-    if ch in _SYM:
-        return "F2", _SYM[ch]
-    o = ord(ch)
-    if 32 <= o <= 126 or 0xA0 <= o <= 0xFF:
-        return "F1", o
-    return "F1", ord("?")
+class _Font:
+    """The embedded font: glyph ids, advance widths and descriptor values from the TTF tables."""
+
+    def __init__(self, data: bytes) -> None:
+        self.data = data
+        tt: Any = TTFont(io.BytesIO(data))
+        scale = 1000 / tt["head"].unitsPerEm
+        order: list[str] = tt.getGlyphOrder()
+        metrics = tt["hmtx"].metrics
+        self.widths: list[int] = [round(metrics[g][0] * scale) for g in order]
+        index = {name: i for i, name in enumerate(order)}
+        self.gid: dict[str, int] = {chr(u): index[name] for u, name in tt.getBestCmap().items()}
+        head, hhea = tt["head"], tt["hhea"]
+        self.bbox = [round(v * scale) for v in (head.xMin, head.yMin, head.xMax, head.yMax)]
+        self.ascent, self.descent = round(hhea.ascent * scale), round(hhea.descent * scale)
+
+    def glyphs(self, text: str) -> list[int]:
+        return [self.gid.get(ch, self.gid["?"]) for ch in text]
+
+    def width(self, text: str, height: float) -> float:
+        return sum(self.widths[g] for g in self.glyphs(text)) * height / 1000
 
 
-def _escape(codes: list[int]) -> str:
-    out: list[str] = []
-    for c in codes:
-        if c in (0x28, 0x29, 0x5C):
-            out.append("\\" + chr(c))
-        elif 32 <= c <= 126:
-            out.append(chr(c))
-        else:
-            out.append(f"\\{c:03o}")
-    return "(" + "".join(out) + ")"
-
-
-def _runs(value: str) -> list[tuple[str, str]]:
-    """Text split into (font, PDF string) runs."""
-    runs: list[tuple[str, list[int]]] = []
-    for ch in value:
-        font, code = _byte(ch)
-        if runs and runs[-1][0] == font:
-            runs[-1][1].append(code)
-        else:
-            runs.append((font, [code]))
-    return [(f, _escape(c)) for f, c in runs]
+@cache
+def _font() -> _Font:
+    return _Font(files("ampergate.render").joinpath("fonts", "Roboto-Regular-subset.ttf").read_bytes())
 
 
 def text_of(content: TextContent, lang: str) -> str:
@@ -160,19 +132,17 @@ class _Page:
 
     def text_box(self, x: float, y: float, w: float, h: float, align: str, value: str, rot: int) -> str:
         """Text in a box: x, y = box lower-left, w along the run, h text height."""
-        est = text_width(value, h)
-        scale = 100.0
-        run_w = est
-        if est > w + 1e-9:
-            scale = 100 * w / est
-            run_w = w
+        font = _font()
+        real = font.width(value, h)
+        run_w = min(real, w)
+        scale = 100 * w / real if real > w + 1e-9 else 100.0
         frac = _ANCHOR[align]
         dx = frac * (w - run_w)
         base = self.style.text.baseline * h
         rotated = f"0 1 -1 0 {n(x + h - base)} {n(y + dx)} Tm"
         matrix = rotated if rot == 90 else f"1 0 0 1 {n(x + dx)} {n(y + base)} Tm"
-        body = " ".join(f"/{f} {n(h)} Tf {s} Tj" for f, s in _runs(value))
-        return f"BT {matrix} {n(scale)} Tz {body} ET"
+        codes = "".join(f"{g:04X}" for g in font.glyphs(value))
+        return f"BT {matrix} {n(scale)} Tz /F1 {n(h)} Tf <{codes}> Tj ET"
 
     def item(self, item: Item) -> str:
         if isinstance(item, SymbolRef):
@@ -232,14 +202,67 @@ class _Page:
         return "\n".join(out) + "\n"
 
 
-def _font_objects() -> tuple[str, str]:
-    diffs = " ".join(f"{code} /{name}" for code, name in sorted(_TR.values()))
-    helv = (
-        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica "
-        f"/Encoding << /Type /Encoding /BaseEncoding /WinAnsiEncoding /Differences [{diffs}] >> >>"
+def missing_glyphs(pages: list[Drawing], lang: str) -> list[str]:
+    """Characters in the drawings' texts that the embedded font lacks (they print as '?')."""
+    known = _font().gid
+    seen: set[str] = set()
+    for d in pages:
+        for it in d.items:
+            if isinstance(it, Text):
+                seen |= set(text_of(it.content, lang))
+            elif isinstance(it, Table):
+                for cell in [*(c.header for c in it.columns), *(c for row in it.rows for c in row)]:
+                    seen |= set(text_of(cell, lang))
+    return sorted(ch for ch in seen if ch not in known)
+
+
+def _to_unicode(font: _Font) -> bytes:
+    """CMap glyph id -> character; the lowest code point wins when two share a glyph."""
+    back: dict[int, str] = {}
+    for ch, g in sorted(font.gid.items()):
+        back.setdefault(g, ch)
+    pairs = [f"<{g:04X}> <{ord(ch):04X}>" for g, ch in sorted(back.items())]
+    blocks = [pairs[i : i + 100] for i in range(0, len(pairs), 100)]
+    body = "\n".join(f"{len(b)} beginbfchar\n" + "\n".join(b) + "\nendbfchar" for b in blocks)
+    return (
+        "/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n"
+        "/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n"
+        "/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n"
+        f"1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n{body}\n"
+        "endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n"
+    ).encode("ascii")
+
+
+def _add_font(add: Callable[[bytes], int]) -> int:
+    """Font objects (TrueType as a CID font with Identity-H); returns the Type0 font's object id."""
+    font = _font()
+    name = "AMPGAT+Roboto-Regular"
+    file = add(
+        f"<< /Length {len(font.data)} /Length1 {len(font.data)} >>\nstream\n".encode() + font.data + b"\nendstream"
     )
-    sym = "<< /Type /Font /Subtype /Type1 /BaseFont /Symbol >>"
-    return helv, sym
+    bbox = " ".join(map(str, font.bbox))
+    descriptor = add(
+        (
+            f"<< /Type /FontDescriptor /FontName /{name} /Flags 32 /FontBBox [{bbox}] /ItalicAngle 0 "
+            f"/Ascent {font.ascent} /Descent {font.descent} /CapHeight 711 /StemV 80 /FontFile2 {file} 0 R >>"
+        ).encode()
+    )
+    widths = " ".join(map(str, font.widths))
+    cid = add(
+        (
+            f"<< /Type /Font /Subtype /CIDFontType2 /BaseFont /{name} /CIDToGIDMap /Identity "
+            "/CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> "
+            f"/FontDescriptor {descriptor} 0 R /DW 0 /W [0 [{widths}]] >>"
+        ).encode()
+    )
+    cmap = _to_unicode(font)
+    uni = add(f"<< /Length {len(cmap)} >>\nstream\n".encode() + cmap + b"endstream")
+    return add(
+        (
+            f"<< /Type /Font /Subtype /Type0 /BaseFont /{name} /Encoding /Identity-H "
+            f"/DescendantFonts [{cid} 0 R] /ToUnicode {uni} 0 R >>"
+        ).encode()
+    )
 
 
 def render_pdf_pages(
@@ -259,9 +282,7 @@ def render_pdf_pages(
 
     catalog = add(b"")
     pages_id = add(b"")
-    helv, sym = _font_objects()
-    f1 = add(helv.encode("ascii"))
-    f2 = add(sym.encode("ascii"))
+    f1 = _add_font(add)
     page_ids: list[int] = []
     for d in pages:
         dn = normalize(d)
@@ -272,7 +293,7 @@ def render_pdf_pages(
             add(
                 (
                     f"<< /Type /Page /Parent {pages_id} 0 R /MediaBox [0 0 {n(w)} {n(h)}] "
-                    f"/Resources << /Font << /F1 {f1} 0 R /F2 {f2} 0 R >> >> /Contents {stream} 0 R >>"
+                    f"/Resources << /Font << /F1 {f1} 0 R >> >> /Contents {stream} 0 R >>"
                 ).encode("ascii")
             )
         )

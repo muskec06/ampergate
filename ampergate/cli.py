@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Annotated, cast
+from typing import Annotated, Any, cast
 
 import typer
 import yaml
@@ -16,6 +16,7 @@ from ampergate.calc import calculate, to_json
 from ampergate.data import DataPackError, list_packs, load_pack, load_pack_dir
 from ampergate.drawing import describe as describe_drawing
 from ampergate.drawing import read_agd, write_agd
+from ampergate.drawing.model import Drawing
 from ampergate.i18n import LANGUAGES, t
 from ampergate.layout.compensation import layout_compensation
 from ampergate.layout.earthing import layout_earthing
@@ -24,7 +25,7 @@ from ampergate.layout.panel_front import layout_panel_front
 from ampergate.layout.riser import layout_riser
 from ampergate.layout.rows import layout_rows
 from ampergate.layout.tables import build_tables, layout_tables
-from ampergate.render import render_dxf, render_pdf, render_pdf_pages, render_svg
+from ampergate.render import missing_glyphs, render_dxf, render_pdf, render_pdf_pages, render_svg
 from ampergate.render.html import render_report_html
 from ampergate.render.xlsx import render_report_xlsx, render_xlsx
 from ampergate.report import findings_json, summary_text
@@ -475,6 +476,7 @@ def render(
     target = out / f"{stem}.{lang}.{fmt}"
     if fmt == "pdf":
         target.write_bytes(render_pdf(loaded, lang))
+        _warn_glyphs([loaded], lang, lang)
     else:
         text = render_svg(loaded, lang) if fmt == "svg" else render_dxf(loaded, lang)
         target.write_text(text, encoding="utf-8")
@@ -674,6 +676,31 @@ def substation_diagram(
     typer.echo(t("cli.wrote", language, path=out / "substation-sld.agd.json"))
 
 
+def _warn_glyphs(drawings: list[Drawing], code: str, language: str) -> None:
+    missing = missing_glyphs(drawings, code)
+    if missing:
+        typer.echo(t("cli.pdf_missing_glyphs", language, chars=" ".join(missing)), err=True)
+
+
+def _clear_old_set(out: Path) -> None:
+    """Remove the files of the set written here before, so old sheets do not mix with the new ones.
+    Only files named in the folder's own set.json with an unchanged sha256; anything else stays."""
+    import hashlib
+
+    try:
+        old = cast(dict[str, Any], json.loads((out / "set.json").read_text(encoding="utf-8")))
+        entries = [*old["pdf"], *(f for s in old["sheets"] for f in s["files"])]
+        named = [(str(e["file"]), str(e["sha256"])) for e in entries]
+    except (OSError, ValueError, KeyError, TypeError):
+        return
+    for name, sha in named:
+        path = out / name
+        if Path(name).name != name or not path.is_file():
+            continue
+        if hashlib.sha256(path.read_bytes()).hexdigest() == sha:
+            path.unlink()
+
+
 @app.command("project-set")
 def project_set(
     spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
@@ -693,6 +720,7 @@ def project_set(
     language = lang or loaded.project.language
     sheets = build_set(loaded, calculate(loaded))
     out.mkdir(parents=True, exist_ok=True)
+    _clear_old_set(out)
     spec_json = canonical_json(loaded)
 
     def digest(name: str) -> dict[str, str]:
@@ -724,6 +752,7 @@ def project_set(
         ]
         (out / f"set.{code}.pdf").write_bytes(render_pdf_pages([s.drawing for s in sheets], code, outline))
         pdfs.append(digest(f"set.{code}.pdf"))
+        _warn_glyphs([s.drawing for s in sheets], code, language)
     doc = {
         "project": loaded.project.name,
         "spec_hash": sheets[0].drawing.spec_hash,

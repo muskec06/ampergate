@@ -562,3 +562,4 @@ set.subtitle: "Proje dosya seti — {n} pafta (yetkili mühendisin incelemesi i�
 drawing.title.cover: "Kapak ve pafta listesi"
 cli.wrote_set: "{n} pafta yazıldı: {path}"
 tb.document.drawing_prefix: "Pafta numarası öneki"
+cli.pdf_missing_glyphs: "PDF: fontta olmayan karakterler '?' olarak yazıldı: {chars}"

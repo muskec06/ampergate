@@ -9,10 +9,11 @@ Deterministic code calculates, checks, lays out and draws. Drawings are kept
 in a small diffable format (AGD) and rendered to SVG and DXF. Interface in
 English, output in English or Turkish.
 
-**Status:** early development (phase 6 of 8). Riser diagram, tables, compensation, earthing,
-lighting, lightning protection, panel fronts and the calculation report work end to end on the
-example spec (SVG, DXF, XLSX, HTML; English and Turkish), but every limit and cable/breaker value shipped so far is illustrative and
-unverified: the output is not usable for design yet.
+**Status:** early development; phases 0-14 of docs/PROJECT.md are done. The calculations, findings,
+tables and drawings listed below work end to end on the example specs (AGD, SVG, DXF, PDF, XLSX,
+HTML; English and Turkish). Every limit, cable, breaker, pipe and catalogue value shipped so far is
+illustrative or unverified, and no real project has been compared yet: the output is not usable for
+design.
 
 ```bash
 uv run ampergate check examples/apartment-block.yaml --out out/    # calc + findings

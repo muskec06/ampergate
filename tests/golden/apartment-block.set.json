@@ -4,11 +4,11 @@
  "pdf": [
   {
    "file": "set.en.pdf",
-   "sha256": "e5d6840d9f529e317b8cce2dc7d1eaf554eeab5d513ffa4052ba3f4e1730e64e"
+   "sha256": "a70175101ca3834d02fa5a13f9eb58da75604975ee1db6960e5bd83ab1f9fd83"
   },
   {
    "file": "set.tr.pdf",
-   "sha256": "387177d0d4e52e26e04aeb380b083d4668aca63097a48a55e72d3c9e33bb8f82"
+   "sha256": "f5d7514ba9adb25e73b60d8a3252fb8abf35aa29e1961690e7f227d6c9134d68"
   }
  ],
  "sheets": [

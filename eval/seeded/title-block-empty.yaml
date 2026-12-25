@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/apartment-block.yaml
+fault: the BEDAS draft template is chosen but the designer is not named
+patch:
+  - {op: set, path: project/template, value: bedas}
+  - {op: remove, path: document/designer}
+expect: {rule: AG-TPL-001, element: document.designer.name}
+also: []

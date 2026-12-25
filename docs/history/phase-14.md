@@ -17,3 +17,9 @@ Chosen by the owner (D-091).
 | [03-set-pdf](steps/phase-14/03-set-pdf.md) | done | 06e53c1 |
 | [04-phase14-gate](steps/phase-14/04-phase14-gate.md) | done | efb3256 |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
+
+### 02-pdf-renderer — done (3cbf8a0)
+- What exists: ampergate/render/pdf.py (`render_pdf(drawing, lang)`, `render_pdf_pages(pages, lang, outline)` multi-page with bookmarks already); CLI `render --format pdf`; tests/test_pdf.py (xref check, glyph encoding)
+- Next step will use: `render_pdf_pages([s.drawing ...], lang, outline=[f"{s.number} {title}"])`, `build_set`
+- Run: uv run ampergate render out/riser.agd.json --format pdf --lang tr
+- Decision: D-093; checked visually with pdftoppm (dev only, not a dependency)

@@ -102,7 +102,9 @@ def plumbing(spec: Spec, pack: DataPack | None) -> list[PlRiserResult]:
                 total_units=segments[0].units,
                 largest_step_units=steps[-1].max_units if steps else None,
                 pack=pack.header.name,
-                pack_verified=pack.header.verified and all(s.verified for s in steps),
+                pack_verified=pack.header.verified
+                and all(s.verified for s in steps)
+                and all(tables.fixture_types[k].verified for c in r.fixtures.values() for k in c),
                 step_source=steps[0].source if steps else None,
             )
         )

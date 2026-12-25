@@ -107,3 +107,28 @@ def test_riser_rows_and_missing() -> None:
     boxes = [i.ref for i in drawing.items if isinstance(i, Rect) and i.role == "device"]
     assert boxes[0] == "main" and len(boxes) == 11 and "common" not in boxes
     assert layout_plumbing_riser(spec, calc, "missing") is None
+
+
+def test_verified_needs_fixture_types_too() -> None:
+    from ampergate.calc.plumbing import plumbing
+
+    pack = load_pack("illustrative")
+    assert pack.plumbing is not None
+    steps = {k: [s.model_copy(update={"verified": True}) for s in v] for k, v in pack.plumbing.pipe_steps.items()}
+    types = {k: f.model_copy(update={"verified": True}) for k, f in pack.plumbing.fixture_types.items()}
+    header = pack.header.model_copy(update={"verified": True})
+    tables = pack.plumbing.model_copy(update={"pipe_steps": steps})
+    spec = load_spec(EXAMPLE)
+    assert not plumbing(spec, pack.model_copy(update={"header": header, "plumbing": tables}))[0].pack_verified
+    tables = tables.model_copy(update={"fixture_types": types})
+    assert plumbing(spec, pack.model_copy(update={"header": header, "plumbing": tables}))[0].pack_verified
+
+
+def test_sections_without_pack_are_reported() -> None:
+    from ampergate.calc import calculate
+    from ampergate.rules.builtin import run_checks
+
+    spec = load_spec(EXAMPLE)
+    spec = spec.model_copy(update={"project": spec.project.model_copy(update={"data_pack": None, "defaults": None})})
+    skipped = {(s.rule_id, s.reason) for s in run_checks(spec, calculate(spec)).skipped}
+    assert {(r, "no-data-pack") for r in ("AG-LUX-001", "AG-GEN-001", "AG-PL-001")} <= skipped

@@ -562,3 +562,4 @@ set.subtitle: "Project document set — {n} sheets (draft for review by a licens
 drawing.title.cover: "Cover and sheet register"
 cli.wrote_set: "wrote {n} sheets to {path}"
 tb.document.drawing_prefix: "Drawing number prefix"
+cli.pdf_missing_glyphs: "PDF: the font lacks these characters, printed as '?': {chars}"

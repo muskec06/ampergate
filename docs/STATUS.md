@@ -66,6 +66,13 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### review-fixes — done (see git log)
+- What exists: embedded font in render/pdf.py (`missing_glyphs`), CLI `_clear_old_set`, rules `_without_pack`, tests/test_pack_gaps.py, seeds earth-single-above-limit and title-block-empty, docs/spec.md sections of phases 9-14
+- Next step will use: owner data for the open items (first real project, cable catalogue)
+- Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
+- Decision: D-095 (replaces D-093), D-096, D-097
+- Open: 6 rules have a unit test but no seeded fault (four need a gap in the pack)
+
 ### 04-phase14-gate — done (efb3256)
 - What exists: scripts/gate_phase14.py (9 items, ~5 s, CI) -> evals/phase14_gate.json; STATUS "After phase 14"; phase-14 phase-end report
 - Next step will use: owner's new phase or real data for the open items
@@ -77,9 +84,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `build_set`, `render_pdf_pages`, set.json
 - Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
 - Decision: D-094; apartment set PDF 46 pages (~390 kB), office 17
-
-### 02-pdf-renderer — done (3cbf8a0)
-- What exists: ampergate/render/pdf.py (`render_pdf(drawing, lang)`, `render_pdf_pages(pages, lang, outline)` multi-page with bookmarks already); CLI `render --format pdf`; tests/test_pdf.py (xref check, glyph encoding)
-- Next step will use: `render_pdf_pages([s.drawing ...], lang, outline=[f"{s.number} {title}"])`, `build_set`
-- Run: uv run ampergate render out/riser.agd.json --format pdf --lang tr
-- Decision: D-093; checked visually with pdftoppm (dev only, not a dependency)

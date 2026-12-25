@@ -285,6 +285,16 @@ def _weak_current(calc: CalcResult) -> list[Finding]:
     ]
 
 
+def _without_pack(spec: Spec) -> list[Skipped]:
+    """Spec sections whose calculation needs a data pack: reported as not checked without one."""
+    sections = {
+        "AG-LUX-001": bool(spec.rooms),
+        "AG-GEN-001": spec.generator is not None,
+        "AG-PL-001": bool(spec.plumbing),
+    }
+    return [Skipped(rule_id=r, reason="no-data-pack") for r, given in sections.items() if given]
+
+
 def _plumbing(calc: CalcResult) -> list[Finding]:
     """AG-PL-001 (error): no pipe step in the data pack covers a riser segment's cumulative units
     (element: the segment's panel id; value: units; limit: the largest step's max units)."""
@@ -742,6 +752,8 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
     findings += _weak_current(calc)
     findings += _transformer(spec, calc, skipped)
     findings += _plumbing(calc)
+    if spec.project.data_pack is None:
+        skipped += _without_pack(spec)
     found = {(f.rule_id, f.element_id) for f in findings}
     findings += [
         f for f in _rows(spec, calc) if not any((r, f.element_id) in found for r in ("AG-ENC-002", "AG-ENC-003"))

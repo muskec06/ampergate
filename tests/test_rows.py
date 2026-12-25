@@ -60,6 +60,28 @@ def test_overflow_finding() -> None:
     assert ("AG-ENC-002", "main") in found and ("AG-ROW-001", "main") not in found
 
 
+def test_overflow_reported_when_module_count_fits() -> None:
+    """36 modules fit the 3 x 12 enclosure by count, but units of 7 leave 5 places unused per row."""
+    spec = load_spec(EXAMPLE)
+    calc = calculate(spec)
+    assert calc.modules is not None
+    main = calc.modules.panels["main"]
+    circuits = [c.id for p in spec.panels for c in p.circuits][:5]
+    main = main.model_copy(
+        update={
+            "enclosure": "enc-3x12-demo",
+            "capacity": 36,
+            "modules": 35,
+            "total_modules": 35,
+            "spare_modules": 0,
+            "devices": [_d(c, 7) for c in circuits],
+        }
+    )
+    modules = calc.modules.model_copy(update={"panels": {**calc.modules.panels, "main": main}})
+    found = run_checks(spec, calc.model_copy(update={"modules": modules})).findings
+    assert [(f.element_id, f.value, f.limit) for f in found if f.rule_id == "AG-ROW-001"] == [("main", 5, 3)]
+
+
 def test_front_view_golden_and_cli(tmp_path: Path) -> None:
     import io
 

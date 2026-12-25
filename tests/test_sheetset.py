@@ -72,3 +72,15 @@ def test_set_pdf_and_hashes(tmp_path: Path) -> None:
     assert b"/Count 17" in pdf and b"/Outlines" in pdf
     for entry in [*doc["pdf"], *(f for s in doc["sheets"] for f in s["files"])]:
         assert hashlib.sha256((tmp_path / entry["file"]).read_bytes()).hexdigest() == entry["sha256"]
+
+
+def test_rerun_removes_only_the_old_set(tmp_path: Path) -> None:
+    run = CliRunner()
+    assert run.invoke(app, ["project-set", str(APARTMENT), "--out", str(tmp_path)]).exit_code == 0
+    edited, own = tmp_path / "E-46-pl-dr.en.svg", tmp_path / "notes.txt"
+    edited.write_text("changed by hand", encoding="utf-8")
+    own.write_text("mine", encoding="utf-8")
+    assert run.invoke(app, ["project-set", str(OFFICE), "--out", str(tmp_path)]).exit_code == 0
+    doc = json.loads((tmp_path / "set.json").read_text(encoding="utf-8"))
+    listed = {f["file"] for s in doc["sheets"] for f in s["files"]} | {p["file"] for p in doc["pdf"]}
+    assert {p.name for p in tmp_path.iterdir()} == listed | {"set.json", edited.name, own.name}

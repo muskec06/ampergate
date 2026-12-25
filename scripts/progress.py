@@ -63,8 +63,13 @@ def decisions() -> list[str]:
 def last_report() -> Path | None:
     if not REPORTS.exists():
         return None
-    files = sorted(p for p in REPORTS.glob("20*.md"))
-    return files[-1] if files else None
+
+    def key(p: Path) -> tuple[str, int, bool]:
+        """Date, phase number, phase-end after interim (names differ: phase-9-..., phase10-...)."""
+        phase = re.search(r"phase-?(\d+)", p.name)
+        return p.name[:10], int(phase.group(1)) if phase else -1, "phase-end" in p.name
+
+    return max(REPORTS.glob("20*.md"), key=key, default=None)
 
 
 def main() -> None:
