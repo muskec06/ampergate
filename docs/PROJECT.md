@@ -133,7 +133,7 @@ files of the next phase from this list.
 | 11 | Weak-current risers | weak-current systems in the spec; quantities and table; riser diagram per system; gate |
 | 12 | MV/LV substation single-line | substation section in the spec; transformer loading; MV/LV single-line diagram; gate |
 | 13 | Plumbing risers | plumbing risers in the spec, fixture data pack; cumulative units and pipe size; riser diagram; gate |
-| 13 | Plumbing risers | plumbing risers in the spec, fixture data pack; cumulative units and pipe size; riser diagram; gate |
+| 14 | Project document set | sheet set with numbering, cover and register; AGD -> PDF renderer; set PDF and manifest; gate |
 
 Later candidates, not scheduled: none listed.
 

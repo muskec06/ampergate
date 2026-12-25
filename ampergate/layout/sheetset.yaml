@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Project sheet set cover and register (phase 14 step 01, D-092). Drawing mm.
+margin: 15
+frame_inset: 5
+title_h: 7         # project name on the cover
+sub_h: 3.5         # set title line
+gap: 8
+row_height: 6
+text_height: 2.5
+col_no: 22         # register columns
+col_title: 150
+col_size: 30
+block_gap: 15

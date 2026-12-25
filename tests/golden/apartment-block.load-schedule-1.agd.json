@@ -2139,7 +2139,7 @@
    "box_w": 32.0,
    "content": {
     "args": {
-     "hash": "c8c9d49c5e51"
+     "hash": "6ca795aa06e0"
     },
     "key": "drawing.title.hash",
     "literal": null
@@ -2381,7 +2381,7 @@
   },
   "width": 594.0
  },
- "spec_hash": "c8c9d49c5e5198cf71cf5cb98854cc8975a82032b56a5cef64afdeae274e9968",
+ "spec_hash": "6ca795aa06e0ac61c5ad7ca39c6c7a0718f973b9f01e4c95d1bf9a8fae47f9e9",
  "symbols": {},
  "version": 1
 }

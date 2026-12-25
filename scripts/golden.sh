@@ -48,5 +48,7 @@ uv run ampergate substation-diagram examples/substation-office.yaml --out "$tmp/
 for f in substation-sld.agd.json substation-sld.tr.svg; do cp "$tmp/sub/$f" "tests/golden/substation-office.$f"; done
 uv run ampergate plumbing examples/apartment-block.yaml --out "$tmp/pl" >/dev/null
 for f in pl-cw.agd.json pl-dr.tr.svg; do cp "$tmp/pl/$f" "tests/golden/apartment-block.$f"; done
+uv run ampergate project-set examples/apartment-block.yaml --out "$tmp/set" >/dev/null
+for f in set.json E-01-cover.agd.json; do cp "$tmp/set/$f" "tests/golden/apartment-block.$f"; done
 rm -rf "$tmp"
 git status --short tests/golden

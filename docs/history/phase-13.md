@@ -17,3 +17,9 @@ Chosen by the owner (D-087). Last listed later candidate.
 | [03-plumbing-riser](steps/phase-13/03-plumbing-riser.md) | done | 56771ba |
 | [04-phase13-gate](steps/phase-13/04-phase13-gate.md) | done | 0608a20 |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
+
+### 02-plumbing-sizing — done (b3eaf5c)
+- What exists: ampergate/calc/plumbing.py (`plumbing(spec, pack)` -> list[PlRiserResult] with PlSegment panel/depth/fixtures/own_units/units/dn, depth-first from the head); CalcResult.plumbing; rule AG-PL-001; table `plumbing` (sheet "Plumbing"); seed pl-no-pipe-step
+- Next step will use: `calc.plumbing[i].segments` (already in tree order with depth)
+- Run: uv run pytest -q tests/test_plumbing.py
+- Decision: D-089; hand case cw main 81 units DN 40, flat 8 DN 20; dr main 60 DN 100

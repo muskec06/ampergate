@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+"""Project sheet set (phase 14)."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from typer.testing import CliRunner
+
+from ampergate.calc import calculate
+from ampergate.cli import app
+from ampergate.drawing.model import Table, Text
+from ampergate.layout.sheetset import SetSheet, build_set
+from ampergate.spec import load_spec
+
+ROOT = Path(__file__).parent.parent
+APARTMENT = ROOT / "examples" / "apartment-block.yaml"
+OFFICE = ROOT / "examples" / "substation-office.yaml"
+GOLDEN = ROOT / "tests" / "golden"
+
+
+def _sheet_fields(sheets: list[SetSheet]) -> list[str]:
+    out: list[str] = []
+    for s in sheets:
+        found = [i.content.args for i in s.drawing.items if isinstance(i, Text) and i.content.key == "tb.sheet_of"]
+        assert len(found) == 1, s.key
+        out.append(f"{found[0]['page']} / {found[0]['pages']}")
+    return out
+
+
+def test_set_numbering_and_order() -> None:
+    spec = load_spec(APARTMENT)
+    sheets = build_set(spec, calculate(spec))
+    assert len(sheets) == 46
+    assert [s.key for s in sheets[:3]] == ["cover", "riser", "table-load_schedule-1"]
+    assert sheets[-1].key == "pl-dr" and sheets[-1].number == "E-46"
+    assert _sheet_fields(sheets) == [f"E-{i:02d} / 46" for i in range(1, 47)]
+    register = next(i for i in sheets[0].drawing.items if isinstance(i, Table))
+    assert [r[0].literal for r in register.rows] == [s.number for s in sheets[1:]]
+
+
+def test_office_set_and_prefix() -> None:
+    spec = load_spec(OFFICE)
+    spec = spec.model_copy(update={"document": spec.document.model_copy(update={"drawing_prefix": "EL"})})
+    sheets = build_set(spec, calculate(spec))
+    assert len(sheets) == 17 and sheets[-1].key == "substation-sld" and sheets[-1].number == "EL-17"
+
+
+def test_cli_set_golden_and_describe(tmp_path: Path) -> None:
+    res = CliRunner().invoke(app, ["project-set", str(APARTMENT), "--out", str(tmp_path)])
+    assert res.exit_code == 0, res.output
+    for name in ("set.json", "E-01-cover.agd.json"):
+        assert (tmp_path / name).read_bytes() == (GOLDEN / f"apartment-block.{name}").read_bytes(), name
+    doc = json.loads((tmp_path / "set.json").read_text(encoding="utf-8"))
+    assert len(doc["sheets"]) == 46
+    assert all((tmp_path / f).is_file() for s in doc["sheets"] for f in s["files"])
+    res = CliRunner().invoke(app, ["describe", str(tmp_path / "E-01-cover.agd.json")])
+    assert "inside sheet: yes" in res.output and "text over box: none" in res.output

@@ -1,0 +1,696 @@
+{
+ "project": "Example apartment block",
+ "spec_hash": "6ca795aa06e0ac61c5ad7ca39c6c7a0718f973b9f01e4c95d1bf9a8fae47f9e9",
+ "sheets": [
+  {
+   "number": "E-01",
+   "key": "cover",
+   "size_mm": [
+    594.0,
+    420.0
+   ],
+   "files": [
+    "E-01-cover.agd.json",
+    "E-01-cover.en.svg",
+    "E-01-cover.en.dxf",
+    "E-01-cover.tr.svg",
+    "E-01-cover.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-02",
+   "key": "riser",
+   "size_mm": [
+    841.0,
+    594.0
+   ],
+   "files": [
+    "E-02-riser.agd.json",
+    "E-02-riser.en.svg",
+    "E-02-riser.en.dxf",
+    "E-02-riser.tr.svg",
+    "E-02-riser.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-03",
+   "key": "table-load_schedule-1",
+   "size_mm": [
+    594.0,
+    420.0
+   ],
+   "files": [
+    "E-03-table-load_schedule-1.agd.json",
+    "E-03-table-load_schedule-1.en.svg",
+    "E-03-table-load_schedule-1.en.dxf",
+    "E-03-table-load_schedule-1.tr.svg",
+    "E-03-table-load_schedule-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-04",
+   "key": "table-load_schedule-2",
+   "size_mm": [
+    594.0,
+    420.0
+   ],
+   "files": [
+    "E-04-table-load_schedule-2.agd.json",
+    "E-04-table-load_schedule-2.en.svg",
+    "E-04-table-load_schedule-2.en.dxf",
+    "E-04-table-load_schedule-2.tr.svg",
+    "E-04-table-load_schedule-2.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-05",
+   "key": "table-load_schedule-3",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-05-table-load_schedule-3.agd.json",
+    "E-05-table-load_schedule-3.en.svg",
+    "E-05-table-load_schedule-3.en.dxf",
+    "E-05-table-load_schedule-3.tr.svg",
+    "E-05-table-load_schedule-3.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-06",
+   "key": "table-voltage_drop-1",
+   "size_mm": [
+    594.0,
+    420.0
+   ],
+   "files": [
+    "E-06-table-voltage_drop-1.agd.json",
+    "E-06-table-voltage_drop-1.en.svg",
+    "E-06-table-voltage_drop-1.en.dxf",
+    "E-06-table-voltage_drop-1.tr.svg",
+    "E-06-table-voltage_drop-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-07",
+   "key": "table-voltage_drop-2",
+   "size_mm": [
+    594.0,
+    420.0
+   ],
+   "files": [
+    "E-07-table-voltage_drop-2.agd.json",
+    "E-07-table-voltage_drop-2.en.svg",
+    "E-07-table-voltage_drop-2.en.dxf",
+    "E-07-table-voltage_drop-2.tr.svg",
+    "E-07-table-voltage_drop-2.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-08",
+   "key": "table-compensation-1",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-08-table-compensation-1.agd.json",
+    "E-08-table-compensation-1.en.svg",
+    "E-08-table-compensation-1.en.dxf",
+    "E-08-table-compensation-1.tr.svg",
+    "E-08-table-compensation-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-09",
+   "key": "table-earthing-1",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-09-table-earthing-1.agd.json",
+    "E-09-table-earthing-1.en.svg",
+    "E-09-table-earthing-1.en.dxf",
+    "E-09-table-earthing-1.tr.svg",
+    "E-09-table-earthing-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-10",
+   "key": "table-lighting-1",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-10-table-lighting-1.agd.json",
+    "E-10-table-lighting-1.en.svg",
+    "E-10-table-lighting-1.en.dxf",
+    "E-10-table-lighting-1.tr.svg",
+    "E-10-table-lighting-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-11",
+   "key": "table-lightning-1",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-11-table-lightning-1.agd.json",
+    "E-11-table-lightning-1.en.svg",
+    "E-11-table-lightning-1.en.dxf",
+    "E-11-table-lightning-1.tr.svg",
+    "E-11-table-lightning-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-12",
+   "key": "table-panel_modules-1",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-12-table-panel_modules-1.agd.json",
+    "E-12-table-panel_modules-1.en.svg",
+    "E-12-table-panel_modules-1.en.dxf",
+    "E-12-table-panel_modules-1.tr.svg",
+    "E-12-table-panel_modules-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-13",
+   "key": "table-main_devices-1",
+   "size_mm": [
+    420.0,
+    297.0
+   ],
+   "files": [
+    "E-13-table-main_devices-1.agd.json",
+    "E-13-table-main_devices-1.en.svg",
+    "E-13-table-main_devices-1.en.dxf",
+    "E-13-table-main_devices-1.tr.svg",
+    "E-13-table-main_devices-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-14",
+   "key": "table-short_circuit-1",
+   "size_mm": [
+    594.0,
+    420.0
+   ],
+   "files": [
+    "E-14-table-short_circuit-1.agd.json",
+    "E-14-table-short_circuit-1.en.svg",
+    "E-14-table-short_circuit-1.en.dxf",
+    "E-14-table-short_circuit-1.tr.svg",
+    "E-14-table-short_circuit-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-15",
+   "key": "table-short_circuit-2",
+   "size_mm": [
+    594.0,
+    420.0
+   ],
+   "files": [
+    "E-15-table-short_circuit-2.agd.json",
+    "E-15-table-short_circuit-2.en.svg",
+    "E-15-table-short_circuit-2.en.dxf",
+    "E-15-table-short_circuit-2.tr.svg",
+    "E-15-table-short_circuit-2.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-16",
+   "key": "table-selectivity-1",
+   "size_mm": [
+    594.0,
+    420.0
+   ],
+   "files": [
+    "E-16-table-selectivity-1.agd.json",
+    "E-16-table-selectivity-1.en.svg",
+    "E-16-table-selectivity-1.en.dxf",
+    "E-16-table-selectivity-1.tr.svg",
+    "E-16-table-selectivity-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-17",
+   "key": "table-selectivity-2",
+   "size_mm": [
+    594.0,
+    420.0
+   ],
+   "files": [
+    "E-17-table-selectivity-2.agd.json",
+    "E-17-table-selectivity-2.en.svg",
+    "E-17-table-selectivity-2.en.dxf",
+    "E-17-table-selectivity-2.tr.svg",
+    "E-17-table-selectivity-2.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-18",
+   "key": "table-generator-1",
+   "size_mm": [
+    420.0,
+    297.0
+   ],
+   "files": [
+    "E-18-table-generator-1.agd.json",
+    "E-18-table-generator-1.en.svg",
+    "E-18-table-generator-1.en.dxf",
+    "E-18-table-generator-1.tr.svg",
+    "E-18-table-generator-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-19",
+   "key": "table-weak_current-1",
+   "size_mm": [
+    420.0,
+    297.0
+   ],
+   "files": [
+    "E-19-table-weak_current-1.agd.json",
+    "E-19-table-weak_current-1.en.svg",
+    "E-19-table-weak_current-1.en.dxf",
+    "E-19-table-weak_current-1.tr.svg",
+    "E-19-table-weak_current-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-20",
+   "key": "table-plumbing-1",
+   "size_mm": [
+    420.0,
+    297.0
+   ],
+   "files": [
+    "E-20-table-plumbing-1.agd.json",
+    "E-20-table-plumbing-1.en.svg",
+    "E-20-table-plumbing-1.en.dxf",
+    "E-20-table-plumbing-1.tr.svg",
+    "E-20-table-plumbing-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-21",
+   "key": "table-bom-1",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-21-table-bom-1.agd.json",
+    "E-21-table-bom-1.en.svg",
+    "E-21-table-bom-1.en.dxf",
+    "E-21-table-bom-1.tr.svg",
+    "E-21-table-bom-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-22",
+   "key": "table-labels-1",
+   "size_mm": [
+    594.0,
+    420.0
+   ],
+   "files": [
+    "E-22-table-labels-1.agd.json",
+    "E-22-table-labels-1.en.svg",
+    "E-22-table-labels-1.en.dxf",
+    "E-22-table-labels-1.tr.svg",
+    "E-22-table-labels-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-23",
+   "key": "table-labels-2",
+   "size_mm": [
+    594.0,
+    420.0
+   ],
+   "files": [
+    "E-23-table-labels-2.agd.json",
+    "E-23-table-labels-2.en.svg",
+    "E-23-table-labels-2.en.dxf",
+    "E-23-table-labels-2.tr.svg",
+    "E-23-table-labels-2.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-24",
+   "key": "table-labels-3",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-24-table-labels-3.agd.json",
+    "E-24-table-labels-3.en.svg",
+    "E-24-table-labels-3.en.dxf",
+    "E-24-table-labels-3.tr.svg",
+    "E-24-table-labels-3.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-25",
+   "key": "compensation",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-25-compensation.agd.json",
+    "E-25-compensation.en.svg",
+    "E-25-compensation.en.dxf",
+    "E-25-compensation.tr.svg",
+    "E-25-compensation.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-26",
+   "key": "earthing",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-26-earthing.agd.json",
+    "E-26-earthing.en.svg",
+    "E-26-earthing.en.dxf",
+    "E-26-earthing.tr.svg",
+    "E-26-earthing.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-27",
+   "key": "lightning",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-27-lightning.agd.json",
+    "E-27-lightning.en.svg",
+    "E-27-lightning.en.dxf",
+    "E-27-lightning.tr.svg",
+    "E-27-lightning.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-28",
+   "key": "panel-main",
+   "size_mm": [
+    420.0,
+    297.0
+   ],
+   "files": [
+    "E-28-panel-main.agd.json",
+    "E-28-panel-main.en.svg",
+    "E-28-panel-main.en.dxf",
+    "E-28-panel-main.tr.svg",
+    "E-28-panel-main.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-29",
+   "key": "panel-floor1-1",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-29-panel-floor1-1.agd.json",
+    "E-29-panel-floor1-1.en.svg",
+    "E-29-panel-floor1-1.en.dxf",
+    "E-29-panel-floor1-1.tr.svg",
+    "E-29-panel-floor1-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-30",
+   "key": "panel-floor1-2",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-30-panel-floor1-2.agd.json",
+    "E-30-panel-floor1-2.en.svg",
+    "E-30-panel-floor1-2.en.dxf",
+    "E-30-panel-floor1-2.tr.svg",
+    "E-30-panel-floor1-2.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-31",
+   "key": "panel-floor2-1",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-31-panel-floor2-1.agd.json",
+    "E-31-panel-floor2-1.en.svg",
+    "E-31-panel-floor2-1.en.dxf",
+    "E-31-panel-floor2-1.tr.svg",
+    "E-31-panel-floor2-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-32",
+   "key": "panel-floor2-2",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-32-panel-floor2-2.agd.json",
+    "E-32-panel-floor2-2.en.svg",
+    "E-32-panel-floor2-2.en.dxf",
+    "E-32-panel-floor2-2.tr.svg",
+    "E-32-panel-floor2-2.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-33",
+   "key": "panel-floor3-1",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-33-panel-floor3-1.agd.json",
+    "E-33-panel-floor3-1.en.svg",
+    "E-33-panel-floor3-1.en.dxf",
+    "E-33-panel-floor3-1.tr.svg",
+    "E-33-panel-floor3-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-34",
+   "key": "panel-floor3-2",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-34-panel-floor3-2.agd.json",
+    "E-34-panel-floor3-2.en.svg",
+    "E-34-panel-floor3-2.en.dxf",
+    "E-34-panel-floor3-2.tr.svg",
+    "E-34-panel-floor3-2.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-35",
+   "key": "panel-floor4-1",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-35-panel-floor4-1.agd.json",
+    "E-35-panel-floor4-1.en.svg",
+    "E-35-panel-floor4-1.en.dxf",
+    "E-35-panel-floor4-1.tr.svg",
+    "E-35-panel-floor4-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-36",
+   "key": "panel-floor4-2",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-36-panel-floor4-2.agd.json",
+    "E-36-panel-floor4-2.en.svg",
+    "E-36-panel-floor4-2.en.dxf",
+    "E-36-panel-floor4-2.tr.svg",
+    "E-36-panel-floor4-2.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-37",
+   "key": "panel-floor5-1",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-37-panel-floor5-1.agd.json",
+    "E-37-panel-floor5-1.en.svg",
+    "E-37-panel-floor5-1.en.dxf",
+    "E-37-panel-floor5-1.tr.svg",
+    "E-37-panel-floor5-1.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-38",
+   "key": "panel-floor5-2",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-38-panel-floor5-2.agd.json",
+    "E-38-panel-floor5-2.en.svg",
+    "E-38-panel-floor5-2.en.dxf",
+    "E-38-panel-floor5-2.tr.svg",
+    "E-38-panel-floor5-2.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-39",
+   "key": "panel-common",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-39-panel-common.agd.json",
+    "E-39-panel-common.en.svg",
+    "E-39-panel-common.en.dxf",
+    "E-39-panel-common.tr.svg",
+    "E-39-panel-common.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-40",
+   "key": "panel-lift",
+   "size_mm": [
+    297.0,
+    210.0
+   ],
+   "files": [
+    "E-40-panel-lift.agd.json",
+    "E-40-panel-lift.en.svg",
+    "E-40-panel-lift.en.dxf",
+    "E-40-panel-lift.tr.svg",
+    "E-40-panel-lift.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-41",
+   "key": "main-panel",
+   "size_mm": [
+    420.0,
+    297.0
+   ],
+   "files": [
+    "E-41-main-panel.agd.json",
+    "E-41-main-panel.en.svg",
+    "E-41-main-panel.en.dxf",
+    "E-41-main-panel.tr.svg",
+    "E-41-main-panel.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-42",
+   "key": "generator-sld",
+   "size_mm": [
+    420.0,
+    297.0
+   ],
+   "files": [
+    "E-42-generator-sld.agd.json",
+    "E-42-generator-sld.en.svg",
+    "E-42-generator-sld.en.dxf",
+    "E-42-generator-sld.tr.svg",
+    "E-42-generator-sld.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-43",
+   "key": "wc-tv",
+   "size_mm": [
+    420.0,
+    297.0
+   ],
+   "files": [
+    "E-43-wc-tv.agd.json",
+    "E-43-wc-tv.en.svg",
+    "E-43-wc-tv.en.dxf",
+    "E-43-wc-tv.tr.svg",
+    "E-43-wc-tv.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-44",
+   "key": "wc-data",
+   "size_mm": [
+    420.0,
+    297.0
+   ],
+   "files": [
+    "E-44-wc-data.agd.json",
+    "E-44-wc-data.en.svg",
+    "E-44-wc-data.en.dxf",
+    "E-44-wc-data.tr.svg",
+    "E-44-wc-data.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-45",
+   "key": "pl-cw",
+   "size_mm": [
+    420.0,
+    297.0
+   ],
+   "files": [
+    "E-45-pl-cw.agd.json",
+    "E-45-pl-cw.en.svg",
+    "E-45-pl-cw.en.dxf",
+    "E-45-pl-cw.tr.svg",
+    "E-45-pl-cw.tr.dxf"
+   ]
+  },
+  {
+   "number": "E-46",
+   "key": "pl-dr",
+   "size_mm": [
+    420.0,
+    297.0
+   ],
+   "files": [
+    "E-46-pl-dr.agd.json",
+    "E-46-pl-dr.en.svg",
+    "E-46-pl-dr.en.dxf",
+    "E-46-pl-dr.tr.svg",
+    "E-46-pl-dr.tr.dxf"
+   ]
+  }
+ ]
+}

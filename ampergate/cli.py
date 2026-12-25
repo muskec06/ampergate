@@ -671,6 +671,44 @@ def substation_diagram(
     typer.echo(t("cli.wrote", language, path=out / "substation-sld.agd.json"))
 
 
+@app.command("project-set")
+def project_set(
+    spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
+    out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out/set"),
+    lang: LangOption = None,
+) -> None:
+    """Numbered project set: cover with sheet register, every drawing as AGD, SVG and DXF (en, tr), set.json."""
+    from ampergate.layout.sheetset import build_set
+
+    _check_lang(lang)
+    loaded = _load(spec, lang)
+    language = lang or loaded.project.language
+    sheets = build_set(loaded, calculate(loaded))
+    out.mkdir(parents=True, exist_ok=True)
+    spec_json = canonical_json(loaded)
+    manifest: list[dict[str, object]] = []
+    for s in sheets:
+        stem = f"{s.number}-{s.key}"
+        write_agd(s.drawing, out / f"{stem}.agd.json")
+        names = [f"{stem}.agd.json"]
+        for code in LANGUAGES:
+            (out / f"{stem}.{code}.svg").write_text(render_svg(s.drawing, code), encoding="utf-8")
+            dxf = render_dxf(s.drawing, code, spec_json=spec_json)
+            (out / f"{stem}.{code}.dxf").write_text(dxf, encoding="utf-8")
+            names += [f"{stem}.{code}.svg", f"{stem}.{code}.dxf"]
+        manifest.append(
+            {
+                "number": s.number,
+                "key": s.key,
+                "size_mm": [s.drawing.sheet.width, s.drawing.sheet.height],
+                "files": names,
+            }
+        )
+    doc = {"project": loaded.project.name, "spec_hash": sheets[0].drawing.spec_hash, "sheets": manifest}
+    (out / "set.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    typer.echo(t("cli.wrote_set", language, n=len(sheets), path=out))
+
+
 @app.command("weak-current")
 def weak_current_cmd(
     spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],

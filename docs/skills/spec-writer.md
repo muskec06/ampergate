@@ -15,6 +15,7 @@ never write coordinates, DXF or SVG, and never invent a limit, formula or table 
    - `project` (name, language en|tr, profile `none` unless the user names one, power_factor),
      `supply` (voltage_v, phases, system; optional `source`: `{kind: network, ik_ka, source}` from the distribution company letter, or `{kind: transformer, sn_kva, uk_pct, pk_w, source}`; never guess these values, leave `source` out when unknown).
    - `weak_current.systems[]` for data, phone, tv, intercom, fire-alarm or cctv: `id`, `kind`, `outlets` keyed by panel template name or panel id (counts per space), optional `head` panel, `cable` label and cited `outlet_allowance_m`.
+   - `document.drawing_prefix` (optional, 1-6 capitals or digits, default E): sheet numbers in the project set become `<prefix>-NN`.
    - `plumbing.risers[]` for cold-water, hot-water or drainage: `id`, `kind`, `fixtures` keyed by panel template name or panel id, each a map of data pack fixture type -> count; optional `head` panel and `name`.
    - `substation` only for an own MV/LV substation (needs `supply.source` kind transformer): `id`, `name`, `primary_kv`, `transformer` {id, vector_group}, `mv_cells` [{id, kind, label, rated_a}] copied as the designer gives them; exactly one cell of kind transformer.
    - `generator` only when the user mentions a standby set: `id`, `panels` it backs (subtrees included) and/or global `circuits` ids; `derating` and `motor_start_multiple` only with a cited source.

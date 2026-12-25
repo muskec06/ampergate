@@ -1,0 +1,1308 @@
+{
+ "format": "agd",
+ "items": [
+  {
+   "h": 410.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 584.0,
+   "x": 5.0,
+   "y": 5.0
+  },
+  {
+   "h": 54.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 459.0,
+   "y": 5.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 459.0,
+   "y": 5.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 459.0,
+   "y": 11.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 459.0,
+   "y": 17.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 459.0,
+   "y": 23.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 459.0,
+   "y": 29.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 459.0,
+   "y": 35.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 459.0,
+   "y": 41.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 459.0,
+   "y": 47.0
+  },
+  {
+   "ref": "sheet",
+   "role": "frame",
+   "type": "line",
+   "x1": 499.0,
+   "x2": 499.0,
+   "y1": 17.0,
+   "y2": 53.0
+  },
+  {
+   "columns": [
+    {
+     "header": {
+      "args": {},
+      "key": "set.col.no",
+      "literal": null
+     },
+     "width": 22.0
+    },
+    {
+     "header": {
+      "args": {},
+      "key": "set.col.title",
+      "literal": null
+     },
+     "width": 150.0
+    },
+    {
+     "header": {
+      "args": {},
+      "key": "set.col.size",
+      "literal": null
+     },
+     "width": 30.0
+    }
+   ],
+   "ref": "sheet",
+   "role": "table",
+   "row_height": 6.0,
+   "rows": [
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-02"
+     },
+     {
+      "args": {},
+      "key": "drawing.title.riser",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "841 x 594"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-03"
+     },
+     {
+      "args": {
+       "page": "1",
+       "pages": "3"
+      },
+      "key": "table.title.load_schedule",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "594 x 420"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-04"
+     },
+     {
+      "args": {
+       "page": "2",
+       "pages": "3"
+      },
+      "key": "table.title.load_schedule",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "594 x 420"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-05"
+     },
+     {
+      "args": {
+       "page": "3",
+       "pages": "3"
+      },
+      "key": "table.title.load_schedule",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-06"
+     },
+     {
+      "args": {
+       "page": "1",
+       "pages": "2"
+      },
+      "key": "table.title.voltage_drop",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "594 x 420"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-07"
+     },
+     {
+      "args": {
+       "page": "2",
+       "pages": "2"
+      },
+      "key": "table.title.voltage_drop",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "594 x 420"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-08"
+     },
+     {
+      "args": {
+       "page": "1",
+       "pages": "1"
+      },
+      "key": "table.title.compensation",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-09"
+     },
+     {
+      "args": {
+       "page": "1",
+       "pages": "1"
+      },
+      "key": "table.title.earthing",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-10"
+     },
+     {
+      "args": {
+       "page": "1",
+       "pages": "1"
+      },
+      "key": "table.title.lighting",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-11"
+     },
+     {
+      "args": {
+       "page": "1",
+       "pages": "1"
+      },
+      "key": "table.title.lightning",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-12"
+     },
+     {
+      "args": {
+       "page": "1",
+       "pages": "1"
+      },
+      "key": "table.title.panel_modules",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-13"
+     },
+     {
+      "args": {
+       "page": "1",
+       "pages": "1"
+      },
+      "key": "table.title.main_devices",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "420 x 297"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-14"
+     },
+     {
+      "args": {
+       "page": "1",
+       "pages": "2"
+      },
+      "key": "table.title.short_circuit",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "594 x 420"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-15"
+     },
+     {
+      "args": {
+       "page": "2",
+       "pages": "2"
+      },
+      "key": "table.title.short_circuit",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "594 x 420"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-16"
+     },
+     {
+      "args": {
+       "page": "1",
+       "pages": "2"
+      },
+      "key": "table.title.selectivity",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "594 x 420"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-17"
+     },
+     {
+      "args": {
+       "page": "2",
+       "pages": "2"
+      },
+      "key": "table.title.selectivity",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "594 x 420"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-18"
+     },
+     {
+      "args": {
+       "page": "1",
+       "pages": "1"
+      },
+      "key": "table.title.generator",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "420 x 297"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-19"
+     },
+     {
+      "args": {
+       "page": "1",
+       "pages": "1"
+      },
+      "key": "table.title.weak_current",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "420 x 297"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-20"
+     },
+     {
+      "args": {
+       "page": "1",
+       "pages": "1"
+      },
+      "key": "table.title.plumbing",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "420 x 297"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-21"
+     },
+     {
+      "args": {
+       "page": "1",
+       "pages": "1"
+      },
+      "key": "table.title.bom",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-22"
+     },
+     {
+      "args": {
+       "page": "1",
+       "pages": "3"
+      },
+      "key": "table.title.labels",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "594 x 420"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-23"
+     },
+     {
+      "args": {
+       "page": "2",
+       "pages": "3"
+      },
+      "key": "table.title.labels",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "594 x 420"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-24"
+     },
+     {
+      "args": {
+       "page": "3",
+       "pages": "3"
+      },
+      "key": "table.title.labels",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-25"
+     },
+     {
+      "args": {},
+      "key": "drawing.title.compensation",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-26"
+     },
+     {
+      "args": {},
+      "key": "drawing.title.earthing",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-27"
+     },
+     {
+      "args": {},
+      "key": "drawing.title.lightning",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-28"
+     },
+     {
+      "args": {
+       "panel": "Main panel"
+      },
+      "key": "drawing.title.panel_front",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "420 x 297"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-29"
+     },
+     {
+      "args": {
+       "panel": "Floor 1 flat 1"
+      },
+      "key": "drawing.title.panel_front",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-30"
+     },
+     {
+      "args": {
+       "panel": "Floor 1 flat 2"
+      },
+      "key": "drawing.title.panel_front",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-31"
+     },
+     {
+      "args": {
+       "panel": "Floor 2 flat 1"
+      },
+      "key": "drawing.title.panel_front",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-32"
+     },
+     {
+      "args": {
+       "panel": "Floor 2 flat 2"
+      },
+      "key": "drawing.title.panel_front",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-33"
+     },
+     {
+      "args": {
+       "panel": "Floor 3 flat 1"
+      },
+      "key": "drawing.title.panel_front",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-34"
+     },
+     {
+      "args": {
+       "panel": "Floor 3 flat 2"
+      },
+      "key": "drawing.title.panel_front",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-35"
+     },
+     {
+      "args": {
+       "panel": "Floor 4 flat 1"
+      },
+      "key": "drawing.title.panel_front",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-36"
+     },
+     {
+      "args": {
+       "panel": "Floor 4 flat 2"
+      },
+      "key": "drawing.title.panel_front",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-37"
+     },
+     {
+      "args": {
+       "panel": "Floor 5 flat 1"
+      },
+      "key": "drawing.title.panel_front",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-38"
+     },
+     {
+      "args": {
+       "panel": "Floor 5 flat 2"
+      },
+      "key": "drawing.title.panel_front",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-39"
+     },
+     {
+      "args": {
+       "panel": "Common area panel"
+      },
+      "key": "drawing.title.panel_front",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-40"
+     },
+     {
+      "args": {
+       "panel": "Lift panel"
+      },
+      "key": "drawing.title.panel_front",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "297 x 210"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-41"
+     },
+     {
+      "args": {
+       "panel": "Main panel"
+      },
+      "key": "drawing.title.main_panel",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "420 x 297"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-42"
+     },
+     {
+      "args": {
+       "id": "gen"
+      },
+      "key": "drawing.title.generator_sld",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "420 x 297"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-43"
+     },
+     {
+      "args": {
+       "name": "TV/SAT"
+      },
+      "key": "drawing.title.weak_riser.tv",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "420 x 297"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-44"
+     },
+     {
+      "args": {
+       "name": "data"
+      },
+      "key": "drawing.title.weak_riser.data",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "420 x 297"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-45"
+     },
+     {
+      "args": {
+       "name": "Cold water"
+      },
+      "key": "drawing.title.plumbing.cold-water",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "420 x 297"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "E-46"
+     },
+     {
+      "args": {
+       "name": "Drainage"
+      },
+      "key": "drawing.title.plumbing.drainage",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "420 x 297"
+     }
+    ]
+   ],
+   "text_height": 2.5,
+   "type": "table",
+   "x": 15.0,
+   "y": 378.5
+  },
+  {
+   "anchor": "tl",
+   "box_w": 133.53,
+   "content": {
+    "args": {
+     "n": 46
+    },
+    "key": "set.subtitle",
+    "literal": null
+   },
+   "height": 3.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 15.0,
+   "y": 394.0
+  },
+  {
+   "anchor": "tl",
+   "box_w": 564.0,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example apartment block"
+   },
+   "height": 7.0,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 15.0,
+   "y": 405.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 49.63,
+   "content": {
+    "args": {},
+    "key": "drawing.title.draft",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 460.0,
+   "y": 6.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 32.0,
+   "content": {
+    "args": {
+     "hash": "6ca795aa06e0"
+    },
+    "key": "drawing.title.hash",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 460.0,
+   "y": 12.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 10.88,
+   "content": {
+    "args": {},
+    "key": "tb.drawing.sheet",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 460.0,
+   "y": 18.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 6.63,
+   "content": {
+    "args": {},
+    "key": "tb.drawing.scale",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 460.0,
+   "y": 24.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 6.63,
+   "content": {
+    "args": {},
+    "key": "tb.document.date",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 460.0,
+   "y": 30.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 16.5,
+   "content": {
+    "args": {},
+    "key": "tb.document.designer.name",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 460.0,
+   "y": 36.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 13.13,
+   "content": {
+    "args": {},
+    "key": "tb.document.owner",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 460.0,
+   "y": 42.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 9.38,
+   "content": {
+    "args": {},
+    "key": "tb.project.name",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 460.0,
+   "y": 48.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 43.75,
+   "content": {
+    "args": {},
+    "key": "drawing.title.cover",
+    "literal": null
+   },
+   "height": 3.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 460.0,
+   "y": 54.25
+  },
+  {
+   "anchor": "bl",
+   "box_w": 13.75,
+   "content": {
+    "args": {
+     "page": "E-01",
+     "pages": "46"
+    },
+    "key": "tb.sheet_of",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 500.0,
+   "y": 18.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 14.88,
+   "content": {
+    "args": {},
+    "key": "tb.scale.none",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 500.0,
+   "y": 24.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 15.0,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "2026-12-24"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 500.0,
+   "y": 30.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 21.88,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example Engineer"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 500.0,
+   "y": 36.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 19.25,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example Owner"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 500.0,
+   "y": 42.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 31.5,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example apartment block"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 500.0,
+   "y": 48.75
+  }
+ ],
+ "sheet": {
+  "height": 420.0,
+  "title": {
+   "drawing": {
+    "args": {},
+    "key": "drawing.title.cover",
+    "literal": null
+   },
+   "project": {
+    "args": {},
+    "key": null,
+    "literal": "Example apartment block"
+   }
+  },
+  "width": 594.0
+ },
+ "spec_hash": "6ca795aa06e0ac61c5ad7ca39c6c7a0718f973b9f01e4c95d1bf9a8fae47f9e9",
+ "symbols": {},
+ "version": 1
+}

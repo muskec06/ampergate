@@ -27,6 +27,7 @@ uv run ampergate main-panel examples/apartment-block.yaml --out out/  # main pan
 uv run ampergate generator-diagram examples/apartment-block.yaml --out out/  # standby supply single-line
 uv run ampergate weak-current examples/apartment-block.yaml --out out/  # weak-current riser per system
 uv run ampergate plumbing examples/apartment-block.yaml --out out/  # plumbing riser per riser
+uv run ampergate project-set examples/apartment-block.yaml --out out/set  # numbered sheet set with cover
 uv run ampergate substation-diagram examples/substation-office.yaml --out out/  # MV/LV single-line
 uv run ampergate rules list                                        # rule profiles
 uv run ampergate spec describe examples/apartment-block.yaml common-l1   # one element as JSON

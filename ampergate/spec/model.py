@@ -327,6 +327,7 @@ class Document(_Strict):
     stage: Text | None = None
     date: Text | None = None
     revision: Text | None = None
+    drawing_prefix: Annotated[str, Field(pattern=r"^[A-Z0-9]{1,6}$")] | None = None
     designer: Engineer = Engineer()
     drawn_by: Text | None = None
     checked_by: Text | None = None
