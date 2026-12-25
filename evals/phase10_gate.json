@@ -1,0 +1,49 @@
+{
+  "gate": "phase-10",
+  "items": [
+    {
+      "detail": "12.867 kVA, 11.411 kW, gen-demo-20",
+      "item": "sizing: common 10 840 W / cos phi / 0.95 = 12.867 kVA, 11.411 kW -> gen-demo-20",
+      "pass": true
+    },
+    {
+      "detail": "22.735 kVA",
+      "item": "motor start: pump 1.875 kVA x 6 -> 22.735 kVA during start <= 30 kVA",
+      "pass": true
+    },
+    {
+      "item": "single-line diagram: 5 files identical across two runs",
+      "pass": true
+    },
+    {
+      "item": "single-line diagram describe clean",
+      "pass": true
+    },
+    {
+      "item": "single-line diagram DXF audit clean (2 files)",
+      "pass": true
+    },
+    {
+      "detail": "30/30 detected, 0 false positives, 2 phase 10 seeds",
+      "item": "seeded faults incl. generator size and motor-start seeds",
+      "pass": true
+    },
+    {
+      "detail": "illustrative only (D-065, D-075); owner to supply",
+      "item": "real generator catalogue, site derating and motor start data",
+      "pass": null
+    },
+    {
+      "detail": "461 keys",
+      "item": "i18n key sets and placeholders equal",
+      "pass": true
+    },
+    {
+      "detail": "not checked (running in CI or --no-ci-check)",
+      "item": "CI green on main",
+      "pass": null
+    }
+  ],
+  "result": "PASS",
+  "run_time_s": 6.0
+}

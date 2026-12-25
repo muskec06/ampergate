@@ -3,10 +3,10 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-10/05-phase10-gate](steps/phase-10/05-phase10-gate.md)
+**Next step:** none scheduled — owner picks (or delegates) a later candidate, or supplies data for the open items below
 **Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-25 phase 10 interim](reports/2026-12-25-phase10-interim.md)
-**Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md))
+**Last report:** [2026-12-25 phase 10 phase-end](reports/2026-12-25-phase-10-phase-end.md)
+**Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md))
 
 ## Phases
 
@@ -22,20 +22,17 @@ Rules: CLAUDE.md -> "Session routine".
 | 7 | Import and audit | 5 | done |
 | 8 | Main panel | 5 | done |
 | 9 | Short-circuit and selectivity | 5 | done |
-| 10 | Generator sizing | 5 | active |
+| 10 | Generator sizing | 5 | done |
 
-## Phase 10 — Generator sizing
+## After phase 10
 
-Chosen by the agent on the owner's delegation (D-074). Remaining later candidates: weak-current
-and plumbing riser diagrams, MV/transformer single-line diagram.
+Phases 0-10 are done. Later candidates (docs/PROJECT.md section 7), not scheduled; the owner
+chooses one, or delegates the choice:
+- weak-current and plumbing riser diagrams
+- MV/transformer single-line diagram
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-generator-model](steps/phase-10/01-generator-model.md) | done | dff4b9b |
-| [02-generator-sizing](steps/phase-10/02-generator-sizing.md) | done | b5e2905 |
-| [03-motor-starting](steps/phase-10/03-motor-starting.md) | done | 2fa0254 |
-| [04-generator-diagram](steps/phase-10/04-generator-diagram.md) | done | bc083e2 |
-| [05-phase10-gate](steps/phase-10/05-phase10-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 ## Open items
@@ -52,6 +49,7 @@ and plumbing riser diagrams, MV/transformer single-line diagram.
 
 - Owner to confirm (phases 4-8): lumen-method reference (D-050); lightning option A (D-052); spare-ratio source and catalogue data for modules/enclosures (D-053, D-054); stated voltage drop own vs cumulative (D-064); first vendors and catalogue licence (D-065, docs/research/vendor-catalogues.md); heat-loss method and enclosure dissipation reference (D-067); DWG support and converter licence; a few real riser DXF files for import tuning.
 - Owner to supply/confirm (phase 9): supply fault level from the distribution company connection letter (or transformer data); short-circuit method and assumptions (D-070..D-072: c factors, infinite MV network, theta_e 160 degC, PE = phase conductor); a selectivity-ratio source if one is wanted for tr-interior (D-073); vendor breaking capacities, trip multiples and selectivity tables (private packs).
+- Owner to supply/confirm (phase 10): generator set catalogue (rated kVA, power factor, motor-start kVA and dip), site derating source, motor start multiple; whether backed panels count with their demand factor (D-076).
 
 States: pending · partial · done · skipped · deferred
 
@@ -60,6 +58,12 @@ States: pending · partial · done · skipped · deferred
 - Comparing DXF only within one process: hid ezdxf set-order nondeterminism (D-039); compare across processes.
 
 ## Handoff notes (last 3)
+
+### 05-phase10-gate — done (see git log)
+- What exists: scripts/gate_phase10.py (9 items, ~6 s, CI) -> evals/phase10_gate.json; STATUS "After phase 10"; phase-10 phase-end report
+- Next step will use: owner's choice of a later candidate, or real data for the open items
+- Run: uv run python scripts/gate_phase10.py --no-ci-check
+- Open: generator data and inputs are illustrative (D-075..D-077)
 
 ### 04-generator-diagram — done (bc083e2)
 - What exists: ampergate/layout/generator_sld.py (`layout_generator_sld`, `grid`) + generator_sld.yaml; CLI `generator-diagram`; goldens generator-sld.agd.json/.tr.svg; describe knows the generator id
@@ -72,9 +76,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `calc.generator` (id, chosen, rated_kva, required_kva, loads), `spec.generator.panels/circuits`, `calc.short_circuit` not needed
 - Run: uv run pytest -q tests/test_generator.py
 - Decision: D-077
-
-### 02-generator-sizing — done (b5e2905)
-- What exists: ampergate/calc/generator.py (`generator` -> `GeneratorResult`, `BackedLoad`); CalcResult.generator; rule AG-GEN-001 (+ fix hints, `generator` section kind); table generator (XLSX sheet, report, sources list derating); seed gen-too-small; no-breaker seed lists the new side effect
-- Next step will use: `GeneratorResult.loads`, `spec.generator.motor_start_multiple`, motor circuits (kind motor) inside backed panels, `GeneratorSet.motor_start_kva/dip_pct`
-- Run: uv run pytest -q tests/test_generator.py
-- Decision: D-076

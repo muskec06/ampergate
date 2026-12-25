@@ -5,3 +5,23 @@
 - Next step will use: `spec.generator`, `calc.panels[pid].demand_w/power_factor`, `calc.circuits[cid]`, `pack.generator_sets`
 - Run: uv run pytest -q tests/test_generator.py
 - Decision: D-074 (phase 10 chosen), D-075
+
+### 02-generator-sizing — done (b5e2905)
+- What exists: ampergate/calc/generator.py (`generator` -> `GeneratorResult`, `BackedLoad`); CalcResult.generator; rule AG-GEN-001 (+ fix hints, `generator` section kind); table generator (XLSX sheet, report, sources list derating); seed gen-too-small; no-breaker seed lists the new side effect
+- Next step will use: `GeneratorResult.loads`, `spec.generator.motor_start_multiple`, motor circuits (kind motor) inside backed panels, `GeneratorSet.motor_start_kva/dip_pct`
+- Run: uv run pytest -q tests/test_generator.py
+- Decision: D-076
+
+## Phase 10 — Generator sizing
+
+Chosen by the agent on the owner's delegation (D-074). Remaining later candidates: weak-current
+and plumbing riser diagrams, MV/transformer single-line diagram.
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-generator-model](steps/phase-10/01-generator-model.md) | done | dff4b9b |
+| [02-generator-sizing](steps/phase-10/02-generator-sizing.md) | done | b5e2905 |
+| [03-motor-starting](steps/phase-10/03-motor-starting.md) | done | 2fa0254 |
+| [04-generator-diagram](steps/phase-10/04-generator-diagram.md) | done | bc083e2 |
+| [05-phase10-gate](steps/phase-10/05-phase10-gate.md) | done | (see note) |
+| deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
