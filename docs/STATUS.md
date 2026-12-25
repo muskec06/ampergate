@@ -34,7 +34,7 @@ Chosen by the owner (D-087). Last listed later candidate.
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-plumbing-model](steps/phase-13/01-plumbing-model.md) | done | 4121c65 |
-| [02-plumbing-sizing](steps/phase-13/02-plumbing-sizing.md) | done | (see note) |
+| [02-plumbing-sizing](steps/phase-13/02-plumbing-sizing.md) | done | b3eaf5c |
 | [03-plumbing-riser](steps/phase-13/03-plumbing-riser.md) | pending | |
 | [04-phase13-gate](steps/phase-13/04-phase13-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
@@ -65,7 +65,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 02-plumbing-sizing — done (see git log)
+### 02-plumbing-sizing — done (b3eaf5c)
 - What exists: ampergate/calc/plumbing.py (`plumbing(spec, pack)` -> list[PlRiserResult] with PlSegment panel/depth/fixtures/own_units/units/dn, depth-first from the head); CalcResult.plumbing; rule AG-PL-001; table `plumbing` (sheet "Plumbing"); seed pl-no-pipe-step
 - Next step will use: `calc.plumbing[i].segments` (already in tree order with depth)
 - Run: uv run pytest -q tests/test_plumbing.py
