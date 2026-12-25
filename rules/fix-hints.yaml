@@ -87,3 +87,6 @@ hints:
   AG-GEN-001:
     - {kind: generator, fields: [panels, circuits, derating]}
     - {kind: project, fields: [data_pack], note: a larger generator set in the data pack}
+  AG-GEN-002:
+    - {kind: generator, fields: [motor_start_multiple, panels]}
+    - {kind: project, fields: [data_pack], note: a set with a larger motor-start kVA}

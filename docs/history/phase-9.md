@@ -37,3 +37,9 @@ and plumbing riser diagrams, MV/transformer single-line diagram, generator sizin
 - Next step will use: `calc.short_circuit` (points, pairs), seeds sc-breaking-exceeded / sc-min-fault-low / sel-ratio-low
 - Run: uv run pytest -q tests/test_shortcircuit.py
 - Decision: D-073
+
+### 05-phase9-gate — done (c6c8226)
+- What exists: scripts/gate_phase9.py (12 items, ~6 s, CI) -> evals/phase9_gate.json; STATUS "After phase 9" with the remaining candidates; phase-9 phase-end report
+- Next step will use: owner's choice of a later candidate, or real data for the open items
+- Run: uv run python scripts/gate_phase9.py --no-ci-check
+- Open: every short-circuit constant and the example fault level are unverified (D-070..D-073)

@@ -739,10 +739,17 @@
         "power_w": 10840
       }
     ],
+    "motor": "common-pump",
+    "motor_running_kva": 1.875,
+    "multiple": 6.0,
+    "multiple_source": "illustrative starting kVA multiple for tests; the real value comes from the motor or starter data",
     "pack": "illustrative",
     "rated_kva": 20.0,
     "required_kva": 12.867,
-    "required_kw": 11.411
+    "required_kw": 11.411,
+    "set_dip_pct": 30.0,
+    "set_motor_start_kva": 30.0,
+    "start_load_kva": 22.735
   },
   "lighting": {
     "formula_source": "lumen method (room index, utilisation and maintenance factors); reference to be confirmed by the owner",

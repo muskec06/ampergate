@@ -441,6 +441,17 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
                 "device": gr.chosen,
             }
         )
+        if gr.motor is not None and gr.start_load_kva is not None:
+            grows.append(
+                {
+                    "id": gr.motor,
+                    "role": TextContent(key="gen.role.motor_start"),
+                    "power_kw": None,
+                    "power_factor": None,
+                    "kva": gr.start_load_kva,
+                    "device": None if gr.set_motor_start_kva is None else f"{gr.set_motor_start_kva:g} kVA",
+                }
+            )
         dsrc = gr.derating_source or "-"
         gnotes = [
             TextContent(key="table.note.draft"),

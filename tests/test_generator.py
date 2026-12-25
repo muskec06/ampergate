@@ -78,3 +78,24 @@ def test_active_power_limits_choice() -> None:
     data["generator"] = {"id": "gen", "circuits": ["main-heat"], "derating": data["generator"]["derating"]}
     g = calculate(parse_spec(data)).generator
     assert g is not None and g.chosen == "gen-demo-33"
+
+
+def test_motor_start_hand_case() -> None:
+    """Largest backed motor: common-pump 1500 W / 0.8 = 1.875 kVA. While it starts (multiple 6):
+    (12 223.4 - 1 875 + 6 x 1 875) / 1000 / 0.95 = 22.735 kVA <= 30 kVA (gen-demo-20 at 30 % dip)."""
+    spec = load_spec(EXAMPLE)
+    calc = calculate(spec)
+    g = calc.generator
+    assert g is not None and g.motor == "common-pump"
+    total = 10840 / calc.panels["common"].power_factor
+    assert g.start_load_kva == pytest.approx((total - 1875 + 6 * 1875) / 1000 / 0.95)
+    assert g.set_motor_start_kva == 30 and g.set_dip_pct == 30
+    assert "AG-GEN-002" not in {f.rule_id for f in run_checks(spec, calc).findings}
+
+
+def test_motor_start_skipped_without_multiple() -> None:
+    data = yaml.safe_load(EXAMPLE.read_text(encoding="utf-8"))
+    del data["generator"]["motor_start_multiple"]
+    spec = parse_spec(data)
+    report = run_checks(spec, calculate(spec))
+    assert "AG-GEN-002" in {s.rule_id for s in report.skipped}

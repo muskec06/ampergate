@@ -11,6 +11,15 @@ with their installed power and power factor.
 
 with d the site derating (spec, cited; 1 when absent). Chosen set: smallest rated_kva at or above
 S_req whose rated_kva x rated_power_factor is at or above P_req (ties: key). None fits -> AG-GEN-001.
+
+Largest motor start (step 03): among motor circuits in the backed subtrees and the backed circuits,
+the one with the largest running apparent power S_m = P / cos(phi). With k the spec's
+motor_start_multiple (cited), the load while it starts is
+
+    S_start = (sum(S_i) - S_m + k * S_m) / 1000 / d      [kVA]
+
+compared with the chosen set's motor_start_kva at its stated voltage dip (catalogue). Without k or
+without the catalogue value the check is not run.
 """
 
 from __future__ import annotations
@@ -48,6 +57,13 @@ class GeneratorResult(_R):
     chosen: str | None
     rated_kva: float | None
     largest_kva: float | None
+    motor: str | None = None
+    motor_running_kva: float | None = None
+    start_load_kva: float | None = None
+    set_motor_start_kva: float | None = None
+    set_dip_pct: float | None = None
+    multiple: float | None = None
+    multiple_source: str | None = None
 
 
 def _ancestors(pid: str, parent: dict[str, str | None]) -> list[str]:
@@ -67,6 +83,7 @@ def generator(
     if gen is None or pack is None:
         return None
     parent = {p.id: p.parent for p in spec.panels}
+    spec_kind = {c.id: c.kind for c in spec.circuits}
     backed = set(gen.panels)
     loads: list[BackedLoad] = []
     for pid in gen.panels:
@@ -105,6 +122,20 @@ def generator(
     )
     chosen = fits[0][1] if fits else None
     largest = max((g.rated_kva for g in pack.generator_sets.values()), default=None)
+    covered = {pid for pid in parent if pid in backed or backed & set(_ancestors(pid, parent))}
+    motors = sorted(
+        (cr.installed_w / cr.power_factor, cid)
+        for cid, cr in circuits.items()
+        if spec_kind.get(cid) == "motor" and (cr.panel_id in covered or cid in gen.circuits)
+    )
+    motor, s_m, start, multiple = None, None, None, None
+    if motors:
+        s_m, motor = max(motors, key=lambda m: (m[0], m[1]))
+        if gen.motor_start_multiple is not None:
+            multiple = gen.motor_start_multiple.value
+            total = sum(x.apparent_va for x in loads)
+            start = (total - s_m + multiple * s_m) / 1000 / d
+    chosen_set = pack.generator_sets[chosen] if chosen else None
     return GeneratorResult(
         id=gen.id,
         pack=pack.header.name,
@@ -116,4 +147,11 @@ def generator(
         chosen=chosen,
         rated_kva=pack.generator_sets[chosen].rated_kva if chosen else None,
         largest_kva=largest,
+        motor=motor,
+        motor_running_kva=None if s_m is None else s_m / 1000,
+        start_load_kva=start,
+        set_motor_start_kva=chosen_set.motor_start_kva if chosen_set else None,
+        set_dip_pct=chosen_set.dip_pct if chosen_set else None,
+        multiple=multiple,
+        multiple_source=gen.motor_start_multiple.source if gen.motor_start_multiple is not None else None,
     )

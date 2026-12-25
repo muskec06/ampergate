@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/apartment-block.yaml
+fault: the pump starts at 15 times its running kVA; the load during start exceeds the set's motor-start capability
+patch:
+  - {op: set, path: generator/motor_start_multiple/value, value: 15}
+expect: {rule: AG-GEN-002, element: gen}
+also: []

@@ -224,13 +224,38 @@ def _lightning(spec: Spec, calc: CalcResult) -> list[Finding]:
     return out
 
 
-def _generator(calc: CalcResult) -> list[Finding]:
+def _generator(calc: CalcResult, skipped: list[Skipped]) -> list[Finding]:
     """AG-GEN-001: no generator set in the pack covers the required apparent and active power
-    (value: required kVA, limit: largest set in the pack)."""
+    (value: required kVA, limit: largest set in the pack). AG-GEN-002 (warning): load while the largest
+    backed motor starts above the set's motor-start kVA (catalogue, at its voltage dip)."""
     g = calc.generator
-    if g is None or g.chosen is not None:
+    if g is None:
         return []
     derating = f"; derating {g.derating:g} ({g.derating_source})" if g.derating_source else ""
+    if g.chosen is not None:
+        if g.motor is None:
+            return []
+        if g.start_load_kva is None or g.set_motor_start_kva is None:
+            skipped.append(Skipped(rule_id="AG-GEN-002", reason="no-motor-start-data"))
+            return []
+        if g.start_load_kva <= g.set_motor_start_kva:
+            return []
+        dip = "-" if g.set_dip_pct is None else f"{g.set_dip_pct:g} %"
+        return [
+            Finding(
+                rule_id="AG-GEN-002",
+                severity="warning",
+                element_id=g.id,
+                value=round(g.start_load_kva, 3),
+                limit=g.set_motor_start_kva,
+                unit="kVA",
+                source=(
+                    f"data pack {g.pack} ({g.chosen}, motor-start kVA at {dip} dip); "
+                    f"start multiple {g.multiple:g} ({g.multiple_source}); motor {g.motor}{derating}"
+                ),
+                verified=False,
+            )
+        ]
     return [
         Finding(
             rule_id="AG-GEN-001",
@@ -632,7 +657,7 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
     findings += _main_devices(calc)
     findings += _short_circuit(calc)
     findings += _selectivity(spec, calc, skipped)
-    findings += _generator(calc)
+    findings += _generator(calc, skipped)
     found = {(f.rule_id, f.element_id) for f in findings}
     findings += [
         f for f in _rows(spec, calc) if not any((r, f.element_id) in found for r in ("AG-ENC-002", "AG-ENC-003"))
