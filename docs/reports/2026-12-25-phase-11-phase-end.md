@@ -13,7 +13,7 @@ quantity table and one riser sheet per system. No regulation minimums are checke
 | 11/01 weak-current-model | 6e382ca | Spec `weak_current.systems[]`, expanded to outlets per panel. |
 | 11/02 weak-current-quantities | 4015270 | Outlets, riser and outlet cable estimates; AG-WC-001; table. |
 | 11/03 weak-current-riser | 7d4fd51 | Indented tree riser sheet per system (en, tr; SVG, DXF). |
-| 11/04 phase11-gate | see STATUS | Gate over hand cases, seed and drawing determinism. |
+| 11/04 phase11-gate | ea8e1d1 | Gate over hand cases, seed and drawing determinism. |
 
 ## Measurements
 | Metric | Value | Previous | Target |

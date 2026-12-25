@@ -15,5 +15,5 @@ Chosen by the owner (weak-current part of the candidate; plumbing risers stay a 
 | [01-weak-current-model](steps/phase-11/01-weak-current-model.md) | done | 6e382ca |
 | [02-weak-current-quantities](steps/phase-11/02-weak-current-quantities.md) | done | 4015270 |
 | [03-weak-current-riser](steps/phase-11/03-weak-current-riser.md) | done | 7d4fd51 |
-| [04-phase11-gate](steps/phase-11/04-phase11-gate.md) | done | (see note) |
+| [04-phase11-gate](steps/phase-11/04-phase11-gate.md) | done | ea8e1d1 |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
