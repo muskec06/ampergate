@@ -31,7 +31,7 @@ and plumbing riser diagrams, MV/transformer single-line diagram.
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-generator-model](steps/phase-10/01-generator-model.md) | done | (see note) |
+| [01-generator-model](steps/phase-10/01-generator-model.md) | done | dff4b9b |
 | [02-generator-sizing](steps/phase-10/02-generator-sizing.md) | pending | |
 | [03-motor-starting](steps/phase-10/03-motor-starting.md) | pending | |
 | [04-generator-diagram](steps/phase-10/04-generator-diagram.md) | pending | |
@@ -61,7 +61,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 01-generator-model — done (see git log)
+### 01-generator-model — done (dff4b9b)
 - What exists: spec `Generator` (spec.generator; checks in expand `_check_site`), data `GeneratorSet`/`GeneratorTables`, `DataPack.generator_sets`, data/illustrative/generators.yaml (20/33/66/110 kVA); example backs panel common; tests/test_generator.py
 - Next step will use: `spec.generator`, `calc.panels[pid].demand_w/power_factor`, `calc.circuits[cid]`, `pack.generator_sets`
 - Run: uv run pytest -q tests/test_generator.py
