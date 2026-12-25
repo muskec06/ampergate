@@ -28,7 +28,7 @@ Rules: CLAUDE.md -> "Session routine".
 | --- | --- | --- |
 | [01-catalogue-model](steps/phase-8/01-catalogue-model.md) | done | 957175a |
 | [02-mccb-dimensions](steps/phase-8/02-mccb-dimensions.md) | done | 1ebaede |
-| [03-busbar-heat](steps/phase-8/03-busbar-heat.md) | done | (see note) |
+| [03-busbar-heat](steps/phase-8/03-busbar-heat.md) | done | daf0319 |
 | [04-main-panel-layout](steps/phase-8/04-main-panel-layout.md) | pending | |
 | [05-phase8-gate](steps/phase-8/05-phase8-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 03-busbar-heat — done (see git log)
+### 03-busbar-heat — done (daf0319)
 - What exists: data `Busbar`/busbars.yaml, `Enclosure.max_dissipation_w`; maindevices.py busbar choice, `MainDevice.load_a/loss_w`, `MainDevicesResult.busbar*/loss_w/enclosure/max_dissipation_w`, `LOSS_SOURCE`; rules AG-BUS-001, AG-HEAT-001; seed main-heat-loss; hand cases in tests/test_main_devices.py
 - Next step will use: `calc.main_devices` (devices with width/height_mm, busbar, enclosure) for the front-view layout
 - Run: uv run ampergate check examples/apartment-block.yaml --out out/
