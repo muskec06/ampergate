@@ -57,7 +57,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 05-phase8-gate — done (see git log)
+### 05-phase8-gate — done (2c5f423)
 - What exists: scripts/gate_phase8.py (12 items, ~5 s, CI) -> evals/phase8_gate.json; STATUS "After the scheduled plan" with the later candidates; phase-8 phase-end report with all owner items
 - Next step will use: owner's choice of a later candidate, or real data for the open items
 - Run: uv run python scripts/gate_phase8.py --no-ci-check

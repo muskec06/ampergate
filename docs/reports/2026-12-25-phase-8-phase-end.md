@@ -10,7 +10,7 @@ value is confirmed by the owner yet, and reports mark them unverified.
 ## Finished steps (this period)
 | Step | Commit | One sentence |
 | --- | --- | --- |
-| 8/05 phase8-gate | see STATUS | Gate over catalogue, hand cases, seeds and the main panel drawing. |
+| 8/05 phase8-gate | 2c5f423 | Gate over catalogue, hand cases, seeds and the main panel drawing. |
 | 8/01–8/04 | 957175a..9c4965a | See the phase 8 interim report. |
 
 ## Measurements

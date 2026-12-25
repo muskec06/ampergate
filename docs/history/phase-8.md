@@ -23,5 +23,5 @@ Older handoff notes.
 | [02-mccb-dimensions](steps/phase-8/02-mccb-dimensions.md) | done | 1ebaede |
 | [03-busbar-heat](steps/phase-8/03-busbar-heat.md) | done | daf0319 |
 | [04-main-panel-layout](steps/phase-8/04-main-panel-layout.md) | done | 9c4965a |
-| [05-phase8-gate](steps/phase-8/05-phase8-gate.md) | done | (see note) |
+| [05-phase8-gate](steps/phase-8/05-phase8-gate.md) | done | 2c5f423 |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
