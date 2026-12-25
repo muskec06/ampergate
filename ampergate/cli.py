@@ -440,7 +440,12 @@ def describe(
     ids: set[str] | None = None
     if spec is not None:
         s = _load(spec)
-        ids = {p.id for p in s.panels} | {c.id for c in s.circuits} | {e.id for e in s.earthing.electrodes}
+        ids = (
+            {p.id for p in s.panels}
+            | {c.id for c in s.circuits}
+            | {e.id for e in s.earthing.electrodes}
+            | ({s.generator.id} if s.generator else set())
+        )
         if s.lightning is not None:
             ids.add("lightning")
     typer.echo(describe_drawing(loaded, ids), nl=False)
@@ -610,6 +615,31 @@ def main_panel(
         (out / f"main-panel.{code}.svg").write_text(render_svg(drawing, code), encoding="utf-8")
         (out / f"main-panel.{code}.dxf").write_text(render_dxf(drawing, code, spec_json=spec_json), encoding="utf-8")
     typer.echo(t("cli.wrote", language, path=out / "main-panel.agd.json"))
+
+
+@app.command("generator-diagram")
+def generator_diagram(
+    spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
+    out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
+    lang: LangOption = None,
+) -> None:
+    """Standby supply single-line diagram; generator-sld.agd.json, SVG and DXF (en, tr)."""
+    from ampergate.layout.generator_sld import layout_generator_sld
+
+    _check_lang(lang)
+    loaded = _load(spec, lang)
+    language = lang or loaded.project.language
+    drawing = layout_generator_sld(loaded, calculate(loaded))
+    if drawing is None:
+        typer.echo(t("cli.no_generator", language))
+        raise typer.Exit(1)
+    out.mkdir(parents=True, exist_ok=True)
+    spec_json = canonical_json(loaded)
+    write_agd(drawing, out / "generator-sld.agd.json")
+    for code in LANGUAGES:
+        (out / f"generator-sld.{code}.svg").write_text(render_svg(drawing, code), encoding="utf-8")
+        (out / f"generator-sld.{code}.dxf").write_text(render_dxf(drawing, code, spec_json=spec_json), encoding="utf-8")
+    typer.echo(t("cli.wrote", language, path=out / "generator-sld.agd.json"))
 
 
 @app.command()

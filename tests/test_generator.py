@@ -8,10 +8,14 @@ from pathlib import Path
 
 import pytest
 import yaml
+from typer.testing import CliRunner
 
 from ampergate.calc import calculate
+from ampergate.cli import app
 from ampergate.data import load_pack
+from ampergate.drawing.model import Rect
 from ampergate.i18n.errors import AgError
+from ampergate.layout.generator_sld import layout_generator_sld
 from ampergate.rules.builtin import run_checks
 from ampergate.spec import load_spec
 from ampergate.spec.load import parse_spec
@@ -99,3 +103,29 @@ def test_motor_start_skipped_without_multiple() -> None:
     spec = parse_spec(data)
     report = run_checks(spec, calculate(spec))
     assert "AG-GEN-002" in {s.rule_id for s in report.skipped}
+
+
+def test_diagram_golden_and_describe(tmp_path: Path) -> None:
+    res = CliRunner().invoke(app, ["generator-diagram", str(EXAMPLE), "--out", str(tmp_path)])
+    assert res.exit_code == 0, res.output
+    golden = EXAMPLE.parent.parent / "tests" / "golden"
+    for name in ("generator-sld.agd.json", "generator-sld.tr.svg"):
+        assert (tmp_path / name).read_bytes() == (golden / f"apartment-block.{name}").read_bytes(), name
+    res = CliRunner().invoke(app, ["describe", str(tmp_path / "generator-sld.agd.json"), "--spec", str(EXAMPLE)])
+    assert "refs not in spec: none" in res.output and "text over box: none" in res.output
+
+
+def test_diagram_one_box_per_load() -> None:
+    data = yaml.safe_load(EXAMPLE.read_text(encoding="utf-8"))
+    data["generator"]["circuits"] = ["floor1-1-k1"]
+    spec = parse_spec(data)
+    drawing = layout_generator_sld(spec, calculate(spec))
+    assert drawing is not None
+    boxes = {i.ref for i in drawing.items if isinstance(i, Rect) and i.role == "device"}
+    assert {"common", "floor1-1-k1", "gen", "main"} <= boxes
+
+
+def test_diagram_none_without_generator() -> None:
+    spec = load_spec(EXAMPLE)
+    calc = calculate(spec).model_copy(update={"generator": None})
+    assert layout_generator_sld(spec, calc) is None

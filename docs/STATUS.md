@@ -3,9 +3,9 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-10/04-generator-diagram](steps/phase-10/04-generator-diagram.md)
-**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-25 phase 9 phase-end](reports/2026-12-25-phase-9-phase-end.md)
+**Next step:** [phase-10/05-phase10-gate](steps/phase-10/05-phase10-gate.md)
+**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Last report:** [2026-12-25 phase 10 interim](reports/2026-12-25-phase10-interim.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md))
 
 ## Phases
@@ -34,7 +34,7 @@ and plumbing riser diagrams, MV/transformer single-line diagram.
 | [01-generator-model](steps/phase-10/01-generator-model.md) | done | dff4b9b |
 | [02-generator-sizing](steps/phase-10/02-generator-sizing.md) | done | b5e2905 |
 | [03-motor-starting](steps/phase-10/03-motor-starting.md) | done | 2fa0254 |
-| [04-generator-diagram](steps/phase-10/04-generator-diagram.md) | pending | |
+| [04-generator-diagram](steps/phase-10/04-generator-diagram.md) | done | (see note) |
 | [05-phase10-gate](steps/phase-10/05-phase10-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -61,6 +61,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 04-generator-diagram — done (see git log)
+- What exists: ampergate/layout/generator_sld.py (`layout_generator_sld`, `grid`) + generator_sld.yaml; CLI `generator-diagram`; goldens generator-sld.agd.json/.tr.svg; describe knows the generator id
+- Next step will use: `calc.generator`, `layout_generator_sld`, seeds gen-too-small / gen-motor-start
+- Run: uv run ampergate generator-diagram examples/apartment-block.yaml --out out/
+- Decision: D-078
+
 ### 03-motor-starting — done (2fa0254)
 - What exists: generator.py motor-start fields (`motor`, `motor_running_kva`, `start_load_kva`, `set_motor_start_kva`, `set_dip_pct`, `multiple`); rule AG-GEN-002 (+ skip reason no-motor-start-data, fix hints); motor-start row in the generator table; seed gen-motor-start
 - Next step will use: `calc.generator` (id, chosen, rated_kva, required_kva, loads), `spec.generator.panels/circuits`, `calc.short_circuit` not needed
@@ -72,9 +78,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `GeneratorResult.loads`, `spec.generator.motor_start_multiple`, motor circuits (kind motor) inside backed panels, `GeneratorSet.motor_start_kva/dip_pct`
 - Run: uv run pytest -q tests/test_generator.py
 - Decision: D-076
-
-### 01-generator-model — done (dff4b9b)
-- What exists: spec `Generator` (spec.generator; checks in expand `_check_site`), data `GeneratorSet`/`GeneratorTables`, `DataPack.generator_sets`, data/illustrative/generators.yaml (20/33/66/110 kVA); example backs panel common; tests/test_generator.py
-- Next step will use: `spec.generator`, `calc.panels[pid].demand_w/power_factor`, `calc.circuits[cid]`, `pack.generator_sets`
-- Run: uv run pytest -q tests/test_generator.py
-- Decision: D-074 (phase 10 chosen), D-075
