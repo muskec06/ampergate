@@ -32,7 +32,7 @@ Chosen by the owner (weak-current part of the candidate; plumbing risers stay a 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-weak-current-model](steps/phase-11/01-weak-current-model.md) | done | 6e382ca |
-| [02-weak-current-quantities](steps/phase-11/02-weak-current-quantities.md) | done | (see note) |
+| [02-weak-current-quantities](steps/phase-11/02-weak-current-quantities.md) | done | 4015270 |
 | [03-weak-current-riser](steps/phase-11/03-weak-current-riser.md) | pending | |
 | [04-phase11-gate](steps/phase-11/04-phase11-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
@@ -61,7 +61,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 02-weak-current-quantities — done (see git log)
+### 02-weak-current-quantities — done (4015270)
 - What exists: ampergate/calc/weakcurrent.py (`weak_current` -> list[`WcSystemResult`], `WcBox`); CalcResult.weak_current; rule AG-WC-001 (+ fix hint); table weak_current (XLSX sheet, report, allowance in sources); seed wc-no-feeder-length
 - Next step will use: `calc.weak_current` (head, boxes with panel/outlets/riser_m, cable), `spec.panels` tree
 - Run: uv run pytest -q tests/test_weak_current.py
