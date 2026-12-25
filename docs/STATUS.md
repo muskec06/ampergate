@@ -33,7 +33,7 @@ and plumbing riser diagrams, MV/transformer single-line diagram, generator sizin
 | [01-supply-impedance](steps/phase-9/01-supply-impedance.md) | done | feed023 |
 | [02-max-fault-currents](steps/phase-9/02-max-fault-currents.md) | done | 08b39f9 |
 | [03-min-fault-disconnection](steps/phase-9/03-min-fault-disconnection.md) | done | 166b942 |
-| [04-selectivity](steps/phase-9/04-selectivity.md) | done | (see note) |
+| [04-selectivity](steps/phase-9/04-selectivity.md) | done | 6627059 |
 | [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -59,7 +59,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 04-selectivity — done (see git log)
+### 04-selectivity — done (6627059)
 - What exists: shortcircuit.py `SelPair` (ratio, current_selective), `ShortCircuitResult.pairs`, `FaultPoint.rated_a`, SEL_SOURCE; profile check `selectivity_ratio` (IL-SELECT 1.6); rules AG-SEL-101/102; table selectivity; seed sel-ratio-low; baseline lists the new example findings; test that rule texts use only element/value/unit (fixed AG-LUX-001)
 - Next step will use: `calc.short_circuit` (points, pairs), seeds sc-breaking-exceeded / sc-min-fault-low / sel-ratio-low
 - Run: uv run pytest -q tests/test_shortcircuit.py

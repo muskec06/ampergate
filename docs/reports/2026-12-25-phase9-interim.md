@@ -14,7 +14,7 @@ Method after IEC 60909-0:2016 and IEC 60364-4-41; every constant and assumption 
 | 9/01 supply-impedance | feed023 | `supply.source` (network or transformer); source and cable impedances. |
 | 9/02 max-fault-currents | 08b39f9 | Ik3max per busbar; AG-SC-001 breaking capacity; short-circuit table. |
 | 9/03 min-fault-disconnection | 166b942 | Ik1min at line ends vs instantaneous trip; AG-SC-002. |
-| 9/04 selectivity | see STATUS | Rated-current ratio (AG-SEL-101) and short-circuit zone (AG-SEL-102). |
+| 9/04 selectivity | 6627059 | Rated-current ratio (AG-SEL-101) and short-circuit zone (AG-SEL-102). |
 
 ## Measurements
 | Metric | Value | Previous | Target |
