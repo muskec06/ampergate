@@ -32,7 +32,7 @@ and plumbing riser diagrams, MV/transformer single-line diagram.
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-generator-model](steps/phase-10/01-generator-model.md) | done | dff4b9b |
-| [02-generator-sizing](steps/phase-10/02-generator-sizing.md) | done | (see note) |
+| [02-generator-sizing](steps/phase-10/02-generator-sizing.md) | done | b5e2905 |
 | [03-motor-starting](steps/phase-10/03-motor-starting.md) | pending | |
 | [04-generator-diagram](steps/phase-10/04-generator-diagram.md) | pending | |
 | [05-phase10-gate](steps/phase-10/05-phase10-gate.md) | pending | |
@@ -61,7 +61,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 02-generator-sizing — done (see git log)
+### 02-generator-sizing — done (b5e2905)
 - What exists: ampergate/calc/generator.py (`generator` -> `GeneratorResult`, `BackedLoad`); CalcResult.generator; rule AG-GEN-001 (+ fix hints, `generator` section kind); table generator (XLSX sheet, report, sources list derating); seed gen-too-small; no-breaker seed lists the new side effect
 - Next step will use: `GeneratorResult.loads`, `spec.generator.motor_start_multiple`, motor circuits (kind motor) inside backed panels, `GeneratorSet.motor_start_kva/dip_pct`
 - Run: uv run pytest -q tests/test_generator.py
