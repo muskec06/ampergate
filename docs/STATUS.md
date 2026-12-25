@@ -30,7 +30,7 @@ and plumbing riser diagrams, MV/transformer single-line diagram, generator sizin
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-supply-impedance](steps/phase-9/01-supply-impedance.md) | done | (see note) |
+| [01-supply-impedance](steps/phase-9/01-supply-impedance.md) | done | feed023 |
 | [02-max-fault-currents](steps/phase-9/02-max-fault-currents.md) | pending | |
 | [03-min-fault-disconnection](steps/phase-9/03-min-fault-disconnection.md) | pending | |
 | [04-selectivity](steps/phase-9/04-selectivity.md) | pending | |
@@ -59,7 +59,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 01-supply-impedance — done (see git log)
+### 01-supply-impedance — done (feed023)
 - What exists: spec `SupplySource` (supply.source network|transformer), ampergate/calc/shortcircuit.py (`impedances`, `source_impedance`, `Impedance`, `ScImpedances`, C_MAX/C_MIN, METHOD_SOURCE); example has a 10 kA illustrative network source; tests/test_shortcircuit.py
 - Next step will use: `impedances(spec, calc.selection, pack).at[eid]` (cumulative R, X), `C_MAX`
 - Run: uv run pytest -q tests/test_shortcircuit.py
