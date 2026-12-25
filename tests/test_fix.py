@@ -92,7 +92,7 @@ def test_cli(tmp_path: Path) -> None:
     runner = CliRunner()
     res = runner.invoke(app, ["fix-plan", str(EXAMPLE)])
     assert res.exit_code == 0, res.output
-    assert {i["rule_id"] for i in json.loads(res.output)} == {"AG-BAL-001"}
+    assert {i["rule_id"] for i in json.loads(res.output)} == {"AG-BAL-001", "AG-SEL-101", "AG-SEL-102"}
     faulty = tmp_path / "f.yaml"
     faulty.write_text(dump_yaml(_seeded("wide-roof-mesh")), encoding="utf-8")
     res = runner.invoke(app, ["fix-loop", str(faulty), "--set", "lightning.mesh_m=10"])

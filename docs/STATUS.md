@@ -3,9 +3,9 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-9/04-selectivity](steps/phase-9/04-selectivity.md)
-**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-25 phase 8 phase-end](reports/2026-12-25-phase-8-phase-end.md)
+**Next step:** [phase-9/05-phase9-gate](steps/phase-9/05-phase9-gate.md)
+**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Last report:** [2026-12-25 phase 9 interim](reports/2026-12-25-phase9-interim.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md))
 
 ## Phases
@@ -33,7 +33,7 @@ and plumbing riser diagrams, MV/transformer single-line diagram, generator sizin
 | [01-supply-impedance](steps/phase-9/01-supply-impedance.md) | done | feed023 |
 | [02-max-fault-currents](steps/phase-9/02-max-fault-currents.md) | done | 08b39f9 |
 | [03-min-fault-disconnection](steps/phase-9/03-min-fault-disconnection.md) | done | 166b942 |
-| [04-selectivity](steps/phase-9/04-selectivity.md) | pending | |
+| [04-selectivity](steps/phase-9/04-selectivity.md) | done | (see note) |
 | [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -59,6 +59,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 04-selectivity — done (see git log)
+- What exists: shortcircuit.py `SelPair` (ratio, current_selective), `ShortCircuitResult.pairs`, `FaultPoint.rated_a`, SEL_SOURCE; profile check `selectivity_ratio` (IL-SELECT 1.6); rules AG-SEL-101/102; table selectivity; seed sel-ratio-low; baseline lists the new example findings; test that rule texts use only element/value/unit (fixed AG-LUX-001)
+- Next step will use: `calc.short_circuit` (points, pairs), seeds sc-breaking-exceeded / sc-min-fault-low / sel-ratio-low
+- Run: uv run pytest -q tests/test_shortcircuit.py
+- Decision: D-073
+
 ### 03-min-fault-disconnection — done (166b942)
 - What exists: shortcircuit.py `ik1min_a`, THETA_E_C, MIN_SOURCE; `FaultPoint.ik1min_a/instant_trip_a`; BreakerSeries.instant_trip_x (illustrative B 5, C 10, MCCB 10); rule AG-SC-002 (+ fix hints); table columns; seed sc-min-fault-low; 3 older seeds list the new side effect
 - Next step will use: `FaultPoint` (location, ik3max_ka, instant_trip_a), selection breaker ratings per element, parent panel chain
@@ -70,9 +76,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `impedances(...).at[circuit id]` (circuit end), `C_MIN`, `FaultPoint`, table short_circuit for new columns
 - Run: uv run ampergate check examples/apartment-block.yaml --out out/
 - Decision: D-071
-
-### 01-supply-impedance — done (feed023)
-- What exists: spec `SupplySource` (supply.source network|transformer), ampergate/calc/shortcircuit.py (`impedances`, `source_impedance`, `Impedance`, `ScImpedances`, C_MAX/C_MIN, METHOD_SOURCE); example has a 10 kA illustrative network source; tests/test_shortcircuit.py
-- Next step will use: `impedances(spec, calc.selection, pack).at[eid]` (cumulative R, X), `C_MAX`
-- Run: uv run pytest -q tests/test_shortcircuit.py
-- Decision: D-069 (phase 9 chosen), D-070

@@ -5,3 +5,16 @@ base: examples/apartment-block.yaml
 results:
   - AG-BAL-001 common   # lighting on L3, sockets and most lighting on L2: imbalance above the illustrative 10 %
   - AG-BAL-001 main     # flats are single-phase and balanced greedily; common pulls L2 up
+  - AG-SEL-101 lift     # common feeder 25 A over lift feeder 16 A: ratio 1.56 below the illustrative 1.6
+  - AG-SEL-102 common   # fault current at its downstream devices above its instantaneous trip; manufacturer table needed
+  - AG-SEL-102 floor1-1
+  - AG-SEL-102 floor1-2
+  - AG-SEL-102 floor2-1
+  - AG-SEL-102 floor2-2
+  - AG-SEL-102 floor3-1
+  - AG-SEL-102 floor3-2
+  - AG-SEL-102 floor4-1
+  - AG-SEL-102 floor4-2
+  - AG-SEL-102 floor5-1
+  - AG-SEL-102 floor5-2
+  - AG-SEL-102 main

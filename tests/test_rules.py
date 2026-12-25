@@ -70,7 +70,7 @@ def test_shipped_profiles_load() -> None:
     names = list_profiles()
     assert {"none", "illustrative"} <= set(names)
     ill = load_profile("illustrative")
-    assert ill.counts() == (0, 5)
+    assert ill.counts() == (0, 6)
     assert all(r.source for r in ill.rules)
     assert load_profile("none").rules == []
 
@@ -129,7 +129,7 @@ def test_cli_rules(lang: str) -> None:
     runner = CliRunner()
     res = runner.invoke(app, ["rules", "list"])
     assert res.exit_code == 0
-    assert "illustrative  v1  illustrative  0/5" in res.output
+    assert "illustrative  v1  illustrative  0/6" in res.output
     res = runner.invoke(app, ["rules", "show", "illustrative", "--lang", lang])
     assert res.exit_code == 0
     assert "IL-VD-FINAL  voltage_drop_pct.final 4 %" in res.output
@@ -161,7 +161,7 @@ def test_example_under_tr_interior() -> None:
     spec = parse_spec(data)
     rep = run_checks(spec, calculate(spec))
     assert rep.rule_profile is not None and rep.rule_profile.rules_total == 14
-    assert {s.rule_id for s in rep.skipped} == {"AG-BAL-001", "AG-EARTH-001"}
+    assert {s.rule_id for s in rep.skipped} == {"AG-BAL-001", "AG-EARTH-001", "AG-SEL-101"}
     vd = [f for f in rep.findings if f.rule_id == "AG-VD-001"]
     assert vd and all(f.limit_origin == "profile" and not f.verified for f in vd)
 

@@ -20,7 +20,7 @@ import json
 from typing import Literal
 
 from ampergate.calc.load import CalcResult
-from ampergate.calc.shortcircuit import MIN_SOURCE
+from ampergate.calc.shortcircuit import MIN_SOURCE, SEL_SOURCE
 from ampergate.data import load_pack
 from ampergate.layout.rows import layout_rows
 from ampergate.layout.template import load_template, missing_required
@@ -221,6 +221,56 @@ def _lightning(spec: Spec, calc: CalcResult) -> list[Finding]:
                 limit_origin="spec",
             )
         )
+    return out
+
+
+def _selectivity(spec: Spec, calc: CalcResult, skipped: list[Skipped]) -> list[Finding]:
+    """AG-SEL-101 (warning): rated-current ratio upstream/downstream below the profile limit
+    `selectivity_ratio` (element: downstream). AG-SEL-102 (info), once per upstream device: the largest
+    fault current at its downstream devices is above its instantaneous trip current, so selectivity in
+    the short-circuit zone needs the manufacturer's table (value kA, limit: instantaneous trip in kA)."""
+    sc = calc.short_circuit
+    if sc is None or not sc.pairs:
+        return []
+    out: list[Finding] = []
+    lim = spec.limits.selectivity_ratio
+    if lim is None:
+        skipped.append(Skipped(rule_id="AG-SEL-101", reason="no-limit"))
+    else:
+        out += [
+            Finding(
+                rule_id="AG-SEL-101",
+                severity="warning",
+                element_id=p.downstream,
+                value=round(p.ratio, 3),
+                limit=lim.value,
+                unit=None,
+                source=lim.source,
+                verified=lim.verified,
+                limit_origin=_origin(spec, "selectivity_ratio"),
+            )
+            for p in sc.pairs
+            if p.ratio is not None and p.ratio < lim.value
+        ]
+    worst: dict[str, float] = {}
+    trip: dict[str, float] = {}
+    for p in sc.pairs:
+        if p.current_selective is False and p.upstream_instant_a is not None:
+            worst[p.upstream] = max(worst.get(p.upstream, 0.0), p.ik3max_ka)
+            trip[p.upstream] = p.upstream_instant_a
+    out += [
+        Finding(
+            rule_id="AG-SEL-102",
+            severity="info",
+            element_id=up,
+            value=round(worst[up], 3),
+            limit=round(trip[up] / 1000, 3),
+            unit="kA",
+            source=f"{SEL_SOURCE}; data pack {sc.pack}",
+            verified=False,
+        )
+        for up in worst
+    ]
     return out
 
 
@@ -560,6 +610,7 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
     findings += _enclosures(spec, calc)
     findings += _main_devices(calc)
     findings += _short_circuit(calc)
+    findings += _selectivity(spec, calc, skipped)
     found = {(f.rule_id, f.element_id) for f in findings}
     findings += [
         f for f in _rows(spec, calc) if not any((r, f.element_id) in found for r in ("AG-ENC-002", "AG-ENC-003"))

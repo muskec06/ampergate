@@ -210,6 +210,7 @@ class Limits(_Strict):
     reactive_ratio_pct: list[ReactiveLimit] = []
     earth_resistance_ohm: Limit | None = None
     panel_spare_pct: Limit | None = None
+    selectivity_ratio: Limit | None = None
 
 
 class CircuitEntry(_Strict):

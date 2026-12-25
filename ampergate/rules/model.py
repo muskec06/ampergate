@@ -24,6 +24,7 @@ Check = Literal[
     "reactive_ratio_pct",
     "earth_resistance_ohm",
     "panel_spare_pct",
+    "selectivity_ratio",
 ]
 Kind = Literal["feeder", "lighting", "socket", "fixed-load", "motor", "final"]
 
@@ -35,6 +36,7 @@ UNITS: dict[str, str | None] = {
     "reactive_ratio_pct": "%",
     "earth_resistance_ohm": "ohm",
     "panel_spare_pct": "%",
+    "selectivity_ratio": None,
 }
 
 

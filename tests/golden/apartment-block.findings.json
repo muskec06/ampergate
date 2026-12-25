@@ -1,8 +1,8 @@
 {
   "counts": {
     "error": 0,
-    "info": 0,
-    "warning": 2
+    "info": 12,
+    "warning": 3
   },
   "data_pack": {
     "name": "illustrative",
@@ -31,6 +31,149 @@
       "unit": "%",
       "value": 15.98,
       "verified": false
+    },
+    {
+      "element_id": "lift",
+      "limit": 1.6,
+      "limit_origin": "profile",
+      "rule_id": "AG-SEL-101",
+      "severity": "warning",
+      "source": "illustrative value for tests, not a design value",
+      "unit": null,
+      "value": 1.562,
+      "verified": false
+    },
+    {
+      "element_id": "common",
+      "limit": 0.25,
+      "limit_origin": "builtin",
+      "rule_id": "AG-SEL-102",
+      "severity": "info",
+      "source": "IEC 60947-2:2016, Annex A (co-ordination between circuit-breakers, selectivity limit current I_s): current selectivity shown up to the upstream instantaneous trip current, above it by manufacturer tables; data pack illustrative",
+      "unit": "kA",
+      "value": 4.999,
+      "verified": false
+    },
+    {
+      "element_id": "floor1-1",
+      "limit": 0.4,
+      "limit_origin": "builtin",
+      "rule_id": "AG-SEL-102",
+      "severity": "info",
+      "source": "IEC 60947-2:2016, Annex A (co-ordination between circuit-breakers, selectivity limit current I_s): current selectivity shown up to the upstream instantaneous trip current, above it by manufacturer tables; data pack illustrative",
+      "unit": "kA",
+      "value": 5.761,
+      "verified": false
+    },
+    {
+      "element_id": "floor1-2",
+      "limit": 0.4,
+      "limit_origin": "builtin",
+      "rule_id": "AG-SEL-102",
+      "severity": "info",
+      "source": "IEC 60947-2:2016, Annex A (co-ordination between circuit-breakers, selectivity limit current I_s): current selectivity shown up to the upstream instantaneous trip current, above it by manufacturer tables; data pack illustrative",
+      "unit": "kA",
+      "value": 5.761,
+      "verified": false
+    },
+    {
+      "element_id": "floor2-1",
+      "limit": 0.4,
+      "limit_origin": "builtin",
+      "rule_id": "AG-SEL-102",
+      "severity": "info",
+      "source": "IEC 60947-2:2016, Annex A (co-ordination between circuit-breakers, selectivity limit current I_s): current selectivity shown up to the upstream instantaneous trip current, above it by manufacturer tables; data pack illustrative",
+      "unit": "kA",
+      "value": 5.599,
+      "verified": false
+    },
+    {
+      "element_id": "floor2-2",
+      "limit": 0.4,
+      "limit_origin": "builtin",
+      "rule_id": "AG-SEL-102",
+      "severity": "info",
+      "source": "IEC 60947-2:2016, Annex A (co-ordination between circuit-breakers, selectivity limit current I_s): current selectivity shown up to the upstream instantaneous trip current, above it by manufacturer tables; data pack illustrative",
+      "unit": "kA",
+      "value": 5.599,
+      "verified": false
+    },
+    {
+      "element_id": "floor3-1",
+      "limit": 0.4,
+      "limit_origin": "builtin",
+      "rule_id": "AG-SEL-102",
+      "severity": "info",
+      "source": "IEC 60947-2:2016, Annex A (co-ordination between circuit-breakers, selectivity limit current I_s): current selectivity shown up to the upstream instantaneous trip current, above it by manufacturer tables; data pack illustrative",
+      "unit": "kA",
+      "value": 5.419,
+      "verified": false
+    },
+    {
+      "element_id": "floor3-2",
+      "limit": 0.4,
+      "limit_origin": "builtin",
+      "rule_id": "AG-SEL-102",
+      "severity": "info",
+      "source": "IEC 60947-2:2016, Annex A (co-ordination between circuit-breakers, selectivity limit current I_s): current selectivity shown up to the upstream instantaneous trip current, above it by manufacturer tables; data pack illustrative",
+      "unit": "kA",
+      "value": 5.419,
+      "verified": false
+    },
+    {
+      "element_id": "floor4-1",
+      "limit": 0.4,
+      "limit_origin": "builtin",
+      "rule_id": "AG-SEL-102",
+      "severity": "info",
+      "source": "IEC 60947-2:2016, Annex A (co-ordination between circuit-breakers, selectivity limit current I_s): current selectivity shown up to the upstream instantaneous trip current, above it by manufacturer tables; data pack illustrative",
+      "unit": "kA",
+      "value": 5.228,
+      "verified": false
+    },
+    {
+      "element_id": "floor4-2",
+      "limit": 0.4,
+      "limit_origin": "builtin",
+      "rule_id": "AG-SEL-102",
+      "severity": "info",
+      "source": "IEC 60947-2:2016, Annex A (co-ordination between circuit-breakers, selectivity limit current I_s): current selectivity shown up to the upstream instantaneous trip current, above it by manufacturer tables; data pack illustrative",
+      "unit": "kA",
+      "value": 5.228,
+      "verified": false
+    },
+    {
+      "element_id": "floor5-1",
+      "limit": 0.4,
+      "limit_origin": "builtin",
+      "rule_id": "AG-SEL-102",
+      "severity": "info",
+      "source": "IEC 60947-2:2016, Annex A (co-ordination between circuit-breakers, selectivity limit current I_s): current selectivity shown up to the upstream instantaneous trip current, above it by manufacturer tables; data pack illustrative",
+      "unit": "kA",
+      "value": 5.03,
+      "verified": false
+    },
+    {
+      "element_id": "floor5-2",
+      "limit": 0.4,
+      "limit_origin": "builtin",
+      "rule_id": "AG-SEL-102",
+      "severity": "info",
+      "source": "IEC 60947-2:2016, Annex A (co-ordination between circuit-breakers, selectivity limit current I_s): current selectivity shown up to the upstream instantaneous trip current, above it by manufacturer tables; data pack illustrative",
+      "unit": "kA",
+      "value": 5.03,
+      "verified": false
+    },
+    {
+      "element_id": "main",
+      "limit": 1.6,
+      "limit_origin": "builtin",
+      "rule_id": "AG-SEL-102",
+      "severity": "info",
+      "source": "IEC 60947-2:2016, Annex A (co-ordination between circuit-breakers, selectivity limit current I_s): current selectivity shown up to the upstream instantaneous trip current, above it by manufacturer tables; data pack illustrative",
+      "unit": "kA",
+      "value": 6.0,
+      "verified": false
     }
   ],
   "not_calculated": [],
@@ -38,7 +181,7 @@
   "project": "Example apartment block",
   "rule_profile": {
     "name": "illustrative",
-    "rules_total": 5,
+    "rules_total": 6,
     "rules_verified": 0,
     "status": "illustrative",
     "version": "1"
@@ -53,5 +196,5 @@
       "rule_id": "AG-EARTH-001"
     }
   ],
-  "spec_hash": "f1a045762368695a0a548954f838197e9c8cb9b4b678ec292afd20859b5b7ad5"
+  "spec_hash": "fcd0acb7e967114ce4a40e85116e7fd0207ffb8688d27e9d0c5943cb113a45d6"
 }

@@ -16,7 +16,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict
 
 from ampergate.calc.load import CalcResult
-from ampergate.calc.shortcircuit import MIN_SOURCE
+from ampergate.calc.shortcircuit import MIN_SOURCE, SEL_SOURCE
 from ampergate.data import load_pack
 from ampergate.drawing.model import Column, Drawing, Item, Rect, Sheet, Table, Text, TextContent
 from ampergate.drawing.textwidth import box_width
@@ -395,6 +395,29 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
         ]
         snotes.append(TextContent(key="table.note.short_circuit_min", args={"source": MIN_SOURCE}))
         tables.append(TableData(name="short_circuit", definition=cfg.tables["short_circuit"], rows=srows, notes=snotes))
+    if sc is not None and sc.pairs:
+        result = {True: "sel.result.current", False: "sel.result.table", None: "sel.result.unknown"}
+        prows: list[dict[str, Cell]] = [
+            {
+                "upstream": p.upstream,
+                "downstream": p.downstream,
+                "ratio": p.ratio,
+                "ik3max_ka": p.ik3max_ka,
+                "instant_trip_a": p.upstream_instant_a,
+                "result": TextContent(key=result[p.current_selective]),
+            }
+            for p in sc.pairs
+        ]
+        rlim = spec.limits.selectivity_ratio
+        rargs: dict[str, str | int] = {"value": "-" if rlim is None else f"{rlim.value:g}", "source": "-"}
+        if rlim is not None:
+            rargs["source"] = rlim.source
+        pnotes = [
+            TextContent(key="table.note.draft"),
+            TextContent(key="table.note.selectivity_ratio", args=rargs),
+            TextContent(key="table.note.selectivity", args={"source": SEL_SOURCE}),
+        ]
+        tables.append(TableData(name="selectivity", definition=cfg.tables["selectivity"], rows=prows, notes=pnotes))
     if spec.project.data_pack is not None:
         from ampergate.layout.bom import build_bom
 

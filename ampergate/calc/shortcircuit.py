@@ -32,6 +32,14 @@ element (feeder: the child panel busbar; circuit: the circuit end), TN systems:
 Compared with the instantaneous trip current I_a = instant_trip_x * I_n of the breaker series
 (data pack), after the condition Z_s x I_a <= U_0 of IEC 60364-4-41:2005, 411.4.4.
 
+Selectivity (step 04), simplified, for every pair of an upstream device (the one protecting a
+busbar) and a downstream device sitting on that busbar:
+- overload zone: ratio of rated currents I_n,up / I_n,down, compared by the rules with the profile
+  limit `selectivity_ratio`;
+- short-circuit zone: current selectivity is shown only up to the upstream instantaneous trip
+  current; where I"k3max at the downstream device is above it, selectivity needs the manufacturer's
+  selectivity table (SEL_SOURCE).
+
 Impedance at a panel = source + every feeder from the root panel down to it; at a circuit end =
 its panel + the circuit cable. Elements without a length or a cable are listed as not calculated,
 and everything below them as well.
@@ -181,9 +189,16 @@ def impedances(spec: Spec, selection: SelectionResult, pack: DataPack) -> ScImpe
     )
 
 
+SEL_SOURCE = (
+    "IEC 60947-2:2016, Annex A (co-ordination between circuit-breakers, selectivity limit current I_s): "
+    "current selectivity shown up to the upstream instantaneous trip current, above it by manufacturer tables"
+)
+
+
 class FaultPoint(_R):
     id: str
     location: str
+    rated_a: float | None = None
     z_ohm: float
     ik3max_ka: float
     device: str | None
@@ -192,11 +207,27 @@ class FaultPoint(_R):
     instant_trip_a: float | None = None
 
 
+class SelPair(_R):
+    upstream: str
+    downstream: str
+    ratio: float | None
+    ik3max_ka: float
+    upstream_instant_a: float | None
+
+    @property
+    def current_selective(self) -> bool | None:
+        """True when the downstream fault current stays below the upstream instantaneous trip."""
+        if self.upstream_instant_a is None:
+            return None
+        return self.ik3max_ka * 1000 <= self.upstream_instant_a
+
+
 class ShortCircuitResult(_R):
     impedances: ScImpedances
     pack: str
     ik3max_ka: dict[str, float]
     points: list[FaultPoint]
+    pairs: list[SelPair] = []
 
 
 def ik3max_ka(z: Impedance, un_v: float) -> float:
@@ -229,10 +260,16 @@ def short_circuit(
         if location is None or location not in ik:
             return
         sel = selection.items.get(eid)
-        device, breaking, ik1, ia = None, None, None, None
+        device, breaking, ik1, ia, rated = None, None, None, None, None
         if device_key is not None:
-            device, breaking = device_key, pack.devices[device_key].breaking_ka
+            cat = pack.devices[device_key]
+            device, breaking, rated = device_key, cat.breaking_ka, cat.rated_a
+            series_key = sel.breaker.series if sel is not None and sel.breaker is not None else cat.series
+            series_row = pack.breaker_series.get(series_key)
+            if series_row is not None and series_row.instant_trip_x is not None:
+                ia = series_row.instant_trip_x * cat.rated_a
         elif sel is not None and sel.breaker is not None:
+            rated = sel.breaker.rated_a
             device = f"{sel.breaker.series} {sel.breaker.rated_a:g} A"
             series = pack.breaker_series[sel.breaker.series]
             breaking = series.breaking_ka
@@ -248,6 +285,7 @@ def short_circuit(
             FaultPoint(
                 id=eid,
                 location=location,
+                rated_a=rated,
                 z_ohm=imp.at[location].z_ohm,
                 ik3max_ka=ik[location],
                 device=device,
@@ -267,4 +305,20 @@ def short_circuit(
     for c in spec.circuits:
         if c.kind != "spare":
             point(c.id, c.panel_id, None)
-    return ShortCircuitResult(impedances=imp, pack=pack.header.name, ik3max_ka=ik, points=points)
+    by_id = {pt.id: pt for pt in points}
+    pairs: list[SelPair] = []
+    for pt in points:
+        up = by_id.get(pt.location)
+        if up is None or up.id == pt.id:
+            continue
+        ratio = up.rated_a / pt.rated_a if up.rated_a and pt.rated_a else None
+        pairs.append(
+            SelPair(
+                upstream=up.id,
+                downstream=pt.id,
+                ratio=ratio,
+                ik3max_ka=pt.ik3max_ka,
+                upstream_instant_a=up.instant_trip_a,
+            )
+        )
+    return ShortCircuitResult(impedances=imp, pack=pack.header.name, ik3max_ka=ik, points=points, pairs=pairs)

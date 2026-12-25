@@ -135,3 +135,12 @@ tables:
       - {field: breaking_ka, header: table.col.breaking_ka, width: 22, format: 1f}
       - {field: ik1min_a, header: table.col.ik1min_a, width: 26, format: int}
       - {field: instant_trip_a, header: table.col.instant_trip_a, width: 22, format: int}
+  selectivity:
+    title: table.title.selectivity
+    columns:
+      - {field: upstream, header: table.col.upstream, width: 30, format: text}
+      - {field: downstream, header: table.col.downstream, width: 30, format: text}
+      - {field: ratio, header: table.col.ratio, width: 18, format: 2f}
+      - {field: ik3max_ka, header: table.col.ik3max_ka, width: 22, format: 2f}
+      - {field: instant_trip_a, header: table.col.upstream_instant_a, width: 26, format: int}
+      - {field: result, header: table.col.sel_result, width: 70, format: text}

@@ -6,3 +6,4 @@ patch:
   - {op: set, path: panels/common/circuits/pump/breaker, value: {series: mcb-demo-c, rated_a: 16}}
   - {op: set, path: panels/common/circuits/pump/cable, value: {type: cu-demo-5c, mm2: 1.5}}
 expect: {rule: AG-SEL-002, element: common-pump}
+also: ["AG-SEL-101 common-pump"]

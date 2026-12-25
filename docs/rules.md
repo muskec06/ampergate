@@ -46,7 +46,9 @@ bank panel's apparent demand applies (key `reactive_ratio_pct.<min_va>`). Spec `
 
 **earth_resistance_ohm** (unit `ohm`): limit for AG-EARTH-001/002. **panel_spare_pct** (unit `%`):
 spare DIN-rail modules added per panel in the module count (phase 5); spec `limits.panel_spare_pct`
-replaces it.
+replaces it. **selectivity_ratio** (no unit): smallest rated-current ratio upstream/downstream for
+overload-zone selectivity, AG-SEL-101 (phase 9); no regulation value is known to the agent, so only
+the illustrative profile sets one and tr-interior reports the check as not checked.
 
 **Precedence:** a limit in the spec `limits` section replaces the profile rule with the same key
 (check, plus `.kind` for per-kind checks). Each finding carries `limit_origin`: `profile`, `spec`

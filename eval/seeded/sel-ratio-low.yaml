@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/apartment-block.yaml
+fault: the pump circuit breaker is given at 25 A, the same rating as the common-area panel feeder breaker; the overload-zone ratio drops to 1
+patch:
+  - {op: set, path: panels/common/circuits/pump/breaker, value: {series: mcb-demo-c, rated_a: 25}}
+expect: {rule: AG-SEL-101, element: common-pump}
+also: []

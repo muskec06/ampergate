@@ -116,3 +116,29 @@ def test_min_fault_in_example() -> None:
     assert pump.instant_trip_a == 60  # mcb-demo-c 6 A x 10 (illustrative pack)
     assert pump.ik1min_a is not None and pump.ik1min_a > pump.instant_trip_a
     assert "AG-SC-002" not in {f.rule_id for f in run_checks(spec, calc).findings}
+
+
+def test_selectivity_pairs() -> None:
+    """common (25 A) feeds lift (16 A): ratio 25 / 16 = 1.5625 < 1.6 (illustrative limit) -> AG-SEL-101.
+    Floor feeder 40 A C-curve trips instantly at 400 A; its circuits see about 5.7 kA, so the
+    short-circuit zone needs the manufacturer's table -> one AG-SEL-102 per upstream device."""
+    spec = load_spec(EXAMPLE)
+    calc = calculate(spec)
+    sc = calc.short_circuit
+    assert sc is not None
+    lift = next(p for p in sc.pairs if p.downstream == "lift")
+    assert lift.upstream == "common" and lift.ratio == pytest.approx(1.5625)
+    floor = next(p for p in sc.pairs if p.upstream == "floor1-1")
+    assert floor.upstream_instant_a == 400 and floor.current_selective is False
+    main = next(p for p in sc.pairs if p.upstream == "main")
+    assert main.upstream_instant_a == 1600  # catalogue mccb-demo-160-3p, series mccb-demo x 10
+    findings = run_checks(spec, calc).findings
+    assert [f.element_id for f in findings if f.rule_id == "AG-SEL-101"] == ["lift"]
+    assert len([f for f in findings if f.rule_id == "AG-SEL-102"]) == 12
+
+
+def test_selectivity_ratio_skipped_without_limit() -> None:
+    spec = load_spec(EXAMPLE)
+    spec = spec.model_copy(update={"limits": spec.limits.model_copy(update={"selectivity_ratio": None})})
+    report = run_checks(spec, calculate(spec))
+    assert "AG-SEL-101" in {s.rule_id for s in report.skipped}

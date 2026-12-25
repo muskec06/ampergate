@@ -36,3 +36,13 @@ def test_missing_key_and_argument() -> None:
         t("cli.wrote", "en")
     with pytest.raises(I18nError, match="unknown language"):
         t("cli.wrote", "de", path="x")
+
+
+def test_rule_texts_use_only_finding_line_arguments() -> None:
+    """report/write.finding_line passes element, value and unit; the limit is printed separately."""
+    from ampergate.i18n import placeholders, strings
+
+    for lang in ("en", "tr"):
+        for key, text in strings(lang).items():
+            if key.startswith("rule."):
+                assert placeholders(text) <= {"element", "value", "unit"}, (lang, key)

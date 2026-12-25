@@ -79,3 +79,8 @@ hints:
   AG-SC-002:
     - {kind: circuit, fields: [length_m, cable, breaker]}
     - {kind: panel, fields: [feeder.length_m, feeder.cable, feeder.breaker]}
+  AG-SEL-101:
+    - {kind: circuit, fields: [breaker]}
+    - {kind: panel, fields: [feeder.breaker]}
+  AG-SEL-102:
+    - {kind: panel, fields: [feeder.breaker], note: selectivity in the short-circuit zone needs the manufacturer's selectivity table}
