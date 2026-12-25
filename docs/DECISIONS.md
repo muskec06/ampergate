@@ -16,7 +16,6 @@ A changed decision is not deleted; append "-> replaced by D-MMM".
 | D-009 | 2026-12-15 | planning | Output is a draft for a licensed engineer; no "compliant"/"safe" wording | Honest positioning |
 | D-010 | 2026-12-15 | planning | All tests run in the session container or GitHub Actions; nothing needs the owner's computer or a CAD program | Owner's requirement |
 | D-011 | 2026-12-15 | planning | Python 3.12, uv, pydantic v2, typer, pyyaml, ezdxf; ruff, pytest, pyright strict | Same tool chain as the owner's other repos |
-| D-012 | 2026-12-15 | planning | First scope: residential building riser diagram, load schedule, voltage drop; panels in phase 3, import in phase 5 | Smallest useful product first -> replaced by D-018 |
 | D-013 | 2026-12-15 | review | Spec has panel templates and instances; expansion with stable ids is code | Ten identical flats written once; smaller specs for agents |
 | D-014 | 2026-12-15 | review | Table data (cable ampacity, breaker series, catalogues) lives in data packs with source, license and verified flag; standards tables are never committed; an illustrative pack exists for tests | Standards are copyrighted; cable selection in phase 1 needs data before the rule profile |
 | D-015 | 2026-12-15 | review | AGD text items carry a reserved box; layout uses an own width estimate; renderers fit text | SVG, DXF and CAD fonts measure text differently |
