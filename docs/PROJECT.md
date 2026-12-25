@@ -130,8 +130,9 @@ files of the next phase from this list.
 | 8 | Main panel | vendor catalogue data model; MCCB dimensions; busbar and heat-loss estimate; main panel pre-design layout; gate |
 | 9 | Short-circuit and selectivity | supply source and impedances; maximum fault current and breaking capacity; minimum fault and instantaneous trip; simplified selectivity; gate |
 | 10 | Generator sizing | generator spec section and catalogue data; continuous sizing; largest motor start; standby single-line diagram; gate |
+| 11 | Weak-current risers | weak-current systems in the spec; quantities and table; riser diagram per system; gate |
 
-Later candidates, not scheduled: weak-current and plumbing riser diagrams, MV/transformer single-line diagram.
+Later candidates, not scheduled: plumbing riser diagrams, MV/transformer single-line diagram.
 
 Each calculation of phases 3 and 4 follows the same pattern as phase 1:
 inputs in the spec, formula and limits from rule files with cited sources,

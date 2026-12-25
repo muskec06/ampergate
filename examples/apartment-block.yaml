@@ -82,6 +82,21 @@ generator:
     value: 6
     source: "illustrative starting kVA multiple for tests; the real value comes from the motor or starter data"
 
+weak_current:
+  systems:
+    - id: tv
+      kind: tv
+      name: TV/SAT
+      outlets: {flat: 3, common: 1}
+      cable: "coaxial (example label)"
+      outlet_allowance_m:
+        value: 8
+        source: "illustrative cable allowance per outlet for tests, not a design value"
+    - id: data
+      kind: data
+      outlets: {flat: 2}
+      cable: "Cat 6 U/UTP (example label)"
+
 supply:
   voltage_v: 400
   phases: 3

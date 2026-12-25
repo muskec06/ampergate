@@ -416,6 +416,39 @@ class Generator(_Strict):
         return self
 
 
+WeakKind = Literal["data", "phone", "tv", "intercom", "fire-alarm", "cctv"]
+
+
+class WeakSystem(_Strict):
+    """A weak-current system as written (phase 11, D-080): outlets per panel template name or panel
+    id (a panel id wins over its template); head end in panel `head` (default: the root panel)."""
+
+    id: ElementId
+    kind: WeakKind
+    name: Text | None = None
+    head: ElementId | None = None
+    outlets: dict[str, Annotated[int, Field(ge=0)]] = {}
+    cable: Text | None = None
+    outlet_allowance_m: CitedValue | None = None
+
+
+class WeakCurrent(_Strict):
+    systems: list[WeakSystem] = []
+
+
+class WeakSystemX(_Strict):
+    """An expanded weak-current system: head panel resolved, outlets per concrete panel id (spec
+    panel order, panels with zero outlets left out)."""
+
+    id: str
+    kind: WeakKind
+    name: str | None
+    head: str
+    outlets: dict[str, int]
+    cable: str | None
+    outlet_allowance_m: CitedValue | None
+
+
 class Reflectances(_Strict):
     ceiling: Fraction
     wall: Fraction
@@ -484,6 +517,7 @@ class SpecFile(_Strict):
     earthing: Earthing = Earthing()
     compensation: Compensation | None = None
     generator: Generator | None = None
+    weak_current: WeakCurrent = WeakCurrent()
     rooms: list[Room] = []
     lightning: Lightning | None = None
     limits: Limits = Limits()
@@ -538,6 +572,7 @@ class Spec(_Strict):
     earthing: Earthing = Earthing()
     compensation: Compensation | None = None
     generator: Generator | None = None
+    weak_current: list[WeakSystemX] = []
     rooms: list[Room] = []
     lightning: Lightning | None = None
     limits: Limits = Limits()

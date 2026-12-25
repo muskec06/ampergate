@@ -25,3 +25,9 @@ and plumbing riser diagrams, MV/transformer single-line diagram.
 | [04-generator-diagram](steps/phase-10/04-generator-diagram.md) | done | bc083e2 |
 | [05-phase10-gate](steps/phase-10/05-phase10-gate.md) | done | 94497d0 |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
+
+### 03-motor-starting — done (2fa0254)
+- What exists: generator.py motor-start fields (`motor`, `motor_running_kva`, `start_load_kva`, `set_motor_start_kva`, `set_dip_pct`, `multiple`); rule AG-GEN-002 (+ skip reason no-motor-start-data, fix hints); motor-start row in the generator table; seed gen-motor-start
+- Next step will use: `calc.generator` (id, chosen, rated_kva, required_kva, loads), `spec.generator.panels/circuits`, `calc.short_circuit` not needed
+- Run: uv run pytest -q tests/test_generator.py
+- Decision: D-077

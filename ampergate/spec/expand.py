@@ -7,7 +7,7 @@ from __future__ import annotations
 from typing import Literal
 
 from ampergate.i18n.errors import AgError, Msg, msg
-from ampergate.spec.model import ID_RE, Circuit, CircuitEntry, Feeder, Panel, PanelEntry, Spec, SpecFile
+from ampergate.spec.model import ID_RE, Circuit, CircuitEntry, Feeder, Panel, PanelEntry, Spec, SpecFile, WeakSystemX
 
 
 class SpecError(AgError):
@@ -143,6 +143,7 @@ def expand(spec: SpecFile) -> Spec:
     _check_tree(panels, errors)
     _check_phases(spec, panels, errors)
     _check_site(spec, panels, errors)
+    weak = _weak_current(spec, panels, errors)
     if errors:
         raise SpecError(errors)
     return Spec(
@@ -153,11 +154,59 @@ def expand(spec: SpecFile) -> Spec:
         earthing=spec.earthing,
         compensation=spec.compensation,
         generator=spec.generator,
+        weak_current=weak,
         rooms=spec.rooms,
         lightning=spec.lightning,
         limits=spec.limits,
         panels=panels,
     )
+
+
+def _weak_current(spec: SpecFile, panels: list[Panel], errors: list[Msg]) -> list[WeakSystemX]:
+    """Outlets per concrete panel (a panel id key wins over its template key); head defaults to the
+    root panel and must be the panel itself or an ancestor of every panel with outlets."""
+    by_id = {p.id: p for p in panels}
+    templates = set(spec.panel_templates)
+    used = set(by_id) | {c.id for p in panels for c in p.circuits} | {e.id for e in spec.earthing.electrodes}
+    roots = [p.id for p in panels if p.parent is None]
+    out: list[WeakSystemX] = []
+    seen: set[str] = set()
+    for ws in spec.weak_current.systems:
+        where = f"weak_current.systems[{ws.id}]"
+        if ws.id in used or ws.id in seen:
+            errors.append(msg(f"{where}.id", "spec_duplicate_id", id=ws.id, other="panels"))
+        seen.add(ws.id)
+        for key in ws.outlets:
+            if key not in by_id and key not in templates:
+                errors.append(msg(f"{where}.outlets", "spec_unknown_outlet_key", key=key))
+        head = ws.head or (roots[0] if roots else "")
+        if head not in by_id:
+            errors.append(msg(f"{where}.head", "spec_unknown_panel", panel=head))
+            continue
+        counts: dict[str, int] = {}
+        for p in panels:
+            n = ws.outlets.get(p.id, ws.outlets.get(p.template, 0) if p.template is not None else 0)
+            if n <= 0:
+                continue
+            chain, cur = [p.id], p.parent
+            while cur is not None:
+                chain.append(cur)
+                cur = by_id[cur].parent if cur in by_id else None
+            if head not in chain:
+                errors.append(msg(f"{where}.head", "spec_weak_head", head=head, panel=p.id))
+            counts[p.id] = n
+        out.append(
+            WeakSystemX(
+                id=ws.id,
+                kind=ws.kind,
+                name=ws.name,
+                head=head,
+                outlets=counts,
+                cable=ws.cable,
+                outlet_allowance_m=ws.outlet_allowance_m,
+            )
+        )
+    return out
 
 
 def _check_site(spec: SpecFile, panels: list[Panel], errors: list[Msg]) -> None:

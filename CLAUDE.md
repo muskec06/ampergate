@@ -157,4 +157,4 @@ Before stopping because context is nearly full or a problem cannot be solved:
 - Reply to the user in Turkish.
 
 ## Current phase
-Phases 0-10 done; next work is a later candidate chosen (or delegated) by the owner.
+Phase 11 — Weak-current risers (owner's choice, D-079).

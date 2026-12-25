@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** none scheduled — owner picks (or delegates) a later candidate, or supplies data for the open items below
-**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-11/02-weak-current-quantities](steps/phase-11/02-weak-current-quantities.md)
+**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-25 phase 10 phase-end](reports/2026-12-25-phase-10-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md))
 
@@ -23,16 +23,18 @@ Rules: CLAUDE.md -> "Session routine".
 | 8 | Main panel | 5 | done |
 | 9 | Short-circuit and selectivity | 5 | done |
 | 10 | Generator sizing | 5 | done |
+| 11 | Weak-current risers | 4 | active |
 
-## After phase 10
+## Phase 11 — Weak-current risers
 
-Phases 0-10 are done. Later candidates (docs/PROJECT.md section 7), not scheduled; the owner
-chooses one, or delegates the choice:
-- weak-current and plumbing riser diagrams
-- MV/transformer single-line diagram
+Chosen by the owner (weak-current part of the candidate; plumbing risers stay a candidate, D-079).
 
 | Step | State | Commit |
 | --- | --- | --- |
+| [01-weak-current-model](steps/phase-11/01-weak-current-model.md) | done | (see note) |
+| [02-weak-current-quantities](steps/phase-11/02-weak-current-quantities.md) | pending | |
+| [03-weak-current-riser](steps/phase-11/03-weak-current-riser.md) | pending | |
+| [04-phase11-gate](steps/phase-11/04-phase11-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 ## Open items
@@ -59,6 +61,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 01-weak-current-model — done (see git log)
+- What exists: spec `WeakSystem`/`WeakCurrent` (SpecFile.weak_current), `WeakSystemX` (Spec.weak_current, outlets per panel id), expand `_weak_current`; example systems tv (flat 3, common 1, allowance 8 m) and data (flat 2); tests/test_weak_current.py
+- Next step will use: `spec.weak_current[i].outlets/head/outlet_allowance_m`, `Panel.feeder.length_m`, `Panel.parent`
+- Run: uv run pytest -q tests/test_weak_current.py
+- Decision: D-079 (phase 11), D-080
+
 ### 05-phase10-gate — done (94497d0)
 - What exists: scripts/gate_phase10.py (9 items, ~6 s, CI) -> evals/phase10_gate.json; STATUS "After phase 10"; phase-10 phase-end report
 - Next step will use: owner's choice of a later candidate, or real data for the open items
@@ -70,9 +78,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `calc.generator`, `layout_generator_sld`, seeds gen-too-small / gen-motor-start
 - Run: uv run ampergate generator-diagram examples/apartment-block.yaml --out out/
 - Decision: D-078
-
-### 03-motor-starting — done (2fa0254)
-- What exists: generator.py motor-start fields (`motor`, `motor_running_kva`, `start_load_kva`, `set_motor_start_kva`, `set_dip_pct`, `multiple`); rule AG-GEN-002 (+ skip reason no-motor-start-data, fix hints); motor-start row in the generator table; seed gen-motor-start
-- Next step will use: `calc.generator` (id, chosen, rated_kva, required_kva, loads), `spec.generator.panels/circuits`, `calc.short_circuit` not needed
-- Run: uv run pytest -q tests/test_generator.py
-- Decision: D-077
