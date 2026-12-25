@@ -1,0 +1,47 @@
+{
+  "gate": "phase-12",
+  "items": [
+    {
+      "item": "loading: S = 35.98 kW / 0.8858 = 40.62 kVA; 160 kVA -> 25.39 %",
+      "pass": true
+    },
+    {
+      "item": "LV rated current: 160 kVA / (sqrt3 x 400 V) = 230.94 A",
+      "pass": true
+    },
+    {
+      "item": "single-line: 5 files identical across two runs",
+      "pass": true
+    },
+    {
+      "item": "single-line describe clean",
+      "pass": true
+    },
+    {
+      "item": "single-line DXF audit clean (2 files)",
+      "pass": true
+    },
+    {
+      "detail": "32/32 detected, 0 false positives, 1 phase 12 seeds",
+      "item": "seeded faults incl. the transformer seed",
+      "pass": true
+    },
+    {
+      "detail": "MV cells not checked; loading limit illustrative only; owner to supply sources (D-083)",
+      "item": "MV equipment and transformer loading limits (cited source)",
+      "pass": null
+    },
+    {
+      "detail": "528 keys",
+      "item": "i18n key sets and placeholders equal",
+      "pass": true
+    },
+    {
+      "detail": "not checked (running in CI or --no-ci-check)",
+      "item": "CI green on main",
+      "pass": null
+    }
+  ],
+  "result": "PASS",
+  "run_time_s": 6.4
+}

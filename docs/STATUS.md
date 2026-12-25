@@ -3,10 +3,10 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-12/04-phase12-gate](steps/phase-12/04-phase12-gate.md)
-**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-25 phase 11 phase-end](reports/2026-12-25-phase-11-phase-end.md)
-**Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md), [phase-11](history/phase-11.md))
+**Next step:** none scheduled — owner picks (or delegates) a later candidate, or supplies data for the open items below
+**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Last report:** [2026-12-25 phase 12 phase-end](reports/2026-12-25-phase-12-phase-end.md)
+**Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md), [phase-11](history/phase-11.md), [phase-12](history/phase-12.md))
 
 ## Phases
 
@@ -24,18 +24,16 @@ Rules: CLAUDE.md -> "Session routine".
 | 9 | Short-circuit and selectivity | 5 | done |
 | 10 | Generator sizing | 5 | done |
 | 11 | Weak-current risers | 4 | done |
-| 12 | MV/LV substation single-line | 4 | active |
+| 12 | MV/LV substation single-line | 4 | done |
 
-## Phase 12 — MV/LV substation single-line
+## After phase 12
 
-Chosen by the owner (D-083). Remaining later candidate: plumbing riser diagrams.
+Phases 0-12 are done. Remaining later candidate (docs/PROJECT.md section 7), not scheduled; the
+owner chooses, or delegates the choice:
+- plumbing riser diagrams
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-substation-model](steps/phase-12/01-substation-model.md) | done | 62a4f9d |
-| [02-transformer-loading](steps/phase-12/02-transformer-loading.md) | done | cf14b69 |
-| [03-mv-single-line](steps/phase-12/03-mv-single-line.md) | done | d9a4567 |
-| [04-phase12-gate](steps/phase-12/04-phase12-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 ## Open items
@@ -54,6 +52,7 @@ Chosen by the owner (D-083). Remaining later candidate: plumbing riser diagrams.
 - Owner to supply/confirm (phase 9): supply fault level from the distribution company connection letter (or transformer data); short-circuit method and assumptions (D-070..D-072: c factors, infinite MV network, theta_e 160 degC, PE = phase conductor); a selectivity-ratio source if one is wanted for tr-interior (D-073); vendor breaking capacities, trip multiples and selectivity tables (private packs).
 - Owner to supply/confirm (phase 10): generator set catalogue (rated kVA, power factor, motor-start kVA and dip), site derating source, motor start multiple; whether backed panels count with their demand factor (D-076).
 - Owner to supply (phase 11): a cited source for weak-current minimums (outlets per flat, cable categories), if they should be checked; preferred cable labels and outlet allowance; whether a star topology fits the systems in use (D-081).
+- Owner to supply (phase 12): a cited transformer loading limit (illustrative 80 % today), whether MV cells or MV protection should be checked and against which source; real transformer data for examples (D-083, D-085).
 
 States: pending · partial · done · skipped · deferred
 
@@ -62,6 +61,12 @@ States: pending · partial · done · skipped · deferred
 - Comparing DXF only within one process: hid ezdxf set-order nondeterminism (D-039); compare across processes.
 
 ## Handoff notes (last 3)
+
+### 04-phase12-gate — done (see git log)
+- What exists: scripts/gate_phase12.py (9 items, ~6 s, CI) -> evals/phase12_gate.json; STATUS "After phase 12"; phase-12 phase-end report
+- Next step will use: owner's choice (plumbing risers), or real data for the open items
+- Run: uv run python scripts/gate_phase12.py --no-ci-check
+- Open: transformer loading limit illustrative only; MV cells not checked (D-083)
 
 ### 03-mv-single-line — done (d9a4567)
 - What exists: ampergate/layout/substation_sld.py (`layout_substation_sld(spec, calc)`) + substation_sld.yaml; CLI `substation-diagram`; goldens substation-office.substation-sld.*; describe knows substation/transformer/cell ids
@@ -74,9 +79,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `calc.transformer` (sn_kva, vector_group, primary_kv, incoming_device/rated_a), `spec.substation.mv_cells`, root panel feeders from calc
 - Run: uv run ampergate check examples/substation-office.yaml --out out/
 - Decision: D-085; hand case 40.62 kVA / 25.39 % / I_n 230.94 A
-
-### 01-substation-model — done (62a4f9d)
-- What exists: spec `Substation`, `SubTransformer`, `MvCell` (SpecFile/Spec.substation; checks in expand `_check_site`); examples/substation-office.yaml (160 kVA, 3 MV cells, panels main/f1/f2/plant); tests/test_substation.py
-- Next step will use: `spec.substation`, `spec.supply.source` (sn_kva, uk_pct), `calc.panels[root].demand_w/power_factor`, `calc.main_devices.devices[0]`
-- Run: uv run ampergate check examples/substation-office.yaml --out out/
-- Decision: D-083 (phase 12), D-084
