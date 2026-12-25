@@ -23,5 +23,5 @@ and plumbing riser diagrams, MV/transformer single-line diagram.
 | [02-generator-sizing](steps/phase-10/02-generator-sizing.md) | done | b5e2905 |
 | [03-motor-starting](steps/phase-10/03-motor-starting.md) | done | 2fa0254 |
 | [04-generator-diagram](steps/phase-10/04-generator-diagram.md) | done | bc083e2 |
-| [05-phase10-gate](steps/phase-10/05-phase10-gate.md) | done | (see note) |
+| [05-phase10-gate](steps/phase-10/05-phase10-gate.md) | done | 94497d0 |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |

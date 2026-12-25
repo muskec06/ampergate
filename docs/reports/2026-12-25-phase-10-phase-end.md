@@ -10,7 +10,7 @@ produced. All generator data and inputs are illustrative and unverified.
 ## Finished steps (this period)
 | Step | Commit | One sentence |
 | --- | --- | --- |
-| 10/05 phase10-gate | see STATUS | Gate over hand cases, phase 10 seeds and diagram determinism. |
+| 10/05 phase10-gate | 94497d0 | Gate over hand cases, phase 10 seeds and diagram determinism. |
 | 10/01–10/04 | dff4b9b..bc083e2 | See the phase 10 interim report. |
 
 ## Measurements
