@@ -130,6 +130,7 @@ def finish(
     frame_inset: float,
     used_symbols: list[str],
     scale: TextContent | None = None,
+    page: tuple[int, int] = (1, 1),
 ) -> Drawing:
     """The sheet with its frame and title block; not to scale unless `scale` is given."""
     width, height = size
@@ -138,7 +139,7 @@ def finish(
     filled = {
         "title": name,
         "scale": scale or TextContent(key="tb.scale.none"),
-        "sheet": TextContent(key="tb.sheet_of", args={"page": "1", "pages": "1"}),
+        "sheet": TextContent(key="tb.sheet_of", args={"page": str(page[0]), "pages": str(page[1])}),
     }
     digest = spec_hash(spec)
     block = title_block(spec, load_template(spec.project.template), (width - fi, fi), filled, digest[:12])

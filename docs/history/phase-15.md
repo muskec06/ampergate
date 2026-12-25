@@ -19,3 +19,10 @@
 - Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
 - Decision: D-101
 - Open: owner's BEDAŞ title block sample; table pages still leave A2 half empty (moved into step 05)
+
+### 04a-tree-risers — done (4928e6b)
+- What exists: layout/parts.py (`Canvas`, `Label`, `key_label`, `literal_label`, `storey_bands`, `finish`), layout/tree_riser.py (`tree_sheet(spec, head, entries, notes, name)`), wc-*/pl-* symbols, tests/drawing_checks.py
+- Next step will use: `Canvas`, `finish`, `legend(names, notes, ...)`, `check_overlaps`, `check_wires`, `check_inside`
+- Run: uv run ampergate weak-current examples/apartment-block.yaml --out out/
+- Decision: D-102
+- Open: plumbing spaces carry panel names (the model hangs fixtures on panels)

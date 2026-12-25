@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-15/05b-tables-and-plan](steps/phase-15/05b-tables-and-plan.md)
-**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-15/06-phase15-gate](steps/phase-15/06-phase15-gate.md)
+**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-25 phase 15 interim](reports/2026-12-25-phase15-interim.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md), [phase-11](history/phase-11.md), [phase-12](history/phase-12.md), [phase-13](history/phase-13.md), [phase-14](history/phase-14.md))
 
@@ -39,7 +39,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [04a-tree-risers](steps/phase-15/04a-tree-risers.md) | done | 4928e6b |
 | [04b-single-line](steps/phase-15/04b-single-line.md) | done | 43408a9 |
 | [05a-panel-fronts](steps/phase-15/05a-panel-fronts.md) | done | fa2336c |
-| [05b-tables-and-plan](steps/phase-15/05b-tables-and-plan.md) | pending |  |
+| [05b-tables-and-plan](steps/phase-15/05b-tables-and-plan.md) | done | (see note) |
 | [06-phase15-gate](steps/phase-15/06-phase15-gate.md) | pending |  |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -71,6 +71,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 05b-tables-and-plan — done (see note)
+- What exists: layout/tables.py (`layout_tables` columns, `layout_results` shared sheets), `Column.align`, `Table.strong`, layout/lightning.py with dimensions and legend; the apartment set has 22 sheets (was 46), the office 10
+- Next step will use: scripts/gate_phase14.py as a pattern, tests/drawing_checks.py
+- Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
+- Decision: D-105
+
 ### 05a-panel-fronts — done (fa2336c)
 - What exists: layout/panel_front.py (`layout_panel_front(..., same)`, `panel_types`), layout/main_panel.py with device list and dimensions; the apartment set has 37 sheets (was 46)
 - Next step will use: layout/tables.py `layout_tables`, layout/lightning.py, `Canvas`, `finish`
@@ -84,10 +90,3 @@ States: pending · partial · done · skipped · deferred
 - Run: uv run ampergate substation-diagram examples/substation-office.yaml --out out/
 - Decision: D-103
 - Open: the lightning roof plan, panel fronts and tables still have the old look (step 05)
-
-### 04a-tree-risers — done (4928e6b)
-- What exists: layout/parts.py (`Canvas`, `Label`, `key_label`, `literal_label`, `storey_bands`, `finish`), layout/tree_riser.py (`tree_sheet(spec, head, entries, notes, name)`), wc-*/pl-* symbols, tests/drawing_checks.py
-- Next step will use: `Canvas`, `finish`, `legend(names, notes, ...)`, `check_overlaps`, `check_wires`, `check_inside`
-- Run: uv run ampergate weak-current examples/apartment-block.yaml --out out/
-- Decision: D-102
-- Open: plumbing spaces carry panel names (the model hangs fixtures on panels)

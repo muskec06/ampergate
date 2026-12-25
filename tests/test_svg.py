@@ -72,3 +72,34 @@ def test_cli_render(tmp_path: Path) -> None:
     assert (tmp_path / "sample.tr.svg").read_bytes() == (GOLDEN / "sample.tr.svg").read_bytes()
     assert runner.invoke(app, ["render", str(GOLDEN / "sample.agd.json"), "--format", "png"]).exit_code == 2
     assert runner.invoke(app, ["render", str(GOLDEN / "sample.agd.json"), "--lang", "de"]).exit_code == 2
+
+
+def test_table_alignment_and_strong_rows() -> None:
+    """Numbers end at the right cell edge; the header and strong rows are bold in every format."""
+    import io
+
+    import ezdxf
+
+    from ampergate.drawing.model import Column, Drawing, Sheet, Table, TextContent
+    from ampergate.render.dxf import render_dxf
+
+    def cell(text: str) -> TextContent:
+        return TextContent(literal=text)
+
+    table = Table(
+        ref="t",
+        role="table",
+        x=10,
+        y=50,
+        row_height=6,
+        text_height=2.5,
+        columns=[Column(width=20, header=cell("id")), Column(width=20, header=cell("W"), align="r")],
+        rows=[[cell("p"), cell("7")], [cell("c"), cell("8")]],
+        strong=[0],
+    )
+    d = Drawing(sheet=Sheet(width=100, height=60), items=[table])
+    svg = render_svg(d)
+    assert svg.count('font-weight="700"') == 4 and svg.count('text-anchor="end"') == 3
+    doc = ezdxf.read(io.StringIO(render_dxf(d)))  # pyright: ignore
+    bold = {e.dxf.text for e in doc.modelspace().query("TEXT") if e.dxf.style == "AG-BOLD"}  # pyright: ignore
+    assert bold == {"id", "W", "p", "7"}

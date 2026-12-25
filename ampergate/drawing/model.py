@@ -168,6 +168,7 @@ class SymbolRef(_Item):
 class Column(_M):
     width: PositiveMm
     header: TextContent
+    align: Literal["l", "r"] = "l"
 
 
 class Table(_Item):
@@ -180,9 +181,13 @@ class Table(_Item):
     text_height: PositiveMm
     columns: Annotated[list[Column], Field(min_length=1)]
     rows: list[list[TextContent]]
+    strong: list[int] = []
+    """Row numbers (from 0) set in bold on a tint, e.g. a panel above its circuits."""
 
     @model_validator(mode="after")
     def _cells(self) -> Self:
+        if any(not 0 <= n < len(self.rows) for n in self.strong):
+            raise ValueError("strong names a row the table does not have")
         for n, row in enumerate(self.rows):
             if len(row) != len(self.columns):
                 raise ValueError(f"row {n} has {len(row)} cells, expected {len(self.columns)}")

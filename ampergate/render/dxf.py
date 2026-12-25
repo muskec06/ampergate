@@ -81,7 +81,17 @@ class _Dxf:
         self.msp = self.doc.modelspace()
 
     def text(
-        self, layer: str, x0: float, y0: float, w: float, h: float, align: str, value: str, rot: int, ref: str
+        self,
+        layer: str,
+        x0: float,
+        y0: float,
+        w: float,
+        h: float,
+        align: str,
+        value: str,
+        rot: int,
+        ref: str,
+        bold: bool = False,
     ) -> None:
         """Text in a box with lower-left (x0, y0) in the unrotated frame of the text."""
         enum, frac = _ALIGN[align]
@@ -89,7 +99,7 @@ class _Dxf:
         factor = min(1.0, w / need) if need > 0 else 1.0
         base = self.style.text.baseline * h
         pos = (x0 + h - base, y0 + frac * w) if rot == 90 else (x0 + frac * w, y0 + base)
-        style = "AG-BOLD" if layer == self.style.dxf.layers["heading"].name else "AG-TEXT"
+        style = "AG-BOLD" if bold or layer == self.style.dxf.layers["heading"].name else "AG-TEXT"
         attribs = {"layer": layer, "height": h, "style": style, "rotation": rot, "width": round(factor, 4)}
         entity = self.msp.add_text(value, dxfattribs=attribs)
         entity.set_placement(pos, align=enum)
@@ -166,10 +176,11 @@ class _Dxf:
                     y0,
                     max(c.width - 2 * pad, 0.01),
                     tb.text_height,
-                    "l",
+                    c.align,
                     text_of(cell, self.lang),
                     0,
                     tb.ref,
+                    r == 0 or r - 1 in tb.strong,
                 )
                 x += c.width
 

@@ -31,7 +31,7 @@ from ampergate.layout.plumbing_riser import layout_plumbing_riser
 from ampergate.layout.riser import layout_riser
 from ampergate.layout.rows import layout_rows
 from ampergate.layout.substation_sld import layout_substation_sld
-from ampergate.layout.tables import build_tables, layout_tables
+from ampergate.layout.tables import build_tables, layout_results, layout_tables
 from ampergate.layout.template import (
     SPEC_FIELDS,
     Template,
@@ -84,9 +84,11 @@ def grid() -> SetGrid:
 def collect_sheets(spec: Spec, calc: CalcResult) -> list[SetSheet]:
     """Every drawing the spec supports, in the set order (D-092)."""
     out: list[SetSheet] = [SetSheet(key="riser", drawing=layout_riser(spec, calc))]
-    for table in build_tables(spec, calc):
+    results, own = layout_results(spec, build_tables(spec, calc))
+    for table in own:
         for n, d in enumerate(layout_tables(spec, table), start=1):
             out.append(SetSheet(key=f"table-{table.name}-{n}", drawing=d))
+    out += [SetSheet(key=f"results-{n}", drawing=d) for n, d in enumerate(results, start=1)]
     for key, d in (
         ("compensation", layout_compensation(spec, calc)),
         ("earthing", layout_earthing(spec, calc)),

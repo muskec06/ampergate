@@ -89,4 +89,16 @@ def test_scheme_golden_and_cli(tmp_path: Path) -> None:
     result = CliRunner().invoke(app, ["describe", str(tmp_path / "lightning.agd.json"), "--spec", str(EXAMPLE)])
     assert "refs not in spec: none" in result.output and "text over box: none" in result.output
     agd = (tmp_path / "lightning.agd.json").read_text(encoding="utf-8")
-    assert agd.count('"type": "circle"') == 5
+    assert agd.count('"key": "lps.down"') == 5
+
+
+@pytest.mark.parametrize(("length", "width"), [(20, 15), (90, 12), (8, 60), (5, 5)])
+def test_plan_is_clean_for_any_shape(length: float, width: float) -> None:
+    from ampergate.layout.lightning import layout_lightning
+    from tests.drawing_checks import check_inside, check_overlaps
+
+    spec = _with(length_m=length, width_m=width)
+    drawing = layout_lightning(spec, calculate(spec))
+    assert drawing is not None
+    check_overlaps(drawing)
+    check_inside(drawing)

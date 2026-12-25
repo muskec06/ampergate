@@ -40,6 +40,7 @@
   {
    "columns": [
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "table.col.id",
@@ -48,6 +49,7 @@
      "width": 34.0
     },
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "table.col.description",
@@ -56,6 +58,7 @@
      "width": 46.0
     },
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "table.col.phase",
@@ -64,6 +67,7 @@
      "width": 14.0
     },
     {
+     "align": "r",
      "header": {
       "args": {},
       "key": "table.col.installed_w",
@@ -72,6 +76,7 @@
      "width": 24.0
     },
     {
+     "align": "r",
      "header": {
       "args": {},
       "key": "table.col.demand_w",
@@ -80,6 +85,7 @@
      "width": 24.0
     },
     {
+     "align": "r",
      "header": {
       "args": {},
       "key": "table.col.power_factor",
@@ -88,6 +94,7 @@
      "width": 14.0
     },
     {
+     "align": "r",
      "header": {
       "args": {},
       "key": "table.col.current_a",
@@ -96,6 +103,7 @@
      "width": 18.0
     },
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "table.col.breaker",
@@ -104,17 +112,18 @@
      "width": 30.0
     },
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "table.col.cable",
       "literal": null
      },
-     "width": 30.0
+     "width": 32.0
     }
    ],
    "ref": "sheet",
    "role": "table",
-   "row_height": 6.0,
+   "row_height": 5.5,
    "rows": [
     [
      {
@@ -1995,12 +2004,2379 @@
       "key": null,
       "literal": "cu-demo-3c 1.5 mm²"
      }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor3-1-sp1"
+     },
+     {
+      "args": {},
+      "key": "kind.spare",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor3-2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 3 flat 2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8880"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8880"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.97"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "39.68"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 40 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor3-2-l1"
+     },
+     {
+      "args": {},
+      "key": "kind.lighting",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "600"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.89"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 6 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor3-2-l2"
+     },
+     {
+      "args": {},
+      "key": "kind.lighting",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "480"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.31"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 6 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor3-2-s1"
+     },
+     {
+      "args": {},
+      "key": "kind.socket",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1800"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor3-2-s2"
+     },
+     {
+      "args": {},
+      "key": "kind.socket",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1800"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor3-2-k1"
+     },
+     {
+      "args": {},
+      "key": "kind.fixed-load",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2000"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor3-2-w1"
+     },
+     {
+      "args": {},
+      "key": "kind.fixed-load",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2200"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "9.53"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor3-2-sp1"
+     },
+     {
+      "args": {},
+      "key": "kind.spare",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 4 flat 1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8880"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8880"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.97"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "39.68"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 40 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-1-l1"
+     },
+     {
+      "args": {},
+      "key": "kind.lighting",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "600"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.89"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 6 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-1-l2"
+     },
+     {
+      "args": {},
+      "key": "kind.lighting",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "480"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.31"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 6 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-1-s1"
+     },
+     {
+      "args": {},
+      "key": "kind.socket",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1800"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-1-s2"
+     },
+     {
+      "args": {},
+      "key": "kind.socket",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1800"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-1-k1"
+     },
+     {
+      "args": {},
+      "key": "kind.fixed-load",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2000"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-1-w1"
+     },
+     {
+      "args": {},
+      "key": "kind.fixed-load",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2200"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "9.53"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-1-sp1"
+     },
+     {
+      "args": {},
+      "key": "kind.spare",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 4 flat 2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L3"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8880"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8880"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.97"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "39.68"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 40 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-2-l1"
+     },
+     {
+      "args": {},
+      "key": "kind.lighting",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L3"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "600"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.89"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 6 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-2-l2"
+     },
+     {
+      "args": {},
+      "key": "kind.lighting",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L3"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "480"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.31"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 6 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-2-s1"
+     },
+     {
+      "args": {},
+      "key": "kind.socket",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L3"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1800"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-2-s2"
+     },
+     {
+      "args": {},
+      "key": "kind.socket",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L3"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1800"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-2-k1"
+     },
+     {
+      "args": {},
+      "key": "kind.fixed-load",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L3"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2000"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-2-w1"
+     },
+     {
+      "args": {},
+      "key": "kind.fixed-load",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L3"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2200"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "9.53"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-2-sp1"
+     },
+     {
+      "args": {},
+      "key": "kind.spare",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 5 flat 1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8880"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8880"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.97"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "39.68"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 40 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-1-l1"
+     },
+     {
+      "args": {},
+      "key": "kind.lighting",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "600"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.89"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 6 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
     ]
+   ],
+   "strong": [
+    0,
+    1,
+    9,
+    17,
+    25,
+    33,
+    41,
+    49,
+    57,
+    65
    ],
    "text_height": 2.5,
    "type": "table",
-   "x": 10.0,
-   "y": 403.0
+   "x": 14.0,
+   "y": 390.0
+  },
+  {
+   "columns": [
+    {
+     "align": "l",
+     "header": {
+      "args": {},
+      "key": "table.col.id",
+      "literal": null
+     },
+     "width": 34.0
+    },
+    {
+     "align": "l",
+     "header": {
+      "args": {},
+      "key": "table.col.description",
+      "literal": null
+     },
+     "width": 46.0
+    },
+    {
+     "align": "l",
+     "header": {
+      "args": {},
+      "key": "table.col.phase",
+      "literal": null
+     },
+     "width": 14.0
+    },
+    {
+     "align": "r",
+     "header": {
+      "args": {},
+      "key": "table.col.installed_w",
+      "literal": null
+     },
+     "width": 24.0
+    },
+    {
+     "align": "r",
+     "header": {
+      "args": {},
+      "key": "table.col.demand_w",
+      "literal": null
+     },
+     "width": 24.0
+    },
+    {
+     "align": "r",
+     "header": {
+      "args": {},
+      "key": "table.col.power_factor",
+      "literal": null
+     },
+     "width": 14.0
+    },
+    {
+     "align": "r",
+     "header": {
+      "args": {},
+      "key": "table.col.current_a",
+      "literal": null
+     },
+     "width": 18.0
+    },
+    {
+     "align": "l",
+     "header": {
+      "args": {},
+      "key": "table.col.breaker",
+      "literal": null
+     },
+     "width": 30.0
+    },
+    {
+     "align": "l",
+     "header": {
+      "args": {},
+      "key": "table.col.cable",
+      "literal": null
+     },
+     "width": 32.0
+    }
+   ],
+   "ref": "sheet",
+   "role": "table",
+   "row_height": 5.5,
+   "rows": [
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-1-l2"
+     },
+     {
+      "args": {},
+      "key": "kind.lighting",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "480"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.31"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 6 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-1-s1"
+     },
+     {
+      "args": {},
+      "key": "kind.socket",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1800"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-1-s2"
+     },
+     {
+      "args": {},
+      "key": "kind.socket",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1800"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-1-k1"
+     },
+     {
+      "args": {},
+      "key": "kind.fixed-load",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2000"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-1-w1"
+     },
+     {
+      "args": {},
+      "key": "kind.fixed-load",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2200"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "9.53"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-1-sp1"
+     },
+     {
+      "args": {},
+      "key": "kind.spare",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 5 flat 2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8880"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8880"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.97"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "39.68"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 40 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-2-l1"
+     },
+     {
+      "args": {},
+      "key": "kind.lighting",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "600"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.89"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 6 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-2-l2"
+     },
+     {
+      "args": {},
+      "key": "kind.lighting",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "480"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.31"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 6 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-2-s1"
+     },
+     {
+      "args": {},
+      "key": "kind.socket",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1800"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-2-s2"
+     },
+     {
+      "args": {},
+      "key": "kind.socket",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1800"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-2-k1"
+     },
+     {
+      "args": {},
+      "key": "kind.fixed-load",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2000"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "8.66"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-2-w1"
+     },
+     {
+      "args": {},
+      "key": "kind.fixed-load",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2200"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "9.53"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 10 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-2-sp1"
+     },
+     {
+      "args": {},
+      "key": "kind.spare",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "common"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Common area panel"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L123"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "10840"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "10840"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.89"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "17.64"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 25 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-5c 4 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "common-l1"
+     },
+     {
+      "args": {},
+      "key": "kind.lighting",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "400"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.92"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 6 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "common-l2"
+     },
+     {
+      "args": {},
+      "key": "kind.lighting",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L3"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "240"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1.15"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 6 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "common-s1"
+     },
+     {
+      "args": {},
+      "key": "kind.socket",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1200"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "5.77"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 6 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "common-pump"
+     },
+     {
+      "args": {},
+      "key": "kind.motor",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L123"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1500"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.80"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "2.71"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 6 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-5c 1.5 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "common-sp1"
+     },
+     {
+      "args": {},
+      "key": "kind.spare",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.00"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "lift"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Lift panel"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L123"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "7500"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "7500"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "0.90"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "12.03"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 16 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-5c 2.5 mm²"
+     }
+    ]
+   ],
+   "strong": [
+    6,
+    14,
+    20
+   ],
+   "text_height": 2.5,
+   "type": "table",
+   "x": 260.0,
+   "y": 390.0
   },
   {
    "ref": "sheet",
@@ -2109,59 +4485,6 @@
    "x2": 549.0,
    "y1": 48.5,
    "y2": 63.5
-  },
-  {
-   "anchor": "bl",
-   "box_w": 89.5,
-   "content": {
-    "args": {
-     "name": "illustrative"
-    },
-    "key": "table.note.pack.illustrative",
-    "literal": null
-   },
-   "height": 2.5,
-   "ref": "sheet",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 10.0,
-   "y": 147.0
-  },
-  {
-   "anchor": "bl",
-   "box_w": 103.63,
-   "content": {
-    "args": {},
-    "key": "table.note.draft",
-    "literal": null
-   },
-   "height": 2.5,
-   "ref": "sheet",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 10.0,
-   "y": 152.0
-  },
-  {
-   "anchor": "tl",
-   "box_w": 39.03,
-   "content": {
-    "args": {
-     "page": "1",
-     "pages": "3"
-    },
-    "key": "table.title.load_schedule",
-    "literal": null
-   },
-   "height": 3.5,
-   "ref": "sheet",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 10.0,
-   "y": 410.0
   },
   {
    "anchor": "bl",
@@ -2372,12 +4695,31 @@
    "y": 54.75
   },
   {
+   "anchor": "tl",
+   "box_w": 42.15,
+   "content": {
+    "args": {
+     "page": "1",
+     "pages": "1"
+    },
+    "key": "table.title.load_schedule",
+    "literal": null
+   },
+   "height": 3.5,
+   "ref": "sheet",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 14.0,
+   "y": 406.0
+  },
+  {
    "anchor": "bl",
    "box_w": 60.21,
    "content": {
     "args": {
      "page": "1",
-     "pages": "3"
+     "pages": "1"
     },
     "key": "table.title.load_schedule",
     "literal": null
@@ -2412,7 +4754,7 @@
    "content": {
     "args": {
      "page": "1",
-     "pages": "3"
+     "pages": "1"
     },
     "key": "tb.sheet_of",
     "literal": null
@@ -2424,6 +4766,40 @@
    "type": "text",
    "x": 548.5,
    "y": 13.25
+  },
+  {
+   "anchor": "bl",
+   "box_w": 78.76,
+   "content": {
+    "args": {
+     "name": "illustrative"
+    },
+    "key": "table.note.pack.illustrative",
+    "literal": null
+   },
+   "height": 2.2,
+   "ref": "sheet",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 14.0,
+   "y": 393.2
+  },
+  {
+   "anchor": "bl",
+   "box_w": 91.19,
+   "content": {
+    "args": {},
+    "key": "table.note.draft",
+    "literal": null
+   },
+   "height": 2.2,
+   "ref": "sheet",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 14.0,
+   "y": 397.7
   },
   {
    "anchor": "bl",
@@ -2660,10 +5036,15 @@
    "drawing": {
     "args": {
      "page": "1",
-     "pages": "3"
+     "pages": "1"
     },
     "key": "table.title.load_schedule",
     "literal": null
+   },
+   "project": {
+    "args": {},
+    "key": null,
+    "literal": "Example apartment block"
    }
   },
   "width": 594.0

@@ -1,7 +1,18 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 Mustafa Keceli
 # Table columns (header i18n key, field, width mm, number format) and page grid (mm).
-page: {margin: 10, row_height: 6, text_height: 2.5, title_height: 3.5, rows_per_page: 40, note_line: 5}
+page:
+  margin: 14
+  frame_inset: 5
+  row_height: 5.5
+  text_height: 2.5
+  title_height: 3.5
+  note_line: 4.5
+  note_height: 2.2
+  block_gap: 8         # table to title block, table to table
+  column_gap: 10       # between columns of rows
+  max_sheet_w: 594     # widest sheet used for tables (A2)
+  small_rows: 24       # tables up to this many rows share sheets in the project set
 tables:
   load_schedule:
     title: table.title.load_schedule
@@ -14,19 +25,19 @@ tables:
       - {field: power_factor, header: table.col.power_factor, width: 14, format: "2f"}
       - {field: current_a, header: table.col.current_a, width: 18, format: "2f"}
       - {field: breaker, header: table.col.breaker, width: 30, format: text}
-      - {field: cable, header: table.col.cable, width: 30, format: text}
+      - {field: cable, header: table.col.cable, width: 32, format: text}
   voltage_drop:
     title: table.title.voltage_drop
     columns:
       - {field: id, header: table.col.id, width: 34, format: text}
       - {field: length_m, header: table.col.length_m, width: 16, format: "1f"}
-      - {field: cable, header: table.col.cable, width: 30, format: text}
+      - {field: cable, header: table.col.cable, width: 32, format: text}
       - {field: current_a, header: table.col.current_a, width: 18, format: "2f"}
       - {field: power_factor, header: table.col.power_factor, width: 14, format: "2f"}
       - {field: drop_v, header: table.col.drop_v, width: 18, format: "2f"}
       - {field: drop_pct, header: table.col.drop_pct, width: 18, format: "2f"}
       - {field: cumulative_pct, header: table.col.cumulative_pct, width: 20, format: "2f"}
-      - {field: limit_pct, header: table.col.limit_pct, width: 22, format: text}
+      - {field: limit_pct, header: table.col.limit_pct, width: 26, format: text}
   compensation:
     title: table.title.compensation
     columns:
@@ -34,12 +45,12 @@ tables:
       - {field: active_w, header: table.col.active_w, width: 22, format: int}
       - {field: reactive_var, header: table.col.reactive_var, width: 22, format: int}
       - {field: power_factor, header: table.col.power_factor, width: 14, format: "2f"}
-      - {field: target, header: table.col.target_pf, width: 18, format: "2f"}
-      - {field: required_var, header: table.col.required_var, width: 24, format: int}
+      - {field: target, header: table.col.target_pf, width: 20, format: "2f"}
+      - {field: required_var, header: table.col.required_var, width: 26, format: int}
       - {field: steps, header: table.col.steps, width: 50, format: text}
       - {field: bank_var, header: table.col.bank_var, width: 22, format: int}
       - {field: power_factor_after, header: table.col.pf_after, width: 18, format: "2f"}
-      - {field: ratio_pct, header: table.col.ratio_pct, width: 20, format: "2f"}
+      - {field: ratio_pct, header: table.col.ratio_pct, width: 23, format: "2f"}
   earthing:
     title: table.title.earthing
     columns:
@@ -143,12 +154,12 @@ tables:
       - {field: ratio, header: table.col.ratio, width: 18, format: 2f}
       - {field: ik3max_ka, header: table.col.ik3max_ka, width: 22, format: 2f}
       - {field: instant_trip_a, header: table.col.upstream_instant_a, width: 26, format: int}
-      - {field: result, header: table.col.sel_result, width: 70, format: text}
+      - {field: result, header: table.col.sel_result, width: 90, format: text}
   generator:
     title: table.title.generator
     columns:
       - {field: id, header: table.col.id, width: 30, format: text}
-      - {field: role, header: table.col.role, width: 30, format: text}
+      - {field: role, header: table.col.role, width: 80, format: text}
       - {field: power_kw, header: table.col.power_kw, width: 20, format: 2f}
       - {field: power_factor, header: table.col.power_factor, width: 20, format: 2f}
       - {field: kva, header: table.col.kva, width: 20, format: 2f}
@@ -159,7 +170,7 @@ tables:
       - {field: system, header: table.col.system, width: 22, format: text}
       - {field: id, header: table.col.id, width: 30, format: text}
       - {field: outlets, header: table.col.outlets, width: 18, format: int}
-      - {field: riser_m, header: table.col.riser_m, width: 24, format: 1f}
+      - {field: riser_m, header: table.col.riser_m, width: 27, format: 1f}
       - {field: outlet_cable_m, header: table.col.outlet_cable_m, width: 26, format: 1f}
       - {field: cable, header: table.col.cable_label, width: 44, format: text}
   plumbing:
@@ -169,7 +180,7 @@ tables:
       - {field: id, header: table.col.id, width: 30, format: text}
       - {field: fixtures, header: table.col.fixtures, width: 20, format: int}
       - {field: own_units, header: table.col.own_units, width: 24, format: 1f}
-      - {field: units, header: table.col.units, width: 24, format: 1f}
+      - {field: units, header: table.col.units, width: 26, format: 1f}
       - {field: dn, header: table.col.dn, width: 16, format: int}
   transformer:
     title: table.title.transformer

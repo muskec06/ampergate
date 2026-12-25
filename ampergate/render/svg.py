@@ -141,6 +141,11 @@ class _Svg:
         box = f'<rect x="{n(tb.x)}" y="{n(self.y(tb.y))}" width="{n(width)}"'
         parts = [
             f'{box} height="{n(tb.row_height)}" fill="{self.style.text.table_header_fill}" stroke="none"/>',
+            *(
+                f'<rect x="{n(tb.x)}" y="{n(self.y(tb.y - (r + 1) * tb.row_height))}" width="{n(width)}" '
+                f'height="{n(tb.row_height)}" fill="{self.style.text.table_strong_fill}" stroke="none"/>'
+                for r in tb.strong
+            ),
             f'{box} height="{n(tb.y - bottom)}"/>',
         ]
         for r in range(1, len(rows)):
@@ -154,9 +159,11 @@ class _Svg:
             row_bottom = tb.y - (r + 1) * tb.row_height
             y0 = row_bottom + (tb.row_height - tb.text_height) / 2
             x = tb.x
+            bold = ' font-weight="700"' if r == 0 or r - 1 in tb.strong else ""
             for c, cell in zip(tb.columns, row, strict=True):
                 w = max(c.width - 2 * pad, 0.01)
-                parts.append(self.text_el("", x + pad, y0, w, tb.text_height, "l", text_of(cell, self.lang), 0))
+                value = text_of(cell, self.lang)
+                parts.append(self.text_el(bold, x + pad, y0, w, tb.text_height, c.align, value, 0))
                 x += c.width
         return f"<g{ref}>" + "".join(parts) + "</g>"
 

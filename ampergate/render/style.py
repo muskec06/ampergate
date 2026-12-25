@@ -35,6 +35,7 @@ class TextStyle(_M):
     baseline: Annotated[float, Field(ge=0, lt=1)]
     cell_padding: Annotated[float, Field(ge=0)]
     table_header_fill: Annotated[str, Field(pattern=r"^#[0-9a-f]{6}$")]
+    table_strong_fill: Annotated[str, Field(pattern=r"^#[0-9a-f]{6}$")]
 
 
 class DxfLayer(_M):

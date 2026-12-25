@@ -542,6 +542,7 @@
   {
    "columns": [
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "front.col.mark",
@@ -550,6 +551,7 @@
      "width": 9.0
     },
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "front.col.id",
@@ -558,6 +560,7 @@
      "width": 26.0
     },
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "front.col.description",
@@ -566,6 +569,7 @@
      "width": 34.0
     },
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "front.col.breaker",
@@ -574,6 +578,7 @@
      "width": 32.0
     },
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "front.col.poles",
@@ -582,6 +587,7 @@
      "width": 13.0
     },
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "front.col.phase",
@@ -590,6 +596,7 @@
      "width": 19.0
     },
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "front.col.cable",
@@ -1417,6 +1424,7 @@
      }
     ]
    ],
+   "strong": [],
    "text_height": 2.5,
    "type": "table",
    "x": 241.0,

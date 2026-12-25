@@ -13,6 +13,7 @@
   {
    "columns": [
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "table.col.circuit",
@@ -21,6 +22,7 @@
      "width": 25.0
     },
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "table.col.power",
@@ -58,6 +60,7 @@
      }
     ]
    ],
+   "strong": [],
    "text_height": 2.5,
    "type": "table",
    "x": 120.0,

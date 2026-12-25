@@ -139,6 +139,7 @@
   {
    "columns": [
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "front.col.mark",
@@ -147,6 +148,7 @@
      "width": 9.0
     },
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "front.col.id",
@@ -155,6 +157,7 @@
      "width": 24.0
     },
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "front.col.role",
@@ -163,6 +166,7 @@
      "width": 36.0
     },
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "front.col.breaker",
@@ -171,6 +175,7 @@
      "width": 36.0
     },
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "front.col.rated",
@@ -179,6 +184,7 @@
      "width": 16.0
     },
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "front.col.load",
@@ -187,6 +193,7 @@
      "width": 18.0
     },
     {
+     "align": "l",
      "header": {
       "args": {},
       "key": "front.col.size",
@@ -237,6 +244,7 @@
      }
     ]
    ],
+   "strong": [],
    "text_height": 2.5,
    "type": "table",
    "x": 241.0,

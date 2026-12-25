@@ -15,10 +15,9 @@ import yaml
 from pydantic import BaseModel, ConfigDict
 
 from ampergate.calc.load import CalcResult
-from ampergate.drawing.model import Anchor, Circle, Drawing, Item, Line, Rect, Sheet, Text, TextContent
-from ampergate.drawing.textwidth import box_width
-from ampergate.layout.template import block_height, fit_sheet, load_template, title_block
-from ampergate.rules.builtin import spec_hash
+from ampergate.drawing.model import Circle, Drawing, Line, Rect, TextContent
+from ampergate.layout.parts import Canvas, finish, key_label, literal_label
+from ampergate.layout.template import block_height, fit_sheet, load_template
 from ampergate.spec.model import Spec
 
 
@@ -26,15 +25,17 @@ class LpsGrid(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     margin: float
     frame_inset: float
+    strip_gap: float
     scales: list[int]
     plan_max_w: float
     plan_max_h: float
-    plan_left: float
-    plan_gap: float
-    legend_offsets: list[float]
+    label_space: float
+    dimension: float
     down_r: float
     label_gap: float
-    top_space: float
+    sample_w: float
+    legend_line: float
+    heading_height: float
     text_height: float
 
 
@@ -70,20 +71,29 @@ def layout_lightning(spec: Spec, calc: CalcResult) -> Drawing | None:
         g.scales[-1],
     )
     pw, ph = lp.length_m * 1000 / den, lp.width_m * 1000 / den
-    x0 = g.margin + g.plan_left
-    y0 = g.margin + block_height(spec, tpl) + g.plan_gap
+    # Legend: samples left, texts right; it stands beside the title block.
+    notes = [
+        key_label("lps.legend.roof", th, mesh=f"{lr.mesh_m:g}"),
+        key_label("lps.legend.down", th, down=str(lr.designed_down)),
+        key_label("lps.legend.electrodes", th, electrodes=", ".join(lp.electrodes) or "-"),
+        key_label("lps.legend.height", th, h=f"{lp.height_m:g}"),
+        key_label("lps.legend.schematic", th, "note"),
+    ]
+    head = key_label("legend.title", g.heading_height, "heading")
+    legend_w = g.sample_w + max(lb.width for lb in notes)
+    legend_h = g.heading_height + 3 + len(notes) * g.legend_line
+    foot = max(block_height(spec, tpl), legend_h) + g.frame_inset + g.strip_gap
+    side, below = g.label_space + g.dimension, g.label_space + g.dimension
     width, height = fit_sheet(
         tpl,
-        max(x0 + pw + g.plan_left + g.margin, tpl.title_block.width + 2 * g.margin),
-        y0 + ph + g.top_space + g.margin,
+        max(pw + 2 * side + 2 * g.margin, tpl.title_block.width + g.frame_inset + legend_w + 2 * g.margin),
+        g.margin + g.label_space + ph + below + foot,
     )
-    items: list[Item] = []
-
-    def text(x: float, y: float, content: TextContent, anchor: Anchor = "bl") -> None:
-        assert content.key is not None
-        bw = box_width(content.key, th, **content.args)
-        items.append(Text(ref="lightning", role="label", x=x, y=y, anchor=anchor, height=th, box_w=bw, content=content))
-
+    x0 = round((width - pw) / 2, 3)
+    y0 = round(foot + below + (height - g.margin - g.label_space - ph - below - foot) / 2, 3)
+    canvas = Canvas()
+    items = canvas.items
+    items.append(Rect(ref="lightning", role="zone", x=x0, y=y0, w=pw, h=ph))
     items.append(Rect(ref="lightning", role="frame", x=x0, y=y0, w=pw, h=ph))
     for i in range(lr.lines_along_length):
         y = y0 + ph * i / (lr.lines_along_length - 1)
@@ -93,35 +103,40 @@ def layout_lightning(spec: Spec, calc: CalcResult) -> Drawing | None:
         items.append(Line(ref="lightning", role="wire", x1=x, y1=y0, x2=x, y2=y0 + ph))
     perimeter = 2 * (pw + ph)
     gap = g.label_gap
-    anchors: dict[str, tuple[float, float, Anchor]] = {
-        "b": (0, -gap, "tc"),
-        "r": (gap, 0, "ml"),
-        "t": (0, gap, "bc"),
-        "l": (-gap, 0, "mr"),
-    }
+    anchors = {"b": (0.0, -gap, "tc"), "r": (gap, 0.0, "ml"), "t": (0.0, gap, "bc"), "l": (-gap, 0.0, "mr")}
     for k in range(lr.designed_down):
-        px, py, side = perimeter_point(perimeter * k / lr.designed_down, pw, ph)
+        px, py, at = perimeter_point(perimeter * k / lr.designed_down, pw, ph)
         cx, cy = round(x0 + px, 3), round(y0 + py, 3)
         items.append(Circle(ref="lightning", role="device", cx=cx, cy=cy, r=g.down_r))
-        dx, dy, anchor = anchors[side]
-        text(cx + dx, cy + dy, TextContent(key="lps.down", args={"n": str(k + 1)}), anchor)
-    electrodes = ", ".join(lp.electrodes) or "-"
-    legend = TextContent(
-        key="lps.legend", args={"mesh": f"{lr.mesh_m:g}", "down": str(lr.designed_down), "electrodes": electrodes}
-    )
-    dims = TextContent(key="lps.dims", args={"l": f"{lp.length_m:g}", "w": f"{lp.width_m:g}", "h": f"{lp.height_m:g}"})
-    text(x0, y0 - g.legend_offsets[0], dims, "tl")
-    text(x0, y0 - g.legend_offsets[1], legend, "tl")
-    fi = g.frame_inset
-    items.append(Rect(ref="sheet", role="frame", x=fi, y=fi, w=width - 2 * fi, h=height - 2 * fi))
-    filled = {
-        "title": TextContent(key="drawing.title.lightning"),
-        "scale": TextContent(literal=f"1:{den}"),
-        "sheet": TextContent(key="tb.sheet_of", args={"page": "1", "pages": "1"}),
-    }
-    items += title_block(spec, tpl, (width - fi, fi), filled, spec_hash(spec)[:12])
-    title = {
-        "drawing": TextContent(key="drawing.title.lightning"),
-        "project": TextContent(literal=spec.project.name),
-    }
-    return Drawing(spec_hash=spec_hash(spec), sheet=Sheet(width=width, height=height, title=title), items=items)
+        items.append(Circle(ref="lightning", role="node", cx=cx, cy=cy, r=g.down_r / 2))
+        dx, dy, anchor = anchors[at]
+        canvas.text("lightning", cx + dx, cy + dy, key_label("lps.down", th, "heading", n=str(k + 1)), anchor)
+
+    # Building dimensions, below and on the left.
+    dy, dx = y0 - below + 2, x0 - side + 2
+    for x1, y1, x2, y2 in (
+        (x0, dy, x0 + pw, dy),
+        (dx, y0, dx, y0 + ph),
+        *((x, dy - 1.5, x, dy + 1.5) for x in (x0, x0 + pw)),
+        *((dx - 1.5, y, dx + 1.5, y) for y in (y0, y0 + ph)),
+    ):
+        items.append(Line(ref="lightning", role="table", x1=x1, y1=y1, x2=x2, y2=y2))
+    canvas.text("lightning", x0 + pw / 2, dy + 0.8, literal_label(f"{lp.length_m:g} m", th), "bc")
+    across = literal_label(f"{lp.width_m:g} m", th)
+    canvas.text("lightning", dx - 0.8 - th, y0 + (ph - across.width) / 2, across, "bl", 90)
+
+    lx, ly = g.margin, g.frame_inset + g.strip_gap / 2 + legend_h
+    canvas.text("sheet", lx, ly, head, "tl")
+    ly -= g.heading_height + 3
+    for n, lb in enumerate(notes):
+        mid = ly - th / 2
+        if n == 0:
+            canvas.wire("sheet", (lx, mid), (lx + g.sample_w - 4, mid))
+        if n == 1:
+            cx = lx + (g.sample_w - 4) / 2
+            items.append(Circle(ref="sheet", role="device", cx=cx, cy=mid, r=g.down_r))
+            items.append(Circle(ref="sheet", role="node", cx=cx, cy=mid, r=g.down_r / 2))
+        canvas.text("sheet", lx + (g.sample_w if n < 2 else 0.0), ly, lb, "tl")
+        ly -= g.legend_line
+    name = TextContent(key="drawing.title.lightning")
+    return finish(spec, canvas, (width, height), name, g.frame_inset, [], TextContent(literal=f"1:{den}"))

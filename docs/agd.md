@@ -28,7 +28,7 @@ weights. AGD holds no styling, layers or fonts.
 | arc | cx, cy, r, start_deg, end_deg (counter-clockwise) |
 | text | x, y, anchor (`bl` ... `tr`: b/m/t + l/c/r), height, box_w, rotation 0/90, content |
 | symbol | name (in `symbols`), x, y, rotation 0/90/180/270 |
-| table | x, y (top-left), row_height, text_height, columns [{width, header}], rows [[content]] |
+| table | x, y (top-left), row_height, text_height, columns [{width, header, align l or r}], rows [[content]], strong [row numbers set in bold] |
 
 **Text content:** `{key, args}` (i18n key, args are strings or integers; numbers are
 formatted by layout) or `{literal}` (data from the spec). Language is chosen at render time.

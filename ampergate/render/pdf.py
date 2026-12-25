@@ -173,6 +173,11 @@ class _Page:
         head = f"{n(tb.x)} {n(tb.y - tb.row_height)} {n(width)} {n(tb.row_height)} re f"
         parts = [
             f"q {_rgb(self.style.text.table_header_fill)} rg {head} Q",
+            *(
+                f"q {_rgb(self.style.text.table_strong_fill)} rg {n(tb.x)} {n(tb.y - (r + 2) * tb.row_height)} "
+                f"{n(width)} {n(tb.row_height)} re f Q"
+                for r in tb.strong
+            ),
             f"{n(tb.x)} {n(bottom)} {n(width)} {n(tb.y - bottom)} re S",
         ]
         for r in range(1, len(rows)):
@@ -186,10 +191,12 @@ class _Page:
         for r, row in enumerate(rows):
             y0 = tb.y - (r + 1) * tb.row_height + (tb.row_height - tb.text_height) / 2
             x = tb.x
+            self.bold = r == 0 or r - 1 in tb.strong
             for c, cell in zip(tb.columns, row, strict=True):
                 w = max(c.width - 2 * pad, 0.01)
-                texts.append(self.text_box(x + pad, y0, w, tb.text_height, "l", text_of(cell, self.lang), 0))
+                texts.append(self.text_box(x + pad, y0, w, tb.text_height, c.align, text_of(cell, self.lang), 0))
                 x += c.width
+        self.bold = False
         return " ".join(parts) + f" q {_rgb(self.style.text.fill)} rg " + " ".join(texts) + " Q"
 
     def content(self) -> str:
