@@ -3357,6 +3357,1273 @@
     "rule_source": "illustrative rule reference for tests, not a cited document",
     "rule_verified": false
   },
+  "short_circuit": {
+    "ik3max_ka": {
+      "common": 4.999,
+      "floor1-1": 5.761,
+      "floor1-2": 5.761,
+      "floor2-1": 5.599,
+      "floor2-2": 5.599,
+      "floor3-1": 5.419,
+      "floor3-2": 5.419,
+      "floor4-1": 5.228,
+      "floor4-2": 5.228,
+      "floor5-1": 5.03,
+      "floor5-2": 5.03,
+      "lift": 0.984,
+      "main": 6.0
+    },
+    "impedances": {
+      "at": {
+        "common": {
+          "r_ohm": 0.027,
+          "x_ohm": 0.041
+        },
+        "common-l1": {
+          "r_ohm": 0.507,
+          "x_ohm": 0.044
+        },
+        "common-l2": {
+          "r_ohm": 0.327,
+          "x_ohm": 0.043
+        },
+        "common-pump": {
+          "r_ohm": 0.207,
+          "x_ohm": 0.042
+        },
+        "common-s1": {
+          "r_ohm": 0.387,
+          "x_ohm": 0.043
+        },
+        "floor1-1": {
+          "r_ohm": 0.011,
+          "x_ohm": 0.041
+        },
+        "floor1-1-k1": {
+          "r_ohm": 0.155,
+          "x_ohm": 0.042
+        },
+        "floor1-1-l1": {
+          "r_ohm": 0.191,
+          "x_ohm": 0.042
+        },
+        "floor1-1-l2": {
+          "r_ohm": 0.227,
+          "x_ohm": 0.042
+        },
+        "floor1-1-s1": {
+          "r_ohm": 0.251,
+          "x_ohm": 0.042
+        },
+        "floor1-1-s2": {
+          "r_ohm": 0.275,
+          "x_ohm": 0.042
+        },
+        "floor1-1-w1": {
+          "r_ohm": 0.179,
+          "x_ohm": 0.042
+        },
+        "floor1-2": {
+          "r_ohm": 0.011,
+          "x_ohm": 0.041
+        },
+        "floor1-2-k1": {
+          "r_ohm": 0.155,
+          "x_ohm": 0.042
+        },
+        "floor1-2-l1": {
+          "r_ohm": 0.191,
+          "x_ohm": 0.042
+        },
+        "floor1-2-l2": {
+          "r_ohm": 0.227,
+          "x_ohm": 0.042
+        },
+        "floor1-2-s1": {
+          "r_ohm": 0.251,
+          "x_ohm": 0.042
+        },
+        "floor1-2-s2": {
+          "r_ohm": 0.275,
+          "x_ohm": 0.042
+        },
+        "floor1-2-w1": {
+          "r_ohm": 0.179,
+          "x_ohm": 0.042
+        },
+        "floor2-1": {
+          "r_ohm": 0.014,
+          "x_ohm": 0.041
+        },
+        "floor2-1-k1": {
+          "r_ohm": 0.158,
+          "x_ohm": 0.042
+        },
+        "floor2-1-l1": {
+          "r_ohm": 0.194,
+          "x_ohm": 0.042
+        },
+        "floor2-1-l2": {
+          "r_ohm": 0.23,
+          "x_ohm": 0.042
+        },
+        "floor2-1-s1": {
+          "r_ohm": 0.254,
+          "x_ohm": 0.043
+        },
+        "floor2-1-s2": {
+          "r_ohm": 0.278,
+          "x_ohm": 0.043
+        },
+        "floor2-1-w1": {
+          "r_ohm": 0.182,
+          "x_ohm": 0.042
+        },
+        "floor2-2": {
+          "r_ohm": 0.014,
+          "x_ohm": 0.041
+        },
+        "floor2-2-k1": {
+          "r_ohm": 0.158,
+          "x_ohm": 0.042
+        },
+        "floor2-2-l1": {
+          "r_ohm": 0.194,
+          "x_ohm": 0.042
+        },
+        "floor2-2-l2": {
+          "r_ohm": 0.23,
+          "x_ohm": 0.042
+        },
+        "floor2-2-s1": {
+          "r_ohm": 0.254,
+          "x_ohm": 0.043
+        },
+        "floor2-2-s2": {
+          "r_ohm": 0.278,
+          "x_ohm": 0.043
+        },
+        "floor2-2-w1": {
+          "r_ohm": 0.182,
+          "x_ohm": 0.042
+        },
+        "floor3-1": {
+          "r_ohm": 0.018,
+          "x_ohm": 0.041
+        },
+        "floor3-1-k1": {
+          "r_ohm": 0.162,
+          "x_ohm": 0.042
+        },
+        "floor3-1-l1": {
+          "r_ohm": 0.198,
+          "x_ohm": 0.042
+        },
+        "floor3-1-l2": {
+          "r_ohm": 0.234,
+          "x_ohm": 0.043
+        },
+        "floor3-1-s1": {
+          "r_ohm": 0.258,
+          "x_ohm": 0.043
+        },
+        "floor3-1-s2": {
+          "r_ohm": 0.282,
+          "x_ohm": 0.043
+        },
+        "floor3-1-w1": {
+          "r_ohm": 0.186,
+          "x_ohm": 0.042
+        },
+        "floor3-2": {
+          "r_ohm": 0.018,
+          "x_ohm": 0.041
+        },
+        "floor3-2-k1": {
+          "r_ohm": 0.162,
+          "x_ohm": 0.042
+        },
+        "floor3-2-l1": {
+          "r_ohm": 0.198,
+          "x_ohm": 0.042
+        },
+        "floor3-2-l2": {
+          "r_ohm": 0.234,
+          "x_ohm": 0.043
+        },
+        "floor3-2-s1": {
+          "r_ohm": 0.258,
+          "x_ohm": 0.043
+        },
+        "floor3-2-s2": {
+          "r_ohm": 0.282,
+          "x_ohm": 0.043
+        },
+        "floor3-2-w1": {
+          "r_ohm": 0.186,
+          "x_ohm": 0.042
+        },
+        "floor4-1": {
+          "r_ohm": 0.021,
+          "x_ohm": 0.041
+        },
+        "floor4-1-k1": {
+          "r_ohm": 0.165,
+          "x_ohm": 0.042
+        },
+        "floor4-1-l1": {
+          "r_ohm": 0.201,
+          "x_ohm": 0.043
+        },
+        "floor4-1-l2": {
+          "r_ohm": 0.237,
+          "x_ohm": 0.043
+        },
+        "floor4-1-s1": {
+          "r_ohm": 0.261,
+          "x_ohm": 0.043
+        },
+        "floor4-1-s2": {
+          "r_ohm": 0.285,
+          "x_ohm": 0.043
+        },
+        "floor4-1-w1": {
+          "r_ohm": 0.189,
+          "x_ohm": 0.043
+        },
+        "floor4-2": {
+          "r_ohm": 0.021,
+          "x_ohm": 0.041
+        },
+        "floor4-2-k1": {
+          "r_ohm": 0.165,
+          "x_ohm": 0.042
+        },
+        "floor4-2-l1": {
+          "r_ohm": 0.201,
+          "x_ohm": 0.043
+        },
+        "floor4-2-l2": {
+          "r_ohm": 0.237,
+          "x_ohm": 0.043
+        },
+        "floor4-2-s1": {
+          "r_ohm": 0.261,
+          "x_ohm": 0.043
+        },
+        "floor4-2-s2": {
+          "r_ohm": 0.285,
+          "x_ohm": 0.043
+        },
+        "floor4-2-w1": {
+          "r_ohm": 0.189,
+          "x_ohm": 0.043
+        },
+        "floor5-1": {
+          "r_ohm": 0.024,
+          "x_ohm": 0.042
+        },
+        "floor5-1-k1": {
+          "r_ohm": 0.168,
+          "x_ohm": 0.043
+        },
+        "floor5-1-l1": {
+          "r_ohm": 0.204,
+          "x_ohm": 0.043
+        },
+        "floor5-1-l2": {
+          "r_ohm": 0.24,
+          "x_ohm": 0.043
+        },
+        "floor5-1-s1": {
+          "r_ohm": 0.264,
+          "x_ohm": 0.043
+        },
+        "floor5-1-s2": {
+          "r_ohm": 0.288,
+          "x_ohm": 0.043
+        },
+        "floor5-1-w1": {
+          "r_ohm": 0.192,
+          "x_ohm": 0.043
+        },
+        "floor5-2": {
+          "r_ohm": 0.024,
+          "x_ohm": 0.042
+        },
+        "floor5-2-k1": {
+          "r_ohm": 0.168,
+          "x_ohm": 0.043
+        },
+        "floor5-2-l1": {
+          "r_ohm": 0.204,
+          "x_ohm": 0.043
+        },
+        "floor5-2-l2": {
+          "r_ohm": 0.24,
+          "x_ohm": 0.043
+        },
+        "floor5-2-s1": {
+          "r_ohm": 0.264,
+          "x_ohm": 0.043
+        },
+        "floor5-2-s2": {
+          "r_ohm": 0.288,
+          "x_ohm": 0.043
+        },
+        "floor5-2-w1": {
+          "r_ohm": 0.192,
+          "x_ohm": 0.043
+        },
+        "lift": {
+          "r_ohm": 0.243,
+          "x_ohm": 0.043
+        },
+        "main": {
+          "r_ohm": 0.004,
+          "x_ohm": 0.04
+        }
+      },
+      "c_max": 1.05,
+      "k_t": null,
+      "method_source": "IEC 60909-0:2016, short-circuit currents in three-phase a.c. systems: Table 1 (voltage factor c), 6.2.1 (network feeder, R_Q = 0.1 X_Q, X_Q = 0.995 Z_Q), 6.3.1 (transformer impedance, K_T)",
+      "method_verified": false,
+      "not_calculated": [],
+      "segments": {
+        "common": {
+          "r_ohm": 0.022,
+          "x_ohm": 0.0
+        },
+        "common-l1": {
+          "r_ohm": 0.48,
+          "x_ohm": 0.003
+        },
+        "common-l2": {
+          "r_ohm": 0.3,
+          "x_ohm": 0.002
+        },
+        "common-pump": {
+          "r_ohm": 0.18,
+          "x_ohm": 0.001
+        },
+        "common-s1": {
+          "r_ohm": 0.36,
+          "x_ohm": 0.002
+        },
+        "floor1-1": {
+          "r_ohm": 0.007,
+          "x_ohm": 0.0
+        },
+        "floor1-1-k1": {
+          "r_ohm": 0.144,
+          "x_ohm": 0.001
+        },
+        "floor1-1-l1": {
+          "r_ohm": 0.18,
+          "x_ohm": 0.001
+        },
+        "floor1-1-l2": {
+          "r_ohm": 0.216,
+          "x_ohm": 0.001
+        },
+        "floor1-1-s1": {
+          "r_ohm": 0.24,
+          "x_ohm": 0.002
+        },
+        "floor1-1-s2": {
+          "r_ohm": 0.264,
+          "x_ohm": 0.002
+        },
+        "floor1-1-w1": {
+          "r_ohm": 0.168,
+          "x_ohm": 0.001
+        },
+        "floor1-2": {
+          "r_ohm": 0.007,
+          "x_ohm": 0.0
+        },
+        "floor1-2-k1": {
+          "r_ohm": 0.144,
+          "x_ohm": 0.001
+        },
+        "floor1-2-l1": {
+          "r_ohm": 0.18,
+          "x_ohm": 0.001
+        },
+        "floor1-2-l2": {
+          "r_ohm": 0.216,
+          "x_ohm": 0.001
+        },
+        "floor1-2-s1": {
+          "r_ohm": 0.24,
+          "x_ohm": 0.002
+        },
+        "floor1-2-s2": {
+          "r_ohm": 0.264,
+          "x_ohm": 0.002
+        },
+        "floor1-2-w1": {
+          "r_ohm": 0.168,
+          "x_ohm": 0.001
+        },
+        "floor2-1": {
+          "r_ohm": 0.01,
+          "x_ohm": 0.001
+        },
+        "floor2-1-k1": {
+          "r_ohm": 0.144,
+          "x_ohm": 0.001
+        },
+        "floor2-1-l1": {
+          "r_ohm": 0.18,
+          "x_ohm": 0.001
+        },
+        "floor2-1-l2": {
+          "r_ohm": 0.216,
+          "x_ohm": 0.001
+        },
+        "floor2-1-s1": {
+          "r_ohm": 0.24,
+          "x_ohm": 0.002
+        },
+        "floor2-1-s2": {
+          "r_ohm": 0.264,
+          "x_ohm": 0.002
+        },
+        "floor2-1-w1": {
+          "r_ohm": 0.168,
+          "x_ohm": 0.001
+        },
+        "floor2-2": {
+          "r_ohm": 0.01,
+          "x_ohm": 0.001
+        },
+        "floor2-2-k1": {
+          "r_ohm": 0.144,
+          "x_ohm": 0.001
+        },
+        "floor2-2-l1": {
+          "r_ohm": 0.18,
+          "x_ohm": 0.001
+        },
+        "floor2-2-l2": {
+          "r_ohm": 0.216,
+          "x_ohm": 0.001
+        },
+        "floor2-2-s1": {
+          "r_ohm": 0.24,
+          "x_ohm": 0.002
+        },
+        "floor2-2-s2": {
+          "r_ohm": 0.264,
+          "x_ohm": 0.002
+        },
+        "floor2-2-w1": {
+          "r_ohm": 0.168,
+          "x_ohm": 0.001
+        },
+        "floor3-1": {
+          "r_ohm": 0.013,
+          "x_ohm": 0.001
+        },
+        "floor3-1-k1": {
+          "r_ohm": 0.144,
+          "x_ohm": 0.001
+        },
+        "floor3-1-l1": {
+          "r_ohm": 0.18,
+          "x_ohm": 0.001
+        },
+        "floor3-1-l2": {
+          "r_ohm": 0.216,
+          "x_ohm": 0.001
+        },
+        "floor3-1-s1": {
+          "r_ohm": 0.24,
+          "x_ohm": 0.002
+        },
+        "floor3-1-s2": {
+          "r_ohm": 0.264,
+          "x_ohm": 0.002
+        },
+        "floor3-1-w1": {
+          "r_ohm": 0.168,
+          "x_ohm": 0.001
+        },
+        "floor3-2": {
+          "r_ohm": 0.013,
+          "x_ohm": 0.001
+        },
+        "floor3-2-k1": {
+          "r_ohm": 0.144,
+          "x_ohm": 0.001
+        },
+        "floor3-2-l1": {
+          "r_ohm": 0.18,
+          "x_ohm": 0.001
+        },
+        "floor3-2-l2": {
+          "r_ohm": 0.216,
+          "x_ohm": 0.001
+        },
+        "floor3-2-s1": {
+          "r_ohm": 0.24,
+          "x_ohm": 0.002
+        },
+        "floor3-2-s2": {
+          "r_ohm": 0.264,
+          "x_ohm": 0.002
+        },
+        "floor3-2-w1": {
+          "r_ohm": 0.168,
+          "x_ohm": 0.001
+        },
+        "floor4-1": {
+          "r_ohm": 0.017,
+          "x_ohm": 0.001
+        },
+        "floor4-1-k1": {
+          "r_ohm": 0.144,
+          "x_ohm": 0.001
+        },
+        "floor4-1-l1": {
+          "r_ohm": 0.18,
+          "x_ohm": 0.001
+        },
+        "floor4-1-l2": {
+          "r_ohm": 0.216,
+          "x_ohm": 0.001
+        },
+        "floor4-1-s1": {
+          "r_ohm": 0.24,
+          "x_ohm": 0.002
+        },
+        "floor4-1-s2": {
+          "r_ohm": 0.264,
+          "x_ohm": 0.002
+        },
+        "floor4-1-w1": {
+          "r_ohm": 0.168,
+          "x_ohm": 0.001
+        },
+        "floor4-2": {
+          "r_ohm": 0.017,
+          "x_ohm": 0.001
+        },
+        "floor4-2-k1": {
+          "r_ohm": 0.144,
+          "x_ohm": 0.001
+        },
+        "floor4-2-l1": {
+          "r_ohm": 0.18,
+          "x_ohm": 0.001
+        },
+        "floor4-2-l2": {
+          "r_ohm": 0.216,
+          "x_ohm": 0.001
+        },
+        "floor4-2-s1": {
+          "r_ohm": 0.24,
+          "x_ohm": 0.002
+        },
+        "floor4-2-s2": {
+          "r_ohm": 0.264,
+          "x_ohm": 0.002
+        },
+        "floor4-2-w1": {
+          "r_ohm": 0.168,
+          "x_ohm": 0.001
+        },
+        "floor5-1": {
+          "r_ohm": 0.02,
+          "x_ohm": 0.001
+        },
+        "floor5-1-k1": {
+          "r_ohm": 0.144,
+          "x_ohm": 0.001
+        },
+        "floor5-1-l1": {
+          "r_ohm": 0.18,
+          "x_ohm": 0.001
+        },
+        "floor5-1-l2": {
+          "r_ohm": 0.216,
+          "x_ohm": 0.001
+        },
+        "floor5-1-s1": {
+          "r_ohm": 0.24,
+          "x_ohm": 0.002
+        },
+        "floor5-1-s2": {
+          "r_ohm": 0.264,
+          "x_ohm": 0.002
+        },
+        "floor5-1-w1": {
+          "r_ohm": 0.168,
+          "x_ohm": 0.001
+        },
+        "floor5-2": {
+          "r_ohm": 0.02,
+          "x_ohm": 0.001
+        },
+        "floor5-2-k1": {
+          "r_ohm": 0.144,
+          "x_ohm": 0.001
+        },
+        "floor5-2-l1": {
+          "r_ohm": 0.18,
+          "x_ohm": 0.001
+        },
+        "floor5-2-l2": {
+          "r_ohm": 0.216,
+          "x_ohm": 0.001
+        },
+        "floor5-2-s1": {
+          "r_ohm": 0.24,
+          "x_ohm": 0.002
+        },
+        "floor5-2-s2": {
+          "r_ohm": 0.264,
+          "x_ohm": 0.002
+        },
+        "floor5-2-w1": {
+          "r_ohm": 0.168,
+          "x_ohm": 0.001
+        },
+        "lift": {
+          "r_ohm": 0.216,
+          "x_ohm": 0.002
+        }
+      },
+      "source": {
+        "r_ohm": 0.004,
+        "x_ohm": 0.04
+      },
+      "source_kind": "network",
+      "source_text": "illustrative value for tests; the real value comes from the distribution company's connection letter",
+      "source_verified": false,
+      "voltage_v": 400.0
+    },
+    "pack": "illustrative",
+    "points": [
+      {
+        "breaking_ka": 25.0,
+        "device": "mccb-demo-160-3p",
+        "id": "main",
+        "ik3max_ka": 6.0,
+        "location": "main",
+        "z_ohm": 0.04
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 40 A",
+        "id": "floor1-1",
+        "ik3max_ka": 6.0,
+        "location": "main",
+        "z_ohm": 0.04
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 40 A",
+        "id": "floor1-2",
+        "ik3max_ka": 6.0,
+        "location": "main",
+        "z_ohm": 0.04
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 40 A",
+        "id": "floor2-1",
+        "ik3max_ka": 6.0,
+        "location": "main",
+        "z_ohm": 0.04
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 40 A",
+        "id": "floor2-2",
+        "ik3max_ka": 6.0,
+        "location": "main",
+        "z_ohm": 0.04
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 40 A",
+        "id": "floor3-1",
+        "ik3max_ka": 6.0,
+        "location": "main",
+        "z_ohm": 0.04
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 40 A",
+        "id": "floor3-2",
+        "ik3max_ka": 6.0,
+        "location": "main",
+        "z_ohm": 0.04
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 40 A",
+        "id": "floor4-1",
+        "ik3max_ka": 6.0,
+        "location": "main",
+        "z_ohm": 0.04
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 40 A",
+        "id": "floor4-2",
+        "ik3max_ka": 6.0,
+        "location": "main",
+        "z_ohm": 0.04
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 40 A",
+        "id": "floor5-1",
+        "ik3max_ka": 6.0,
+        "location": "main",
+        "z_ohm": 0.04
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 40 A",
+        "id": "floor5-2",
+        "ik3max_ka": 6.0,
+        "location": "main",
+        "z_ohm": 0.04
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 25 A",
+        "id": "common",
+        "ik3max_ka": 6.0,
+        "location": "main",
+        "z_ohm": 0.04
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 16 A",
+        "id": "lift",
+        "ik3max_ka": 4.999,
+        "location": "common",
+        "z_ohm": 0.049
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor1-1-l1",
+        "ik3max_ka": 5.761,
+        "location": "floor1-1",
+        "z_ohm": 0.042
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor1-1-l2",
+        "ik3max_ka": 5.761,
+        "location": "floor1-1",
+        "z_ohm": 0.042
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor1-1-s1",
+        "ik3max_ka": 5.761,
+        "location": "floor1-1",
+        "z_ohm": 0.042
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor1-1-s2",
+        "ik3max_ka": 5.761,
+        "location": "floor1-1",
+        "z_ohm": 0.042
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor1-1-k1",
+        "ik3max_ka": 5.761,
+        "location": "floor1-1",
+        "z_ohm": 0.042
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor1-1-w1",
+        "ik3max_ka": 5.761,
+        "location": "floor1-1",
+        "z_ohm": 0.042
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor1-2-l1",
+        "ik3max_ka": 5.761,
+        "location": "floor1-2",
+        "z_ohm": 0.042
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor1-2-l2",
+        "ik3max_ka": 5.761,
+        "location": "floor1-2",
+        "z_ohm": 0.042
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor1-2-s1",
+        "ik3max_ka": 5.761,
+        "location": "floor1-2",
+        "z_ohm": 0.042
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor1-2-s2",
+        "ik3max_ka": 5.761,
+        "location": "floor1-2",
+        "z_ohm": 0.042
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor1-2-k1",
+        "ik3max_ka": 5.761,
+        "location": "floor1-2",
+        "z_ohm": 0.042
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor1-2-w1",
+        "ik3max_ka": 5.761,
+        "location": "floor1-2",
+        "z_ohm": 0.042
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor2-1-l1",
+        "ik3max_ka": 5.599,
+        "location": "floor2-1",
+        "z_ohm": 0.043
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor2-1-l2",
+        "ik3max_ka": 5.599,
+        "location": "floor2-1",
+        "z_ohm": 0.043
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor2-1-s1",
+        "ik3max_ka": 5.599,
+        "location": "floor2-1",
+        "z_ohm": 0.043
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor2-1-s2",
+        "ik3max_ka": 5.599,
+        "location": "floor2-1",
+        "z_ohm": 0.043
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor2-1-k1",
+        "ik3max_ka": 5.599,
+        "location": "floor2-1",
+        "z_ohm": 0.043
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor2-1-w1",
+        "ik3max_ka": 5.599,
+        "location": "floor2-1",
+        "z_ohm": 0.043
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor2-2-l1",
+        "ik3max_ka": 5.599,
+        "location": "floor2-2",
+        "z_ohm": 0.043
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor2-2-l2",
+        "ik3max_ka": 5.599,
+        "location": "floor2-2",
+        "z_ohm": 0.043
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor2-2-s1",
+        "ik3max_ka": 5.599,
+        "location": "floor2-2",
+        "z_ohm": 0.043
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor2-2-s2",
+        "ik3max_ka": 5.599,
+        "location": "floor2-2",
+        "z_ohm": 0.043
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor2-2-k1",
+        "ik3max_ka": 5.599,
+        "location": "floor2-2",
+        "z_ohm": 0.043
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor2-2-w1",
+        "ik3max_ka": 5.599,
+        "location": "floor2-2",
+        "z_ohm": 0.043
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor3-1-l1",
+        "ik3max_ka": 5.419,
+        "location": "floor3-1",
+        "z_ohm": 0.045
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor3-1-l2",
+        "ik3max_ka": 5.419,
+        "location": "floor3-1",
+        "z_ohm": 0.045
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor3-1-s1",
+        "ik3max_ka": 5.419,
+        "location": "floor3-1",
+        "z_ohm": 0.045
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor3-1-s2",
+        "ik3max_ka": 5.419,
+        "location": "floor3-1",
+        "z_ohm": 0.045
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor3-1-k1",
+        "ik3max_ka": 5.419,
+        "location": "floor3-1",
+        "z_ohm": 0.045
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor3-1-w1",
+        "ik3max_ka": 5.419,
+        "location": "floor3-1",
+        "z_ohm": 0.045
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor3-2-l1",
+        "ik3max_ka": 5.419,
+        "location": "floor3-2",
+        "z_ohm": 0.045
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor3-2-l2",
+        "ik3max_ka": 5.419,
+        "location": "floor3-2",
+        "z_ohm": 0.045
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor3-2-s1",
+        "ik3max_ka": 5.419,
+        "location": "floor3-2",
+        "z_ohm": 0.045
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor3-2-s2",
+        "ik3max_ka": 5.419,
+        "location": "floor3-2",
+        "z_ohm": 0.045
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor3-2-k1",
+        "ik3max_ka": 5.419,
+        "location": "floor3-2",
+        "z_ohm": 0.045
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor3-2-w1",
+        "ik3max_ka": 5.419,
+        "location": "floor3-2",
+        "z_ohm": 0.045
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor4-1-l1",
+        "ik3max_ka": 5.228,
+        "location": "floor4-1",
+        "z_ohm": 0.046
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor4-1-l2",
+        "ik3max_ka": 5.228,
+        "location": "floor4-1",
+        "z_ohm": 0.046
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor4-1-s1",
+        "ik3max_ka": 5.228,
+        "location": "floor4-1",
+        "z_ohm": 0.046
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor4-1-s2",
+        "ik3max_ka": 5.228,
+        "location": "floor4-1",
+        "z_ohm": 0.046
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor4-1-k1",
+        "ik3max_ka": 5.228,
+        "location": "floor4-1",
+        "z_ohm": 0.046
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor4-1-w1",
+        "ik3max_ka": 5.228,
+        "location": "floor4-1",
+        "z_ohm": 0.046
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor4-2-l1",
+        "ik3max_ka": 5.228,
+        "location": "floor4-2",
+        "z_ohm": 0.046
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor4-2-l2",
+        "ik3max_ka": 5.228,
+        "location": "floor4-2",
+        "z_ohm": 0.046
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor4-2-s1",
+        "ik3max_ka": 5.228,
+        "location": "floor4-2",
+        "z_ohm": 0.046
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor4-2-s2",
+        "ik3max_ka": 5.228,
+        "location": "floor4-2",
+        "z_ohm": 0.046
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor4-2-k1",
+        "ik3max_ka": 5.228,
+        "location": "floor4-2",
+        "z_ohm": 0.046
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor4-2-w1",
+        "ik3max_ka": 5.228,
+        "location": "floor4-2",
+        "z_ohm": 0.046
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor5-1-l1",
+        "ik3max_ka": 5.03,
+        "location": "floor5-1",
+        "z_ohm": 0.048
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor5-1-l2",
+        "ik3max_ka": 5.03,
+        "location": "floor5-1",
+        "z_ohm": 0.048
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor5-1-s1",
+        "ik3max_ka": 5.03,
+        "location": "floor5-1",
+        "z_ohm": 0.048
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor5-1-s2",
+        "ik3max_ka": 5.03,
+        "location": "floor5-1",
+        "z_ohm": 0.048
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor5-1-k1",
+        "ik3max_ka": 5.03,
+        "location": "floor5-1",
+        "z_ohm": 0.048
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor5-1-w1",
+        "ik3max_ka": 5.03,
+        "location": "floor5-1",
+        "z_ohm": 0.048
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor5-2-l1",
+        "ik3max_ka": 5.03,
+        "location": "floor5-2",
+        "z_ohm": 0.048
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "floor5-2-l2",
+        "ik3max_ka": 5.03,
+        "location": "floor5-2",
+        "z_ohm": 0.048
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor5-2-s1",
+        "ik3max_ka": 5.03,
+        "location": "floor5-2",
+        "z_ohm": 0.048
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor5-2-s2",
+        "ik3max_ka": 5.03,
+        "location": "floor5-2",
+        "z_ohm": 0.048
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor5-2-k1",
+        "ik3max_ka": 5.03,
+        "location": "floor5-2",
+        "z_ohm": 0.048
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 10 A",
+        "id": "floor5-2-w1",
+        "ik3max_ka": 5.03,
+        "location": "floor5-2",
+        "z_ohm": 0.048
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "common-l1",
+        "ik3max_ka": 4.999,
+        "location": "common",
+        "z_ohm": 0.049
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "common-l2",
+        "ik3max_ka": 4.999,
+        "location": "common",
+        "z_ohm": 0.049
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "common-s1",
+        "ik3max_ka": 4.999,
+        "location": "common",
+        "z_ohm": 0.049
+      },
+      {
+        "breaking_ka": 10.0,
+        "device": "mcb-demo-c 6 A",
+        "id": "common-pump",
+        "ik3max_ka": 4.999,
+        "location": "common",
+        "z_ohm": 0.049
+      }
+    ]
+  },
   "supply_phases": 3,
   "voltage_drop": {
     "formula_source": "IEC 60364-5-52:2009, Annex G (informative), voltage drop formula",

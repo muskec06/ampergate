@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-9/02-max-fault-currents](steps/phase-9/02-max-fault-currents.md)
-**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-9/03-min-fault-disconnection](steps/phase-9/03-min-fault-disconnection.md)
+**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-25 phase 8 phase-end](reports/2026-12-25-phase-8-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md))
 
@@ -31,7 +31,7 @@ and plumbing riser diagrams, MV/transformer single-line diagram, generator sizin
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-supply-impedance](steps/phase-9/01-supply-impedance.md) | done | feed023 |
-| [02-max-fault-currents](steps/phase-9/02-max-fault-currents.md) | pending | |
+| [02-max-fault-currents](steps/phase-9/02-max-fault-currents.md) | done | (see note) |
 | [03-min-fault-disconnection](steps/phase-9/03-min-fault-disconnection.md) | pending | |
 | [04-selectivity](steps/phase-9/04-selectivity.md) | pending | |
 | [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | pending | |
@@ -59,6 +59,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 02-max-fault-currents — done (see git log)
+- What exists: shortcircuit.py `short_circuit` -> `ShortCircuitResult` (ik3max_ka per panel, `FaultPoint` per device), `ik3max_ka`; CalcResult.short_circuit; BreakerSeries.breaking_ka; rules AG-SC-001/003 (+ fix hints, `supply` section kind); table short_circuit (XLSX sheet, report); seed sc-breaking-exceeded
+- Next step will use: `impedances(...).at[circuit id]` (circuit end), `C_MIN`, `FaultPoint`, table short_circuit for new columns
+- Run: uv run ampergate check examples/apartment-block.yaml --out out/
+- Decision: D-071
+
 ### 01-supply-impedance — done (feed023)
 - What exists: spec `SupplySource` (supply.source network|transformer), ampergate/calc/shortcircuit.py (`impedances`, `source_impedance`, `Impedance`, `ScImpedances`, C_MAX/C_MIN, METHOD_SOURCE); example has a 10 kA illustrative network source; tests/test_shortcircuit.py
 - Next step will use: `impedances(spec, calc.selection, pack).at[eid]` (cumulative R, X), `C_MAX`
@@ -70,9 +76,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: owner's choice of a later candidate, or real data for the open items
 - Run: uv run python scripts/gate_phase8.py --no-ci-check
 - Open: every regulation limit and catalogue value is still unverified (D-043)
-
-### 04-main-panel-layout — done (9c4965a)
-- What exists: ampergate/layout/main_panel.py (`layout_main_panel`, `grid`) + main_panel.yaml, CLI `main-panel`, goldens main-panel.agd.json/.tr.svg; tests/test_main_panel.py (outgoing MCCB drawn at catalogue size / scale)
-- Next step will use: `layout_main_panel`, `calc.main_devices`, seeds main-incoming-too-large / main-heat-loss for the gate
-- Run: uv run ampergate main-panel examples/apartment-block.yaml --out out/
-- Decision: D-068

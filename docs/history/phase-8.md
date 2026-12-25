@@ -31,3 +31,9 @@ Older handoff notes.
 - Next step will use: `calc.main_devices` (devices with width/height_mm, busbar, enclosure) for the front-view layout
 - Run: uv run ampergate check examples/apartment-block.yaml --out out/
 - Decision: D-067 (loss method unverified; owner to name the reference)
+
+### 04-main-panel-layout — done (9c4965a)
+- What exists: ampergate/layout/main_panel.py (`layout_main_panel`, `grid`) + main_panel.yaml, CLI `main-panel`, goldens main-panel.agd.json/.tr.svg; tests/test_main_panel.py (outgoing MCCB drawn at catalogue size / scale)
+- Next step will use: `layout_main_panel`, `calc.main_devices`, seeds main-incoming-too-large / main-heat-loss for the gate
+- Run: uv run ampergate main-panel examples/apartment-block.yaml --out out/
+- Decision: D-068

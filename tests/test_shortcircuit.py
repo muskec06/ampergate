@@ -12,6 +12,7 @@ from pydantic import ValidationError
 from ampergate.calc import calculate
 from ampergate.calc.shortcircuit import Impedance, impedances, source_impedance
 from ampergate.data import load_pack
+from ampergate.rules.builtin import run_checks
 from ampergate.spec import load_spec
 from ampergate.spec.model import SupplySource
 
@@ -76,3 +77,23 @@ def test_no_source() -> None:
     calc = calculate(spec)
     assert calc.selection is not None
     assert impedances(spec, calc.selection, load_pack("illustrative")) is None
+
+
+def test_max_fault_currents() -> None:
+    """Network 6 kA: Z_Q = 1.05 * 400 / (sqrt(3) * 6 kA) = 40.41 mOhm; |R_Q + jX_Q| = 0.995 * sqrt(1.01) Z_Q
+    = 0.99997 Z_Q, so Ik3max at main = 6.0002 kA (the R/X simplification of 6.2.1). A floor
+    feeder adds its cable; its Ik3max = c U / (sqrt(3) |Z_main + Z_cable|). All 10 kA breakers break it."""
+    spec = load_spec(EXAMPLE)
+    calc = calculate(spec)
+    sc = calc.short_circuit
+    assert sc is not None
+    assert sc.ik3max_ka["main"] == pytest.approx(6 / (0.995 * 1.01**0.5), abs=1e-9)
+    z = sc.impedances.at["floor1-1"]
+    assert z.z_ohm * 1000 > 40.41
+    assert sc.ik3max_ka["floor1-1"] == pytest.approx(1.05 * 400 / (3**0.5 * z.z_ohm) / 1000)
+    main = next(p for p in sc.points if p.id == "main")
+    assert main.device == "mccb-demo-160-3p" and main.breaking_ka == 25
+    feeder = next(p for p in sc.points if p.id == "floor1-1")
+    assert feeder.location == "main" and feeder.breaking_ka == 10
+    rules = {f.rule_id for f in run_checks(spec, calc).findings}
+    assert not rules & {"AG-SC-001", "AG-SC-003"}

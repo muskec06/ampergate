@@ -60,6 +60,7 @@ class BreakerSeries(_M):
     curve: Annotated[str, Field(min_length=1)]
     poles: Annotated[list[Literal[1, 2, 3, 4]], Field(min_length=1)]
     rated_a: Annotated[list[Annotated[float, Field(gt=0)]], Field(min_length=1)]
+    breaking_ka: Annotated[float, Field(gt=0)] | None = None
 
     @model_validator(mode="after")
     def _ascending(self) -> Self:

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/apartment-block.yaml
+fault: the supply fault level is raised to 10.5 kA; the 10 kA miniature breakers on the main busbar cannot break it
+patch:
+  - {op: set, path: supply/source/ik_ka, value: 10.5}
+expect: {rule: AG-SC-001, element: floor1-1}
+also: ["AG-SC-001 common", "AG-SC-001 floor1-2", "AG-SC-001 floor2-1", "AG-SC-001 floor2-2", "AG-SC-001 floor3-1", "AG-SC-001 floor3-2", "AG-SC-001 floor4-1", "AG-SC-001 floor4-2", "AG-SC-001 floor5-1", "AG-SC-001 floor5-2"]

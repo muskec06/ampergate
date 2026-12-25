@@ -124,3 +124,12 @@ tables:
       - {field: rated_a, header: table.col.rated_a, width: 20, format: int}
       - {field: size, header: table.col.size_mm, width: 36, format: text}
       - {field: loss_w, header: table.col.loss_w, width: 20, format: 1f}
+  short_circuit:
+    title: table.title.short_circuit
+    columns:
+      - {field: id, header: table.col.id, width: 30, format: text}
+      - {field: location, header: table.col.location, width: 26, format: text}
+      - {field: z_mohm, header: table.col.z_mohm, width: 22, format: 2f}
+      - {field: ik3max_ka, header: table.col.ik3max_ka, width: 22, format: 2f}
+      - {field: device, header: table.col.device, width: 44, format: text}
+      - {field: breaking_ka, header: table.col.breaking_ka, width: 22, format: 1f}

@@ -3,7 +3,7 @@
 # Fix hints (phase 6 step 04, D-060): for each rule id, the spec fields whose values the rule
 # reads. `ampergate fix-plan` lists them as `<id>.<field>` targets for `spec patch`; it never
 # chooses a value (the engineer decides). `kind` is the element kind the fields belong to; a hint
-# whose kind is a section (document, compensation, site, earthing, project) targets that section.
+# whose kind is a section (document, compensation, site, earthing, project, supply) targets that section.
 hints:
   AG-SPEC-001:
     - {kind: panel, fields: [circuits, declared_power_w]}
@@ -70,3 +70,9 @@ hints:
   AG-HEAT-001:
     - {kind: panel, fields: [enclosure, demand_factor, circuits]}
     - {kind: project, fields: [data_pack]}
+  AG-SC-001:
+    - {kind: circuit, fields: [breaker]}
+    - {kind: panel, fields: [feeder.breaker, feeder.length_m, feeder.cable]}
+    - {kind: supply, fields: [source], note: fault level from the distribution company or the transformer data}
+  AG-SC-003:
+    - {kind: project, fields: [data_pack], note: breaker series without breaking_ka in the data pack}

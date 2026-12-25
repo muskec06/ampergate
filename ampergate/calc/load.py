@@ -44,6 +44,7 @@ from ampergate.calc.lightning import LightningResult, lightning
 from ampergate.calc.maindevices import MainDevicesResult, main_devices
 from ampergate.calc.modules import ModulesResult, count_modules
 from ampergate.calc.select import SelectionResult, select
+from ampergate.calc.shortcircuit import ShortCircuitResult, short_circuit
 from ampergate.calc.vdrop import VdResult, voltage_drop
 from ampergate.data import load_pack
 from ampergate.data.model import DataPack
@@ -102,6 +103,7 @@ class CalcResult(_Result):
     lightning: LightningResult | None = None
     modules: ModulesResult | None = None
     main_devices: MainDevicesResult | None = None
+    short_circuit: ShortCircuitResult | None = None
 
 
 def _q(p: float, pf: float) -> float:
@@ -343,7 +345,8 @@ def calculate(spec: Spec) -> CalcResult:
         lightning=lightning(spec),
     )
     result = result.model_copy(update={"modules": count_modules(spec, result, pack)})
-    return result.model_copy(update={"main_devices": main_devices(spec, result, pack)})
+    result = result.model_copy(update={"main_devices": main_devices(spec, result, pack)})
+    return result.model_copy(update={"short_circuit": short_circuit(spec, selection, result.main_devices, pack)})
 
 
 def _compensation(spec: Spec, panels: dict[str, PanelResult], pack: DataPack | None) -> CompResult | None:

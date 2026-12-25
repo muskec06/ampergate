@@ -13,6 +13,13 @@ Source impedance (positive sequence, ohm, at the supply voltage U_n = supply.vol
   in front of the transformer is taken as infinitely strong (gives the higher fault current).
 Cable: R = r * L / 1000, X = x * L / 1000 from the data pack values per km (x = 0 when absent).
 
+Maximum three-phase fault current (step 02): I"k3max = c_max * U_n / (sqrt(3) * |Z_k|) with Z_k the
+impedance at the point. Each protective device is checked at the busbar it sits on (feeder breaker:
+the parent panel; circuit breaker: its panel; incoming device of the root panel: the root panel)
+against its breaking capacity from the data pack (series `breaking_ka`, catalogue device
+`breaking_ka`). Single-phase circuits are checked against the three-phase value (the highest fault
+current at that busbar).
+
 Impedance at a panel = source + every feeder from the root panel down to it; at a circuit end =
 its panel + the circuit cable. Elements without a length or a cable are listed as not calculated,
 and everything below them as well.
@@ -24,6 +31,7 @@ import math
 
 from pydantic import BaseModel, ConfigDict
 
+from ampergate.calc.maindevices import MainDevicesResult
 from ampergate.calc.select import SelectionResult
 from ampergate.data.model import DataPack
 from ampergate.spec.model import Spec, SupplySource
@@ -154,3 +162,74 @@ def impedances(spec: Spec, selection: SelectionResult, pack: DataPack) -> ScImpe
         at=ordered,
         not_calculated=sorted(missing),
     )
+
+
+class FaultPoint(_R):
+    id: str
+    location: str
+    z_ohm: float
+    ik3max_ka: float
+    device: str | None
+    breaking_ka: float | None
+
+
+class ShortCircuitResult(_R):
+    impedances: ScImpedances
+    pack: str
+    ik3max_ka: dict[str, float]
+    points: list[FaultPoint]
+
+
+def ik3max_ka(z: Impedance, un_v: float) -> float:
+    return C_MAX * un_v / (math.sqrt(3) * z.z_ohm) / 1000
+
+
+def short_circuit(
+    spec: Spec, selection: SelectionResult | None, main: MainDevicesResult | None, pack: DataPack | None
+) -> ShortCircuitResult | None:
+    """None without a supply source or a data pack."""
+    if selection is None or pack is None:
+        return None
+    imp = impedances(spec, selection, pack)
+    if imp is None:
+        return None
+    un = spec.supply.voltage_v
+    panels = {p.id for p in spec.panels}
+    ik = {eid: ik3max_ka(z, un) for eid, z in imp.at.items() if eid in panels}
+    catalogue = {d.element_id: d.device for d in main.devices} if main is not None else {}
+    points: list[FaultPoint] = []
+
+    def point(eid: str, location: str | None, device_key: str | None) -> None:
+        if location is None or location not in ik:
+            return
+        sel = selection.items.get(eid)
+        device, breaking = None, None
+        if device_key is not None:
+            device, breaking = device_key, pack.devices[device_key].breaking_ka
+        elif sel is not None and sel.breaker is not None:
+            device = f"{sel.breaker.series} {sel.breaker.rated_a:g} A"
+            breaking = pack.breaker_series[sel.breaker.series].breaking_ka
+        if device is None:
+            return
+        points.append(
+            FaultPoint(
+                id=eid,
+                location=location,
+                z_ohm=imp.at[location].z_ohm,
+                ik3max_ka=ik[location],
+                device=device,
+                breaking_ka=breaking,
+            )
+        )
+
+    roots = [p for p in spec.panels if p.parent is None]
+    for p in roots:
+        if catalogue.get(p.id) is not None and main is not None and main.panel == p.id:
+            point(p.id, p.id, catalogue[p.id])
+    for p in spec.panels:
+        if p.parent is not None:
+            point(p.id, p.parent, catalogue.get(p.id))
+    for c in spec.circuits:
+        if c.kind != "spare":
+            point(c.id, c.panel_id, None)
+    return ShortCircuitResult(impedances=imp, pack=pack.header.name, ik3max_ka=ik, points=points)

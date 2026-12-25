@@ -364,6 +364,33 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
             TextContent(key="table.note.main_loss", args=largs),
         ]
         tables.append(TableData(name="main_devices", definition=cfg.tables["main_devices"], rows=drows, notes=dnotes))
+    sc = calc.short_circuit
+    if sc is not None:
+        srows: list[dict[str, Cell]] = [
+            {
+                "id": pt.id,
+                "location": pt.location,
+                "z_mohm": pt.z_ohm * 1000,
+                "ik3max_ka": pt.ik3max_ka,
+                "device": pt.device,
+                "breaking_ka": pt.breaking_ka,
+            }
+            for pt in sc.points
+        ]
+        imp = sc.impedances
+        snotes = [
+            TextContent(key="table.note.draft"),
+            TextContent(
+                key="table.note.short_circuit",
+                args={
+                    "c": f"{imp.c_max:g}",
+                    "kind": imp.source_kind,
+                    "supply": imp.source_text,
+                    "source": imp.method_source,
+                },
+            ),
+        ]
+        tables.append(TableData(name="short_circuit", definition=cfg.tables["short_circuit"], rows=srows, notes=snotes))
     if spec.project.data_pack is not None:
         from ampergate.layout.bom import build_bom
 

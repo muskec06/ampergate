@@ -23,9 +23,19 @@ from ampergate.spec.edit import Edit, EditError, apply_edits, locate
 from ampergate.spec.load import parse_spec
 
 Kind = Literal[
-    "circuit", "panel", "room", "electrode", "lightning", "document", "compensation", "site", "earthing", "project"
+    "circuit",
+    "panel",
+    "room",
+    "electrode",
+    "lightning",
+    "document",
+    "compensation",
+    "site",
+    "earthing",
+    "project",
+    "supply",
 ]
-SECTIONS: tuple[Kind, ...] = ("document", "compensation", "site", "earthing", "project")
+SECTIONS: tuple[Kind, ...] = ("document", "compensation", "site", "earthing", "project", "supply")
 
 
 class _M(BaseModel):

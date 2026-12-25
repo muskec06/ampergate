@@ -78,7 +78,7 @@ supply:
   system: TN-C-S
   source:
     kind: network
-    ik_ka: 10
+    ik_ka: 6
     source: "illustrative value for tests; the real value comes from the distribution company's connection letter"
     verified: false
 

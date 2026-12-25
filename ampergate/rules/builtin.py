@@ -223,6 +223,46 @@ def _lightning(spec: Spec, calc: CalcResult) -> list[Finding]:
     return out
 
 
+def _short_circuit(calc: CalcResult) -> list[Finding]:
+    """AG-SC-001: breaking capacity below the maximum three-phase fault current at the device's busbar
+    (value: fault current, limit: breaking capacity). AG-SC-003: breaking capacity not in the data pack."""
+    sc = calc.short_circuit
+    if sc is None:
+        return []
+    out: list[Finding] = []
+    for pt in sc.points:
+        source = (
+            f"data pack {sc.pack} ({pt.device}); {sc.impedances.method_source}; supply: {sc.impedances.source_text}"
+        )
+        if pt.breaking_ka is None:
+            out.append(
+                Finding(
+                    rule_id="AG-SC-003",
+                    severity="info",
+                    element_id=pt.id,
+                    value=round(pt.ik3max_ka, 3),
+                    limit=None,
+                    unit="kA",
+                    source=source,
+                    verified=False,
+                )
+            )
+        elif pt.breaking_ka < pt.ik3max_ka:
+            out.append(
+                Finding(
+                    rule_id="AG-SC-001",
+                    severity="error",
+                    element_id=pt.id,
+                    value=round(pt.ik3max_ka, 3),
+                    limit=pt.breaking_ka,
+                    unit="kA",
+                    source=source,
+                    verified=False,
+                )
+            )
+    return out
+
+
 def _main_devices(calc: CalcResult) -> list[Finding]:
     """AG-MCCB-001: no catalogue MCCB with the poles reaches the required current (limit: largest rating).
     AG-BUS-001: no pack busbar reaches the incoming current. AG-HEAT-001: device losses at load above
@@ -504,6 +544,7 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
     findings += _lightning(spec, calc)
     findings += _enclosures(spec, calc)
     findings += _main_devices(calc)
+    findings += _short_circuit(calc)
     found = {(f.rule_id, f.element_id) for f in findings}
     findings += [
         f for f in _rows(spec, calc) if not any((r, f.element_id) in found for r in ("AG-ENC-002", "AG-ENC-003"))

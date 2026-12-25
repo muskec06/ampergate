@@ -82,6 +82,12 @@ def collect_sources(spec: Spec, calc: CalcResult, checks: Report) -> list[Source
         add(calc.earthing.formula_source, calc.earthing.formula_verified, "formula.earthing")
     if calc.lighting is not None:
         add(calc.lighting.formula_source, calc.lighting.formula_verified, "formula.lighting")
+    src = spec.supply.source
+    if src is not None:
+        add(src.source, src.verified, "supply.source")
+    if calc.short_circuit is not None:
+        imp = calc.short_circuit.impedances
+        add(imp.method_source, imp.method_verified, "formula.short_circuit")
     lp = spec.lightning
     if lp is not None:
         for name in ("max_mesh_m", "max_down_spacing_m", "min_down_conductors"):
