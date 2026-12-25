@@ -34,7 +34,7 @@ Chosen by the owner (D-083). Remaining later candidate: plumbing riser diagrams.
 | --- | --- | --- |
 | [01-substation-model](steps/phase-12/01-substation-model.md) | done | 62a4f9d |
 | [02-transformer-loading](steps/phase-12/02-transformer-loading.md) | done | cf14b69 |
-| [03-mv-single-line](steps/phase-12/03-mv-single-line.md) | done | (see note) |
+| [03-mv-single-line](steps/phase-12/03-mv-single-line.md) | done | d9a4567 |
 | [04-phase12-gate](steps/phase-12/04-phase12-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -63,7 +63,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 03-mv-single-line — done (see git log)
+### 03-mv-single-line — done (d9a4567)
 - What exists: ampergate/layout/substation_sld.py (`layout_substation_sld(spec, calc)`) + substation_sld.yaml; CLI `substation-diagram`; goldens substation-office.substation-sld.*; describe knows substation/transformer/cell ids
 - Next step will use: `layout_substation_sld`, `calc.transformer`, seed tr-overloaded
 - Run: uv run ampergate substation-diagram examples/substation-office.yaml --out out/
