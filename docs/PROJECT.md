@@ -128,9 +128,9 @@ files of the next phase from this list.
 | 6 | Agent interface | describe and patch by element id; natural language to spec skill; MCP server; fix loop on findings; gate |
 | 7 | Import and audit | own-DXF round trip; DXF text/block extraction into AGD; assisted draft spec with confidence flags; drawing-vs-calculation diff report; gate |
 | 8 | Main panel | vendor catalogue data model; MCCB dimensions; busbar and heat-loss estimate; main panel pre-design layout; gate |
+| 9 | Short-circuit and selectivity | supply source and impedances; maximum fault current and breaking capacity; minimum fault and instantaneous trip; simplified selectivity; gate |
 
-Later candidates, not scheduled: short-circuit and selectivity study,
-weak-current and plumbing riser diagrams, MV/transformer single-line diagram,
+Later candidates, not scheduled: weak-current and plumbing riser diagrams, MV/transformer single-line diagram,
 generator sizing.
 
 Each calculation of phases 3 and 4 follows the same pattern as phase 1:

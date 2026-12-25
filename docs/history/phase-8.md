@@ -25,3 +25,9 @@ Older handoff notes.
 | [04-main-panel-layout](steps/phase-8/04-main-panel-layout.md) | done | 9c4965a |
 | [05-phase8-gate](steps/phase-8/05-phase8-gate.md) | done | 2c5f423 |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
+
+### 03-busbar-heat — done (daf0319)
+- What exists: data `Busbar`/busbars.yaml, `Enclosure.max_dissipation_w`; maindevices.py busbar choice, `MainDevice.load_a/loss_w`, `MainDevicesResult.busbar*/loss_w/enclosure/max_dissipation_w`, `LOSS_SOURCE`; rules AG-BUS-001, AG-HEAT-001; seed main-heat-loss; hand cases in tests/test_main_devices.py
+- Next step will use: `calc.main_devices` (devices with width/height_mm, busbar, enclosure) for the front-view layout
+- Run: uv run ampergate check examples/apartment-block.yaml --out out/
+- Decision: D-067 (loss method unverified; owner to name the reference)

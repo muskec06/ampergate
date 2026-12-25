@@ -1,0 +1,156 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+"""Short-circuit impedances: supply source plus cables (phase 9 step 01, D-070).
+
+Method after IEC 60909-0:2016 (METHOD_SOURCE), low-voltage simplifications; not yet confirmed by
+the owner, so METHOD_VERIFIED is false and every result is marked unverified.
+
+Source impedance (positive sequence, ohm, at the supply voltage U_n = supply.voltage_v):
+- network:     Z_Q = c_max * U_n / (sqrt(3) * I"kQ);  X_Q = 0.995 * Z_Q;  R_Q = 0.1 * X_Q
+- transformer: Z_T = (u_k / 100) * U_n^2 / S_rT;  R_T = P_k * U_n^2 / S_rT^2 (0 when P_k is not
+  given);  X_T = sqrt(Z_T^2 - R_T^2);  both multiplied by the correction factor
+  K_T = 0.95 * c_max / (1 + 0.6 * x_T), x_T = X_T / (U_n^2 / S_rT). The medium-voltage network
+  in front of the transformer is taken as infinitely strong (gives the higher fault current).
+Cable: R = r * L / 1000, X = x * L / 1000 from the data pack values per km (x = 0 when absent).
+
+Impedance at a panel = source + every feeder from the root panel down to it; at a circuit end =
+its panel + the circuit cable. Elements without a length or a cable are listed as not calculated,
+and everything below them as well.
+"""
+
+from __future__ import annotations
+
+import math
+
+from pydantic import BaseModel, ConfigDict
+
+from ampergate.calc.select import SelectionResult
+from ampergate.data.model import DataPack
+from ampergate.spec.model import Spec, SupplySource
+
+METHOD_SOURCE = (
+    "IEC 60909-0:2016, short-circuit currents in three-phase a.c. systems: Table 1 (voltage factor c), "
+    "6.2.1 (network feeder, R_Q = 0.1 X_Q, X_Q = 0.995 Z_Q), 6.3.1 (transformer impedance, K_T)"
+)
+METHOD_VERIFIED = False
+C_MAX = 1.05  # IEC 60909-0:2016 Table 1, low voltage, systems with a tolerance of +6 %
+C_MIN = 0.95  # IEC 60909-0:2016 Table 1, low voltage
+
+
+class _R(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class Impedance(_R):
+    r_ohm: float
+    x_ohm: float
+
+    @property
+    def z_ohm(self) -> float:
+        return math.hypot(self.r_ohm, self.x_ohm)
+
+    def __add__(self, other: Impedance) -> Impedance:
+        return Impedance(r_ohm=self.r_ohm + other.r_ohm, x_ohm=self.x_ohm + other.x_ohm)
+
+
+class ScImpedances(_R):
+    method_source: str
+    method_verified: bool
+    source_kind: str
+    source_text: str
+    source_verified: bool
+    voltage_v: float
+    c_max: float
+    k_t: float | None
+    source: Impedance
+    segments: dict[str, Impedance]
+    at: dict[str, Impedance]
+    not_calculated: list[str]
+
+
+def source_impedance(src: SupplySource, un_v: float) -> tuple[Impedance, float | None]:
+    """Positive-sequence source impedance and K_T (None for a network source)."""
+    if src.kind == "network":
+        assert src.ik_ka is not None
+        zq = C_MAX * un_v / (math.sqrt(3) * src.ik_ka * 1000)
+        xq = 0.995 * zq
+        return Impedance(r_ohm=0.1 * xq, x_ohm=xq), None
+    assert src.sn_kva is not None and src.uk_pct is not None
+    sn = src.sn_kva * 1000
+    zt = src.uk_pct / 100 * un_v**2 / sn
+    rt = (src.pk_w or 0.0) * un_v**2 / sn**2
+    xt = math.sqrt(max(zt**2 - rt**2, 0.0))
+    kt = 0.95 * C_MAX / (1 + 0.6 * xt / (un_v**2 / sn))
+    return Impedance(r_ohm=kt * rt, x_ohm=kt * xt), kt
+
+
+def impedances(spec: Spec, selection: SelectionResult, pack: DataPack) -> ScImpedances | None:
+    """None when the spec has no supply source."""
+    src = spec.supply.source
+    if src is None:
+        return None
+    zs, kt = source_impedance(src, spec.supply.voltage_v)
+    segments: dict[str, Impedance] = {}
+    at: dict[str, Impedance] = {}
+    missing: set[str] = set()
+
+    def cable(eid: str, length: float | None) -> Impedance | None:
+        sel = selection.items.get(eid)
+        if length is None or sel is None or sel.cable is None:
+            return None
+        size = next(s for s in pack.cable_types[sel.cable.type].sizes if s.mm2 == sel.cable.mm2)
+        z = Impedance(r_ohm=size.r_ohm_per_km * length / 1000, x_ohm=(size.x_ohm_per_km or 0.0) * length / 1000)
+        segments[eid] = z
+        return z
+
+    by_id = {p.id: p for p in spec.panels}
+    order: list[str] = []
+
+    def visit(pid: str) -> None:
+        if pid in order:
+            return
+        parent = by_id[pid].parent
+        if parent is not None:
+            visit(parent)
+        order.append(pid)
+
+    for p in spec.panels:
+        visit(p.id)
+    for pid in order:
+        p = by_id[pid]
+        if p.parent is not None and p.parent not in at:
+            missing.add(pid)
+            continue
+        base = at[p.parent] if p.parent is not None else zs
+        if p.feeder is None:
+            at[pid] = base
+            continue
+        own = cable(pid, p.feeder.length_m)
+        if own is None:
+            missing.add(pid)
+        else:
+            at[pid] = base + own
+    for c in spec.circuits:
+        if c.kind == "spare":
+            continue
+        own = cable(c.id, c.length_m)
+        if c.panel_id not in at or own is None:
+            missing.add(c.id)
+        else:
+            at[c.id] = at[c.panel_id] + own
+    ordered = {p.id: at[p.id] for p in spec.panels if p.id in at}
+    ordered.update({c.id: at[c.id] for c in spec.circuits if c.id in at})
+    return ScImpedances(
+        method_source=METHOD_SOURCE,
+        method_verified=METHOD_VERIFIED,
+        source_kind=src.kind,
+        source_text=src.source,
+        source_verified=src.verified,
+        voltage_v=spec.supply.voltage_v,
+        c_max=C_MAX,
+        k_t=kt,
+        source=zs,
+        segments=segments,
+        at=ordered,
+        not_calculated=sorted(missing),
+    )

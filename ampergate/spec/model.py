@@ -68,10 +68,36 @@ class BreakerSpec(_Strict):
     rated_a: PositiveFloat
 
 
+class SupplySource(_Strict):
+    """What feeds the building, for short-circuit calculation (phase 9, D-070).
+
+    network: three-phase short-circuit current at the supply point, as stated by the distribution
+    company; transformer: an own MV/LV transformer by rated power, short-circuit voltage and
+    optionally load losses. The source names the document the values come from.
+    """
+
+    kind: Literal["network", "transformer"]
+    ik_ka: PositiveFloat | None = None
+    sn_kva: PositiveFloat | None = None
+    uk_pct: Annotated[float, Field(gt=0, lt=100)] | None = None
+    pk_w: PositiveFloat | None = None
+    source: Annotated[str, Field(min_length=1)]
+    verified: bool = False
+
+    @model_validator(mode="after")
+    def _fields(self) -> Self:
+        if self.kind == "network" and (self.ik_ka is None or self.sn_kva or self.uk_pct or self.pk_w):
+            raise fail("spec_source_network")
+        if self.kind == "transformer" and (self.sn_kva is None or self.uk_pct is None or self.ik_ka):
+            raise fail("spec_source_transformer")
+        return self
+
+
 class Supply(_Strict):
     voltage_v: PositiveFloat
     phases: Literal[1, 3]
     system: SystemType
+    source: SupplySource | None = None
 
 
 class Meter(_Strict):

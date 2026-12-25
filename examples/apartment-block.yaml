@@ -76,6 +76,11 @@ supply:
   voltage_v: 400
   phases: 3
   system: TN-C-S
+  source:
+    kind: network
+    ik_ka: 10
+    source: "illustrative value for tests; the real value comes from the distribution company's connection letter"
+    verified: false
 
 panel_templates:
   flat:

@@ -411,3 +411,5 @@ main.front.caption: "Main panel pre-design, 1:{scale}; cubicle {w} x {h} mm (dra
 drawing.title.main_panel: "Main panel pre-design: {panel}"
 tb.scale.ratio: "1:{scale}"
 cli.no_main_panel: "no main panel devices: the data pack has no catalogue devices (devices.yaml)"
+err.spec_source_network: "supply source of kind network needs ik_ka only (no sn_kva, uk_pct, pk_w)"
+err.spec_source_transformer: "supply source of kind transformer needs sn_kva and uk_pct (pk_w optional) and no ik_ka"

@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** none scheduled — owner picks a later candidate or supplies data for the open items below
-**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-9/02-max-fault-currents](steps/phase-9/02-max-fault-currents.md)
+**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-25 phase 8 phase-end](reports/2026-12-25-phase-8-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md))
 
@@ -21,18 +21,20 @@ Rules: CLAUDE.md -> "Session routine".
 | 6 | Agent interface | 5 | done |
 | 7 | Import and audit | 5 | done |
 | 8 | Main panel | 5 | done |
+| 9 | Short-circuit and selectivity | 5 | active |
 
-## After the scheduled plan
+## Phase 9 — Short-circuit and selectivity
 
-All 9 phases (0-8) are done. Later candidates (docs/PROJECT.md section 7), not scheduled; the
-owner chooses one before work starts:
-- short-circuit and selectivity study
-- weak-current and plumbing riser diagrams
-- MV/transformer single-line diagram
-- generator sizing
+Chosen by the agent on the owner's delegation (D-069). Remaining later candidates: weak-current
+and plumbing riser diagrams, MV/transformer single-line diagram, generator sizing.
 
 | Step | State | Commit |
 | --- | --- | --- |
+| [01-supply-impedance](steps/phase-9/01-supply-impedance.md) | done | (see note) |
+| [02-max-fault-currents](steps/phase-9/02-max-fault-currents.md) | pending | |
+| [03-min-fault-disconnection](steps/phase-9/03-min-fault-disconnection.md) | pending | |
+| [04-selectivity](steps/phase-9/04-selectivity.md) | pending | |
+| [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 ## Open items
@@ -57,6 +59,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 01-supply-impedance — done (see git log)
+- What exists: spec `SupplySource` (supply.source network|transformer), ampergate/calc/shortcircuit.py (`impedances`, `source_impedance`, `Impedance`, `ScImpedances`, C_MAX/C_MIN, METHOD_SOURCE); example has a 10 kA illustrative network source; tests/test_shortcircuit.py
+- Next step will use: `impedances(spec, calc.selection, pack).at[eid]` (cumulative R, X), `C_MAX`
+- Run: uv run pytest -q tests/test_shortcircuit.py
+- Decision: D-069 (phase 9 chosen), D-070
+
 ### 05-phase8-gate — done (2c5f423)
 - What exists: scripts/gate_phase8.py (12 items, ~5 s, CI) -> evals/phase8_gate.json; STATUS "After the scheduled plan" with the later candidates; phase-8 phase-end report with all owner items
 - Next step will use: owner's choice of a later candidate, or real data for the open items
@@ -68,9 +76,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `layout_main_panel`, `calc.main_devices`, seeds main-incoming-too-large / main-heat-loss for the gate
 - Run: uv run ampergate main-panel examples/apartment-block.yaml --out out/
 - Decision: D-068
-
-### 03-busbar-heat — done (daf0319)
-- What exists: data `Busbar`/busbars.yaml, `Enclosure.max_dissipation_w`; maindevices.py busbar choice, `MainDevice.load_a/loss_w`, `MainDevicesResult.busbar*/loss_w/enclosure/max_dissipation_w`, `LOSS_SOURCE`; rules AG-BUS-001, AG-HEAT-001; seed main-heat-loss; hand cases in tests/test_main_devices.py
-- Next step will use: `calc.main_devices` (devices with width/height_mm, busbar, enclosure) for the front-view layout
-- Run: uv run ampergate check examples/apartment-block.yaml --out out/
-- Decision: D-067 (loss method unverified; owner to name the reference)

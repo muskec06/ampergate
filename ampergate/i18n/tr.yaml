@@ -411,3 +411,5 @@ main.front.caption: "Ana pano ön tasarımı, 1:{scale}; hücre {w} x {h} mm (ç
 drawing.title.main_panel: "Ana pano ön tasarımı: {panel}"
 tb.scale.ratio: "1:{scale}"
 cli.no_main_panel: "ana pano cihazı yok: veri paketinde katalog cihazı yok (devices.yaml)"
+err.spec_source_network: "network türü besleme kaynağı yalnız ik_ka ister (sn_kva, uk_pct, pk_w olmaz)"
+err.spec_source_transformer: "transformer türü besleme kaynağı sn_kva ve uk_pct ister (pk_w isteğe bağlı), ik_ka olmaz"
