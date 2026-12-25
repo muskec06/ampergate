@@ -36,7 +36,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [01-levels-and-roles](steps/phase-15/01-levels-and-roles.md) | done | 6e34385 |
 | [02-riser-by-storeys](steps/phase-15/02-riser-by-storeys.md) | done | 6e34385 |
 | [03-title-block-cover](steps/phase-15/03-title-block-cover.md) | done | 29392b1 |
-| [04a-tree-risers](steps/phase-15/04a-tree-risers.md) | done | (see note) |
+| [04a-tree-risers](steps/phase-15/04a-tree-risers.md) | done | 4928e6b |
 | [04b-single-line](steps/phase-15/04b-single-line.md) | pending |  |
 | [05-panels-and-types](steps/phase-15/05-panels-and-types.md) | pending |  |
 | [06-phase15-gate](steps/phase-15/06-phase15-gate.md) | pending |  |
@@ -70,7 +70,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 04a-tree-risers — done (see note)
+### 04a-tree-risers — done (4928e6b)
 - What exists: layout/parts.py (`Canvas`, `Label`, `key_label`, `literal_label`, `storey_bands`, `finish`), layout/tree_riser.py (`tree_sheet(spec, head, entries, notes, name)`), wc-*/pl-* symbols, tests/drawing_checks.py
 - Next step will use: `Canvas`, `finish`, `legend(names, notes, ...)`, `check_overlaps`, `check_wires`, `check_inside`
 - Run: uv run ampergate weak-current examples/apartment-block.yaml --out out/

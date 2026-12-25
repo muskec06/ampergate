@@ -11,7 +11,7 @@ trunks merged into one line; looking at the picture found it, and a test now cov
 | 01-levels-and-roles | 6e34385 | Spec knows storeys; drawing roles for bands, busbars, text ranks |
 | 02-riser-by-storeys | 6e34385 | Power riser as a section with busbar and one lane per feeder |
 | 03-title-block-cover | 29392b1 | Title block in cells, revision table, balanced cover |
-| 04a-tree-risers | (see note) | Weak-current and plumbing risers in the same style |
+| 04a-tree-risers | 4928e6b | Weak-current and plumbing risers in the same style |
 
 ## Measurements
 | Metric | Value | Previous | Target |
