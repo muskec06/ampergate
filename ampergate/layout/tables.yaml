@@ -153,3 +153,12 @@ tables:
       - {field: power_factor, header: table.col.power_factor, width: 20, format: 2f}
       - {field: kva, header: table.col.kva, width: 20, format: 2f}
       - {field: device, header: table.col.generator_set, width: 36, format: text}
+  weak_current:
+    title: table.title.weak_current
+    columns:
+      - {field: system, header: table.col.system, width: 22, format: text}
+      - {field: id, header: table.col.id, width: 30, format: text}
+      - {field: outlets, header: table.col.outlets, width: 18, format: int}
+      - {field: riser_m, header: table.col.riser_m, width: 24, format: 1f}
+      - {field: outlet_cable_m, header: table.col.outlet_cable_m, width: 26, format: 1f}
+      - {field: cable, header: table.col.cable_label, width: 44, format: text}

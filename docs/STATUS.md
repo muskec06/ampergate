@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-11/02-weak-current-quantities](steps/phase-11/02-weak-current-quantities.md)
-**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-11/03-weak-current-riser](steps/phase-11/03-weak-current-riser.md)
+**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-25 phase 10 phase-end](reports/2026-12-25-phase-10-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md))
 
@@ -32,7 +32,7 @@ Chosen by the owner (weak-current part of the candidate; plumbing risers stay a 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-weak-current-model](steps/phase-11/01-weak-current-model.md) | done | 6e382ca |
-| [02-weak-current-quantities](steps/phase-11/02-weak-current-quantities.md) | pending | |
+| [02-weak-current-quantities](steps/phase-11/02-weak-current-quantities.md) | done | (see note) |
 | [03-weak-current-riser](steps/phase-11/03-weak-current-riser.md) | pending | |
 | [04-phase11-gate](steps/phase-11/04-phase11-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
@@ -61,6 +61,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 02-weak-current-quantities — done (see git log)
+- What exists: ampergate/calc/weakcurrent.py (`weak_current` -> list[`WcSystemResult`], `WcBox`); CalcResult.weak_current; rule AG-WC-001 (+ fix hint); table weak_current (XLSX sheet, report, allowance in sources); seed wc-no-feeder-length
+- Next step will use: `calc.weak_current` (head, boxes with panel/outlets/riser_m, cable), `spec.panels` tree
+- Run: uv run pytest -q tests/test_weak_current.py
+- Decision: D-081
+
 ### 01-weak-current-model — done (6e382ca)
 - What exists: spec `WeakSystem`/`WeakCurrent` (SpecFile.weak_current), `WeakSystemX` (Spec.weak_current, outlets per panel id), expand `_weak_current`; example systems tv (flat 3, common 1, allowance 8 m) and data (flat 2); tests/test_weak_current.py
 - Next step will use: `spec.weak_current[i].outlets/head/outlet_allowance_m`, `Panel.feeder.length_m`, `Panel.parent`
@@ -72,9 +78,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: owner's choice of a later candidate, or real data for the open items
 - Run: uv run python scripts/gate_phase10.py --no-ci-check
 - Open: generator data and inputs are illustrative (D-075..D-077)
-
-### 04-generator-diagram — done (bc083e2)
-- What exists: ampergate/layout/generator_sld.py (`layout_generator_sld`, `grid`) + generator_sld.yaml; CLI `generator-diagram`; goldens generator-sld.agd.json/.tr.svg; describe knows the generator id
-- Next step will use: `calc.generator`, `layout_generator_sld`, seeds gen-too-small / gen-motor-start
-- Run: uv run ampergate generator-diagram examples/apartment-block.yaml --out out/
-- Decision: D-078

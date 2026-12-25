@@ -32,7 +32,8 @@ def data() -> list[TableData]:
 
 
 def test_rows() -> None:
-    load, vd, comp, earth, light, lps, mods, main, sc, sel, gen, bom, labels = data()
+    load, vd, comp, earth, light, lps, mods, main, sc, sel, gen, wc, bom, labels = data()
+    assert wc.name == "weak_current" and len(wc.rows) == 23
     assert gen.name == "generator" and [r["device"] for r in gen.rows[-2:]] == ["gen-demo-20", "30 kVA"]
     assert sel.name == "selectivity" and len(sel.rows) == 76
     assert sc.name == "short_circuit" and sc.rows[0]["id"] == "main"
@@ -85,7 +86,7 @@ def test_xlsx(lang: str, header: str, sheet: str) -> None:
     assert ws.cell(row=2, column=1).value == "main"
     assert isinstance(ws.cell(row=2, column=5).value, int | float)
     assert ws.cell(row=2, column=5).number_format == "0"
-    assert len(wb.sheetnames) == 13
+    assert len(wb.sheetnames) == 14
 
 
 def test_golden_and_cli(tmp_path: Path) -> None:

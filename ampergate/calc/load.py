@@ -47,6 +47,7 @@ from ampergate.calc.modules import ModulesResult, count_modules
 from ampergate.calc.select import SelectionResult, select
 from ampergate.calc.shortcircuit import ShortCircuitResult, short_circuit
 from ampergate.calc.vdrop import VdResult, voltage_drop
+from ampergate.calc.weakcurrent import WcSystemResult, weak_current
 from ampergate.data import load_pack
 from ampergate.data.model import DataPack
 from ampergate.spec.model import Circuit, DemandFactor, DemandMethod, Panel, Spec
@@ -106,6 +107,7 @@ class CalcResult(_Result):
     main_devices: MainDevicesResult | None = None
     short_circuit: ShortCircuitResult | None = None
     generator: GeneratorResult | None = None
+    weak_current: list[WcSystemResult] = []
 
 
 def _q(p: float, pf: float) -> float:
@@ -349,7 +351,8 @@ def calculate(spec: Spec) -> CalcResult:
     result = result.model_copy(update={"modules": count_modules(spec, result, pack)})
     result = result.model_copy(update={"main_devices": main_devices(spec, result, pack)})
     result = result.model_copy(update={"short_circuit": short_circuit(spec, selection, result.main_devices, pack)})
-    return result.model_copy(update={"generator": generator(spec, result.panels, result.circuits, pack)})
+    result = result.model_copy(update={"generator": generator(spec, result.panels, result.circuits, pack)})
+    return result.model_copy(update={"weak_current": weak_current(spec)})
 
 
 def _compensation(spec: Spec, panels: dict[str, PanelResult], pack: DataPack | None) -> CompResult | None:

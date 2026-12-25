@@ -31,3 +31,9 @@ and plumbing riser diagrams, MV/transformer single-line diagram.
 - Next step will use: `calc.generator` (id, chosen, rated_kva, required_kva, loads), `spec.generator.panels/circuits`, `calc.short_circuit` not needed
 - Run: uv run pytest -q tests/test_generator.py
 - Decision: D-077
+
+### 04-generator-diagram — done (bc083e2)
+- What exists: ampergate/layout/generator_sld.py (`layout_generator_sld`, `grid`) + generator_sld.yaml; CLI `generator-diagram`; goldens generator-sld.agd.json/.tr.svg; describe knows the generator id
+- Next step will use: `calc.generator`, `layout_generator_sld`, seeds gen-too-small / gen-motor-start
+- Run: uv run ampergate generator-diagram examples/apartment-block.yaml --out out/
+- Decision: D-078

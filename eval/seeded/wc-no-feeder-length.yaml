@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/apartment-block.yaml
+fault: the common-area panel has no feeder, so its TV riser length cannot be estimated
+patch:
+  - {op: remove, path: panels/common/feeder}
+expect: {rule: AG-WC-001, element: common}
+also: []

@@ -6337,5 +6337,157 @@
     "not_calculated": [],
     "phase_voltage_v": 230.94
   },
-  "voltage_v": 400.0
+  "voltage_v": 400.0,
+  "weak_current": [
+    {
+      "allowance_source": "illustrative cable allowance per outlet for tests, not a design value",
+      "boxes": [
+        {
+          "outlet_cable_m": 24.0,
+          "outlets": 3,
+          "panel": "floor1-1",
+          "riser_m": 6.0
+        },
+        {
+          "outlet_cable_m": 24.0,
+          "outlets": 3,
+          "panel": "floor1-2",
+          "riser_m": 6.0
+        },
+        {
+          "outlet_cable_m": 24.0,
+          "outlets": 3,
+          "panel": "floor2-1",
+          "riser_m": 9.0
+        },
+        {
+          "outlet_cable_m": 24.0,
+          "outlets": 3,
+          "panel": "floor2-2",
+          "riser_m": 9.0
+        },
+        {
+          "outlet_cable_m": 24.0,
+          "outlets": 3,
+          "panel": "floor3-1",
+          "riser_m": 12.0
+        },
+        {
+          "outlet_cable_m": 24.0,
+          "outlets": 3,
+          "panel": "floor3-2",
+          "riser_m": 12.0
+        },
+        {
+          "outlet_cable_m": 24.0,
+          "outlets": 3,
+          "panel": "floor4-1",
+          "riser_m": 15.0
+        },
+        {
+          "outlet_cable_m": 24.0,
+          "outlets": 3,
+          "panel": "floor4-2",
+          "riser_m": 15.0
+        },
+        {
+          "outlet_cable_m": 24.0,
+          "outlets": 3,
+          "panel": "floor5-1",
+          "riser_m": 18.0
+        },
+        {
+          "outlet_cable_m": 24.0,
+          "outlets": 3,
+          "panel": "floor5-2",
+          "riser_m": 18.0
+        },
+        {
+          "outlet_cable_m": 8.0,
+          "outlets": 1,
+          "panel": "common",
+          "riser_m": 5.0
+        }
+      ],
+      "cable": "coaxial (example label)",
+      "head": "main",
+      "id": "tv",
+      "kind": "tv",
+      "outlet_cable_total_m": 248.0,
+      "riser_total_m": 125.0,
+      "total_outlets": 31
+    },
+    {
+      "allowance_source": null,
+      "boxes": [
+        {
+          "outlet_cable_m": null,
+          "outlets": 2,
+          "panel": "floor1-1",
+          "riser_m": 6.0
+        },
+        {
+          "outlet_cable_m": null,
+          "outlets": 2,
+          "panel": "floor1-2",
+          "riser_m": 6.0
+        },
+        {
+          "outlet_cable_m": null,
+          "outlets": 2,
+          "panel": "floor2-1",
+          "riser_m": 9.0
+        },
+        {
+          "outlet_cable_m": null,
+          "outlets": 2,
+          "panel": "floor2-2",
+          "riser_m": 9.0
+        },
+        {
+          "outlet_cable_m": null,
+          "outlets": 2,
+          "panel": "floor3-1",
+          "riser_m": 12.0
+        },
+        {
+          "outlet_cable_m": null,
+          "outlets": 2,
+          "panel": "floor3-2",
+          "riser_m": 12.0
+        },
+        {
+          "outlet_cable_m": null,
+          "outlets": 2,
+          "panel": "floor4-1",
+          "riser_m": 15.0
+        },
+        {
+          "outlet_cable_m": null,
+          "outlets": 2,
+          "panel": "floor4-2",
+          "riser_m": 15.0
+        },
+        {
+          "outlet_cable_m": null,
+          "outlets": 2,
+          "panel": "floor5-1",
+          "riser_m": 18.0
+        },
+        {
+          "outlet_cable_m": null,
+          "outlets": 2,
+          "panel": "floor5-2",
+          "riser_m": 18.0
+        }
+      ],
+      "cable": "Cat 6 U/UTP (example label)",
+      "head": "main",
+      "id": "data",
+      "kind": "data",
+      "outlet_cable_total_m": null,
+      "riser_total_m": 120.0,
+      "total_outlets": 20
+    }
+  ]
 }

@@ -458,6 +458,37 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
             TextContent(key="table.note.generator", args={"d": f"{gr.derating:g}", "source": dsrc, "pack": gr.pack}),
         ]
         tables.append(TableData(name="generator", definition=cfg.tables["generator"], rows=grows, notes=gnotes))
+    if calc.weak_current:
+        wrows: list[dict[str, Cell]] = []
+        for ws in calc.weak_current:
+            wrows += [
+                {
+                    "system": ws.id,
+                    "id": b.panel,
+                    "outlets": b.outlets,
+                    "riser_m": b.riser_m,
+                    "outlet_cable_m": b.outlet_cable_m,
+                    "cable": ws.cable,
+                }
+                for b in ws.boxes
+            ]
+            wrows.append(
+                {
+                    "system": ws.id,
+                    "id": TextContent(key="wc.total"),
+                    "outlets": ws.total_outlets,
+                    "riser_m": ws.riser_total_m,
+                    "outlet_cable_m": ws.outlet_cable_total_m,
+                    "cable": ws.cable,
+                }
+            )
+        wnotes = [TextContent(key="table.note.draft"), TextContent(key="table.note.weak_current")]
+        wnotes += [
+            TextContent(key="table.note.wc_allowance", args={"system": ws.id, "source": ws.allowance_source})
+            for ws in calc.weak_current
+            if ws.allowance_source is not None
+        ]
+        tables.append(TableData(name="weak_current", definition=cfg.tables["weak_current"], rows=wrows, notes=wnotes))
     if spec.project.data_pack is not None:
         from ampergate.layout.bom import build_bom
 

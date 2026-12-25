@@ -90,3 +90,5 @@ hints:
   AG-GEN-002:
     - {kind: generator, fields: [motor_start_multiple, panels]}
     - {kind: project, fields: [data_pack], note: a set with a larger motor-start kVA}
+  AG-WC-001:
+    - {kind: panel, fields: [feeder.length_m]}

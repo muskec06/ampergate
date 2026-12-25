@@ -9,7 +9,9 @@ from pathlib import Path
 import pytest
 import yaml
 
+from ampergate.calc import calculate
 from ampergate.i18n.errors import AgError
+from ampergate.rules.builtin import run_checks
 from ampergate.spec import load_spec
 from ampergate.spec.load import parse_spec
 
@@ -47,3 +49,23 @@ def test_validation(change: dict[str, object], text: str) -> None:
     with pytest.raises(AgError) as err:
         parse_spec(data)
     assert text in str(err.value.lines)
+
+
+def test_quantities_hand_case() -> None:
+    """data: 2 outlets per flat; risers 2 x (6 + 9 + 12 + 15 + 18) = 120 m; tv adds common (5 m)
+    -> 125 m; tv outlet cable 31 outlets x 8 m = 248 m; data has no allowance -> None."""
+    spec = load_spec(EXAMPLE)
+    calc = calculate(spec)
+    systems = {w.id: w for w in calc.weak_current}
+    assert systems["data"].riser_total_m == 120 and systems["data"].outlet_cable_total_m is None
+    assert systems["tv"].riser_total_m == 125 and systems["tv"].outlet_cable_total_m == 248
+    assert systems["tv"].total_outlets == 31
+    assert "AG-WC-001" not in {f.rule_id for f in run_checks(spec, calc).findings}
+
+
+def test_head_below_root_counts_from_head() -> None:
+    data = yaml.safe_load(EXAMPLE.read_text(encoding="utf-8"))
+    data["weak_current"]["systems"][0].update({"head": "common", "outlets": {"common": 2, "lift": 1}})
+    systems = {w.id: w for w in calculate(parse_spec(data)).weak_current}
+    boxes = {b.panel: b.riser_m for b in systems["tv"].boxes}
+    assert boxes == {"common": 0, "lift": 30}

@@ -94,6 +94,11 @@ def collect_sources(spec: Spec, calc: CalcResult, checks: Report) -> list[Source
             value = getattr(gen, name)
             if value is not None:
                 add(value.source, value.verified, f"generator.{name}")
+    for ws in spec.weak_current:
+        if ws.outlet_allowance_m is not None:
+            add(
+                ws.outlet_allowance_m.source, ws.outlet_allowance_m.verified, f"weak_current.{ws.id}.outlet_allowance_m"
+            )
     lp = spec.lightning
     if lp is not None:
         for name in ("max_mesh_m", "max_down_spacing_m", "min_down_conductors"):

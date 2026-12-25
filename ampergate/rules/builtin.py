@@ -224,6 +224,26 @@ def _lightning(spec: Spec, calc: CalcResult) -> list[Finding]:
     return out
 
 
+def _weak_current(calc: CalcResult) -> list[Finding]:
+    """AG-WC-001 (warning): a weak-current space whose riser length cannot be estimated because a
+    panel on its path has no feeder length (element: the space's panel id)."""
+    return [
+        Finding(
+            rule_id="AG-WC-001",
+            severity="warning",
+            element_id=b.panel,
+            value=None,
+            limit=None,
+            unit=None,
+            source=f"weak-current system {ws.id}: riser length = sum of panel feeder lengths (D-081)",
+            verified=False,
+        )
+        for ws in calc.weak_current
+        for b in ws.boxes
+        if b.riser_m is None
+    ]
+
+
 def _generator(calc: CalcResult, skipped: list[Skipped]) -> list[Finding]:
     """AG-GEN-001: no generator set in the pack covers the required apparent and active power
     (value: required kVA, limit: largest set in the pack). AG-GEN-002 (warning): load while the largest
@@ -658,6 +678,7 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
     findings += _short_circuit(calc)
     findings += _selectivity(spec, calc, skipped)
     findings += _generator(calc, skipped)
+    findings += _weak_current(calc)
     found = {(f.rule_id, f.element_id) for f in findings}
     findings += [
         f for f in _rows(spec, calc) if not any((r, f.element_id) in found for r in ("AG-ENC-002", "AG-ENC-003"))
