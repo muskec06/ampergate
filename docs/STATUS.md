@@ -35,7 +35,7 @@ Chosen by the owner (D-091).
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-sheet-set](steps/phase-14/01-sheet-set.md) | done | 9ae51e1 |
-| [02-pdf-renderer](steps/phase-14/02-pdf-renderer.md) | done | (see note) |
+| [02-pdf-renderer](steps/phase-14/02-pdf-renderer.md) | done | 3cbf8a0 |
 | [03-set-pdf](steps/phase-14/03-set-pdf.md) | pending | |
 | [04-phase14-gate](steps/phase-14/04-phase14-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
@@ -67,7 +67,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 02-pdf-renderer — done (see git log)
+### 02-pdf-renderer — done (3cbf8a0)
 - What exists: ampergate/render/pdf.py (`render_pdf(drawing, lang)`, `render_pdf_pages(pages, lang, outline)` multi-page with bookmarks already); CLI `render --format pdf`; tests/test_pdf.py (xref check, glyph encoding)
 - Next step will use: `render_pdf_pages([s.drawing ...], lang, outline=[f"{s.number} {title}"])`, `build_set`
 - Run: uv run ampergate render out/riser.agd.json --format pdf --lang tr
