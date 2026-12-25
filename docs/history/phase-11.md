@@ -23,3 +23,9 @@ Chosen by the owner (weak-current part of the candidate; plumbing risers stay a 
 - Next step will use: `calc.weak_current` (head, boxes with panel/outlets/riser_m, cable), `spec.panels` tree
 - Run: uv run pytest -q tests/test_weak_current.py
 - Decision: D-081
+
+### 03-weak-current-riser — done (7d4fd51)
+- What exists: ampergate/layout/weak_riser.py (`layout_weak_riser(spec, calc, system_id)`, `_rows`) + weak_riser.yaml; CLI `weak-current`; goldens wc-tv.agd.json / wc-data.tr.svg; i18n per kind (head label, title)
+- Next step will use: `layout_weak_riser`, `calc.weak_current`, seed wc-no-feeder-length
+- Run: uv run ampergate weak-current examples/apartment-block.yaml --out out/
+- Decision: D-082

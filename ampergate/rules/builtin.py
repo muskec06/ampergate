@@ -224,6 +224,47 @@ def _lightning(spec: Spec, calc: CalcResult) -> list[Finding]:
     return out
 
 
+def _transformer(spec: Spec, calc: CalcResult, skipped: list[Skipped]) -> list[Finding]:
+    """AG-TR-001 (warning): transformer loading above the profile limit `transformer_loading_pct`.
+    AG-TR-002 (info): main incoming device rated below the transformer LV rated current (value: I_n,
+    limit: device rating)."""
+    tr = calc.transformer
+    if tr is None:
+        return []
+    out: list[Finding] = []
+    lim = spec.limits.transformer_loading_pct
+    if lim is None:
+        skipped.append(Skipped(rule_id="AG-TR-001", reason="no-limit"))
+    elif tr.loading_pct > lim.value:
+        out.append(
+            Finding(
+                rule_id="AG-TR-001",
+                severity="warning",
+                element_id=tr.id,
+                value=round(tr.loading_pct, 3),
+                limit=lim.value,
+                unit="%",
+                source=lim.source,
+                verified=lim.verified,
+                limit_origin=_origin(spec, "transformer_loading_pct"),
+            )
+        )
+    if tr.incoming_rated_a is not None and tr.incoming_rated_a < tr.in_lv_a:
+        out.append(
+            Finding(
+                rule_id="AG-TR-002",
+                severity="info",
+                element_id=tr.id,
+                value=round(tr.in_lv_a, 3),
+                limit=tr.incoming_rated_a,
+                unit="A",
+                source=f"I_n = S_n / (sqrt(3) U); incoming device {tr.incoming_device} (D-085)",
+                verified=False,
+            )
+        )
+    return out
+
+
 def _weak_current(calc: CalcResult) -> list[Finding]:
     """AG-WC-001 (warning): a weak-current space whose riser length cannot be estimated because a
     panel on its path has no feeder length (element: the space's panel id)."""
@@ -679,6 +720,7 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
     findings += _selectivity(spec, calc, skipped)
     findings += _generator(calc, skipped)
     findings += _weak_current(calc)
+    findings += _transformer(spec, calc, skipped)
     found = {(f.rule_id, f.element_id) for f in findings}
     findings += [
         f for f in _rows(spec, calc) if not any((r, f.element_id) in found for r in ("AG-ENC-002", "AG-ENC-003"))

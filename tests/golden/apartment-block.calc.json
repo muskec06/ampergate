@@ -5417,6 +5417,7 @@
     ]
   },
   "supply_phases": 3,
+  "transformer": null,
   "voltage_drop": {
     "formula_source": "IEC 60364-5-52:2009, Annex G (informative), voltage drop formula",
     "formula_verified": false,

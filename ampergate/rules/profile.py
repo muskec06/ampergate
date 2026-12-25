@@ -115,6 +115,7 @@ def apply_profile(spec: Spec, profile: Profile) -> Spec:
     earth = own.earth_resistance_ohm
     spare = own.panel_spare_pct
     ratio = own.selectivity_ratio
+    loading = own.transformer_loading_pct
     coordination = own.cable_breaker_coordination
     min_cs = dict(own.min_cross_section_mm2)
     vd = dict(own.voltage_drop_pct)
@@ -124,6 +125,7 @@ def apply_profile(spec: Spec, profile: Profile) -> Spec:
         *(["earth_resistance_ohm"] if earth else []),
         *(["panel_spare_pct"] if spare else []),
         *(["selectivity_ratio"] if ratio else []),
+        *(["transformer_loading_pct"] if loading else []),
         *(["cable_breaker_coordination"] if coordination else []),
         *(f"min_cross_section_mm2.{k}" for k in min_cs),
         *(f"voltage_drop_pct.{k}" for k in vd),
@@ -141,6 +143,8 @@ def apply_profile(spec: Spec, profile: Profile) -> Spec:
             earth = Limit(value=r.value, source=r.source, verified=r.verified)
         elif r.check == "panel_spare_pct" and r.value is not None:
             spare = Limit(value=r.value, source=r.source, verified=r.verified)
+        elif r.check == "transformer_loading_pct" and r.value is not None:
+            loading = Limit(value=r.value, source=r.source, verified=r.verified)
         elif r.check == "selectivity_ratio" and r.value is not None:
             ratio = Limit(value=r.value, source=r.source, verified=r.verified)
         elif r.check == "cable_breaker_coordination":
@@ -160,6 +164,7 @@ def apply_profile(spec: Spec, profile: Profile) -> Spec:
         earth_resistance_ohm=earth,
         panel_spare_pct=spare,
         selectivity_ratio=ratio,
+        transformer_loading_pct=loading,
     )
     project = spec.project
     if project.data_pack is None and profile.header.data_pack is not None:

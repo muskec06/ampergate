@@ -44,3 +44,26 @@ def test_duplicate_ids() -> None:
     with pytest.raises(AgError) as err:
         parse_spec(data)
     assert "main" in str(err.value.lines)
+
+
+def test_transformer_loading_hand_case() -> None:
+    """Root demand 35.98 kW at cos phi 0.8858 -> S 40.62 kVA; 160 kVA -> 25.39 %; I_n 160e3/(sqrt3 400) = 230.94 A."""
+    from ampergate.calc import calculate
+    from ampergate.rules.builtin import run_checks
+
+    spec = load_spec(EXAMPLE)
+    calc = calculate(spec)
+    tr = calc.transformer
+    assert tr is not None
+    assert tr.demand_kva == pytest.approx(40.618, abs=1e-3)
+    assert tr.loading_pct == pytest.approx(25.386, abs=1e-3)
+    assert tr.in_lv_a == pytest.approx(230.940, abs=1e-3)
+    ids = {(f.rule_id, f.element_id) for f in run_checks(spec, calc).findings}
+    assert ("AG-TR-002", "tr1") in ids and ("AG-TR-001", "tr1") not in ids
+
+
+def test_no_substation_no_transformer() -> None:
+    from ampergate.calc import calculate
+
+    apartment = EXAMPLE.parent / "apartment-block.yaml"
+    assert calculate(load_spec(apartment)).transformer is None

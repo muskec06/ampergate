@@ -211,6 +211,7 @@ class Limits(_Strict):
     earth_resistance_ohm: Limit | None = None
     panel_spare_pct: Limit | None = None
     selectivity_ratio: Limit | None = None
+    transformer_loading_pct: Limit | None = None
 
 
 class CircuitEntry(_Strict):

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/substation-office.yaml
+fault: a 50 kVA transformer is given for about 41 kVA building demand, so its loading is above the limit
+patch:
+  - {op: set, path: supply/source/sn_kva, value: 50}
+expect: {rule: AG-TR-001, element: tr1}
+also: []

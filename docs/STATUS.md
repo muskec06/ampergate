@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-12/02-transformer-loading](steps/phase-12/02-transformer-loading.md)
-**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-12/03-mv-single-line](steps/phase-12/03-mv-single-line.md)
+**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-25 phase 11 phase-end](reports/2026-12-25-phase-11-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md), [phase-11](history/phase-11.md))
 
@@ -33,7 +33,7 @@ Chosen by the owner (D-083). Remaining later candidate: plumbing riser diagrams.
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-substation-model](steps/phase-12/01-substation-model.md) | done | 62a4f9d |
-| [02-transformer-loading](steps/phase-12/02-transformer-loading.md) | pending | |
+| [02-transformer-loading](steps/phase-12/02-transformer-loading.md) | done | (see note) |
 | [03-mv-single-line](steps/phase-12/03-mv-single-line.md) | pending | |
 | [04-phase12-gate](steps/phase-12/04-phase12-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
@@ -63,6 +63,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 02-transformer-loading — done (see git log)
+- What exists: ampergate/calc/transformer.py (`transformer()` -> `TrResult`, CalcResult.transformer); rules AG-TR-001/002; profile check transformer_loading_pct (IL-TR-LOAD 80 %); table `transformer`; seed tr-overloaded (base substation-office)
+- Next step will use: `calc.transformer` (sn_kva, vector_group, primary_kv, incoming_device/rated_a), `spec.substation.mv_cells`, root panel feeders from calc
+- Run: uv run ampergate check examples/substation-office.yaml --out out/
+- Decision: D-085; hand case 40.62 kVA / 25.39 % / I_n 230.94 A
+
 ### 01-substation-model — done (62a4f9d)
 - What exists: spec `Substation`, `SubTransformer`, `MvCell` (SpecFile/Spec.substation; checks in expand `_check_site`); examples/substation-office.yaml (160 kVA, 3 MV cells, panels main/f1/f2/plant); tests/test_substation.py
 - Next step will use: `spec.substation`, `spec.supply.source` (sn_kva, uk_pct), `calc.panels[root].demand_w/power_factor`, `calc.main_devices.devices[0]`
@@ -74,9 +80,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: owner's choice of a later candidate, or real data for the open items
 - Run: uv run python scripts/gate_phase11.py --no-ci-check
 - Open: no regulation minimums for weak current yet (D-079)
-
-### 03-weak-current-riser — done (7d4fd51)
-- What exists: ampergate/layout/weak_riser.py (`layout_weak_riser(spec, calc, system_id)`, `_rows`) + weak_riser.yaml; CLI `weak-current`; goldens wc-tv.agd.json / wc-data.tr.svg; i18n per kind (head label, title)
-- Next step will use: `layout_weak_riser`, `calc.weak_current`, seed wc-no-feeder-length
-- Run: uv run ampergate weak-current examples/apartment-block.yaml --out out/
-- Decision: D-082

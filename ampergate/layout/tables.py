@@ -458,6 +458,29 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
             TextContent(key="table.note.generator", args={"d": f"{gr.derating:g}", "source": dsrc, "pack": gr.pack}),
         ]
         tables.append(TableData(name="generator", definition=cfg.tables["generator"], rows=grows, notes=gnotes))
+    tr = calc.transformer
+    if tr is not None:
+        trows: list[dict[str, Cell]] = [
+            {"item": TextContent(key=f"tr.item.{k}"), "value": v, "unit": u}
+            for k, v, u in (
+                ("sn", tr.sn_kva, "kVA"),
+                ("uk", tr.uk_pct, "%"),
+                ("primary", tr.primary_kv, "kV"),
+                ("demand", tr.demand_kva, "kVA"),
+                ("loading", tr.loading_pct, "%"),
+                ("in_lv", tr.in_lv_a, "A"),
+                ("incoming", tr.incoming_rated_a, "A"),
+            )
+        ]
+        tlim = spec.limits.transformer_loading_pct
+        targs: dict[str, str | int] = {
+            "id": tr.id,
+            "group": tr.vector_group or "-",
+            "device": tr.incoming_device or "-",
+            "limit": "-" if tlim is None else f"{tlim.value:g} % ({tlim.source})",
+        }
+        tnotes = [TextContent(key="table.note.draft"), TextContent(key="table.note.transformer", args=targs)]
+        tables.append(TableData(name="transformer", definition=cfg.tables["transformer"], rows=trows, notes=tnotes))
     if calc.weak_current:
         wrows: list[dict[str, Cell]] = []
         for ws in calc.weak_current:

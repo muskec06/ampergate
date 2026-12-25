@@ -92,3 +92,8 @@ hints:
     - {kind: project, fields: [data_pack], note: a set with a larger motor-start kVA}
   AG-WC-001:
     - {kind: panel, fields: [feeder.length_m]}
+  AG-TR-001:
+    - {kind: supply, fields: [source], note: a larger transformer (sn_kva)}
+    - {kind: panel, fields: [demand_factor, declared_power_w]}
+  AG-TR-002:
+    - {kind: panel, fields: [feeder.breaker], note: main incoming device rating against the transformer rated current}

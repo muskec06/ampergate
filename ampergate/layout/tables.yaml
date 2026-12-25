@@ -162,3 +162,9 @@ tables:
       - {field: riser_m, header: table.col.riser_m, width: 24, format: 1f}
       - {field: outlet_cable_m, header: table.col.outlet_cable_m, width: 26, format: 1f}
       - {field: cable, header: table.col.cable_label, width: 44, format: text}
+  transformer:
+    title: table.title.transformer
+    columns:
+      - {field: item, header: table.col.item, width: 60, format: text}
+      - {field: value, header: table.col.value, width: 24, format: 2f}
+      - {field: unit, header: table.col.unit, width: 14, format: text}

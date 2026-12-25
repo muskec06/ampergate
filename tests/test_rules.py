@@ -70,7 +70,7 @@ def test_shipped_profiles_load() -> None:
     names = list_profiles()
     assert {"none", "illustrative"} <= set(names)
     ill = load_profile("illustrative")
-    assert ill.counts() == (0, 6)
+    assert ill.counts() == (0, 7)
     assert all(r.source for r in ill.rules)
     assert load_profile("none").rules == []
 
@@ -129,7 +129,7 @@ def test_cli_rules(lang: str) -> None:
     runner = CliRunner()
     res = runner.invoke(app, ["rules", "list"])
     assert res.exit_code == 0
-    assert "illustrative  v1  illustrative  0/6" in res.output
+    assert "illustrative  v1  illustrative  0/7" in res.output
     res = runner.invoke(app, ["rules", "show", "illustrative", "--lang", lang])
     assert res.exit_code == 0
     assert "IL-VD-FINAL  voltage_drop_pct.final 4 %" in res.output

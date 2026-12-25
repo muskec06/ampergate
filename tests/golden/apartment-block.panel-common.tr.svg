@@ -41,7 +41,7 @@
 <text data-ref="common-sp1" transform="translate(124.16,115) rotate(-90)" x="8.74" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">common-sp1 1K</text>
 <text data-ref="lift" transform="translate(52.16,115) rotate(-90)" x="12.04" y="0" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">lift mcb-demo-c 16 A</text>
 <text data-ref="sheet" x="163" y="202.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Yetkili mühendisin incelemesi için taslak</text>
-<text data-ref="sheet" x="163" y="196.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Spec özeti: e59642ad1b89</text>
+<text data-ref="sheet" x="163" y="196.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Spec özeti: 45805c98c22c</text>
 <text data-ref="sheet" x="163" y="190.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Pafta no</text>
 <text data-ref="sheet" x="163" y="184.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Ölçek</text>
 <text data-ref="sheet" x="163" y="178.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Tarih</text>
