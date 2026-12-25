@@ -3,10 +3,10 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-8/05-phase8-gate](steps/phase-8/05-phase8-gate.md)
+**Next step:** none scheduled — owner picks a later candidate or supplies data for the open items below
 **Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-25 phase 8 interim](reports/2026-12-25-phase8-interim.md)
-**Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md))
+**Last report:** [2026-12-25 phase 8 phase-end](reports/2026-12-25-phase-8-phase-end.md)
+**Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md))
 
 ## Phases
 
@@ -20,17 +20,19 @@ Rules: CLAUDE.md -> "Session routine".
 | 5 | Modular panel | 6 | done |
 | 6 | Agent interface | 5 | done |
 | 7 | Import and audit | 5 | done |
-| 8 | Main panel | 5 | active |
+| 8 | Main panel | 5 | done |
 
-## Phase 8 — Main panel
+## After the scheduled plan
+
+All 9 phases (0-8) are done. Later candidates (docs/PROJECT.md section 7), not scheduled; the
+owner chooses one before work starts:
+- short-circuit and selectivity study
+- weak-current and plumbing riser diagrams
+- MV/transformer single-line diagram
+- generator sizing
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-catalogue-model](steps/phase-8/01-catalogue-model.md) | done | 957175a |
-| [02-mccb-dimensions](steps/phase-8/02-mccb-dimensions.md) | done | 1ebaede |
-| [03-busbar-heat](steps/phase-8/03-busbar-heat.md) | done | daf0319 |
-| [04-main-panel-layout](steps/phase-8/04-main-panel-layout.md) | done | 9c4965a |
-| [05-phase8-gate](steps/phase-8/05-phase8-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 ## Open items
@@ -45,6 +47,8 @@ Rules: CLAUDE.md -> "Session routine".
 - Owner to decide: lightning-protection method and lighting input data source; needed by phase 4.
 - Owner to confirm: regulation limits and demand rules (D-043, docs/research/limits-tr-eu.md) and the BEDAŞ title block (docs/research/template-bedas.md, 4 questions; a sample approved sheet settles it).
 
+- Owner to confirm (phases 4-8): lumen-method reference (D-050); lightning option A (D-052); spare-ratio source and catalogue data for modules/enclosures (D-053, D-054); stated voltage drop own vs cumulative (D-064); first vendors and catalogue licence (D-065, docs/research/vendor-catalogues.md); heat-loss method and enclosure dissipation reference (D-067); DWG support and converter licence; a few real riser DXF files for import tuning.
+
 States: pending · partial · done · skipped · deferred
 
 ## Tried and rejected (at most 5 lines; older ones go to history)
@@ -52,6 +56,12 @@ States: pending · partial · done · skipped · deferred
 - Comparing DXF only within one process: hid ezdxf set-order nondeterminism (D-039); compare across processes.
 
 ## Handoff notes (last 3)
+
+### 05-phase8-gate — done (see git log)
+- What exists: scripts/gate_phase8.py (12 items, ~5 s, CI) -> evals/phase8_gate.json; STATUS "After the scheduled plan" with the later candidates; phase-8 phase-end report with all owner items
+- Next step will use: owner's choice of a later candidate, or real data for the open items
+- Run: uv run python scripts/gate_phase8.py --no-ci-check
+- Open: every regulation limit and catalogue value is still unverified (D-043)
 
 ### 04-main-panel-layout — done (9c4965a)
 - What exists: ampergate/layout/main_panel.py (`layout_main_panel`, `grid`) + main_panel.yaml, CLI `main-panel`, goldens main-panel.agd.json/.tr.svg; tests/test_main_panel.py (outgoing MCCB drawn at catalogue size / scale)
@@ -64,9 +74,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `calc.main_devices` (devices with width/height_mm, busbar, enclosure) for the front-view layout
 - Run: uv run ampergate check examples/apartment-block.yaml --out out/
 - Decision: D-067 (loss method unverified; owner to name the reference)
-
-### 02-mccb-dimensions — done (1ebaede)
-- What exists: ampergate/calc/maindevices.py (`main_devices`, `choose_device`, `MainDevicesResult`, `MainDevice`), `CalcResult.main_devices`, rule AG-MCCB-001 (`_main_devices`), table `main_devices`, seed main-incoming-too-large; tests/test_main_devices.py (hand case 103.83 A -> 160 A)
-- Next step will use: `calc.main_devices.devices` (rated_a, loss_w_per_pole, poles, dimensions) for busbar and heat loss
-- Run: uv run ampergate tables examples/apartment-block.yaml --out out/
-- Decision: D-066; Open: devices fixed by the spec (given) not supported yet

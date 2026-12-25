@@ -1,0 +1,64 @@
+{
+  "gate": "phase-8",
+  "items": [
+    {
+      "detail": "6 devices, 4 busbars, all with source, all unverified",
+      "item": "catalogue section validates (illustrative pack)",
+      "pass": true
+    },
+    {
+      "detail": "103.83 A -> mccb-demo-160-3p",
+      "item": "hand case: incoming 103.83 A -> smallest 3-pole MCCB at or above is 160 A",
+      "pass": true
+    },
+    {
+      "detail": "cu-demo-12x5, 9.476 W",
+      "item": "hand case: busbar cu-demo-12x5 (150 A); loss 3 x 7.5 x (103.83/160)^2 = 9.476 W",
+      "pass": true
+    },
+    {
+      "detail": "plant mccb-demo-160-3p",
+      "item": "80 kW three-phase child panel gets an outgoing MCCB and is drawn",
+      "pass": true
+    },
+    {
+      "item": "main panel drawing: 5 files identical across two runs",
+      "pass": true
+    },
+    {
+      "item": "main panel describe clean",
+      "pass": true
+    },
+    {
+      "item": "main panel DXF audit clean (2 files)",
+      "pass": true
+    },
+    {
+      "detail": "25/25 detected, 0 false positives, 2 phase 8 seeds",
+      "item": "seeded faults incl. main panel faults: all detected, no false positives",
+      "pass": true
+    },
+    {
+      "detail": "illustrative only; real catalogues go into private packs (D-065); owner decides vendors",
+      "item": "vendor catalogue data from a licensed source",
+      "pass": null
+    },
+    {
+      "detail": "Joule scaling, unverified (D-067); owner to name the reference",
+      "item": "heat-loss method and enclosure dissipation reference",
+      "pass": null
+    },
+    {
+      "detail": "409 keys",
+      "item": "i18n key sets and placeholders equal",
+      "pass": true
+    },
+    {
+      "detail": "not checked (running in CI or --no-ci-check)",
+      "item": "CI green on main",
+      "pass": null
+    }
+  ],
+  "result": "PASS",
+  "run_time_s": 5.0
+}

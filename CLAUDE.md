@@ -157,4 +157,4 @@ Before stopping because context is nearly full or a problem cannot be solved:
 - Reply to the user in Turkish.
 
 ## Current phase
-Phase 8 — Main panel.
+All scheduled phases (0-8) done; next work is a later candidate chosen by the owner.
