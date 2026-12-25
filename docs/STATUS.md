@@ -35,7 +35,7 @@ Rules: CLAUDE.md -> "Session routine".
 | --- | --- | --- |
 | [01-levels-and-roles](steps/phase-15/01-levels-and-roles.md) | done | 6e34385 |
 | [02-riser-by-storeys](steps/phase-15/02-riser-by-storeys.md) | done | 6e34385 |
-| [03-title-block-cover](steps/phase-15/03-title-block-cover.md) | done | (see note) |
+| [03-title-block-cover](steps/phase-15/03-title-block-cover.md) | done | 29392b1 |
 | [04-diagrams](steps/phase-15/04-diagrams.md) | pending |  |
 | [05-panels-and-types](steps/phase-15/05-panels-and-types.md) | pending |  |
 | [06-phase15-gate](steps/phase-15/06-phase15-gate.md) | pending |  |
@@ -69,7 +69,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 03-title-block-cover — done (see note)
+### 03-title-block-cover — done (29392b1)
 - What exists: layout/template.py (`title_block`, `block_height(spec, tpl, all_revisions)`, `sheet_number_box`), title block sizes in templates/*.yaml, spec `Revision`/`Document.revisions`, layout/sheetset.py `_cover` (register columns, project and installation data)
 - Next step will use: `block_height(spec, tpl)`, `legend`, storey bands of layout/riser.py
 - Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
