@@ -66,7 +66,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### review-fixes — done (see git log)
+### review-fixes — done (5f1464a)
 - What exists: embedded font in render/pdf.py (`missing_glyphs`), CLI `_clear_old_set`, rules `_without_pack`, tests/test_pack_gaps.py, seeds earth-single-above-limit and title-block-empty, docs/spec.md sections of phases 9-14
 - Next step will use: owner data for the open items (first real project, cable catalogue)
 - Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
