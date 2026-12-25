@@ -1,0 +1,19 @@
+# Phase 13 — Plumbing risers (history)
+
+### 01-plumbing-model — done (4121c65)
+- What exists: spec `PlumbingRiser`/`PlumbingRiserX` (SpecFile.plumbing.risers, Spec.plumbing; expand `_plumbing`, `_ancestors`); data `FixtureType`, `PipeStep`, `PlumbingTables` (pack.plumbing from plumbing.yaml); check_pack fixture keys; example risers cw (11 spaces) and dr (10)
+- Next step will use: `spec.plumbing[i].fixtures`, `pack.plumbing.fixture_types[k].supply_units/drainage_units`, `pack.plumbing.pipe_steps["supply"|"drainage"]`
+- Run: uv run pytest -q tests/test_plumbing.py
+- Decision: D-087 (phase 13), D-088
+
+## Phase 13 — Plumbing risers
+
+Chosen by the owner (D-087). Last listed later candidate.
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-plumbing-model](steps/phase-13/01-plumbing-model.md) | done | 4121c65 |
+| [02-plumbing-sizing](steps/phase-13/02-plumbing-sizing.md) | done | b3eaf5c |
+| [03-plumbing-riser](steps/phase-13/03-plumbing-riser.md) | done | 56771ba |
+| [04-phase13-gate](steps/phase-13/04-phase13-gate.md) | done | (see note) |
+| deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |

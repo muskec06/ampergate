@@ -157,4 +157,4 @@ Before stopping because context is nearly full or a problem cannot be solved:
 - Reply to the user in Turkish.
 
 ## Current phase
-Phase 13 — Plumbing risers (owner's choice, D-087).
+Phases 0-13 done; next work is a new phase named by the owner or owner data for open items.

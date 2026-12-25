@@ -3,10 +3,10 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-13/04-phase13-gate](steps/phase-13/04-phase13-gate.md)
-**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-25 phase 12 phase-end](reports/2026-12-25-phase-12-phase-end.md)
-**Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md), [phase-11](history/phase-11.md), [phase-12](history/phase-12.md))
+**Next step:** none scheduled — owner names a new phase, or supplies data for the open items below
+**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Last report:** [2026-12-25 phase 13 phase-end](reports/2026-12-25-phase-13-phase-end.md)
+**Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md), [phase-11](history/phase-11.md), [phase-12](history/phase-12.md), [phase-13](history/phase-13.md))
 
 ## Phases
 
@@ -25,18 +25,16 @@ Rules: CLAUDE.md -> "Session routine".
 | 10 | Generator sizing | 5 | done |
 | 11 | Weak-current risers | 4 | done |
 | 12 | MV/LV substation single-line | 4 | done |
-| 13 | Plumbing risers | 4 | active |
+| 13 | Plumbing risers | 4 | done |
 
-## Phase 13 — Plumbing risers
+## After phase 13
 
-Chosen by the owner (D-087). Last listed later candidate.
+Phases 0-13 are done. No later candidate is listed (docs/PROJECT.md section 7). Next work: owner
+data for the open items below (verified limits, licensed packs, real projects), or a new phase the
+owner names.
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-plumbing-model](steps/phase-13/01-plumbing-model.md) | done | 4121c65 |
-| [02-plumbing-sizing](steps/phase-13/02-plumbing-sizing.md) | done | b3eaf5c |
-| [03-plumbing-riser](steps/phase-13/03-plumbing-riser.md) | done | 56771ba |
-| [04-phase13-gate](steps/phase-13/04-phase13-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 ## Open items
@@ -56,6 +54,7 @@ Chosen by the owner (D-087). Last listed later candidate.
 - Owner to supply/confirm (phase 10): generator set catalogue (rated kVA, power factor, motor-start kVA and dip), site derating source, motor start multiple; whether backed panels count with their demand factor (D-076).
 - Owner to supply (phase 11): a cited source for weak-current minimums (outlets per flat, cable categories), if they should be checked; preferred cable labels and outlet allowance; whether a star topology fits the systems in use (D-081).
 - Owner to supply (phase 12): a cited transformer loading limit (illustrative 80 % today), whether MV cells or MV protection should be checked and against which source; real transformer data for examples (D-083, D-085).
+- Owner to supply (phase 13): a plumbing data pack with a recorded source and a license that allows it (fixture units and pipe steps per TS EN 806-3 / EN 12056-2 or the method in use); hot-water and simultaneity treatment if wanted (D-087, D-089).
 
 States: pending · partial · done · skipped · deferred
 
@@ -64,6 +63,12 @@ States: pending · partial · done · skipped · deferred
 - Comparing DXF only within one process: hid ezdxf set-order nondeterminism (D-039); compare across processes.
 
 ## Handoff notes (last 3)
+
+### 04-phase13-gate — done (see git log)
+- What exists: scripts/gate_phase13.py (10 items, ~7 s, CI) -> evals/phase13_gate.json; STATUS "After phase 13"; phase-13 phase-end report
+- Next step will use: owner's new phase or real data for the open items
+- Run: uv run python scripts/gate_phase13.py --no-ci-check
+- Open: plumbing pack is illustrative only (D-087)
 
 ### 03-plumbing-riser — done (56771ba)
 - What exists: ampergate/layout/tree_riser.py (`tree_sheet(spec, rows, caption, name)`, `TreeRow`) + tree_riser.yaml (was weak_riser.yaml); layout/plumbing_riser.py (`layout_plumbing_riser(spec, calc, riser_id)`); CLI `plumbing`; goldens pl-cw.agd.json / pl-dr.tr.svg
@@ -76,9 +81,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `calc.plumbing[i].segments` (already in tree order with depth)
 - Run: uv run pytest -q tests/test_plumbing.py
 - Decision: D-089; hand case cw main 81 units DN 40, flat 8 DN 20; dr main 60 DN 100
-
-### 01-plumbing-model — done (4121c65)
-- What exists: spec `PlumbingRiser`/`PlumbingRiserX` (SpecFile.plumbing.risers, Spec.plumbing; expand `_plumbing`, `_ancestors`); data `FixtureType`, `PipeStep`, `PlumbingTables` (pack.plumbing from plumbing.yaml); check_pack fixture keys; example risers cw (11 spaces) and dr (10)
-- Next step will use: `spec.plumbing[i].fixtures`, `pack.plumbing.fixture_types[k].supply_units/drainage_units`, `pack.plumbing.pipe_steps["supply"|"drainage"]`
-- Run: uv run pytest -q tests/test_plumbing.py
-- Decision: D-087 (phase 13), D-088

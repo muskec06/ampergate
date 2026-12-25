@@ -1,0 +1,51 @@
+{
+  "gate": "phase-13",
+  "items": [
+    {
+      "item": "expansion: cold water 10 flats + common = 11 spaces, drainage 10",
+      "pass": true
+    },
+    {
+      "item": "units: flat 1+2+2+1+2 = 8 -> DN 20; main 10 x 8 + 1 = 81 -> DN 40 (illustrative pack)",
+      "pass": true
+    },
+    {
+      "item": "drainage: flat 6 -> DN 70; main 60 -> DN 100 (illustrative pack)",
+      "pass": true
+    },
+    {
+      "item": "riser drawings: 10 files identical across two runs",
+      "pass": true
+    },
+    {
+      "item": "riser drawings describe clean (cw, dr)",
+      "pass": true
+    },
+    {
+      "item": "riser DXF audit clean (4 files)",
+      "pass": true
+    },
+    {
+      "detail": "33/33 detected, 0 false positives, 1 phase 13 seeds",
+      "item": "seeded faults incl. the plumbing seed",
+      "pass": true
+    },
+    {
+      "detail": "illustrative invented pack only; owner to supply a licensed pack (D-087)",
+      "item": "fixture units and pipe steps from a cited source (TS EN 806-3 / EN 12056-2 pack)",
+      "pass": null
+    },
+    {
+      "detail": "553 keys",
+      "item": "i18n key sets and placeholders equal",
+      "pass": true
+    },
+    {
+      "detail": "not checked (running in CI or --no-ci-check)",
+      "item": "CI green on main",
+      "pass": null
+    }
+  ],
+  "result": "PASS",
+  "run_time_s": 7.3
+}
