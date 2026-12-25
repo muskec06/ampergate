@@ -34,7 +34,7 @@ Chosen by the owner (D-091).
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-sheet-set](steps/phase-14/01-sheet-set.md) | done | (see note) |
+| [01-sheet-set](steps/phase-14/01-sheet-set.md) | done | 9ae51e1 |
 | [02-pdf-renderer](steps/phase-14/02-pdf-renderer.md) | pending | |
 | [03-set-pdf](steps/phase-14/03-set-pdf.md) | pending | |
 | [04-phase14-gate](steps/phase-14/04-phase14-gate.md) | pending | |
@@ -67,7 +67,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 01-sheet-set — done (see git log)
+### 01-sheet-set — done (9ae51e1)
 - What exists: ampergate/layout/sheetset.py (`collect_sheets`, `build_set` -> list[SetSheet key/number/drawing], `_cover`, `_numbered`) + sheetset.yaml; spec `document.drawing_prefix`; CLI `project-set` (files <number>-<key>.*, set.json); goldens set.json, E-01-cover.agd.json
 - Next step will use: `Drawing` items as rendered by render/svg.py (same text box and squeeze rules), `render.style.default_style()`
 - Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
