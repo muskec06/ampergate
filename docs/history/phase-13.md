@@ -23,3 +23,9 @@ Chosen by the owner (D-087). Last listed later candidate.
 - Next step will use: `calc.plumbing[i].segments` (already in tree order with depth)
 - Run: uv run pytest -q tests/test_plumbing.py
 - Decision: D-089; hand case cw main 81 units DN 40, flat 8 DN 20; dr main 60 DN 100
+
+### 03-plumbing-riser — done (56771ba)
+- What exists: ampergate/layout/tree_riser.py (`tree_sheet(spec, rows, caption, name)`, `TreeRow`) + tree_riser.yaml (was weak_riser.yaml); layout/plumbing_riser.py (`layout_plumbing_riser(spec, calc, riser_id)`); CLI `plumbing`; goldens pl-cw.agd.json / pl-dr.tr.svg
+- Next step will use: `layout_plumbing_riser`, `calc.plumbing`, seed pl-no-pipe-step
+- Run: uv run ampergate plumbing examples/apartment-block.yaml --out out/
+- Decision: D-090

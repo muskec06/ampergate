@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-14/02-pdf-renderer](steps/phase-14/02-pdf-renderer.md)
-**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-14/03-set-pdf](steps/phase-14/03-set-pdf.md)
+**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-25 phase 13 phase-end](reports/2026-12-25-phase-13-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md), [phase-11](history/phase-11.md), [phase-12](history/phase-12.md), [phase-13](history/phase-13.md))
 
@@ -35,7 +35,7 @@ Chosen by the owner (D-091).
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-sheet-set](steps/phase-14/01-sheet-set.md) | done | 9ae51e1 |
-| [02-pdf-renderer](steps/phase-14/02-pdf-renderer.md) | pending | |
+| [02-pdf-renderer](steps/phase-14/02-pdf-renderer.md) | done | (see note) |
 | [03-set-pdf](steps/phase-14/03-set-pdf.md) | pending | |
 | [04-phase14-gate](steps/phase-14/04-phase14-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
@@ -67,6 +67,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 02-pdf-renderer — done (see git log)
+- What exists: ampergate/render/pdf.py (`render_pdf(drawing, lang)`, `render_pdf_pages(pages, lang, outline)` multi-page with bookmarks already); CLI `render --format pdf`; tests/test_pdf.py (xref check, glyph encoding)
+- Next step will use: `render_pdf_pages([s.drawing ...], lang, outline=[f"{s.number} {title}"])`, `build_set`
+- Run: uv run ampergate render out/riser.agd.json --format pdf --lang tr
+- Decision: D-093; checked visually with pdftoppm (dev only, not a dependency)
+
 ### 01-sheet-set — done (9ae51e1)
 - What exists: ampergate/layout/sheetset.py (`collect_sheets`, `build_set` -> list[SetSheet key/number/drawing], `_cover`, `_numbered`) + sheetset.yaml; spec `document.drawing_prefix`; CLI `project-set` (files <number>-<key>.*, set.json); goldens set.json, E-01-cover.agd.json
 - Next step will use: `Drawing` items as rendered by render/svg.py (same text box and squeeze rules), `render.style.default_style()`
@@ -78,9 +84,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: owner's new phase or real data for the open items
 - Run: uv run python scripts/gate_phase13.py --no-ci-check
 - Open: plumbing pack is illustrative only (D-087)
-
-### 03-plumbing-riser — done (56771ba)
-- What exists: ampergate/layout/tree_riser.py (`tree_sheet(spec, rows, caption, name)`, `TreeRow`) + tree_riser.yaml (was weak_riser.yaml); layout/plumbing_riser.py (`layout_plumbing_riser(spec, calc, riser_id)`); CLI `plumbing`; goldens pl-cw.agd.json / pl-dr.tr.svg
-- Next step will use: `layout_plumbing_riser`, `calc.plumbing`, seed pl-no-pipe-step
-- Run: uv run ampergate plumbing examples/apartment-block.yaml --out out/
-- Decision: D-090

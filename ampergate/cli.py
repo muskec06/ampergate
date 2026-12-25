@@ -24,7 +24,7 @@ from ampergate.layout.panel_front import layout_panel_front
 from ampergate.layout.riser import layout_riser
 from ampergate.layout.rows import layout_rows
 from ampergate.layout.tables import build_tables, layout_tables
-from ampergate.render import render_dxf, render_svg
+from ampergate.render import render_dxf, render_pdf, render_svg
 from ampergate.render.html import render_report_html
 from ampergate.render.xlsx import render_report_xlsx, render_xlsx
 from ampergate.report import findings_json, summary_text
@@ -456,12 +456,12 @@ def describe(
 @app.command()
 def render(
     drawing: Annotated[Path, typer.Argument(help="Drawing file (.agd.json).")],
-    fmt: Annotated[str, typer.Option("--format", help="Output format: svg or dxf.")] = "svg",
+    fmt: Annotated[str, typer.Option("--format", help="Output format: svg, dxf or pdf.")] = "svg",
     lang: Annotated[str, typer.Option("--lang", help="en or tr.")] = "en",
     out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
 ) -> None:
     """Render an AGD drawing; writes <name>.<lang>.<format>."""
-    if fmt not in ("svg", "dxf"):
+    if fmt not in ("svg", "dxf", "pdf"):
         typer.echo(t("cli.bad_format"), err=True)
         raise typer.Exit(2)
     _check_lang(lang)
@@ -473,8 +473,11 @@ def render(
     out.mkdir(parents=True, exist_ok=True)
     stem = drawing.name.removesuffix(".json").removesuffix(".agd")
     target = out / f"{stem}.{lang}.{fmt}"
-    text = render_svg(loaded, lang) if fmt == "svg" else render_dxf(loaded, lang)
-    target.write_text(text, encoding="utf-8")
+    if fmt == "pdf":
+        target.write_bytes(render_pdf(loaded, lang))
+    else:
+        text = render_svg(loaded, lang) if fmt == "svg" else render_dxf(loaded, lang)
+        target.write_text(text, encoding="utf-8")
     typer.echo(t("cli.wrote", lang, path=target))
 
 

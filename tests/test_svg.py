@@ -70,5 +70,5 @@ def test_cli_render(tmp_path: Path) -> None:
     result = runner.invoke(app, ["render", str(GOLDEN / "sample.agd.json"), "--lang", "tr", "--out", str(tmp_path)])
     assert result.exit_code == 0, result.output
     assert (tmp_path / "sample.tr.svg").read_bytes() == (GOLDEN / "sample.tr.svg").read_bytes()
-    assert runner.invoke(app, ["render", str(GOLDEN / "sample.agd.json"), "--format", "pdf"]).exit_code == 2
+    assert runner.invoke(app, ["render", str(GOLDEN / "sample.agd.json"), "--format", "png"]).exit_code == 2
     assert runner.invoke(app, ["render", str(GOLDEN / "sample.agd.json"), "--lang", "de"]).exit_code == 2
