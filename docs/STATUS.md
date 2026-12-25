@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-13/03-plumbing-riser](steps/phase-13/03-plumbing-riser.md)
-**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-13/04-phase13-gate](steps/phase-13/04-phase13-gate.md)
+**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-25 phase 12 phase-end](reports/2026-12-25-phase-12-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md), [phase-11](history/phase-11.md), [phase-12](history/phase-12.md))
 
@@ -35,7 +35,7 @@ Chosen by the owner (D-087). Last listed later candidate.
 | --- | --- | --- |
 | [01-plumbing-model](steps/phase-13/01-plumbing-model.md) | done | 4121c65 |
 | [02-plumbing-sizing](steps/phase-13/02-plumbing-sizing.md) | done | b3eaf5c |
-| [03-plumbing-riser](steps/phase-13/03-plumbing-riser.md) | pending | |
+| [03-plumbing-riser](steps/phase-13/03-plumbing-riser.md) | done | (see note) |
 | [04-phase13-gate](steps/phase-13/04-phase13-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -65,6 +65,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 03-plumbing-riser — done (see git log)
+- What exists: ampergate/layout/tree_riser.py (`tree_sheet(spec, rows, caption, name)`, `TreeRow`) + tree_riser.yaml (was weak_riser.yaml); layout/plumbing_riser.py (`layout_plumbing_riser(spec, calc, riser_id)`); CLI `plumbing`; goldens pl-cw.agd.json / pl-dr.tr.svg
+- Next step will use: `layout_plumbing_riser`, `calc.plumbing`, seed pl-no-pipe-step
+- Run: uv run ampergate plumbing examples/apartment-block.yaml --out out/
+- Decision: D-090
+
 ### 02-plumbing-sizing — done (b3eaf5c)
 - What exists: ampergate/calc/plumbing.py (`plumbing(spec, pack)` -> list[PlRiserResult] with PlSegment panel/depth/fixtures/own_units/units/dn, depth-first from the head); CalcResult.plumbing; rule AG-PL-001; table `plumbing` (sheet "Plumbing"); seed pl-no-pipe-step
 - Next step will use: `calc.plumbing[i].segments` (already in tree order with depth)
@@ -76,9 +82,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `spec.plumbing[i].fixtures`, `pack.plumbing.fixture_types[k].supply_units/drainage_units`, `pack.plumbing.pipe_steps["supply"|"drainage"]`
 - Run: uv run pytest -q tests/test_plumbing.py
 - Decision: D-087 (phase 13), D-088
-
-### 04-phase12-gate — done (9671a22)
-- What exists: scripts/gate_phase12.py (9 items, ~6 s, CI) -> evals/phase12_gate.json; STATUS "After phase 12"; phase-12 phase-end report
-- Next step will use: owner's choice (plumbing risers), or real data for the open items
-- Run: uv run python scripts/gate_phase12.py --no-ci-check
-- Open: transformer loading limit illustrative only; MV cells not checked (D-083)

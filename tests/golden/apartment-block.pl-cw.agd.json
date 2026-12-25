@@ -1,0 +1,1154 @@
+{
+ "format": "agd",
+ "items": [
+  {
+   "h": 287.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 410.0,
+   "x": 5.0,
+   "y": 5.0
+  },
+  {
+   "h": 54.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 285.0,
+   "y": 5.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 285.0,
+   "y": 5.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 285.0,
+   "y": 11.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 285.0,
+   "y": 17.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 285.0,
+   "y": 23.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 285.0,
+   "y": 29.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 285.0,
+   "y": 35.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 285.0,
+   "y": 41.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 285.0,
+   "y": 47.0
+  },
+  {
+   "ref": "sheet",
+   "role": "frame",
+   "type": "line",
+   "x1": 325.0,
+   "x2": 325.0,
+   "y1": 17.0,
+   "y2": 53.0
+  },
+  {
+   "h": 9.0,
+   "ref": "common",
+   "role": "device",
+   "type": "rect",
+   "w": 56.0,
+   "x": 44.0,
+   "y": 86.5
+  },
+  {
+   "h": 9.0,
+   "ref": "floor1-1",
+   "role": "device",
+   "type": "rect",
+   "w": 56.0,
+   "x": 44.0,
+   "y": 226.5
+  },
+  {
+   "h": 9.0,
+   "ref": "floor1-2",
+   "role": "device",
+   "type": "rect",
+   "w": 56.0,
+   "x": 44.0,
+   "y": 212.5
+  },
+  {
+   "h": 9.0,
+   "ref": "floor2-1",
+   "role": "device",
+   "type": "rect",
+   "w": 56.0,
+   "x": 44.0,
+   "y": 198.5
+  },
+  {
+   "h": 9.0,
+   "ref": "floor2-2",
+   "role": "device",
+   "type": "rect",
+   "w": 56.0,
+   "x": 44.0,
+   "y": 184.5
+  },
+  {
+   "h": 9.0,
+   "ref": "floor3-1",
+   "role": "device",
+   "type": "rect",
+   "w": 56.0,
+   "x": 44.0,
+   "y": 170.5
+  },
+  {
+   "h": 9.0,
+   "ref": "floor3-2",
+   "role": "device",
+   "type": "rect",
+   "w": 56.0,
+   "x": 44.0,
+   "y": 156.5
+  },
+  {
+   "h": 9.0,
+   "ref": "floor4-1",
+   "role": "device",
+   "type": "rect",
+   "w": 56.0,
+   "x": 44.0,
+   "y": 142.5
+  },
+  {
+   "h": 9.0,
+   "ref": "floor4-2",
+   "role": "device",
+   "type": "rect",
+   "w": 56.0,
+   "x": 44.0,
+   "y": 128.5
+  },
+  {
+   "h": 9.0,
+   "ref": "floor5-1",
+   "role": "device",
+   "type": "rect",
+   "w": 56.0,
+   "x": 44.0,
+   "y": 114.5
+  },
+  {
+   "h": 9.0,
+   "ref": "floor5-2",
+   "role": "device",
+   "type": "rect",
+   "w": 56.0,
+   "x": 44.0,
+   "y": 100.5
+  },
+  {
+   "h": 9.0,
+   "ref": "main",
+   "role": "device",
+   "type": "rect",
+   "w": 56.0,
+   "x": 30.0,
+   "y": 240.5
+  },
+  {
+   "ref": "common",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 44.0,
+   "y1": 91.0,
+   "y2": 91.0
+  },
+  {
+   "ref": "common",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 35.0,
+   "y1": 240.5,
+   "y2": 91.0
+  },
+  {
+   "ref": "floor1-1",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 44.0,
+   "y1": 231.0,
+   "y2": 231.0
+  },
+  {
+   "ref": "floor1-1",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 35.0,
+   "y1": 240.5,
+   "y2": 231.0
+  },
+  {
+   "ref": "floor1-2",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 44.0,
+   "y1": 217.0,
+   "y2": 217.0
+  },
+  {
+   "ref": "floor1-2",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 35.0,
+   "y1": 240.5,
+   "y2": 217.0
+  },
+  {
+   "ref": "floor2-1",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 44.0,
+   "y1": 203.0,
+   "y2": 203.0
+  },
+  {
+   "ref": "floor2-1",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 35.0,
+   "y1": 240.5,
+   "y2": 203.0
+  },
+  {
+   "ref": "floor2-2",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 44.0,
+   "y1": 189.0,
+   "y2": 189.0
+  },
+  {
+   "ref": "floor2-2",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 35.0,
+   "y1": 240.5,
+   "y2": 189.0
+  },
+  {
+   "ref": "floor3-1",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 44.0,
+   "y1": 175.0,
+   "y2": 175.0
+  },
+  {
+   "ref": "floor3-1",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 35.0,
+   "y1": 240.5,
+   "y2": 175.0
+  },
+  {
+   "ref": "floor3-2",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 44.0,
+   "y1": 161.0,
+   "y2": 161.0
+  },
+  {
+   "ref": "floor3-2",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 35.0,
+   "y1": 240.5,
+   "y2": 161.0
+  },
+  {
+   "ref": "floor4-1",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 44.0,
+   "y1": 147.0,
+   "y2": 147.0
+  },
+  {
+   "ref": "floor4-1",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 35.0,
+   "y1": 240.5,
+   "y2": 147.0
+  },
+  {
+   "ref": "floor4-2",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 44.0,
+   "y1": 133.0,
+   "y2": 133.0
+  },
+  {
+   "ref": "floor4-2",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 35.0,
+   "y1": 240.5,
+   "y2": 133.0
+  },
+  {
+   "ref": "floor5-1",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 44.0,
+   "y1": 119.0,
+   "y2": 119.0
+  },
+  {
+   "ref": "floor5-1",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 35.0,
+   "y1": 240.5,
+   "y2": 119.0
+  },
+  {
+   "ref": "floor5-2",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 44.0,
+   "y1": 105.0,
+   "y2": 105.0
+  },
+  {
+   "ref": "floor5-2",
+   "role": "wire",
+   "type": "line",
+   "x1": 35.0,
+   "x2": 35.0,
+   "y1": 240.5,
+   "y2": 105.0
+  },
+  {
+   "anchor": "mc",
+   "box_w": 26.5,
+   "content": {
+    "args": {
+     "id": "common",
+     "n": 1,
+     "u": "1"
+    },
+    "key": "pl.riser.segment",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "common",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 72.0,
+   "y": 91.0
+  },
+  {
+   "anchor": "ml",
+   "box_w": 5.9,
+   "content": {
+    "args": {
+     "dn": 15
+    },
+    "key": "pl.riser.dn",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "common",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 104.0,
+   "y": 91.0
+  },
+  {
+   "anchor": "mc",
+   "box_w": 27.1,
+   "content": {
+    "args": {
+     "id": "floor1-1",
+     "n": 5,
+     "u": "8"
+    },
+    "key": "pl.riser.segment",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor1-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 72.0,
+   "y": 231.0
+  },
+  {
+   "anchor": "ml",
+   "box_w": 5.9,
+   "content": {
+    "args": {
+     "dn": 20
+    },
+    "key": "pl.riser.dn",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor1-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 104.0,
+   "y": 231.0
+  },
+  {
+   "anchor": "mc",
+   "box_w": 27.1,
+   "content": {
+    "args": {
+     "id": "floor1-2",
+     "n": 5,
+     "u": "8"
+    },
+    "key": "pl.riser.segment",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor1-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 72.0,
+   "y": 217.0
+  },
+  {
+   "anchor": "ml",
+   "box_w": 5.9,
+   "content": {
+    "args": {
+     "dn": 20
+    },
+    "key": "pl.riser.dn",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor1-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 104.0,
+   "y": 217.0
+  },
+  {
+   "anchor": "mc",
+   "box_w": 27.1,
+   "content": {
+    "args": {
+     "id": "floor2-1",
+     "n": 5,
+     "u": "8"
+    },
+    "key": "pl.riser.segment",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor2-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 72.0,
+   "y": 203.0
+  },
+  {
+   "anchor": "ml",
+   "box_w": 5.9,
+   "content": {
+    "args": {
+     "dn": 20
+    },
+    "key": "pl.riser.dn",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor2-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 104.0,
+   "y": 203.0
+  },
+  {
+   "anchor": "mc",
+   "box_w": 27.1,
+   "content": {
+    "args": {
+     "id": "floor2-2",
+     "n": 5,
+     "u": "8"
+    },
+    "key": "pl.riser.segment",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor2-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 72.0,
+   "y": 189.0
+  },
+  {
+   "anchor": "ml",
+   "box_w": 5.9,
+   "content": {
+    "args": {
+     "dn": 20
+    },
+    "key": "pl.riser.dn",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor2-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 104.0,
+   "y": 189.0
+  },
+  {
+   "anchor": "mc",
+   "box_w": 27.1,
+   "content": {
+    "args": {
+     "id": "floor3-1",
+     "n": 5,
+     "u": "8"
+    },
+    "key": "pl.riser.segment",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor3-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 72.0,
+   "y": 175.0
+  },
+  {
+   "anchor": "ml",
+   "box_w": 5.9,
+   "content": {
+    "args": {
+     "dn": 20
+    },
+    "key": "pl.riser.dn",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor3-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 104.0,
+   "y": 175.0
+  },
+  {
+   "anchor": "mc",
+   "box_w": 27.1,
+   "content": {
+    "args": {
+     "id": "floor3-2",
+     "n": 5,
+     "u": "8"
+    },
+    "key": "pl.riser.segment",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor3-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 72.0,
+   "y": 161.0
+  },
+  {
+   "anchor": "ml",
+   "box_w": 5.9,
+   "content": {
+    "args": {
+     "dn": 20
+    },
+    "key": "pl.riser.dn",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor3-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 104.0,
+   "y": 161.0
+  },
+  {
+   "anchor": "mc",
+   "box_w": 27.1,
+   "content": {
+    "args": {
+     "id": "floor4-1",
+     "n": 5,
+     "u": "8"
+    },
+    "key": "pl.riser.segment",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor4-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 72.0,
+   "y": 147.0
+  },
+  {
+   "anchor": "ml",
+   "box_w": 5.9,
+   "content": {
+    "args": {
+     "dn": 20
+    },
+    "key": "pl.riser.dn",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor4-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 104.0,
+   "y": 147.0
+  },
+  {
+   "anchor": "mc",
+   "box_w": 27.1,
+   "content": {
+    "args": {
+     "id": "floor4-2",
+     "n": 5,
+     "u": "8"
+    },
+    "key": "pl.riser.segment",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor4-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 72.0,
+   "y": 133.0
+  },
+  {
+   "anchor": "ml",
+   "box_w": 5.9,
+   "content": {
+    "args": {
+     "dn": 20
+    },
+    "key": "pl.riser.dn",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor4-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 104.0,
+   "y": 133.0
+  },
+  {
+   "anchor": "mc",
+   "box_w": 27.1,
+   "content": {
+    "args": {
+     "id": "floor5-1",
+     "n": 5,
+     "u": "8"
+    },
+    "key": "pl.riser.segment",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor5-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 72.0,
+   "y": 119.0
+  },
+  {
+   "anchor": "ml",
+   "box_w": 5.9,
+   "content": {
+    "args": {
+     "dn": 20
+    },
+    "key": "pl.riser.dn",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor5-1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 104.0,
+   "y": 119.0
+  },
+  {
+   "anchor": "mc",
+   "box_w": 27.1,
+   "content": {
+    "args": {
+     "id": "floor5-2",
+     "n": 5,
+     "u": "8"
+    },
+    "key": "pl.riser.segment",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor5-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 72.0,
+   "y": 105.0
+  },
+  {
+   "anchor": "ml",
+   "box_w": 5.9,
+   "content": {
+    "args": {
+     "dn": 20
+    },
+    "key": "pl.riser.dn",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "floor5-2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 104.0,
+   "y": 105.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 128.88,
+   "content": {
+    "args": {
+     "n": 51,
+     "pack": "illustrative",
+     "u": "81"
+    },
+    "key": "pl.riser.caption.unverified",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "main",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 30.0,
+   "y": 260.0
+  },
+  {
+   "anchor": "mc",
+   "box_w": 25.1,
+   "content": {
+    "args": {
+     "id": "main",
+     "name": "Cold water",
+     "u": "81"
+    },
+    "key": "pl.riser.head",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "main",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 58.0,
+   "y": 245.0
+  },
+  {
+   "anchor": "ml",
+   "box_w": 5.9,
+   "content": {
+    "args": {
+     "dn": 40
+    },
+    "key": "pl.riser.dn",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "main",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 90.0,
+   "y": 245.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 49.63,
+   "content": {
+    "args": {},
+    "key": "drawing.title.draft",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 286.0,
+   "y": 6.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 32.0,
+   "content": {
+    "args": {
+     "hash": "c8c9d49c5e51"
+    },
+    "key": "drawing.title.hash",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 286.0,
+   "y": 12.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 10.88,
+   "content": {
+    "args": {},
+    "key": "tb.drawing.sheet",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 286.0,
+   "y": 18.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 6.63,
+   "content": {
+    "args": {},
+    "key": "tb.drawing.scale",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 286.0,
+   "y": 24.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 6.63,
+   "content": {
+    "args": {},
+    "key": "tb.document.date",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 286.0,
+   "y": 30.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 16.5,
+   "content": {
+    "args": {},
+    "key": "tb.document.designer.name",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 286.0,
+   "y": 36.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 13.13,
+   "content": {
+    "args": {},
+    "key": "tb.document.owner",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 286.0,
+   "y": 42.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 9.38,
+   "content": {
+    "args": {},
+    "key": "tb.project.name",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 286.0,
+   "y": 48.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 62.3,
+   "content": {
+    "args": {
+     "name": "Cold water"
+    },
+    "key": "drawing.title.plumbing.cold-water",
+    "literal": null
+   },
+   "height": 3.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 286.0,
+   "y": 54.25
+  },
+  {
+   "anchor": "bl",
+   "box_w": 7.5,
+   "content": {
+    "args": {
+     "page": "1",
+     "pages": "1"
+    },
+    "key": "tb.sheet_of",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 326.0,
+   "y": 18.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 14.88,
+   "content": {
+    "args": {},
+    "key": "tb.scale.none",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 326.0,
+   "y": 24.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 15.0,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "2026-12-24"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 326.0,
+   "y": 30.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 21.88,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example Engineer"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 326.0,
+   "y": 36.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 19.25,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example Owner"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 326.0,
+   "y": 42.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 31.5,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example apartment block"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 326.0,
+   "y": 48.75
+  }
+ ],
+ "sheet": {
+  "height": 297.0,
+  "title": {
+   "drawing": {
+    "args": {
+     "name": "Cold water"
+    },
+    "key": "drawing.title.plumbing.cold-water",
+    "literal": null
+   },
+   "project": {
+    "args": {},
+    "key": null,
+    "literal": "Example apartment block"
+   }
+  },
+  "width": 420.0
+ },
+ "spec_hash": "c8c9d49c5e5198cf71cf5cb98854cc8975a82032b56a5cef64afdeae274e9968",
+ "symbols": {},
+ "version": 1
+}

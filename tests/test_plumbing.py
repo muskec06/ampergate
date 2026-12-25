@@ -78,3 +78,32 @@ def test_no_step_finding() -> None:
     spec = parse_spec(data)
     found = [f for f in run_checks(spec, calculate(spec)).findings if f.rule_id == "AG-PL-001"]
     assert [(f.element_id, f.value, f.limit) for f in found] == [("main", 161.0, 100.0)]
+
+
+def test_riser_golden_and_describe(tmp_path: Path) -> None:
+    from typer.testing import CliRunner
+
+    from ampergate.cli import app
+
+    res = CliRunner().invoke(app, ["plumbing", str(EXAMPLE), "--out", str(tmp_path)])
+    assert res.exit_code == 0, res.output
+    golden = EXAMPLE.parent.parent / "tests" / "golden"
+    for name in ("pl-cw.agd.json", "pl-dr.tr.svg"):
+        assert (tmp_path / name).read_bytes() == (golden / f"apartment-block.{name}").read_bytes(), name
+    for riser in ("cw", "dr"):
+        res = CliRunner().invoke(app, ["describe", str(tmp_path / f"pl-{riser}.agd.json"), "--spec", str(EXAMPLE)])
+        assert "refs not in spec: none" in res.output and "text over box: none" in res.output
+
+
+def test_riser_rows_and_missing() -> None:
+    from ampergate.calc import calculate
+    from ampergate.drawing.model import Rect
+    from ampergate.layout.plumbing_riser import layout_plumbing_riser
+
+    spec = load_spec(EXAMPLE)
+    calc = calculate(spec)
+    drawing = layout_plumbing_riser(spec, calc, "dr")
+    assert drawing is not None
+    boxes = [i.ref for i in drawing.items if isinstance(i, Rect) and i.role == "device"]
+    assert boxes[0] == "main" and len(boxes) == 11 and "common" not in boxes
+    assert layout_plumbing_riser(spec, calc, "missing") is None

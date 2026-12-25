@@ -700,6 +700,35 @@ def weak_current_cmd(
         typer.echo(t("cli.wrote", language, path=out / f"wc-{ws.id}.agd.json"))
 
 
+@app.command("plumbing")
+def plumbing_cmd(
+    spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
+    out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
+    lang: LangOption = None,
+) -> None:
+    """Plumbing riser diagram per riser; pl-<riser>.agd.json, SVG and DXF (en, tr)."""
+    from ampergate.layout.plumbing_riser import layout_plumbing_riser
+
+    _check_lang(lang)
+    loaded = _load(spec, lang)
+    language = lang or loaded.project.language
+    calc = calculate(loaded)
+    if not calc.plumbing:
+        typer.echo(t("cli.no_plumbing", language))
+        raise typer.Exit(1)
+    out.mkdir(parents=True, exist_ok=True)
+    spec_json = canonical_json(loaded)
+    for r in calc.plumbing:
+        drawing = layout_plumbing_riser(loaded, calc, r.id)
+        assert drawing is not None
+        write_agd(drawing, out / f"pl-{r.id}.agd.json")
+        for code in LANGUAGES:
+            (out / f"pl-{r.id}.{code}.svg").write_text(render_svg(drawing, code), encoding="utf-8")
+            dxf = render_dxf(drawing, code, spec_json=spec_json)
+            (out / f"pl-{r.id}.{code}.dxf").write_text(dxf, encoding="utf-8")
+        typer.echo(t("cli.wrote", language, path=out / f"pl-{r.id}.agd.json"))
+
+
 @app.command()
 def report(
     spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],

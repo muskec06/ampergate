@@ -29,3 +29,9 @@ Chosen by the owner (D-083). Remaining later candidate: plumbing riser diagrams.
 - Next step will use: `layout_substation_sld`, `calc.transformer`, seed tr-overloaded
 - Run: uv run ampergate substation-diagram examples/substation-office.yaml --out out/
 - Decision: D-086
+
+### 04-phase12-gate — done (9671a22)
+- What exists: scripts/gate_phase12.py (9 items, ~6 s, CI) -> evals/phase12_gate.json; STATUS "After phase 12"; phase-12 phase-end report
+- Next step will use: owner's choice (plumbing risers), or real data for the open items
+- Run: uv run python scripts/gate_phase12.py --no-ci-check
+- Open: transformer loading limit illustrative only; MV cells not checked (D-083)

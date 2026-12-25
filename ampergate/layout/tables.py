@@ -528,14 +528,8 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
         pnotes = [TextContent(key="table.note.draft"), TextContent(key="table.note.plumbing")]
         pnotes += [
             TextContent(
-                key="table.note.plumbing_pack",
-                args={
-                    "riser": r.id,
-                    "pack": r.pack,
-                    "service": r.service,
-                    "source": r.step_source or "-",
-                    "state": "verified" if r.pack_verified else "unverified",
-                },
+                key="table.note.plumbing_pack." + ("verified" if r.pack_verified else "unverified"),
+                args={"riser": r.id, "pack": r.pack, "service": r.service, "source": r.step_source or "-"},
             )
             for r in calc.plumbing
         ]

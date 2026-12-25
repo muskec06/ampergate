@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 Mustafa Keceli
-# Weak-current riser sheet (phase 11 step 03, D-082): one row per node of the panel tree below the
-# head end, indented by depth. Drawing mm.
+# Tree riser sheet (weak current D-082, plumbing D-090): one row per node of the panel tree below
+# the head, indented by depth. Drawing mm.
 row_pitch: 14
 box_w: 56
 box_h: 9
