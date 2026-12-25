@@ -44,6 +44,7 @@ from ampergate.calc.lighting import LightingResult, lighting
 from ampergate.calc.lightning import LightningResult, lightning
 from ampergate.calc.maindevices import MainDevicesResult, main_devices
 from ampergate.calc.modules import ModulesResult, count_modules
+from ampergate.calc.plumbing import PlRiserResult, plumbing
 from ampergate.calc.select import SelectionResult, select
 from ampergate.calc.shortcircuit import ShortCircuitResult, short_circuit
 from ampergate.calc.transformer import TrResult, transformer
@@ -110,6 +111,7 @@ class CalcResult(_Result):
     generator: GeneratorResult | None = None
     weak_current: list[WcSystemResult] = []
     transformer: TrResult | None = None
+    plumbing: list[PlRiserResult] = []
 
 
 def _q(p: float, pf: float) -> float:
@@ -354,7 +356,7 @@ def calculate(spec: Spec) -> CalcResult:
     result = result.model_copy(update={"main_devices": main_devices(spec, result, pack)})
     result = result.model_copy(update={"short_circuit": short_circuit(spec, selection, result.main_devices, pack)})
     result = result.model_copy(update={"generator": generator(spec, result.panels, result.circuits, pack)})
-    result = result.model_copy(update={"weak_current": weak_current(spec)})
+    result = result.model_copy(update={"weak_current": weak_current(spec), "plumbing": plumbing(spec, pack)})
     return result.model_copy(update={"transformer": transformer(spec, result.panels, result.main_devices)})
 
 

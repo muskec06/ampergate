@@ -51,3 +51,30 @@ def test_pack_steps_rise() -> None:
     assert pack.plumbing is not None
     steps = pack.plumbing.pipe_steps["supply"]
     assert [s.max_units for s in steps] == sorted(s.max_units for s in steps)
+
+
+def test_units_and_pipe_size_hand_case() -> None:
+    """Flat: basin 1 + sink 2 + shower 2 + wc 1 + washing machine 2 = 8 supply units -> DN 20 (<= 12);
+    main: 10 x 8 + common basin 1 = 81 -> DN 40 (<= 100). Drainage: 1+1+1+2+1 = 6 -> DN 70; 60 -> DN 100."""
+    from ampergate.calc import calculate
+
+    cw, dr = calculate(load_spec(EXAMPLE)).plumbing
+    seg = {s.panel: s for s in cw.segments}
+    assert seg["main"].units == 81 and seg["main"].dn == 40 and seg["main"].depth == 0
+    assert seg["floor1-1"].units == 8 and seg["floor1-1"].dn == 20
+    assert seg["common"].units == 1 and seg["common"].dn == 15
+    assert cw.total_fixtures == 51 and not cw.pack_verified
+    dseg = {s.panel: s for s in dr.segments}
+    assert dseg["main"].units == 60 and dseg["main"].dn == 100 and dseg["floor5-2"].dn == 70
+    assert "common" not in dseg
+
+
+def test_no_step_finding() -> None:
+    from ampergate.calc import calculate
+    from ampergate.rules.builtin import run_checks
+
+    data = _data()
+    data["plumbing"]["risers"][0]["fixtures"]["flat"]["shower"] = 5  # type: ignore[index]
+    spec = parse_spec(data)
+    found = [f for f in run_checks(spec, calculate(spec)).findings if f.rule_id == "AG-PL-001"]
+    assert [(f.element_id, f.value, f.limit) for f in found] == [("main", 161.0, 100.0)]

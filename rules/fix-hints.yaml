@@ -97,3 +97,5 @@ hints:
     - {kind: panel, fields: [demand_factor, declared_power_w]}
   AG-TR-002:
     - {kind: panel, fields: [feeder.breaker], note: main incoming device rating against the transformer rated current}
+  AG-PL-001:
+    - {kind: project, fields: [data_pack], note: "a data pack with larger pipe steps, or split the riser (plumbing.risers)"}

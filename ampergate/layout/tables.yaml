@@ -162,6 +162,15 @@ tables:
       - {field: riser_m, header: table.col.riser_m, width: 24, format: 1f}
       - {field: outlet_cable_m, header: table.col.outlet_cable_m, width: 26, format: 1f}
       - {field: cable, header: table.col.cable_label, width: 44, format: text}
+  plumbing:
+    title: table.title.plumbing
+    columns:
+      - {field: riser, header: table.col.riser, width: 22, format: text}
+      - {field: id, header: table.col.id, width: 30, format: text}
+      - {field: fixtures, header: table.col.fixtures, width: 20, format: int}
+      - {field: own_units, header: table.col.own_units, width: 24, format: 1f}
+      - {field: units, header: table.col.units, width: 24, format: 1f}
+      - {field: dn, header: table.col.dn, width: 16, format: int}
   transformer:
     title: table.title.transformer
     columns:

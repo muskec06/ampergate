@@ -285,6 +285,26 @@ def _weak_current(calc: CalcResult) -> list[Finding]:
     ]
 
 
+def _plumbing(calc: CalcResult) -> list[Finding]:
+    """AG-PL-001 (error): no pipe step in the data pack covers a riser segment's cumulative units
+    (element: the segment's panel id; value: units; limit: the largest step's max units)."""
+    return [
+        Finding(
+            rule_id="AG-PL-001",
+            severity="error",
+            element_id=s.panel,
+            value=round(s.units, 3),
+            limit=r.largest_step_units,
+            unit=None,
+            source=f"plumbing riser {r.id}: data pack {r.pack} pipe_steps {r.service} ({r.step_source or '-'}) (D-089)",
+            verified=r.pack_verified,
+        )
+        for r in calc.plumbing
+        for s in r.segments
+        if s.dn is None
+    ]
+
+
 def _generator(calc: CalcResult, skipped: list[Skipped]) -> list[Finding]:
     """AG-GEN-001: no generator set in the pack covers the required apparent and active power
     (value: required kVA, limit: largest set in the pack). AG-GEN-002 (warning): load while the largest
@@ -721,6 +741,7 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
     findings += _generator(calc, skipped)
     findings += _weak_current(calc)
     findings += _transformer(spec, calc, skipped)
+    findings += _plumbing(calc)
     found = {(f.rule_id, f.element_id) for f in findings}
     findings += [
         f for f in _rows(spec, calc) if not any((r, f.element_id) in found for r in ("AG-ENC-002", "AG-ENC-003"))

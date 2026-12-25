@@ -23,3 +23,9 @@ Chosen by the owner (D-083). Remaining later candidate: plumbing riser diagrams.
 - Next step will use: `calc.transformer` (sn_kva, vector_group, primary_kv, incoming_device/rated_a), `spec.substation.mv_cells`, root panel feeders from calc
 - Run: uv run ampergate check examples/substation-office.yaml --out out/
 - Decision: D-085; hand case 40.62 kVA / 25.39 % / I_n 230.94 A
+
+### 03-mv-single-line — done (d9a4567)
+- What exists: ampergate/layout/substation_sld.py (`layout_substation_sld(spec, calc)`) + substation_sld.yaml; CLI `substation-diagram`; goldens substation-office.substation-sld.*; describe knows substation/transformer/cell ids
+- Next step will use: `layout_substation_sld`, `calc.transformer`, seed tr-overloaded
+- Run: uv run ampergate substation-diagram examples/substation-office.yaml --out out/
+- Decision: D-086

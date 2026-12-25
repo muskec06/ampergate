@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/apartment-block.yaml
+fault: each flat gets four extra showers, so the cold-water riser at the main panel needs more units than the largest pipe step covers
+patch:
+  - {op: set, path: plumbing/risers/cw/fixtures/flat/shower, value: 5}
+expect: {rule: AG-PL-001, element: main}
+also: []

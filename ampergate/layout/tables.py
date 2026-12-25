@@ -512,6 +512,34 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
             if ws.allowance_source is not None
         ]
         tables.append(TableData(name="weak_current", definition=cfg.tables["weak_current"], rows=wrows, notes=wnotes))
+    if calc.plumbing:
+        prows: list[dict[str, Cell]] = [
+            {
+                "riser": r.id,
+                "id": seg.panel,
+                "fixtures": sum(seg.fixtures.values()),
+                "own_units": seg.own_units,
+                "units": seg.units,
+                "dn": seg.dn,
+            }
+            for r in calc.plumbing
+            for seg in r.segments
+        ]
+        pnotes = [TextContent(key="table.note.draft"), TextContent(key="table.note.plumbing")]
+        pnotes += [
+            TextContent(
+                key="table.note.plumbing_pack",
+                args={
+                    "riser": r.id,
+                    "pack": r.pack,
+                    "service": r.service,
+                    "source": r.step_source or "-",
+                    "state": "verified" if r.pack_verified else "unverified",
+                },
+            )
+            for r in calc.plumbing
+        ]
+        tables.append(TableData(name="plumbing", definition=cfg.tables["plumbing"], rows=prows, notes=pnotes))
     if spec.project.data_pack is not None:
         from ampergate.layout.bom import build_bom
 
