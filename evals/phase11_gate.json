@@ -1,0 +1,51 @@
+{
+  "gate": "phase-11",
+  "items": [
+    {
+      "item": "expansion: tv 3 per flat x 10 + 1 common = 31 outlets; data 2 x 10 = 20",
+      "pass": true
+    },
+    {
+      "item": "riser: data 2 x (6 + 9 + 12 + 15 + 18) = 120 m; tv + common 5 m = 125 m",
+      "pass": true
+    },
+    {
+      "item": "outlet cable: tv 31 x 8 m = 248 m",
+      "pass": true
+    },
+    {
+      "item": "riser drawings: 10 files identical across two runs",
+      "pass": true
+    },
+    {
+      "item": "riser drawings describe clean (tv, data)",
+      "pass": true
+    },
+    {
+      "item": "riser DXF audit clean (4 files)",
+      "pass": true
+    },
+    {
+      "detail": "31/31 detected, 0 false positives, 1 phase 11 seeds",
+      "item": "seeded faults incl. the weak-current seed",
+      "pass": true
+    },
+    {
+      "detail": "not encoded; owner to supply the source (D-079)",
+      "item": "regulation minimums for weak-current outlets (cited source)",
+      "pass": null
+    },
+    {
+      "detail": "491 keys",
+      "item": "i18n key sets and placeholders equal",
+      "pass": true
+    },
+    {
+      "detail": "not checked (running in CI or --no-ci-check)",
+      "item": "CI green on main",
+      "pass": null
+    }
+  ],
+  "result": "PASS",
+  "run_time_s": 6.4
+}

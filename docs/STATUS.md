@@ -3,10 +3,10 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-11/04-phase11-gate](steps/phase-11/04-phase11-gate.md)
-**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-25 phase 10 phase-end](reports/2026-12-25-phase-10-phase-end.md)
-**Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md))
+**Next step:** none scheduled — owner picks (or delegates) a later candidate, or supplies data for the open items below
+**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Last report:** [2026-12-25 phase 11 phase-end](reports/2026-12-25-phase-11-phase-end.md)
+**Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md), [phase-11](history/phase-11.md))
 
 ## Phases
 
@@ -23,18 +23,17 @@ Rules: CLAUDE.md -> "Session routine".
 | 8 | Main panel | 5 | done |
 | 9 | Short-circuit and selectivity | 5 | done |
 | 10 | Generator sizing | 5 | done |
-| 11 | Weak-current risers | 4 | active |
+| 11 | Weak-current risers | 4 | done |
 
-## Phase 11 — Weak-current risers
+## After phase 11
 
-Chosen by the owner (weak-current part of the candidate; plumbing risers stay a candidate, D-079).
+Phases 0-11 are done. Later candidates (docs/PROJECT.md section 7), not scheduled; the owner
+chooses one, or delegates the choice:
+- plumbing riser diagrams
+- MV/transformer single-line diagram
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-weak-current-model](steps/phase-11/01-weak-current-model.md) | done | 6e382ca |
-| [02-weak-current-quantities](steps/phase-11/02-weak-current-quantities.md) | done | 4015270 |
-| [03-weak-current-riser](steps/phase-11/03-weak-current-riser.md) | done | 7d4fd51 |
-| [04-phase11-gate](steps/phase-11/04-phase11-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 ## Open items
@@ -52,6 +51,7 @@ Chosen by the owner (weak-current part of the candidate; plumbing risers stay a 
 - Owner to confirm (phases 4-8): lumen-method reference (D-050); lightning option A (D-052); spare-ratio source and catalogue data for modules/enclosures (D-053, D-054); stated voltage drop own vs cumulative (D-064); first vendors and catalogue licence (D-065, docs/research/vendor-catalogues.md); heat-loss method and enclosure dissipation reference (D-067); DWG support and converter licence; a few real riser DXF files for import tuning.
 - Owner to supply/confirm (phase 9): supply fault level from the distribution company connection letter (or transformer data); short-circuit method and assumptions (D-070..D-072: c factors, infinite MV network, theta_e 160 degC, PE = phase conductor); a selectivity-ratio source if one is wanted for tr-interior (D-073); vendor breaking capacities, trip multiples and selectivity tables (private packs).
 - Owner to supply/confirm (phase 10): generator set catalogue (rated kVA, power factor, motor-start kVA and dip), site derating source, motor start multiple; whether backed panels count with their demand factor (D-076).
+- Owner to supply (phase 11): a cited source for weak-current minimums (outlets per flat, cable categories), if they should be checked; preferred cable labels and outlet allowance; whether a star topology fits the systems in use (D-081).
 
 States: pending · partial · done · skipped · deferred
 
@@ -60,6 +60,12 @@ States: pending · partial · done · skipped · deferred
 - Comparing DXF only within one process: hid ezdxf set-order nondeterminism (D-039); compare across processes.
 
 ## Handoff notes (last 3)
+
+### 04-phase11-gate — done (see git log)
+- What exists: scripts/gate_phase11.py (10 items, ~6 s, CI) -> evals/phase11_gate.json; STATUS "After phase 11"; phase-11 phase-end report
+- Next step will use: owner's choice of a later candidate, or real data for the open items
+- Run: uv run python scripts/gate_phase11.py --no-ci-check
+- Open: no regulation minimums for weak current yet (D-079)
 
 ### 03-weak-current-riser — done (7d4fd51)
 - What exists: ampergate/layout/weak_riser.py (`layout_weak_riser(spec, calc, system_id)`, `_rows`) + weak_riser.yaml; CLI `weak-current`; goldens wc-tv.agd.json / wc-data.tr.svg; i18n per kind (head label, title)
@@ -72,9 +78,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `calc.weak_current` (head, boxes with panel/outlets/riser_m, cable), `spec.panels` tree
 - Run: uv run pytest -q tests/test_weak_current.py
 - Decision: D-081
-
-### 01-weak-current-model — done (6e382ca)
-- What exists: spec `WeakSystem`/`WeakCurrent` (SpecFile.weak_current), `WeakSystemX` (Spec.weak_current, outlets per panel id), expand `_weak_current`; example systems tv (flat 3, common 1, allowance 8 m) and data (flat 2); tests/test_weak_current.py
-- Next step will use: `spec.weak_current[i].outlets/head/outlet_allowance_m`, `Panel.feeder.length_m`, `Panel.parent`
-- Run: uv run pytest -q tests/test_weak_current.py
-- Decision: D-079 (phase 11), D-080

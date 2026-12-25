@@ -1,0 +1,19 @@
+# Phase 11 — Weak-current risers (history)
+
+### 01-weak-current-model — done (6e382ca)
+- What exists: spec `WeakSystem`/`WeakCurrent` (SpecFile.weak_current), `WeakSystemX` (Spec.weak_current, outlets per panel id), expand `_weak_current`; example systems tv (flat 3, common 1, allowance 8 m) and data (flat 2); tests/test_weak_current.py
+- Next step will use: `spec.weak_current[i].outlets/head/outlet_allowance_m`, `Panel.feeder.length_m`, `Panel.parent`
+- Run: uv run pytest -q tests/test_weak_current.py
+- Decision: D-079 (phase 11), D-080
+
+## Phase 11 — Weak-current risers
+
+Chosen by the owner (weak-current part of the candidate; plumbing risers stay a candidate, D-079).
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-weak-current-model](steps/phase-11/01-weak-current-model.md) | done | 6e382ca |
+| [02-weak-current-quantities](steps/phase-11/02-weak-current-quantities.md) | done | 4015270 |
+| [03-weak-current-riser](steps/phase-11/03-weak-current-riser.md) | done | 7d4fd51 |
+| [04-phase11-gate](steps/phase-11/04-phase11-gate.md) | done | (see note) |
+| deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
