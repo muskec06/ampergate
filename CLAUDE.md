@@ -157,4 +157,4 @@ Before stopping because context is nearly full or a problem cannot be solved:
 - Reply to the user in Turkish.
 
 ## Current phase
-Phase 9 — Short-circuit and selectivity (chosen on the owner's delegation, D-069).
+Phases 0-9 done; next work is a later candidate chosen (or delegated) by the owner.

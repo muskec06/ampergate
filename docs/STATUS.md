@@ -3,10 +3,10 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-9/05-phase9-gate](steps/phase-9/05-phase9-gate.md)
+**Next step:** none scheduled — owner picks (or delegates) a later candidate, or supplies data for the open items below
 **Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-25 phase 9 interim](reports/2026-12-25-phase9-interim.md)
-**Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md))
+**Last report:** [2026-12-25 phase 9 phase-end](reports/2026-12-25-phase-9-phase-end.md)
+**Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md))
 
 ## Phases
 
@@ -21,20 +21,18 @@ Rules: CLAUDE.md -> "Session routine".
 | 6 | Agent interface | 5 | done |
 | 7 | Import and audit | 5 | done |
 | 8 | Main panel | 5 | done |
-| 9 | Short-circuit and selectivity | 5 | active |
+| 9 | Short-circuit and selectivity | 5 | done |
 
-## Phase 9 — Short-circuit and selectivity
+## After phase 9
 
-Chosen by the agent on the owner's delegation (D-069). Remaining later candidates: weak-current
-and plumbing riser diagrams, MV/transformer single-line diagram, generator sizing.
+Phases 0-9 are done. Later candidates (docs/PROJECT.md section 7), not scheduled; the owner
+chooses one, or delegates the choice:
+- weak-current and plumbing riser diagrams
+- MV/transformer single-line diagram
+- generator sizing
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-supply-impedance](steps/phase-9/01-supply-impedance.md) | done | feed023 |
-| [02-max-fault-currents](steps/phase-9/02-max-fault-currents.md) | done | 08b39f9 |
-| [03-min-fault-disconnection](steps/phase-9/03-min-fault-disconnection.md) | done | 166b942 |
-| [04-selectivity](steps/phase-9/04-selectivity.md) | done | 6627059 |
-| [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 ## Open items
@@ -50,6 +48,7 @@ and plumbing riser diagrams, MV/transformer single-line diagram, generator sizin
 - Owner to confirm: regulation limits and demand rules (D-043, docs/research/limits-tr-eu.md) and the BEDAŞ title block (docs/research/template-bedas.md, 4 questions; a sample approved sheet settles it).
 
 - Owner to confirm (phases 4-8): lumen-method reference (D-050); lightning option A (D-052); spare-ratio source and catalogue data for modules/enclosures (D-053, D-054); stated voltage drop own vs cumulative (D-064); first vendors and catalogue licence (D-065, docs/research/vendor-catalogues.md); heat-loss method and enclosure dissipation reference (D-067); DWG support and converter licence; a few real riser DXF files for import tuning.
+- Owner to supply/confirm (phase 9): supply fault level from the distribution company connection letter (or transformer data); short-circuit method and assumptions (D-070..D-072: c factors, infinite MV network, theta_e 160 degC, PE = phase conductor); a selectivity-ratio source if one is wanted for tr-interior (D-073); vendor breaking capacities, trip multiples and selectivity tables (private packs).
 
 States: pending · partial · done · skipped · deferred
 
@@ -58,6 +57,12 @@ States: pending · partial · done · skipped · deferred
 - Comparing DXF only within one process: hid ezdxf set-order nondeterminism (D-039); compare across processes.
 
 ## Handoff notes (last 3)
+
+### 05-phase9-gate — done (see git log)
+- What exists: scripts/gate_phase9.py (12 items, ~6 s, CI) -> evals/phase9_gate.json; STATUS "After phase 9" with the remaining candidates; phase-9 phase-end report
+- Next step will use: owner's choice of a later candidate, or real data for the open items
+- Run: uv run python scripts/gate_phase9.py --no-ci-check
+- Open: every short-circuit constant and the example fault level are unverified (D-070..D-073)
 
 ### 04-selectivity — done (6627059)
 - What exists: shortcircuit.py `SelPair` (ratio, current_selective), `ShortCircuitResult.pairs`, `FaultPoint.rated_a`, SEL_SOURCE; profile check `selectivity_ratio` (IL-SELECT 1.6); rules AG-SEL-101/102; table selectivity; seed sel-ratio-low; baseline lists the new example findings; test that rule texts use only element/value/unit (fixed AG-LUX-001)
@@ -70,9 +75,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `FaultPoint` (location, ik3max_ka, instant_trip_a), selection breaker ratings per element, parent panel chain
 - Run: uv run pytest -q tests/test_shortcircuit.py
 - Decision: D-072
-
-### 02-max-fault-currents — done (08b39f9)
-- What exists: shortcircuit.py `short_circuit` -> `ShortCircuitResult` (ik3max_ka per panel, `FaultPoint` per device), `ik3max_ka`; CalcResult.short_circuit; BreakerSeries.breaking_ka; rules AG-SC-001/003 (+ fix hints, `supply` section kind); table short_circuit (XLSX sheet, report); seed sc-breaking-exceeded
-- Next step will use: `impedances(...).at[circuit id]` (circuit end), `C_MIN`, `FaultPoint`, table short_circuit for new columns
-- Run: uv run ampergate check examples/apartment-block.yaml --out out/
-- Decision: D-071

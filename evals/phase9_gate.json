@@ -1,0 +1,62 @@
+{
+  "gate": "phase-9",
+  "items": [
+    {
+      "item": "network 10 kA at 400 V: X_Q 24.1275, R_Q 2.41275 mOhm",
+      "pass": true
+    },
+    {
+      "item": "transformer 630 kVA, 6 %, 6500 W: K_T 0.963336, R 2.5242, X 14.4608 mOhm",
+      "pass": true
+    },
+    {
+      "detail": "6.0002 kA",
+      "item": "example: Ik3max at main 6.0002 kA (6 kA network, R_Q = 0.1 X_Q)",
+      "pass": true
+    },
+    {
+      "item": "Ik1min, 30 m of 2.5 mm2 on a 6 kA network: 322.906 A",
+      "pass": true
+    },
+    {
+      "item": "selectivity pair common 25 A -> lift 16 A: ratio 1.5625",
+      "pass": true
+    },
+    {
+      "detail": "load_schedule, voltage_drop, compensation, earthing, lighting, lightning, panel_modules, main_devices, short_circuit, selectivity, bom, labels",
+      "item": "short-circuit and selectivity tables built",
+      "pass": true
+    },
+    {
+      "item": "calculation report XLSX identical across two runs",
+      "pass": true
+    },
+    {
+      "detail": "28/28 detected, 0 false positives, 3 phase 9 seeds",
+      "item": "seeded faults incl. breaking capacity, minimum fault and selectivity seeds",
+      "pass": true
+    },
+    {
+      "detail": "example uses an invented 6 kA; owner to supply a distribution company letter",
+      "item": "supply fault level from a real connection letter",
+      "pass": null
+    },
+    {
+      "detail": "all unverified (D-070..D-073)",
+      "item": "method and assumptions confirmed (IEC 60909-0, theta_e 160 degC, PE = phase, ratio limit)",
+      "pass": null
+    },
+    {
+      "detail": "438 keys",
+      "item": "i18n key sets and placeholders equal",
+      "pass": true
+    },
+    {
+      "detail": "not checked (running in CI or --no-ci-check)",
+      "item": "CI green on main",
+      "pass": null
+    }
+  ],
+  "result": "PASS",
+  "run_time_s": 5.8
+}
