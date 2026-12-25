@@ -26,7 +26,7 @@ Rules: CLAUDE.md -> "Session routine".
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-catalogue-model](steps/phase-8/01-catalogue-model.md) | done | (see note) |
+| [01-catalogue-model](steps/phase-8/01-catalogue-model.md) | done | 957175a |
 | [02-mccb-dimensions](steps/phase-8/02-mccb-dimensions.md) | pending | |
 | [03-busbar-heat](steps/phase-8/03-busbar-heat.md) | pending | |
 | [04-main-panel-layout](steps/phase-8/04-main-panel-layout.md) | pending | |
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 01-catalogue-model — done (see git log)
+### 01-catalogue-model — done (957175a)
 - What exists: data/model.py (`Device`, `DeviceTables`, `DataPack.devices`), loader reads devices.yaml, data/illustrative/devices.yaml (6 invented rows), docs/research/vendor-catalogues.md (vendors seen in TR, licence position, private-pack how-to); tests/test_devices.py
 - Next step will use: `pack.devices` filtered by kind "mccb", rated_a, poles; dimensions for the layout
 - Run: uv run ampergate data show illustrative
