@@ -14,7 +14,7 @@ illustrative (invented values); standard tables are not in the repo.
 | 13/01 plumbing-model | 4121c65 | Spec `plumbing.risers[]`; pack `plumbing.yaml` (fixtures, pipe steps). |
 | 13/02 plumbing-sizing | b3eaf5c | Cumulative units, DN per segment, AG-PL-001, plumbing table. |
 | 13/03 plumbing-riser | 56771ba | Riser sheet per riser on a shared tree layout (weak current too). |
-| 13/04 phase13-gate | see STATUS | Gate over hand cases, seed and drawing determinism. |
+| 13/04 phase13-gate | 0608a20 | Gate over hand cases, seed and drawing determinism. |
 
 ## Measurements
 | Metric | Value | Previous | Target |

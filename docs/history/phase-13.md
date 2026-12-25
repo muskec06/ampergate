@@ -15,5 +15,5 @@ Chosen by the owner (D-087). Last listed later candidate.
 | [01-plumbing-model](steps/phase-13/01-plumbing-model.md) | done | 4121c65 |
 | [02-plumbing-sizing](steps/phase-13/02-plumbing-sizing.md) | done | b3eaf5c |
 | [03-plumbing-riser](steps/phase-13/03-plumbing-riser.md) | done | 56771ba |
-| [04-phase13-gate](steps/phase-13/04-phase13-gate.md) | done | (see note) |
+| [04-phase13-gate](steps/phase-13/04-phase13-gate.md) | done | 0608a20 |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
