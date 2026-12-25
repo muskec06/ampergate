@@ -33,7 +33,7 @@ Chosen by the owner (weak-current part of the candidate; plumbing risers stay a 
 | --- | --- | --- |
 | [01-weak-current-model](steps/phase-11/01-weak-current-model.md) | done | 6e382ca |
 | [02-weak-current-quantities](steps/phase-11/02-weak-current-quantities.md) | done | 4015270 |
-| [03-weak-current-riser](steps/phase-11/03-weak-current-riser.md) | done | (see note) |
+| [03-weak-current-riser](steps/phase-11/03-weak-current-riser.md) | done | 7d4fd51 |
 | [04-phase11-gate](steps/phase-11/04-phase11-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -61,7 +61,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 03-weak-current-riser — done (see git log)
+### 03-weak-current-riser — done (7d4fd51)
 - What exists: ampergate/layout/weak_riser.py (`layout_weak_riser(spec, calc, system_id)`, `_rows`) + weak_riser.yaml; CLI `weak-current`; goldens wc-tv.agd.json / wc-data.tr.svg; i18n per kind (head label, title)
 - Next step will use: `layout_weak_riser`, `calc.weak_current`, seed wc-no-feeder-length
 - Run: uv run ampergate weak-current examples/apartment-block.yaml --out out/
