@@ -37,7 +37,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [02-riser-by-storeys](steps/phase-15/02-riser-by-storeys.md) | done | 6e34385 |
 | [03-title-block-cover](steps/phase-15/03-title-block-cover.md) | done | 29392b1 |
 | [04a-tree-risers](steps/phase-15/04a-tree-risers.md) | done | 4928e6b |
-| [04b-single-line](steps/phase-15/04b-single-line.md) | done | (see note) |
+| [04b-single-line](steps/phase-15/04b-single-line.md) | done | 43408a9 |
 | [05-panels-and-types](steps/phase-15/05-panels-and-types.md) | pending |  |
 | [06-phase15-gate](steps/phase-15/06-phase15-gate.md) | pending |  |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
@@ -70,7 +70,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 04b-single-line — done (see note)
+### 04b-single-line — done (43408a9)
 - What exists: layout/single_line.py (`plan`, `centres`, `bus`, `under`), single_line.yaml, new substation_sld, generator_sld, compensation, earthing layouts; symbols transformer, generator, network, ats, mv-*, earth-*; tests/test_single_line.py
 - Next step will use: `Canvas`, `finish`, `plan` for panel fronts; `block_height(spec, tpl)` in tables
 - Run: uv run ampergate substation-diagram examples/substation-office.yaml --out out/
