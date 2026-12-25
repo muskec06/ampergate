@@ -34,7 +34,7 @@ and plumbing riser diagrams, MV/transformer single-line diagram.
 | [01-generator-model](steps/phase-10/01-generator-model.md) | done | dff4b9b |
 | [02-generator-sizing](steps/phase-10/02-generator-sizing.md) | done | b5e2905 |
 | [03-motor-starting](steps/phase-10/03-motor-starting.md) | done | 2fa0254 |
-| [04-generator-diagram](steps/phase-10/04-generator-diagram.md) | done | (see note) |
+| [04-generator-diagram](steps/phase-10/04-generator-diagram.md) | done | bc083e2 |
 | [05-phase10-gate](steps/phase-10/05-phase10-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -61,7 +61,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 04-generator-diagram — done (see git log)
+### 04-generator-diagram — done (bc083e2)
 - What exists: ampergate/layout/generator_sld.py (`layout_generator_sld`, `grid`) + generator_sld.yaml; CLI `generator-diagram`; goldens generator-sld.agd.json/.tr.svg; describe knows the generator id
 - Next step will use: `calc.generator`, `layout_generator_sld`, seeds gen-too-small / gen-motor-start
 - Run: uv run ampergate generator-diagram examples/apartment-block.yaml --out out/

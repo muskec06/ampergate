@@ -13,7 +13,7 @@ standby supply single-line diagram. All inputs (derating, start multiple, sets) 
 | 10/01 generator-model | dff4b9b | Spec `generator` and data pack `generators.yaml`. |
 | 10/02 generator-sizing | b5e2905 | Required kVA/kW of backed loads; smallest set; AG-GEN-001. |
 | 10/03 motor-starting | 2fa0254 | Load during the largest motor start vs catalogue motor-start kVA; AG-GEN-002. |
-| 10/04 generator-diagram | see STATUS | Block single-line: network, generator, transfer switch, backed loads. |
+| 10/04 generator-diagram | bc083e2 | Block single-line: network, generator, transfer switch, backed loads. |
 
 ## Measurements
 | Metric | Value | Previous | Target |
