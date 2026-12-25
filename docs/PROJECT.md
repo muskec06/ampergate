@@ -131,8 +131,9 @@ files of the next phase from this list.
 | 9 | Short-circuit and selectivity | supply source and impedances; maximum fault current and breaking capacity; minimum fault and instantaneous trip; simplified selectivity; gate |
 | 10 | Generator sizing | generator spec section and catalogue data; continuous sizing; largest motor start; standby single-line diagram; gate |
 | 11 | Weak-current risers | weak-current systems in the spec; quantities and table; riser diagram per system; gate |
+| 12 | MV/LV substation single-line | substation section in the spec; transformer loading; MV/LV single-line diagram; gate |
 
-Later candidates, not scheduled: plumbing riser diagrams, MV/transformer single-line diagram.
+Later candidates, not scheduled: plumbing riser diagrams.
 
 Each calculation of phases 3 and 4 follows the same pattern as phase 1:
 inputs in the spec, formula and limits from rule files with cited sources,

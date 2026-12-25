@@ -157,4 +157,4 @@ Before stopping because context is nearly full or a problem cannot be solved:
 - Reply to the user in Turkish.
 
 ## Current phase
-Phases 0-11 done; next work is a later candidate chosen (or delegated) by the owner.
+Phase 12 — MV/LV substation single-line (owner's choice, D-083).

@@ -399,6 +399,36 @@ class CitedValue(_Strict):
     verified: bool = False
 
 
+class MvCell(_Strict):
+    """An MV cell as given by the designer (phase 12, D-084); label and rating are not checked."""
+
+    id: ElementId
+    kind: Literal["incoming", "metering", "protection", "coupling", "transformer"]
+    label: Text
+    rated_a: PositiveFloat | None = None
+
+
+class SubTransformer(_Strict):
+    id: ElementId
+    vector_group: Text | None = None
+
+
+class Substation(_Strict):
+    """Own MV/LV substation; transformer ratings come from supply.source (kind transformer)."""
+
+    id: ElementId
+    name: Text
+    primary_kv: PositiveFloat
+    transformer: SubTransformer
+    mv_cells: list[MvCell] = []
+
+    @model_validator(mode="after")
+    def _one_transformer_cell(self) -> Self:
+        if [c.kind for c in self.mv_cells].count("transformer") != 1:
+            raise fail("spec_substation_cells")
+        return self
+
+
 class Generator(_Strict):
     """Standby generator (phase 10, D-075): the panels (with their subtree, through the panel demand)
     and extra circuits it backs; site derating and motor-start multiple as cited values."""
@@ -517,6 +547,7 @@ class SpecFile(_Strict):
     earthing: Earthing = Earthing()
     compensation: Compensation | None = None
     generator: Generator | None = None
+    substation: Substation | None = None
     weak_current: WeakCurrent = WeakCurrent()
     rooms: list[Room] = []
     lightning: Lightning | None = None
@@ -572,6 +603,7 @@ class Spec(_Strict):
     earthing: Earthing = Earthing()
     compensation: Compensation | None = None
     generator: Generator | None = None
+    substation: Substation | None = None
     weak_current: list[WeakSystemX] = []
     rooms: list[Room] = []
     lightning: Lightning | None = None

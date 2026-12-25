@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** none scheduled — owner picks (or delegates) a later candidate, or supplies data for the open items below
-**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-12/02-transformer-loading](steps/phase-12/02-transformer-loading.md)
+**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-25 phase 11 phase-end](reports/2026-12-25-phase-11-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md), [phase-11](history/phase-11.md))
 
@@ -24,16 +24,18 @@ Rules: CLAUDE.md -> "Session routine".
 | 9 | Short-circuit and selectivity | 5 | done |
 | 10 | Generator sizing | 5 | done |
 | 11 | Weak-current risers | 4 | done |
+| 12 | MV/LV substation single-line | 4 | active |
 
-## After phase 11
+## Phase 12 — MV/LV substation single-line
 
-Phases 0-11 are done. Later candidates (docs/PROJECT.md section 7), not scheduled; the owner
-chooses one, or delegates the choice:
-- plumbing riser diagrams
-- MV/transformer single-line diagram
+Chosen by the owner (D-083). Remaining later candidate: plumbing riser diagrams.
 
 | Step | State | Commit |
 | --- | --- | --- |
+| [01-substation-model](steps/phase-12/01-substation-model.md) | done | (see note) |
+| [02-transformer-loading](steps/phase-12/02-transformer-loading.md) | pending | |
+| [03-mv-single-line](steps/phase-12/03-mv-single-line.md) | pending | |
+| [04-phase12-gate](steps/phase-12/04-phase12-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 ## Open items
@@ -61,6 +63,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 01-substation-model — done (see git log)
+- What exists: spec `Substation`, `SubTransformer`, `MvCell` (SpecFile/Spec.substation; checks in expand `_check_site`); examples/substation-office.yaml (160 kVA, 3 MV cells, panels main/f1/f2/plant); tests/test_substation.py
+- Next step will use: `spec.substation`, `spec.supply.source` (sn_kva, uk_pct), `calc.panels[root].demand_w/power_factor`, `calc.main_devices.devices[0]`
+- Run: uv run ampergate check examples/substation-office.yaml --out out/
+- Decision: D-083 (phase 12), D-084
+
 ### 04-phase11-gate — done (ea8e1d1)
 - What exists: scripts/gate_phase11.py (10 items, ~6 s, CI) -> evals/phase11_gate.json; STATUS "After phase 11"; phase-11 phase-end report
 - Next step will use: owner's choice of a later candidate, or real data for the open items
@@ -72,9 +80,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `layout_weak_riser`, `calc.weak_current`, seed wc-no-feeder-length
 - Run: uv run ampergate weak-current examples/apartment-block.yaml --out out/
 - Decision: D-082
-
-### 02-weak-current-quantities — done (4015270)
-- What exists: ampergate/calc/weakcurrent.py (`weak_current` -> list[`WcSystemResult`], `WcBox`); CalcResult.weak_current; rule AG-WC-001 (+ fix hint); table weak_current (XLSX sheet, report, allowance in sources); seed wc-no-feeder-length
-- Next step will use: `calc.weak_current` (head, boxes with panel/outlets/riser_m, cable), `spec.panels` tree
-- Run: uv run pytest -q tests/test_weak_current.py
-- Decision: D-081

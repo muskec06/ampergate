@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Example: office building with its own MV/LV substation (phase 12).
+# ILLUSTRATIVE VALUES ONLY: transformer data, MV cell labels and ratings, powers and lengths are
+# made up for tests and documentation. They are not design values and cite no source.
+project:
+  name: Example office with substation
+  language: en
+  profile: illustrative
+  power_factor: 0.9
+  data_pack: illustrative
+  defaults:
+    cable_type_1ph: cu-demo-3c
+    cable_type_3ph: cu-demo-5c
+    breaker_series: [mcb-demo-c, mccb-demo]
+    installation: demo-b
+
+document:
+  owner: Example Owner
+  address: Example Street 2
+  stage: Kesin proje
+  date: "2026-12-25"
+  designer: {name: Example Engineer, title: Elektrik Mühendisi}
+
+supply:
+  voltage_v: 400
+  phases: 3
+  system: TN-S
+  source:
+    kind: transformer
+    sn_kva: 160
+    uk_pct: 4
+    pk_w: 2350
+    source: "illustrative transformer data for tests, not a nameplate"
+
+substation:
+  id: sub
+  name: Office substation
+  primary_kv: 34.5
+  transformer: {id: tr1, vector_group: Dyn11}
+  mv_cells:
+    - {id: mv-in, kind: incoming, label: "Incoming cell (example label)"}
+    - {id: mv-meter, kind: metering, label: "Metering cell (example label)"}
+    - {id: mv-tr, kind: transformer, label: "Transformer protection cell (example label)", rated_a: 630}
+
+panels:
+  - id: main
+    name: Main LV panel
+    demand_factor: {value: 0.7, source: "illustrative value for tests, not a design value"}
+  - id: f1
+    name: Floor 1 offices
+    parent: main
+    feeder: {length_m: 20}
+    circuits:
+      - {id: l1, kind: lighting, count: 20, unit_power_w: 40, phase: L1, length_m: 25}
+      - {id: s1, kind: socket, count: 8, unit_power_w: 300, phase: L2, length_m: 25}
+      - {id: ac, kind: motor, power_w: 7500, phase: L123, length_m: 15, power_factor: 0.85}
+  - id: f2
+    name: Floor 2 offices
+    parent: main
+    feeder: {length_m: 24}
+    circuits:
+      - {id: l1, kind: lighting, count: 20, unit_power_w: 40, phase: L1, length_m: 25}
+      - {id: s1, kind: socket, count: 8, unit_power_w: 300, phase: L3, length_m: 25}
+      - {id: ac, kind: motor, power_w: 7500, phase: L123, length_m: 15, power_factor: 0.85}
+  - id: plant
+    name: Plant room
+    parent: main
+    feeder: {length_m: 10}
+    declared_power_w: 30000

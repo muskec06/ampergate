@@ -154,6 +154,7 @@ def expand(spec: SpecFile) -> Spec:
         earthing=spec.earthing,
         compensation=spec.compensation,
         generator=spec.generator,
+        substation=spec.substation,
         weak_current=weak,
         rooms=spec.rooms,
         lightning=spec.lightning,
@@ -234,6 +235,14 @@ def _check_site(spec: SpecFile, panels: list[Panel], errors: list[Msg]) -> None:
     comp = spec.compensation
     if comp is not None and comp.panel not in {p.id for p in panels}:
         errors.append(msg("compensation.panel", "spec_unknown_panel", panel=comp.panel))
+    sub = spec.substation
+    if sub is not None:
+        if spec.supply.source is None or spec.supply.source.kind != "transformer":
+            errors.append(msg("substation", "spec_substation_source"))
+        ids = [sub.id, sub.transformer.id, *(c.id for c in sub.mv_cells)]
+        for i, x in enumerate(ids):
+            if x in used or x in ids[:i]:
+                errors.append(msg("substation", "spec_duplicate_id", id=x, other="substation"))
     gen = spec.generator
     if gen is not None:
         if gen.id in used or gen.id in seen:
