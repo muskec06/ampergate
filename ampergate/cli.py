@@ -24,7 +24,7 @@ from ampergate.layout.panel_front import layout_panel_front
 from ampergate.layout.riser import layout_riser
 from ampergate.layout.rows import layout_rows
 from ampergate.layout.tables import build_tables, layout_tables
-from ampergate.render import render_dxf, render_pdf, render_svg
+from ampergate.render import render_dxf, render_pdf, render_pdf_pages, render_svg
 from ampergate.render.html import render_report_html
 from ampergate.render.xlsx import render_report_xlsx, render_xlsx
 from ampergate.report import findings_json, summary_text
@@ -680,8 +680,13 @@ def project_set(
     out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out/set"),
     lang: LangOption = None,
 ) -> None:
-    """Numbered project set: cover with sheet register, every drawing as AGD, SVG and DXF (en, tr), set.json."""
+    """Numbered project set: cover with register, every drawing as AGD, SVG and DXF (en, tr), one set PDF per
+    language (or only --lang) with bookmarks, set.json with sha256 per file."""
+    import hashlib
+
+    from ampergate.drawing.model import TextContent
     from ampergate.layout.sheetset import build_set
+    from ampergate.render.pdf import text_of
 
     _check_lang(lang)
     loaded = _load(spec, lang)
@@ -689,6 +694,10 @@ def project_set(
     sheets = build_set(loaded, calculate(loaded))
     out.mkdir(parents=True, exist_ok=True)
     spec_json = canonical_json(loaded)
+
+    def digest(name: str) -> dict[str, str]:
+        return {"file": name, "sha256": hashlib.sha256((out / name).read_bytes()).hexdigest()}
+
     manifest: list[dict[str, object]] = []
     for s in sheets:
         stem = f"{s.number}-{s.key}"
@@ -704,10 +713,23 @@ def project_set(
                 "number": s.number,
                 "key": s.key,
                 "size_mm": [s.drawing.sheet.width, s.drawing.sheet.height],
-                "files": names,
+                "files": [digest(x) for x in names],
             }
         )
-    doc = {"project": loaded.project.name, "spec_hash": sheets[0].drawing.spec_hash, "sheets": manifest}
+    pdfs: list[dict[str, str]] = []
+    for code in [lang] if lang else LANGUAGES:
+        outline = [
+            f"{s.number} {text_of(s.drawing.sheet.title.get('drawing', TextContent(literal=s.key)), code)}"
+            for s in sheets
+        ]
+        (out / f"set.{code}.pdf").write_bytes(render_pdf_pages([s.drawing for s in sheets], code, outline))
+        pdfs.append(digest(f"set.{code}.pdf"))
+    doc = {
+        "project": loaded.project.name,
+        "spec_hash": sheets[0].drawing.spec_hash,
+        "pdf": pdfs,
+        "sheets": manifest,
+    }
     (out / "set.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     typer.echo(t("cli.wrote_set", language, n=len(sheets), path=out))
 

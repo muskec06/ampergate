@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-14/03-set-pdf](steps/phase-14/03-set-pdf.md)
-**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-14/04-phase14-gate](steps/phase-14/04-phase14-gate.md)
+**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-25 phase 13 phase-end](reports/2026-12-25-phase-13-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md), [phase-11](history/phase-11.md), [phase-12](history/phase-12.md), [phase-13](history/phase-13.md))
 
@@ -36,7 +36,7 @@ Chosen by the owner (D-091).
 | --- | --- | --- |
 | [01-sheet-set](steps/phase-14/01-sheet-set.md) | done | 9ae51e1 |
 | [02-pdf-renderer](steps/phase-14/02-pdf-renderer.md) | done | 3cbf8a0 |
-| [03-set-pdf](steps/phase-14/03-set-pdf.md) | pending | |
+| [03-set-pdf](steps/phase-14/03-set-pdf.md) | done | (see note) |
 | [04-phase14-gate](steps/phase-14/04-phase14-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -67,6 +67,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 03-set-pdf — done (see git log)
+- What exists: CLI `project-set` writes set.<lang>.pdf with bookmarks and set.json {project, spec_hash, pdf[{file, sha256}], sheets[{number, key, size_mm, files[{file, sha256}]}]}; tests in tests/test_sheetset.py
+- Next step will use: `build_set`, `render_pdf_pages`, set.json
+- Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
+- Decision: D-094; apartment set PDF 46 pages (~390 kB), office 17
+
 ### 02-pdf-renderer — done (3cbf8a0)
 - What exists: ampergate/render/pdf.py (`render_pdf(drawing, lang)`, `render_pdf_pages(pages, lang, outline)` multi-page with bookmarks already); CLI `render --format pdf`; tests/test_pdf.py (xref check, glyph encoding)
 - Next step will use: `render_pdf_pages([s.drawing ...], lang, outline=[f"{s.number} {title}"])`, `build_set`
@@ -78,9 +84,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `Drawing` items as rendered by render/svg.py (same text box and squeeze rules), `render.style.default_style()`
 - Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
 - Decision: D-091 (phase 14), D-092; apartment 46 sheets, office 17
-
-### 04-phase13-gate — done (0608a20)
-- What exists: scripts/gate_phase13.py (10 items, ~7 s, CI) -> evals/phase13_gate.json; STATUS "After phase 13"; phase-13 phase-end report
-- Next step will use: owner's new phase or real data for the open items
-- Run: uv run python scripts/gate_phase13.py --no-ci-check
-- Open: plumbing pack is illustrative only (D-087)

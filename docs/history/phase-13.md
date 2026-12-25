@@ -29,3 +29,9 @@ Chosen by the owner (D-087). Last listed later candidate.
 - Next step will use: `layout_plumbing_riser`, `calc.plumbing`, seed pl-no-pipe-step
 - Run: uv run ampergate plumbing examples/apartment-block.yaml --out out/
 - Decision: D-090
+
+### 04-phase13-gate — done (0608a20)
+- What exists: scripts/gate_phase13.py (10 items, ~7 s, CI) -> evals/phase13_gate.json; STATUS "After phase 13"; phase-13 phase-end report
+- Next step will use: owner's new phase or real data for the open items
+- Run: uv run python scripts/gate_phase13.py --no-ci-check
+- Open: plumbing pack is illustrative only (D-087)

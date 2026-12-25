@@ -55,6 +55,20 @@ def test_cli_set_golden_and_describe(tmp_path: Path) -> None:
         assert (tmp_path / name).read_bytes() == (GOLDEN / f"apartment-block.{name}").read_bytes(), name
     doc = json.loads((tmp_path / "set.json").read_text(encoding="utf-8"))
     assert len(doc["sheets"]) == 46
-    assert all((tmp_path / f).is_file() for s in doc["sheets"] for f in s["files"])
+    assert all((tmp_path / f["file"]).is_file() for s in doc["sheets"] for f in s["files"])
+    assert [p["file"] for p in doc["pdf"]] == ["set.en.pdf", "set.tr.pdf"]
     res = CliRunner().invoke(app, ["describe", str(tmp_path / "E-01-cover.agd.json")])
     assert "inside sheet: yes" in res.output and "text over box: none" in res.output
+
+
+def test_set_pdf_and_hashes(tmp_path: Path) -> None:
+    import hashlib
+
+    res = CliRunner().invoke(app, ["project-set", str(OFFICE), "--out", str(tmp_path), "--lang", "tr"])
+    assert res.exit_code == 0, res.output
+    doc = json.loads((tmp_path / "set.json").read_text(encoding="utf-8"))
+    assert [p["file"] for p in doc["pdf"]] == ["set.tr.pdf"]
+    pdf = (tmp_path / "set.tr.pdf").read_bytes()
+    assert b"/Count 17" in pdf and b"/Outlines" in pdf
+    for entry in [*doc["pdf"], *(f for s in doc["sheets"] for f in s["files"])]:
+        assert hashlib.sha256((tmp_path / entry["file"]).read_bytes()).hexdigest() == entry["sha256"]
