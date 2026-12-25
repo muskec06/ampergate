@@ -132,8 +132,10 @@ files of the next phase from this list.
 | 10 | Generator sizing | generator spec section and catalogue data; continuous sizing; largest motor start; standby single-line diagram; gate |
 | 11 | Weak-current risers | weak-current systems in the spec; quantities and table; riser diagram per system; gate |
 | 12 | MV/LV substation single-line | substation section in the spec; transformer loading; MV/LV single-line diagram; gate |
+| 13 | Plumbing risers | plumbing risers in the spec, fixture data pack; cumulative units and pipe size; riser diagram; gate |
+| 13 | Plumbing risers | plumbing risers in the spec, fixture data pack; cumulative units and pipe size; riser diagram; gate |
 
-Later candidates, not scheduled: plumbing riser diagrams.
+Later candidates, not scheduled: none listed.
 
 Each calculation of phases 3 and 4 follows the same pattern as phase 1:
 inputs in the spec, formula and limits from rule files with cited sources,

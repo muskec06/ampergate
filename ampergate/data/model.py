@@ -178,6 +178,37 @@ class GeneratorTables(_M):
     generator_sets: dict[Key, GeneratorSet]
 
 
+class FixtureType(_M):
+    """A plumbing fixture type (phase 13, D-088): units it adds to a supply riser and to a drainage
+    riser; source per row."""
+
+    supply_units: Annotated[float, Field(ge=0)]
+    drainage_units: Annotated[float, Field(ge=0)]
+    source: Annotated[str, Field(min_length=1)]
+    verified: bool = False
+
+
+class PipeStep(_M):
+    """Smallest pipe size step: nominal size DN covers up to max_units cumulative units."""
+
+    dn: Annotated[int, Field(gt=0)]
+    max_units: Annotated[float, Field(gt=0)]
+    source: Annotated[str, Field(min_length=1)]
+    verified: bool = False
+
+
+class PlumbingTables(_M):
+    fixture_types: dict[Key, FixtureType]
+    pipe_steps: dict[Literal["supply", "drainage"], list[PipeStep]]
+
+    @model_validator(mode="after")
+    def _ascending(self) -> Self:
+        for steps in self.pipe_steps.values():
+            if [s.max_units for s in steps] != sorted({s.max_units for s in steps}):
+                raise ValueError("pipe_steps: max_units must rise strictly")
+        return self
+
+
 class EnclosureTables(_M):
     enclosures: dict[Key, Enclosure]
 
@@ -207,6 +238,7 @@ class DataPack(_M):
     devices: dict[str, Device] = {}
     busbars: dict[str, Busbar] = {}
     generator_sets: dict[str, GeneratorSet] = {}
+    plumbing: PlumbingTables | None = None
 
     @model_validator(mode="after")
     def _methods(self) -> Self:

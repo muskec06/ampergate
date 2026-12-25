@@ -17,3 +17,9 @@ Chosen by the owner (D-083). Remaining later candidate: plumbing riser diagrams.
 | [03-mv-single-line](steps/phase-12/03-mv-single-line.md) | done | d9a4567 |
 | [04-phase12-gate](steps/phase-12/04-phase12-gate.md) | done | 9671a22 |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
+
+### 02-transformer-loading — done (cf14b69)
+- What exists: ampergate/calc/transformer.py (`transformer()` -> `TrResult`, CalcResult.transformer); rules AG-TR-001/002; profile check transformer_loading_pct (IL-TR-LOAD 80 %); table `transformer`; seed tr-overloaded (base substation-office)
+- Next step will use: `calc.transformer` (sn_kva, vector_group, primary_kv, incoming_device/rated_a), `spec.substation.mv_cells`, root panel feeders from calc
+- Run: uv run ampergate check examples/substation-office.yaml --out out/
+- Decision: D-085; hand case 40.62 kVA / 25.39 % / I_n 230.94 A

@@ -480,6 +480,36 @@ class WeakSystemX(_Strict):
     outlet_allowance_m: CitedValue | None
 
 
+PlumbingKind = Literal["cold-water", "hot-water", "drainage"]
+
+
+class PlumbingRiser(_Strict):
+    """A plumbing riser as written (phase 13, D-088): fixture counts per panel template name or panel
+    id (a panel id wins over its template); fixture types are data pack keys; head = where the riser
+    leaves the building service (default: the root panel)."""
+
+    id: ElementId
+    kind: PlumbingKind
+    name: Text | None = None
+    head: ElementId | None = None
+    fixtures: dict[str, dict[str, Annotated[int, Field(ge=0)]]] = {}
+
+
+class Plumbing(_Strict):
+    risers: list[PlumbingRiser] = []
+
+
+class PlumbingRiserX(_Strict):
+    """An expanded plumbing riser: head resolved, fixtures per concrete panel id (spec panel order,
+    panels without fixtures left out; zero counts dropped)."""
+
+    id: str
+    kind: PlumbingKind
+    name: str | None
+    head: str
+    fixtures: dict[str, dict[str, int]]
+
+
 class Reflectances(_Strict):
     ceiling: Fraction
     wall: Fraction
@@ -550,6 +580,7 @@ class SpecFile(_Strict):
     generator: Generator | None = None
     substation: Substation | None = None
     weak_current: WeakCurrent = WeakCurrent()
+    plumbing: Plumbing = Plumbing()
     rooms: list[Room] = []
     lightning: Lightning | None = None
     limits: Limits = Limits()
@@ -606,6 +637,7 @@ class Spec(_Strict):
     generator: Generator | None = None
     substation: Substation | None = None
     weak_current: list[WeakSystemX] = []
+    plumbing: list[PlumbingRiserX] = []
     rooms: list[Room] = []
     lightning: Lightning | None = None
     limits: Limits = Limits()

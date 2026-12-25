@@ -97,6 +97,20 @@ weak_current:
       outlets: {flat: 2}
       cable: "Cat 6 U/UTP (example label)"
 
+plumbing:                 # fixture types are data pack keys (illustrative units)
+  risers:
+    - id: cw
+      kind: cold-water
+      name: Cold water
+      fixtures:
+        flat: {basin: 1, sink: 1, shower: 1, wc: 1, washing-machine: 1}
+        common: {basin: 1}
+    - id: dr
+      kind: drainage
+      name: Drainage
+      fixtures:
+        flat: {basin: 1, sink: 1, shower: 1, wc: 1, washing-machine: 1}
+
 supply:
   voltage_v: 400
   phases: 3

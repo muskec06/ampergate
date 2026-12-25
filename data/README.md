@@ -29,6 +29,7 @@ software. A pack without `source` and `license` does not load.
 | enclosures.yaml | `enclosures` (key -> description, rows, modules_per_row, mounting surface\|flush, ip, optional max_dissipation_w) |
 | busbars.yaml | `busbars` (key -> material cu\|al, width_mm, thickness_mm, rated_a, source, verified) |
 | generators.yaml | `generator_sets` (key -> vendor, rated_kva, rated_power_factor, rating standby\|prime, motor_start_kva, dip_pct, source, verified) |
+| plumbing.yaml | `fixture_types` (key -> supply_units, drainage_units, source, verified), `pipe_steps` (supply\|drainage -> list of dn, max_units, source, verified; max_units rising). Units from TS EN 806-3 / EN 12056-2 enter only as an owner-supplied pack with a license that allows it. |
 | devices.yaml | `devices` (key -> vendor, series, kind mccb\|mcb\|switch-disconnector\|busbar\|enclosure, rated_a, poles, breaking_ka, width/height/depth_mm, loss_w_per_pole, source, verified); vendor catalogue data only in private packs unless its licence allows redistribution (docs/research/vendor-catalogues.md) |
 
 Search path (first match wins): `AMPERGATE_DATA_PATH`, packs shipped in the wheel, this folder.

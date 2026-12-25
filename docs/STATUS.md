@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** none scheduled — owner picks (or delegates) a later candidate, or supplies data for the open items below
-**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-13/02-plumbing-sizing](steps/phase-13/02-plumbing-sizing.md)
+**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-25 phase 12 phase-end](reports/2026-12-25-phase-12-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md), [phase-11](history/phase-11.md), [phase-12](history/phase-12.md))
 
@@ -25,15 +25,18 @@ Rules: CLAUDE.md -> "Session routine".
 | 10 | Generator sizing | 5 | done |
 | 11 | Weak-current risers | 4 | done |
 | 12 | MV/LV substation single-line | 4 | done |
+| 13 | Plumbing risers | 4 | active |
 
-## After phase 12
+## Phase 13 — Plumbing risers
 
-Phases 0-12 are done. Remaining later candidate (docs/PROJECT.md section 7), not scheduled; the
-owner chooses, or delegates the choice:
-- plumbing riser diagrams
+Chosen by the owner (D-087). Last listed later candidate.
 
 | Step | State | Commit |
 | --- | --- | --- |
+| [01-plumbing-model](steps/phase-13/01-plumbing-model.md) | done | (see note) |
+| [02-plumbing-sizing](steps/phase-13/02-plumbing-sizing.md) | pending | |
+| [03-plumbing-riser](steps/phase-13/03-plumbing-riser.md) | pending | |
+| [04-phase13-gate](steps/phase-13/04-phase13-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 ## Open items
@@ -62,6 +65,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 01-plumbing-model — done (see git log)
+- What exists: spec `PlumbingRiser`/`PlumbingRiserX` (SpecFile.plumbing.risers, Spec.plumbing; expand `_plumbing`, `_ancestors`); data `FixtureType`, `PipeStep`, `PlumbingTables` (pack.plumbing from plumbing.yaml); check_pack fixture keys; example risers cw (11 spaces) and dr (10)
+- Next step will use: `spec.plumbing[i].fixtures`, `pack.plumbing.fixture_types[k].supply_units/drainage_units`, `pack.plumbing.pipe_steps["supply"|"drainage"]`
+- Run: uv run pytest -q tests/test_plumbing.py
+- Decision: D-087 (phase 13), D-088
+
 ### 04-phase12-gate — done (9671a22)
 - What exists: scripts/gate_phase12.py (9 items, ~6 s, CI) -> evals/phase12_gate.json; STATUS "After phase 12"; phase-12 phase-end report
 - Next step will use: owner's choice (plumbing risers), or real data for the open items
@@ -73,9 +82,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `layout_substation_sld`, `calc.transformer`, seed tr-overloaded
 - Run: uv run ampergate substation-diagram examples/substation-office.yaml --out out/
 - Decision: D-086
-
-### 02-transformer-loading — done (cf14b69)
-- What exists: ampergate/calc/transformer.py (`transformer()` -> `TrResult`, CalcResult.transformer); rules AG-TR-001/002; profile check transformer_loading_pct (IL-TR-LOAD 80 %); table `transformer`; seed tr-overloaded (base substation-office)
-- Next step will use: `calc.transformer` (sn_kva, vector_group, primary_kv, incoming_device/rated_a), `spec.substation.mv_cells`, root panel feeders from calc
-- Run: uv run ampergate check examples/substation-office.yaml --out out/
-- Decision: D-085; hand case 40.62 kVA / 25.39 % / I_n 230.94 A

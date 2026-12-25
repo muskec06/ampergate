@@ -7,7 +7,18 @@ from __future__ import annotations
 from typing import Literal
 
 from ampergate.i18n.errors import AgError, Msg, msg
-from ampergate.spec.model import ID_RE, Circuit, CircuitEntry, Feeder, Panel, PanelEntry, Spec, SpecFile, WeakSystemX
+from ampergate.spec.model import (
+    ID_RE,
+    Circuit,
+    CircuitEntry,
+    Feeder,
+    Panel,
+    PanelEntry,
+    PlumbingRiserX,
+    Spec,
+    SpecFile,
+    WeakSystemX,
+)
 
 
 class SpecError(AgError):
@@ -144,6 +155,7 @@ def expand(spec: SpecFile) -> Spec:
     _check_phases(spec, panels, errors)
     _check_site(spec, panels, errors)
     weak = _weak_current(spec, panels, errors)
+    plumbing = _plumbing(spec, panels, {w.id for w in weak}, errors)
     if errors:
         raise SpecError(errors)
     return Spec(
@@ -156,6 +168,7 @@ def expand(spec: SpecFile) -> Spec:
         generator=spec.generator,
         substation=spec.substation,
         weak_current=weak,
+        plumbing=plumbing,
         rooms=spec.rooms,
         lightning=spec.lightning,
         limits=spec.limits,
@@ -207,6 +220,48 @@ def _weak_current(spec: SpecFile, panels: list[Panel], errors: list[Msg]) -> lis
                 outlet_allowance_m=ws.outlet_allowance_m,
             )
         )
+    return out
+
+
+def _ancestors(by_id: dict[str, Panel], pid: str) -> list[str]:
+    chain, cur = [pid], by_id[pid].parent
+    while cur is not None:
+        chain.append(cur)
+        cur = by_id[cur].parent if cur in by_id else None
+    return chain
+
+
+def _plumbing(spec: SpecFile, panels: list[Panel], taken: set[str], errors: list[Msg]) -> list[PlumbingRiserX]:
+    """Fixtures per concrete panel (a panel id key wins over its template key); head defaults to the
+    root panel and must be the panel itself or an ancestor of every panel with fixtures."""
+    by_id = {p.id: p for p in panels}
+    templates = set(spec.panel_templates)
+    used = set(by_id) | {c.id for p in panels for c in p.circuits} | taken
+    roots = [p.id for p in panels if p.parent is None]
+    out: list[PlumbingRiserX] = []
+    seen: set[str] = set()
+    for r in spec.plumbing.risers:
+        where = f"plumbing.risers[{r.id}]"
+        if r.id in used or r.id in seen:
+            errors.append(msg(f"{where}.id", "spec_duplicate_id", id=r.id, other="panels"))
+        seen.add(r.id)
+        for key in r.fixtures:
+            if key not in by_id and key not in templates:
+                errors.append(msg(f"{where}.fixtures", "spec_unknown_outlet_key", key=key))
+        head = r.head or (roots[0] if roots else "")
+        if head not in by_id:
+            errors.append(msg(f"{where}.head", "spec_unknown_panel", panel=head))
+            continue
+        per: dict[str, dict[str, int]] = {}
+        for p in panels:
+            given = r.fixtures.get(p.id, r.fixtures.get(p.template, {}) if p.template is not None else {})
+            counts = {k: n for k, n in given.items() if n > 0}
+            if not counts:
+                continue
+            if head not in _ancestors(by_id, p.id):
+                errors.append(msg(f"{where}.head", "spec_weak_head", head=head, panel=p.id))
+            per[p.id] = counts
+        out.append(PlumbingRiserX(id=r.id, kind=r.kind, name=r.name, head=head, fixtures=per))
     return out
 
 

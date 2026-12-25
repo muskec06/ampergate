@@ -28,6 +28,7 @@ from ampergate.data.model import (
     LuminaireTables,
     ModuleTables,
     PackHeader,
+    PlumbingTables,
 )
 from ampergate.i18n.errors import AgError, Msg, dotted, from_validation, msg
 
@@ -116,6 +117,11 @@ def load_pack_dir(folder: Path) -> DataPack:
             if (folder / "generators.yaml").is_file()
             else {}
         )
+        plumbing = (
+            PlumbingTables.model_validate(_read(folder / "plumbing.yaml"))
+            if (folder / "plumbing.yaml").is_file()
+            else None
+        )
         if header.name != name:
             raise DataPackError([msg(f"pack {name}", "name_mismatch", file="pack.yaml", name=header.name)])
         return DataPack(
@@ -130,6 +136,7 @@ def load_pack_dir(folder: Path) -> DataPack:
             devices=devices,
             busbars=busbars,
             generator_sets=generators,
+            plumbing=plumbing,
         )
     except ValidationError as err:
         raise DataPackError(_errors(f"pack {name}: ", err)) from None

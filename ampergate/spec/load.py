@@ -142,6 +142,14 @@ def check_pack(spec: Spec, name: str) -> None:
             installation(where, c.installation)
             cable(where, c.cable)
             breaker(where, c.breaker)
+    for r in spec.plumbing:
+        where = f"plumbing.risers[{r.id}]"
+        if pack.plumbing is None:
+            errors.append(msg(where, "pack_no_plumbing", pack=name))
+            continue
+        for kind in sorted({k for counts in r.fixtures.values() for k in counts}):
+            if kind not in pack.plumbing.fixture_types:
+                errors.append(msg(f"{where}.fixtures", "pack_no_key", key=kind, pack=name))
     if errors:
         raise SpecError(errors)
 

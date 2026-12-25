@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# ILLUSTRATIVE: invented fixture units and pipe size steps for tests (see pack.yaml). Round numbers
+# made up for ampergate; NOT the loading or discharge units of TS EN 806-3 or EN 12056-2.
+fixture_types:
+  basin: {supply_units: 1, drainage_units: 1, source: "invented for tests"}
+  sink: {supply_units: 2, drainage_units: 1, source: "invented for tests"}
+  shower: {supply_units: 2, drainage_units: 1, source: "invented for tests"}
+  wc: {supply_units: 1, drainage_units: 2, source: "invented for tests"}
+  washing-machine: {supply_units: 2, drainage_units: 1, source: "invented for tests"}
+pipe_steps:
+  supply:
+    - {dn: 15, max_units: 4, source: "invented for tests"}
+    - {dn: 20, max_units: 12, source: "invented for tests"}
+    - {dn: 25, max_units: 30, source: "invented for tests"}
+    - {dn: 32, max_units: 60, source: "invented for tests"}
+    - {dn: 40, max_units: 100, source: "invented for tests"}
+  drainage:
+    - {dn: 50, max_units: 4, source: "invented for tests"}
+    - {dn: 70, max_units: 10, source: "invented for tests"}
+    - {dn: 100, max_units: 60, source: "invented for tests"}
