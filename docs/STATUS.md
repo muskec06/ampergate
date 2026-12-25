@@ -39,7 +39,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [04a-tree-risers](steps/phase-15/04a-tree-risers.md) | done | 4928e6b |
 | [04b-single-line](steps/phase-15/04b-single-line.md) | done | 43408a9 |
 | [05a-panel-fronts](steps/phase-15/05a-panel-fronts.md) | done | fa2336c |
-| [05b-tables-and-plan](steps/phase-15/05b-tables-and-plan.md) | done | (see note) |
+| [05b-tables-and-plan](steps/phase-15/05b-tables-and-plan.md) | done | a5e6466 |
 | [06-phase15-gate](steps/phase-15/06-phase15-gate.md) | pending |  |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -71,7 +71,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 05b-tables-and-plan — done (see note)
+### 05b-tables-and-plan — done (a5e6466)
 - What exists: layout/tables.py (`layout_tables` columns, `layout_results` shared sheets), `Column.align`, `Table.strong`, layout/lightning.py with dimensions and legend; the apartment set has 22 sheets (was 46), the office 10
 - Next step will use: scripts/gate_phase14.py as a pattern, tests/drawing_checks.py
 - Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
