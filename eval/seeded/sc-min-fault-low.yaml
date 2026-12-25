@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/apartment-block.yaml
+fault: the common-area pump circuit is 300 m long; the minimum fault current at its end no longer reaches the instantaneous trip current
+patch:
+  - {op: set, path: panels/common/circuits/pump/length_m, value: 300}
+expect: {rule: AG-SC-002, element: common-pump}
+also: []

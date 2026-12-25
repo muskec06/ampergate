@@ -16,6 +16,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict
 
 from ampergate.calc.load import CalcResult
+from ampergate.calc.shortcircuit import MIN_SOURCE
 from ampergate.data import load_pack
 from ampergate.drawing.model import Column, Drawing, Item, Rect, Sheet, Table, Text, TextContent
 from ampergate.drawing.textwidth import box_width
@@ -374,6 +375,8 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
                 "ik3max_ka": pt.ik3max_ka,
                 "device": pt.device,
                 "breaking_ka": pt.breaking_ka,
+                "ik1min_a": pt.ik1min_a,
+                "instant_trip_a": pt.instant_trip_a,
             }
             for pt in sc.points
         ]
@@ -390,6 +393,7 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
                 },
             ),
         ]
+        snotes.append(TextContent(key="table.note.short_circuit_min", args={"source": MIN_SOURCE}))
         tables.append(TableData(name="short_circuit", definition=cfg.tables["short_circuit"], rows=srows, notes=snotes))
     if spec.project.data_pack is not None:
         from ampergate.layout.bom import build_bom

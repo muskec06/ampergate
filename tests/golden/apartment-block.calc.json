@@ -4010,7 +4010,9 @@
         "breaking_ka": 25.0,
         "device": "mccb-demo-160-3p",
         "id": "main",
+        "ik1min_a": null,
         "ik3max_ka": 6.0,
+        "instant_trip_a": null,
         "location": "main",
         "z_ohm": 0.04
       },
@@ -4018,7 +4020,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 40 A",
         "id": "floor1-1",
+        "ik1min_a": 4550.75,
         "ik3max_ka": 6.0,
+        "instant_trip_a": 400.0,
         "location": "main",
         "z_ohm": 0.04
       },
@@ -4026,7 +4030,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 40 A",
         "id": "floor1-2",
+        "ik1min_a": 4550.75,
         "ik3max_ka": 6.0,
+        "instant_trip_a": 400.0,
         "location": "main",
         "z_ohm": 0.04
       },
@@ -4034,7 +4040,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 40 A",
         "id": "floor2-1",
+        "ik1min_a": 4003.49,
         "ik3max_ka": 6.0,
+        "instant_trip_a": 400.0,
         "location": "main",
         "z_ohm": 0.04
       },
@@ -4042,7 +4050,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 40 A",
         "id": "floor2-2",
+        "ik1min_a": 4003.49,
         "ik3max_ka": 6.0,
+        "instant_trip_a": 400.0,
         "location": "main",
         "z_ohm": 0.04
       },
@@ -4050,7 +4060,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 40 A",
         "id": "floor3-1",
+        "ik1min_a": 3511.23,
         "ik3max_ka": 6.0,
+        "instant_trip_a": 400.0,
         "location": "main",
         "z_ohm": 0.04
       },
@@ -4058,7 +4070,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 40 A",
         "id": "floor3-2",
+        "ik1min_a": 3511.23,
         "ik3max_ka": 6.0,
+        "instant_trip_a": 400.0,
         "location": "main",
         "z_ohm": 0.04
       },
@@ -4066,7 +4080,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 40 A",
         "id": "floor4-1",
+        "ik1min_a": 3094.2,
         "ik3max_ka": 6.0,
+        "instant_trip_a": 400.0,
         "location": "main",
         "z_ohm": 0.04
       },
@@ -4074,7 +4090,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 40 A",
         "id": "floor4-2",
+        "ik1min_a": 3094.2,
         "ik3max_ka": 6.0,
+        "instant_trip_a": 400.0,
         "location": "main",
         "z_ohm": 0.04
       },
@@ -4082,7 +4100,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 40 A",
         "id": "floor5-1",
+        "ik1min_a": 2748.22,
         "ik3max_ka": 6.0,
+        "instant_trip_a": 400.0,
         "location": "main",
         "z_ohm": 0.04
       },
@@ -4090,7 +4110,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 40 A",
         "id": "floor5-2",
+        "ik1min_a": 2748.22,
         "ik3max_ka": 6.0,
+        "instant_trip_a": 400.0,
         "location": "main",
         "z_ohm": 0.04
       },
@@ -4098,7 +4120,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 25 A",
         "id": "common",
+        "ik1min_a": 2587.22,
         "ik3max_ka": 6.0,
+        "instant_trip_a": 250.0,
         "location": "main",
         "z_ohm": 0.04
       },
@@ -4106,7 +4130,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 16 A",
         "id": "lift",
+        "ik1min_a": 292.7,
         "ik3max_ka": 4.999,
+        "instant_trip_a": 160.0,
         "location": "common",
         "z_ohm": 0.049
       },
@@ -4114,7 +4140,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor1-1-l1",
+        "ik1min_a": 372.93,
         "ik3max_ka": 5.761,
+        "instant_trip_a": 60.0,
         "location": "floor1-1",
         "z_ohm": 0.042
       },
@@ -4122,7 +4150,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor1-1-l2",
+        "ik1min_a": 313.25,
         "ik3max_ka": 5.761,
+        "instant_trip_a": 60.0,
         "location": "floor1-1",
         "z_ohm": 0.042
       },
@@ -4130,7 +4160,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor1-1-s1",
+        "ik1min_a": 283.03,
         "ik3max_ka": 5.761,
+        "instant_trip_a": 100.0,
         "location": "floor1-1",
         "z_ohm": 0.042
       },
@@ -4138,7 +4170,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor1-1-s2",
+        "ik1min_a": 258.13,
         "ik3max_ka": 5.761,
+        "instant_trip_a": 100.0,
         "location": "floor1-1",
         "z_ohm": 0.042
       },
@@ -4146,7 +4180,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor1-1-k1",
+        "ik1min_a": 460.61,
         "ik3max_ka": 5.761,
+        "instant_trip_a": 100.0,
         "location": "floor1-1",
         "z_ohm": 0.042
       },
@@ -4154,7 +4190,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor1-1-w1",
+        "ik1min_a": 398.21,
         "ik3max_ka": 5.761,
+        "instant_trip_a": 100.0,
         "location": "floor1-1",
         "z_ohm": 0.042
       },
@@ -4162,7 +4200,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor1-2-l1",
+        "ik1min_a": 372.93,
         "ik3max_ka": 5.761,
+        "instant_trip_a": 60.0,
         "location": "floor1-2",
         "z_ohm": 0.042
       },
@@ -4170,7 +4210,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor1-2-l2",
+        "ik1min_a": 313.25,
         "ik3max_ka": 5.761,
+        "instant_trip_a": 60.0,
         "location": "floor1-2",
         "z_ohm": 0.042
       },
@@ -4178,7 +4220,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor1-2-s1",
+        "ik1min_a": 283.03,
         "ik3max_ka": 5.761,
+        "instant_trip_a": 100.0,
         "location": "floor1-2",
         "z_ohm": 0.042
       },
@@ -4186,7 +4230,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor1-2-s2",
+        "ik1min_a": 258.13,
         "ik3max_ka": 5.761,
+        "instant_trip_a": 100.0,
         "location": "floor1-2",
         "z_ohm": 0.042
       },
@@ -4194,7 +4240,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor1-2-k1",
+        "ik1min_a": 460.61,
         "ik3max_ka": 5.761,
+        "instant_trip_a": 100.0,
         "location": "floor1-2",
         "z_ohm": 0.042
       },
@@ -4202,7 +4250,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor1-2-w1",
+        "ik1min_a": 398.21,
         "ik3max_ka": 5.761,
+        "instant_trip_a": 100.0,
         "location": "floor1-2",
         "z_ohm": 0.042
       },
@@ -4210,7 +4260,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor2-1-l1",
+        "ik1min_a": 366.37,
         "ik3max_ka": 5.599,
+        "instant_trip_a": 60.0,
         "location": "floor2-1",
         "z_ohm": 0.043
       },
@@ -4218,7 +4270,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor2-1-l2",
+        "ik1min_a": 308.6,
         "ik3max_ka": 5.599,
+        "instant_trip_a": 60.0,
         "location": "floor2-1",
         "z_ohm": 0.043
       },
@@ -4226,7 +4280,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor2-1-s1",
+        "ik1min_a": 279.24,
         "ik3max_ka": 5.599,
+        "instant_trip_a": 100.0,
         "location": "floor2-1",
         "z_ohm": 0.043
       },
@@ -4234,7 +4290,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor2-1-s2",
+        "ik1min_a": 254.97,
         "ik3max_ka": 5.599,
+        "instant_trip_a": 100.0,
         "location": "floor2-1",
         "z_ohm": 0.043
       },
@@ -4242,7 +4300,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor2-1-k1",
+        "ik1min_a": 450.64,
         "ik3max_ka": 5.599,
+        "instant_trip_a": 100.0,
         "location": "floor2-1",
         "z_ohm": 0.043
       },
@@ -4250,7 +4310,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor2-1-w1",
+        "ik1min_a": 390.73,
         "ik3max_ka": 5.599,
+        "instant_trip_a": 100.0,
         "location": "floor2-1",
         "z_ohm": 0.043
       },
@@ -4258,7 +4320,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor2-2-l1",
+        "ik1min_a": 366.37,
         "ik3max_ka": 5.599,
+        "instant_trip_a": 60.0,
         "location": "floor2-2",
         "z_ohm": 0.043
       },
@@ -4266,7 +4330,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor2-2-l2",
+        "ik1min_a": 308.6,
         "ik3max_ka": 5.599,
+        "instant_trip_a": 60.0,
         "location": "floor2-2",
         "z_ohm": 0.043
       },
@@ -4274,7 +4340,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor2-2-s1",
+        "ik1min_a": 279.24,
         "ik3max_ka": 5.599,
+        "instant_trip_a": 100.0,
         "location": "floor2-2",
         "z_ohm": 0.043
       },
@@ -4282,7 +4350,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor2-2-s2",
+        "ik1min_a": 254.97,
         "ik3max_ka": 5.599,
+        "instant_trip_a": 100.0,
         "location": "floor2-2",
         "z_ohm": 0.043
       },
@@ -4290,7 +4360,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor2-2-k1",
+        "ik1min_a": 450.64,
         "ik3max_ka": 5.599,
+        "instant_trip_a": 100.0,
         "location": "floor2-2",
         "z_ohm": 0.043
       },
@@ -4298,7 +4370,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor2-2-w1",
+        "ik1min_a": 390.73,
         "ik3max_ka": 5.599,
+        "instant_trip_a": 100.0,
         "location": "floor2-2",
         "z_ohm": 0.043
       },
@@ -4306,7 +4380,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor3-1-l1",
+        "ik1min_a": 360.03,
         "ik3max_ka": 5.419,
+        "instant_trip_a": 60.0,
         "location": "floor3-1",
         "z_ohm": 0.045
       },
@@ -4314,7 +4390,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor3-1-l2",
+        "ik1min_a": 304.09,
         "ik3max_ka": 5.419,
+        "instant_trip_a": 60.0,
         "location": "floor3-1",
         "z_ohm": 0.045
       },
@@ -4322,7 +4400,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor3-1-s1",
+        "ik1min_a": 275.54,
         "ik3max_ka": 5.419,
+        "instant_trip_a": 100.0,
         "location": "floor3-1",
         "z_ohm": 0.045
       },
@@ -4330,7 +4410,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor3-1-s2",
+        "ik1min_a": 251.88,
         "ik3max_ka": 5.419,
+        "instant_trip_a": 100.0,
         "location": "floor3-1",
         "z_ohm": 0.045
       },
@@ -4338,7 +4420,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor3-1-k1",
+        "ik1min_a": 441.1,
         "ik3max_ka": 5.419,
+        "instant_trip_a": 100.0,
         "location": "floor3-1",
         "z_ohm": 0.045
       },
@@ -4346,7 +4430,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor3-1-w1",
+        "ik1min_a": 383.54,
         "ik3max_ka": 5.419,
+        "instant_trip_a": 100.0,
         "location": "floor3-1",
         "z_ohm": 0.045
       },
@@ -4354,7 +4440,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor3-2-l1",
+        "ik1min_a": 360.03,
         "ik3max_ka": 5.419,
+        "instant_trip_a": 60.0,
         "location": "floor3-2",
         "z_ohm": 0.045
       },
@@ -4362,7 +4450,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor3-2-l2",
+        "ik1min_a": 304.09,
         "ik3max_ka": 5.419,
+        "instant_trip_a": 60.0,
         "location": "floor3-2",
         "z_ohm": 0.045
       },
@@ -4370,7 +4460,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor3-2-s1",
+        "ik1min_a": 275.54,
         "ik3max_ka": 5.419,
+        "instant_trip_a": 100.0,
         "location": "floor3-2",
         "z_ohm": 0.045
       },
@@ -4378,7 +4470,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor3-2-s2",
+        "ik1min_a": 251.88,
         "ik3max_ka": 5.419,
+        "instant_trip_a": 100.0,
         "location": "floor3-2",
         "z_ohm": 0.045
       },
@@ -4386,7 +4480,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor3-2-k1",
+        "ik1min_a": 441.1,
         "ik3max_ka": 5.419,
+        "instant_trip_a": 100.0,
         "location": "floor3-2",
         "z_ohm": 0.045
       },
@@ -4394,7 +4490,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor3-2-w1",
+        "ik1min_a": 383.54,
         "ik3max_ka": 5.419,
+        "instant_trip_a": 100.0,
         "location": "floor3-2",
         "z_ohm": 0.045
       },
@@ -4402,7 +4500,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor4-1-l1",
+        "ik1min_a": 353.91,
         "ik3max_ka": 5.228,
+        "instant_trip_a": 60.0,
         "location": "floor4-1",
         "z_ohm": 0.046
       },
@@ -4410,7 +4510,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor4-1-l2",
+        "ik1min_a": 299.71,
         "ik3max_ka": 5.228,
+        "instant_trip_a": 60.0,
         "location": "floor4-1",
         "z_ohm": 0.046
       },
@@ -4418,7 +4520,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor4-1-s1",
+        "ik1min_a": 271.94,
         "ik3max_ka": 5.228,
+        "instant_trip_a": 100.0,
         "location": "floor4-1",
         "z_ohm": 0.046
       },
@@ -4426,7 +4530,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor4-1-s2",
+        "ik1min_a": 248.87,
         "ik3max_ka": 5.228,
+        "instant_trip_a": 100.0,
         "location": "floor4-1",
         "z_ohm": 0.046
       },
@@ -4434,7 +4540,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor4-1-k1",
+        "ik1min_a": 431.96,
         "ik3max_ka": 5.228,
+        "instant_trip_a": 100.0,
         "location": "floor4-1",
         "z_ohm": 0.046
       },
@@ -4442,7 +4550,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor4-1-w1",
+        "ik1min_a": 376.6,
         "ik3max_ka": 5.228,
+        "instant_trip_a": 100.0,
         "location": "floor4-1",
         "z_ohm": 0.046
       },
@@ -4450,7 +4560,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor4-2-l1",
+        "ik1min_a": 353.91,
         "ik3max_ka": 5.228,
+        "instant_trip_a": 60.0,
         "location": "floor4-2",
         "z_ohm": 0.046
       },
@@ -4458,7 +4570,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor4-2-l2",
+        "ik1min_a": 299.71,
         "ik3max_ka": 5.228,
+        "instant_trip_a": 60.0,
         "location": "floor4-2",
         "z_ohm": 0.046
       },
@@ -4466,7 +4580,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor4-2-s1",
+        "ik1min_a": 271.94,
         "ik3max_ka": 5.228,
+        "instant_trip_a": 100.0,
         "location": "floor4-2",
         "z_ohm": 0.046
       },
@@ -4474,7 +4590,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor4-2-s2",
+        "ik1min_a": 248.87,
         "ik3max_ka": 5.228,
+        "instant_trip_a": 100.0,
         "location": "floor4-2",
         "z_ohm": 0.046
       },
@@ -4482,7 +4600,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor4-2-k1",
+        "ik1min_a": 431.96,
         "ik3max_ka": 5.228,
+        "instant_trip_a": 100.0,
         "location": "floor4-2",
         "z_ohm": 0.046
       },
@@ -4490,7 +4610,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor4-2-w1",
+        "ik1min_a": 376.6,
         "ik3max_ka": 5.228,
+        "instant_trip_a": 100.0,
         "location": "floor4-2",
         "z_ohm": 0.046
       },
@@ -4498,7 +4620,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor5-1-l1",
+        "ik1min_a": 348.0,
         "ik3max_ka": 5.03,
+        "instant_trip_a": 60.0,
         "location": "floor5-1",
         "z_ohm": 0.048
       },
@@ -4506,7 +4630,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor5-1-l2",
+        "ik1min_a": 295.46,
         "ik3max_ka": 5.03,
+        "instant_trip_a": 60.0,
         "location": "floor5-1",
         "z_ohm": 0.048
       },
@@ -4514,7 +4640,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor5-1-s1",
+        "ik1min_a": 268.43,
         "ik3max_ka": 5.03,
+        "instant_trip_a": 100.0,
         "location": "floor5-1",
         "z_ohm": 0.048
       },
@@ -4522,7 +4650,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor5-1-s2",
+        "ik1min_a": 245.93,
         "ik3max_ka": 5.03,
+        "instant_trip_a": 100.0,
         "location": "floor5-1",
         "z_ohm": 0.048
       },
@@ -4530,7 +4660,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor5-1-k1",
+        "ik1min_a": 423.18,
         "ik3max_ka": 5.03,
+        "instant_trip_a": 100.0,
         "location": "floor5-1",
         "z_ohm": 0.048
       },
@@ -4538,7 +4670,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor5-1-w1",
+        "ik1min_a": 369.91,
         "ik3max_ka": 5.03,
+        "instant_trip_a": 100.0,
         "location": "floor5-1",
         "z_ohm": 0.048
       },
@@ -4546,7 +4680,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor5-2-l1",
+        "ik1min_a": 348.0,
         "ik3max_ka": 5.03,
+        "instant_trip_a": 60.0,
         "location": "floor5-2",
         "z_ohm": 0.048
       },
@@ -4554,7 +4690,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "floor5-2-l2",
+        "ik1min_a": 295.46,
         "ik3max_ka": 5.03,
+        "instant_trip_a": 60.0,
         "location": "floor5-2",
         "z_ohm": 0.048
       },
@@ -4562,7 +4700,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor5-2-s1",
+        "ik1min_a": 268.43,
         "ik3max_ka": 5.03,
+        "instant_trip_a": 100.0,
         "location": "floor5-2",
         "z_ohm": 0.048
       },
@@ -4570,7 +4710,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor5-2-s2",
+        "ik1min_a": 245.93,
         "ik3max_ka": 5.03,
+        "instant_trip_a": 100.0,
         "location": "floor5-2",
         "z_ohm": 0.048
       },
@@ -4578,7 +4720,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor5-2-k1",
+        "ik1min_a": 423.18,
         "ik3max_ka": 5.03,
+        "instant_trip_a": 100.0,
         "location": "floor5-2",
         "z_ohm": 0.048
       },
@@ -4586,7 +4730,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 10 A",
         "id": "floor5-2-w1",
+        "ik1min_a": 369.91,
         "ik3max_ka": 5.03,
+        "instant_trip_a": 100.0,
         "location": "floor5-2",
         "z_ohm": 0.048
       },
@@ -4594,7 +4740,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "common-l1",
+        "ik1min_a": 139.52,
         "ik3max_ka": 4.999,
+        "instant_trip_a": 60.0,
         "location": "common",
         "z_ohm": 0.049
       },
@@ -4602,7 +4750,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "common-l2",
+        "ik1min_a": 216.96,
         "ik3max_ka": 4.999,
+        "instant_trip_a": 60.0,
         "location": "common",
         "z_ohm": 0.049
       },
@@ -4610,7 +4760,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "common-s1",
+        "ik1min_a": 183.09,
         "ik3max_ka": 4.999,
+        "instant_trip_a": 60.0,
         "location": "common",
         "z_ohm": 0.049
       },
@@ -4618,7 +4770,9 @@
         "breaking_ka": 10.0,
         "device": "mcb-demo-c 6 A",
         "id": "common-pump",
+        "ik1min_a": 344.25,
         "ik3max_ka": 4.999,
+        "instant_trip_a": 60.0,
         "location": "common",
         "z_ohm": 0.049
       }

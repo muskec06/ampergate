@@ -76,3 +76,6 @@ hints:
     - {kind: supply, fields: [source], note: fault level from the distribution company or the transformer data}
   AG-SC-003:
     - {kind: project, fields: [data_pack], note: breaker series without breaking_ka in the data pack}
+  AG-SC-002:
+    - {kind: circuit, fields: [length_m, cable, breaker]}
+    - {kind: panel, fields: [feeder.length_m, feeder.cable, feeder.breaker]}

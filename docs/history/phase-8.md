@@ -37,3 +37,9 @@ Older handoff notes.
 - Next step will use: `layout_main_panel`, `calc.main_devices`, seeds main-incoming-too-large / main-heat-loss for the gate
 - Run: uv run ampergate main-panel examples/apartment-block.yaml --out out/
 - Decision: D-068
+
+### 05-phase8-gate — done (2c5f423)
+- What exists: scripts/gate_phase8.py (12 items, ~5 s, CI) -> evals/phase8_gate.json; STATUS "After the scheduled plan" with the later candidates; phase-8 phase-end report with all owner items
+- Next step will use: owner's choice of a later candidate, or real data for the open items
+- Run: uv run python scripts/gate_phase8.py --no-ci-check
+- Open: every regulation limit and catalogue value is still unverified (D-043)

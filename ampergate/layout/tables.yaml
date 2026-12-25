@@ -133,3 +133,5 @@ tables:
       - {field: ik3max_ka, header: table.col.ik3max_ka, width: 22, format: 2f}
       - {field: device, header: table.col.device, width: 44, format: text}
       - {field: breaking_ka, header: table.col.breaking_ka, width: 22, format: 1f}
+      - {field: ik1min_a, header: table.col.ik1min_a, width: 26, format: int}
+      - {field: instant_trip_a, header: table.col.instant_trip_a, width: 22, format: int}

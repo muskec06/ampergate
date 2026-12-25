@@ -20,6 +20,7 @@ import json
 from typing import Literal
 
 from ampergate.calc.load import CalcResult
+from ampergate.calc.shortcircuit import MIN_SOURCE
 from ampergate.data import load_pack
 from ampergate.layout.rows import layout_rows
 from ampergate.layout.template import load_template, missing_required
@@ -225,7 +226,8 @@ def _lightning(spec: Spec, calc: CalcResult) -> list[Finding]:
 
 def _short_circuit(calc: CalcResult) -> list[Finding]:
     """AG-SC-001: breaking capacity below the maximum three-phase fault current at the device's busbar
-    (value: fault current, limit: breaking capacity). AG-SC-003: breaking capacity not in the data pack."""
+    (value: fault current, limit: breaking capacity). AG-SC-002: minimum fault current at the end of the
+    protected element below the instantaneous trip current. AG-SC-003: breaking capacity not in the pack."""
     sc = calc.short_circuit
     if sc is None:
         return []
@@ -247,7 +249,20 @@ def _short_circuit(calc: CalcResult) -> list[Finding]:
                     verified=False,
                 )
             )
-        elif pt.breaking_ka < pt.ik3max_ka:
+        if pt.ik1min_a is not None and pt.instant_trip_a is not None and pt.ik1min_a < pt.instant_trip_a:
+            out.append(
+                Finding(
+                    rule_id="AG-SC-002",
+                    severity="warning",
+                    element_id=pt.id,
+                    value=round(pt.ik1min_a, 1),
+                    limit=pt.instant_trip_a,
+                    unit="A",
+                    source=f"data pack {sc.pack} ({pt.device}, instantaneous trip); {MIN_SOURCE}",
+                    verified=False,
+                )
+            )
+        if pt.breaking_ka is not None and pt.breaking_ka < pt.ik3max_ka:
             out.append(
                 Finding(
                     rule_id="AG-SC-001",

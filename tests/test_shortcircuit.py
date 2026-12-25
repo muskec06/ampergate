@@ -10,7 +10,7 @@ import pytest
 from pydantic import ValidationError
 
 from ampergate.calc import calculate
-from ampergate.calc.shortcircuit import Impedance, impedances, source_impedance
+from ampergate.calc.shortcircuit import Impedance, ik1min_a, impedances, source_impedance
 from ampergate.data import load_pack
 from ampergate.rules.builtin import run_checks
 from ampergate.spec import load_spec
@@ -97,3 +97,22 @@ def test_max_fault_currents() -> None:
     assert feeder.location == "main" and feeder.breaking_ka == 10
     rules = {f.rule_id for f in run_checks(spec, calc).findings}
     assert not rules & {"AG-SC-001", "AG-SC-003"}
+
+
+def test_min_fault_hand_case() -> None:
+    """Network 6 kA (R_Q 4.0212, X_Q 40.2124 mOhm) and 30 m of 2.5 mm2 (7.2 / 0.08 ohm/km), k_T = 1.56:
+    loop R = 0.0040212 + 2 * 1.56 * 0.216 = 0.677941, X = 0.0402124 + 0.0048 = 0.0450124 ohm;
+    Ik1min = 0.95 * 230.94 / 0.679434 = 322.906 A."""
+    src, _ = source_impedance(SupplySource(kind="network", ik_ka=6, source="t"), 400)
+    cable = Impedance(r_ohm=7.2 * 0.03, x_ohm=0.08 * 0.03)
+    assert ik1min_a(src, cable, 400 / 3**0.5) == pytest.approx(322.906, abs=1e-3)
+
+
+def test_min_fault_in_example() -> None:
+    spec = load_spec(EXAMPLE)
+    calc = calculate(spec)
+    assert calc.short_circuit is not None
+    pump = next(p for p in calc.short_circuit.points if p.id == "common-pump")
+    assert pump.instant_trip_a == 60  # mcb-demo-c 6 A x 10 (illustrative pack)
+    assert pump.ik1min_a is not None and pump.ik1min_a > pump.instant_trip_a
+    assert "AG-SC-002" not in {f.rule_id for f in run_checks(spec, calc).findings}

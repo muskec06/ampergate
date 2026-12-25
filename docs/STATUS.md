@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-9/03-min-fault-disconnection](steps/phase-9/03-min-fault-disconnection.md)
-**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-9/04-selectivity](steps/phase-9/04-selectivity.md)
+**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-25 phase 8 phase-end](reports/2026-12-25-phase-8-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md))
 
@@ -32,7 +32,7 @@ and plumbing riser diagrams, MV/transformer single-line diagram, generator sizin
 | --- | --- | --- |
 | [01-supply-impedance](steps/phase-9/01-supply-impedance.md) | done | feed023 |
 | [02-max-fault-currents](steps/phase-9/02-max-fault-currents.md) | done | 08b39f9 |
-| [03-min-fault-disconnection](steps/phase-9/03-min-fault-disconnection.md) | pending | |
+| [03-min-fault-disconnection](steps/phase-9/03-min-fault-disconnection.md) | done | (see note) |
 | [04-selectivity](steps/phase-9/04-selectivity.md) | pending | |
 | [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
@@ -59,6 +59,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 03-min-fault-disconnection — done (see git log)
+- What exists: shortcircuit.py `ik1min_a`, THETA_E_C, MIN_SOURCE; `FaultPoint.ik1min_a/instant_trip_a`; BreakerSeries.instant_trip_x (illustrative B 5, C 10, MCCB 10); rule AG-SC-002 (+ fix hints); table columns; seed sc-min-fault-low; 3 older seeds list the new side effect
+- Next step will use: `FaultPoint` (location, ik3max_ka, instant_trip_a), selection breaker ratings per element, parent panel chain
+- Run: uv run pytest -q tests/test_shortcircuit.py
+- Decision: D-072
+
 ### 02-max-fault-currents — done (08b39f9)
 - What exists: shortcircuit.py `short_circuit` -> `ShortCircuitResult` (ik3max_ka per panel, `FaultPoint` per device), `ik3max_ka`; CalcResult.short_circuit; BreakerSeries.breaking_ka; rules AG-SC-001/003 (+ fix hints, `supply` section kind); table short_circuit (XLSX sheet, report); seed sc-breaking-exceeded
 - Next step will use: `impedances(...).at[circuit id]` (circuit end), `C_MIN`, `FaultPoint`, table short_circuit for new columns
@@ -70,9 +76,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `impedances(spec, calc.selection, pack).at[eid]` (cumulative R, X), `C_MAX`
 - Run: uv run pytest -q tests/test_shortcircuit.py
 - Decision: D-069 (phase 9 chosen), D-070
-
-### 05-phase8-gate — done (2c5f423)
-- What exists: scripts/gate_phase8.py (12 items, ~5 s, CI) -> evals/phase8_gate.json; STATUS "After the scheduled plan" with the later candidates; phase-8 phase-end report with all owner items
-- Next step will use: owner's choice of a later candidate, or real data for the open items
-- Run: uv run python scripts/gate_phase8.py --no-ci-check
-- Open: every regulation limit and catalogue value is still unverified (D-043)

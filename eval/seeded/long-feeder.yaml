@@ -5,3 +5,4 @@ fault: lift feeder 300 m long
 patch:
   - {op: set, path: panels/lift/feeder/length_m, value: 300}
 expect: {rule: AG-VD-001, element: lift}
+also: ["AG-SC-002 lift"]

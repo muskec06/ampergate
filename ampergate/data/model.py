@@ -61,6 +61,7 @@ class BreakerSeries(_M):
     poles: Annotated[list[Literal[1, 2, 3, 4]], Field(min_length=1)]
     rated_a: Annotated[list[Annotated[float, Field(gt=0)]], Field(min_length=1)]
     breaking_ka: Annotated[float, Field(gt=0)] | None = None
+    instant_trip_x: Annotated[float, Field(gt=0)] | None = None  # upper limit of instantaneous trip, x rated current
 
     @model_validator(mode="after")
     def _ascending(self) -> Self:

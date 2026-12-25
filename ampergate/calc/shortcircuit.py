@@ -20,6 +20,18 @@ against its breaking capacity from the data pack (series `breaking_ka`, catalogu
 `breaking_ka`). Single-phase circuits are checked against the three-phase value (the highest fault
 current at that busbar).
 
+Minimum fault current (step 03), phase to protective conductor at the end of each protected
+element (feeder: the child panel busbar; circuit: the circuit end), TN systems:
+    I"k1min = c_min * U_0 / |Z_src + 2 * (k_T * R_cab + j X_cab)|
+- Z_src: source impedance; with Z(0) = Z(1) at the source the single-line-to-earth fault current
+  at the source is c U_0 / |Z(1)| (IEC 60909-0:2016, 4.2.4 / 6.3), so Z_src enters once.
+- R_cab, X_cab: the cables from the supply point to the fault; protective conductor taken equal to
+  the phase conductor (same cross-section and path), hence the factor 2.
+- k_T = 1 + 0.004 (theta_e - 20) with theta_e = THETA_E_C, the conductor temperature at the end of
+  the fault (IEC 60909-0:2016 eq. (33)); pack resistances are taken as 20 degC values.
+Compared with the instantaneous trip current I_a = instant_trip_x * I_n of the breaker series
+(data pack), after the condition Z_s x I_a <= U_0 of IEC 60364-4-41:2005, 411.4.4.
+
 Impedance at a panel = source + every feeder from the root panel down to it; at a circuit end =
 its panel + the circuit cable. Elements without a length or a cable are listed as not calculated,
 and everything below them as well.
@@ -43,6 +55,11 @@ METHOD_SOURCE = (
 METHOD_VERIFIED = False
 C_MAX = 1.05  # IEC 60909-0:2016 Table 1, low voltage, systems with a tolerance of +6 %
 C_MIN = 0.95  # IEC 60909-0:2016 Table 1, low voltage
+THETA_E_C = 160.0  # assumed end-of-fault conductor temperature for PVC insulation (to confirm)
+MIN_SOURCE = (
+    "IEC 60909-0:2016 Table 1 (c_min), eq. (33) (conductor temperature); IEC 60364-4-41:2005, 411.4.4 "
+    f"(Z_s x I_a <= U_0); protective conductor equal to the phase conductor; theta_e {THETA_E_C:g} degC"
+)
 
 
 class _R(BaseModel):
@@ -171,6 +188,8 @@ class FaultPoint(_R):
     ik3max_ka: float
     device: str | None
     breaking_ka: float | None
+    ik1min_a: float | None = None
+    instant_trip_a: float | None = None
 
 
 class ShortCircuitResult(_R):
@@ -182,6 +201,13 @@ class ShortCircuitResult(_R):
 
 def ik3max_ka(z: Impedance, un_v: float) -> float:
     return C_MAX * un_v / (math.sqrt(3) * z.z_ohm) / 1000
+
+
+def ik1min_a(source: Impedance, cables: Impedance, u0_v: float) -> float:
+    """Minimum phase-to-protective-conductor fault current, A (formula in the module docstring)."""
+    kt = 1 + 0.004 * (THETA_E_C - 20)
+    loop = source + Impedance(r_ohm=2 * kt * cables.r_ohm, x_ohm=2 * cables.x_ohm)
+    return C_MIN * u0_v / loop.z_ohm
 
 
 def short_circuit(
@@ -203,12 +229,19 @@ def short_circuit(
         if location is None or location not in ik:
             return
         sel = selection.items.get(eid)
-        device, breaking = None, None
+        device, breaking, ik1, ia = None, None, None, None
         if device_key is not None:
             device, breaking = device_key, pack.devices[device_key].breaking_ka
         elif sel is not None and sel.breaker is not None:
             device = f"{sel.breaker.series} {sel.breaker.rated_a:g} A"
-            breaking = pack.breaker_series[sel.breaker.series].breaking_ka
+            series = pack.breaker_series[sel.breaker.series]
+            breaking = series.breaking_ka
+            if series.instant_trip_x is not None:
+                ia = series.instant_trip_x * sel.breaker.rated_a
+            if eid in imp.at and spec.supply.system.startswith("TN"):
+                z = imp.at[eid]
+                cables = Impedance(r_ohm=z.r_ohm - imp.source.r_ohm, x_ohm=z.x_ohm - imp.source.x_ohm)
+                ik1 = ik1min_a(imp.source, cables, un / math.sqrt(3))
         if device is None:
             return
         points.append(
@@ -219,6 +252,8 @@ def short_circuit(
                 ik3max_ka=ik[location],
                 device=device,
                 breaking_ka=breaking,
+                ik1min_a=ik1,
+                instant_trip_a=ia,
             )
         )
 
