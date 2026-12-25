@@ -36,7 +36,7 @@ Chosen by the owner (D-091).
 | --- | --- | --- |
 | [01-sheet-set](steps/phase-14/01-sheet-set.md) | done | 9ae51e1 |
 | [02-pdf-renderer](steps/phase-14/02-pdf-renderer.md) | done | 3cbf8a0 |
-| [03-set-pdf](steps/phase-14/03-set-pdf.md) | done | (see note) |
+| [03-set-pdf](steps/phase-14/03-set-pdf.md) | done | 06e53c1 |
 | [04-phase14-gate](steps/phase-14/04-phase14-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -67,7 +67,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 03-set-pdf — done (see git log)
+### 03-set-pdf — done (06e53c1)
 - What exists: CLI `project-set` writes set.<lang>.pdf with bookmarks and set.json {project, spec_hash, pdf[{file, sha256}], sheets[{number, key, size_mm, files[{file, sha256}]}]}; tests in tests/test_sheetset.py
 - Next step will use: `build_set`, `render_pdf_pages`, set.json
 - Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
