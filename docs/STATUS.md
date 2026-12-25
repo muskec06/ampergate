@@ -31,7 +31,7 @@ and plumbing riser diagrams, MV/transformer single-line diagram, generator sizin
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-supply-impedance](steps/phase-9/01-supply-impedance.md) | done | feed023 |
-| [02-max-fault-currents](steps/phase-9/02-max-fault-currents.md) | done | (see note) |
+| [02-max-fault-currents](steps/phase-9/02-max-fault-currents.md) | done | 08b39f9 |
 | [03-min-fault-disconnection](steps/phase-9/03-min-fault-disconnection.md) | pending | |
 | [04-selectivity](steps/phase-9/04-selectivity.md) | pending | |
 | [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | pending | |
@@ -59,7 +59,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 02-max-fault-currents — done (see git log)
+### 02-max-fault-currents — done (08b39f9)
 - What exists: shortcircuit.py `short_circuit` -> `ShortCircuitResult` (ik3max_ka per panel, `FaultPoint` per device), `ik3max_ka`; CalcResult.short_circuit; BreakerSeries.breaking_ka; rules AG-SC-001/003 (+ fix hints, `supply` section kind); table short_circuit (XLSX sheet, report); seed sc-breaking-exceeded
 - Next step will use: `impedances(...).at[circuit id]` (circuit end), `C_MIN`, `FaultPoint`, table short_circuit for new columns
 - Run: uv run ampergate check examples/apartment-block.yaml --out out/
