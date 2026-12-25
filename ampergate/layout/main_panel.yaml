@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Main panel pre-design front view (phase 8 step 04, D-068). Real sizes in mm, drawn at 1:scale.
+# Clearances are drawing conventions chosen by the agent for a readable pre-design, not
+# regulation values; the engineer sets the real ones.
+scale: 5
+side_mm: 100          # cubicle side margin
+top_mm: 100           # above the busbar
+busbar_gap_mm: 120    # busbar to incoming device
+row_gap_mm: 150       # incoming device to the outgoing row
+clearance_mm: 50      # between outgoing devices
+bottom_mm: 150        # below the lowest device
+min_width_mm: 600
+margin: 10            # sheet margin (drawing mm)
+frame_inset: 5
+text_height: 2.5
+label_h: 2.0
+title_gap: 8
+block_gap: 20

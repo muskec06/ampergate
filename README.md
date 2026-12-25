@@ -23,6 +23,7 @@ uv run ampergate earthing examples/apartment-block.yaml --out out/ # earthing sc
 uv run ampergate report examples/apartment-block.yaml --out out/   # calculation report (HTML, XLSX)
 uv run ampergate lightning examples/apartment-block.yaml --out out/  # lightning protection scheme
 uv run ampergate panels examples/apartment-block.yaml --out out/   # panel front views
+uv run ampergate main-panel examples/apartment-block.yaml --out out/  # main panel pre-design (1:5)
 uv run ampergate rules list                                        # rule profiles
 uv run ampergate spec describe examples/apartment-block.yaml common-l1   # one element as JSON
 uv run ampergate fix-plan examples/apartment-block.yaml            # findings with candidate fields

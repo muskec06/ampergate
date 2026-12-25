@@ -586,6 +586,31 @@ def panels(
     typer.echo(t("cli.wrote", language, path=out))
 
 
+@app.command("main-panel")
+def main_panel(
+    spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
+    out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
+    lang: LangOption = None,
+) -> None:
+    """Main panel pre-design front view from catalogue devices; main-panel.agd.json, SVG and DXF (en, tr)."""
+    from ampergate.layout.main_panel import layout_main_panel
+
+    _check_lang(lang)
+    loaded = _load(spec, lang)
+    language = lang or loaded.project.language
+    drawing = layout_main_panel(loaded, calculate(loaded))
+    if drawing is None:
+        typer.echo(t("cli.no_main_panel", language))
+        raise typer.Exit(1)
+    out.mkdir(parents=True, exist_ok=True)
+    spec_json = canonical_json(loaded)
+    write_agd(drawing, out / "main-panel.agd.json")
+    for code in LANGUAGES:
+        (out / f"main-panel.{code}.svg").write_text(render_svg(drawing, code), encoding="utf-8")
+        (out / f"main-panel.{code}.dxf").write_text(render_dxf(drawing, code, spec_json=spec_json), encoding="utf-8")
+    typer.echo(t("cli.wrote", language, path=out / "main-panel.agd.json"))
+
+
 @app.command()
 def report(
     spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
