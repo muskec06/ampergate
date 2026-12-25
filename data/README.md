@@ -26,7 +26,8 @@ software. A pack without `source` and `license` does not load.
 | capacitors.yaml | `capacitor_series` (key -> description, step_var: unit step sizes in var, max_steps) |
 | luminaires.yaml | `luminaire_types` (key -> description, flux_lm, power_w, utilisation: reflectances [ceiling, wall, floor] and points [room index, factor]) |
 | modules.yaml | `device_modules` (breaker: poles -> modules, meter: meter kind -> modules) |
-| enclosures.yaml | `enclosures` (key -> description, rows, modules_per_row, mounting surface\|flush, ip) |
+| enclosures.yaml | `enclosures` (key -> description, rows, modules_per_row, mounting surface\|flush, ip, optional max_dissipation_w) |
+| busbars.yaml | `busbars` (key -> material cu\|al, width_mm, thickness_mm, rated_a, source, verified) |
 | devices.yaml | `devices` (key -> vendor, series, kind mccb\|mcb\|switch-disconnector\|busbar\|enclosure, rated_a, poles, breaking_ka, width/height/depth_mm, loss_w_per_pole, source, verified); vendor catalogue data only in private packs unless its licence allows redistribution (docs/research/vendor-catalogues.md) |
 
 Search path (first match wins): `AMPERGATE_DATA_PATH`, packs shipped in the wheel, this folder.

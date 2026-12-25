@@ -18,6 +18,7 @@ from pydantic import ValidationError
 
 from ampergate.data.model import (
     BreakerTables,
+    BusbarTables,
     CableTables,
     CapacitorTables,
     DataPack,
@@ -104,6 +105,11 @@ def load_pack_dir(folder: Path) -> DataPack:
             if (folder / "devices.yaml").is_file()
             else {}
         )
+        busbars = (
+            BusbarTables.model_validate(_read(folder / "busbars.yaml")).busbars
+            if (folder / "busbars.yaml").is_file()
+            else {}
+        )
         if header.name != name:
             raise DataPackError([msg(f"pack {name}", "name_mismatch", file="pack.yaml", name=header.name)])
         return DataPack(
@@ -116,6 +122,7 @@ def load_pack_dir(folder: Path) -> DataPack:
             device_modules=modules,
             enclosures=enclosures,
             devices=devices,
+            busbars=busbars,
         )
     except ValidationError as err:
         raise DataPackError(_errors(f"pack {name}: ", err)) from None

@@ -64,3 +64,9 @@ hints:
   AG-MCCB-001:
     - {kind: panel, fields: [demand_factor, demand_method, declared_power_w, feeder.breaker]}
     - {kind: project, fields: [data_pack]}
+  AG-BUS-001:
+    - {kind: panel, fields: [demand_factor, demand_method, declared_power_w]}
+    - {kind: project, fields: [data_pack]}
+  AG-HEAT-001:
+    - {kind: panel, fields: [enclosure, demand_factor, circuits]}
+    - {kind: project, fields: [data_pack]}

@@ -325,7 +325,7 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
         drows: list[dict[str, Cell]] = []
         for dev in md.devices:
             size = None if dev.width_mm is None else f"{dev.width_mm:g} x {dev.height_mm:g} x {dev.depth_mm:g}"
-            loss = None if dev.loss_w_per_pole is None else dev.loss_w_per_pole * dev.poles
+            loss = dev.loss_w
             drows.append(
                 {
                     "id": dev.element_id,
@@ -338,9 +338,30 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
                     "loss_w": loss,
                 }
             )
+        if md.busbar is not None or md.busbar_largest_a is not None:
+            drows.append(
+                {
+                    "id": md.panel,
+                    "role": TextContent(key="main.role.busbar"),
+                    "required_a": md.devices[0].load_a if md.devices else None,
+                    "poles": None,
+                    "device": md.busbar,
+                    "rated_a": md.busbar_rated_a,
+                    "size": None if md.busbar_mm2 is None else f"{md.busbar_mm2:g} mm2",
+                    "loss_w": None,
+                }
+            )
+        limit = "-" if md.max_dissipation_w is None else f"{md.max_dissipation_w:g} W"
+        largs: dict[str, str | int] = {
+            "loss": f"{md.loss_w:.1f}",
+            "enclosure": md.enclosure or "-",
+            "limit": limit,
+            "source": md.loss_source,
+        }
         dnotes = [
             TextContent(key="table.note.draft"),
             TextContent(key="table.note.main_devices", args={"pack": md.pack}),
+            TextContent(key="table.note.main_loss", args=largs),
         ]
         tables.append(TableData(name="main_devices", definition=cfg.tables["main_devices"], rows=drows, notes=dnotes))
     if spec.project.data_pack is not None:

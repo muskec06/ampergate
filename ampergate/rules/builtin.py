@@ -224,11 +224,13 @@ def _lightning(spec: Spec, calc: CalcResult) -> list[Finding]:
 
 
 def _main_devices(calc: CalcResult) -> list[Finding]:
-    """AG-MCCB-001: no catalogue MCCB with the poles reaches the required current (limit: largest rating)."""
+    """AG-MCCB-001: no catalogue MCCB with the poles reaches the required current (limit: largest rating).
+    AG-BUS-001: no pack busbar reaches the incoming current. AG-HEAT-001: device losses at load above
+    the main enclosure's dissipation value."""
     md = calc.main_devices
     if md is None:
         return []
-    return [
+    out = [
         Finding(
             rule_id="AG-MCCB-001",
             severity="error",
@@ -242,6 +244,34 @@ def _main_devices(calc: CalcResult) -> list[Finding]:
         for d in md.devices
         if d.device is None
     ]
+    incoming = md.devices[0].load_a if md.devices else 0.0
+    if md.busbar is None and md.busbar_largest_a is not None:
+        out.append(
+            Finding(
+                rule_id="AG-BUS-001",
+                severity="error",
+                element_id=md.panel,
+                value=round(incoming, 3),
+                limit=md.busbar_largest_a,
+                unit="A",
+                source=f"data pack {md.pack}",
+                verified=False,
+            )
+        )
+    if md.max_dissipation_w is not None and md.loss_w > md.max_dissipation_w:
+        out.append(
+            Finding(
+                rule_id="AG-HEAT-001",
+                severity="warning",
+                element_id=md.panel,
+                value=round(md.loss_w, 3),
+                limit=md.max_dissipation_w,
+                unit="W",
+                source=f"data pack {md.pack} (enclosure {md.enclosure}); {md.loss_source}",
+                verified=False,
+            )
+        )
+    return out
 
 
 def _enclosures(spec: Spec, calc: CalcResult) -> list[Finding]:

@@ -116,6 +116,8 @@ class Enclosure(_M):
     modules_per_row: Annotated[int, Field(ge=1)]
     mounting: Literal["surface", "flush"]
     ip: Annotated[str, Field(min_length=1)]
+    max_dissipation_w: Annotated[float, Field(gt=0)] | None = None
+    """Heat the enclosure can dissipate (catalogue value), for the phase 8 heat-loss check."""
 
 
 class Device(_M):
@@ -139,6 +141,21 @@ class Device(_M):
 
 class DeviceTables(_M):
     devices: dict[Key, Device]
+
+
+class Busbar(_M):
+    """A busbar size with its rated current (phase 8 step 03); source per row."""
+
+    material: Literal["cu", "al"]
+    width_mm: Annotated[float, Field(gt=0)]
+    thickness_mm: Annotated[float, Field(gt=0)]
+    rated_a: Annotated[float, Field(gt=0)]
+    source: Annotated[str, Field(min_length=1)]
+    verified: bool = False
+
+
+class BusbarTables(_M):
+    busbars: dict[Key, Busbar]
 
 
 class EnclosureTables(_M):
@@ -168,6 +185,7 @@ class DataPack(_M):
     device_modules: DeviceModules | None = None
     enclosures: dict[str, Enclosure] = {}
     devices: dict[str, Device] = {}
+    busbars: dict[str, Busbar] = {}
 
     @model_validator(mode="after")
     def _methods(self) -> Self:

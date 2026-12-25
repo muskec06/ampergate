@@ -33,7 +33,7 @@ def data() -> list[TableData]:
 
 def test_rows() -> None:
     load, vd, comp, earth, light, lps, mods, main, bom, labels = data()
-    assert main.name == "main_devices" and [r["device"] for r in main.rows] == ["mccb-demo-160-3p"]
+    assert main.name == "main_devices" and [r["device"] for r in main.rows] == ["mccb-demo-160-3p", "cu-demo-12x5"]
     assert comp.name == "compensation" and comp.rows[0]["steps"] == "5 kvar"
     assert earth.name == "earthing" and [r["id"] for r in earth.rows] == ["e-found", "e-rod1"]
     assert light.name == "lighting" and [r["count"] for r in light.rows] == [8, 8]

@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-8/03-busbar-heat](steps/phase-8/03-busbar-heat.md)
-**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-8/04-main-panel-layout](steps/phase-8/04-main-panel-layout.md)
+**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 7 phase-end](reports/2026-12-24-phase-7-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md))
 
@@ -28,7 +28,7 @@ Rules: CLAUDE.md -> "Session routine".
 | --- | --- | --- |
 | [01-catalogue-model](steps/phase-8/01-catalogue-model.md) | done | 957175a |
 | [02-mccb-dimensions](steps/phase-8/02-mccb-dimensions.md) | done | 1ebaede |
-| [03-busbar-heat](steps/phase-8/03-busbar-heat.md) | pending | |
+| [03-busbar-heat](steps/phase-8/03-busbar-heat.md) | done | (see note) |
 | [04-main-panel-layout](steps/phase-8/04-main-panel-layout.md) | pending | |
 | [05-phase8-gate](steps/phase-8/05-phase8-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
@@ -53,6 +53,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 03-busbar-heat — done (see git log)
+- What exists: data `Busbar`/busbars.yaml, `Enclosure.max_dissipation_w`; maindevices.py busbar choice, `MainDevice.load_a/loss_w`, `MainDevicesResult.busbar*/loss_w/enclosure/max_dissipation_w`, `LOSS_SOURCE`; rules AG-BUS-001, AG-HEAT-001; seed main-heat-loss; hand cases in tests/test_main_devices.py
+- Next step will use: `calc.main_devices` (devices with width/height_mm, busbar, enclosure) for the front-view layout
+- Run: uv run ampergate check examples/apartment-block.yaml --out out/
+- Decision: D-067 (loss method unverified; owner to name the reference)
+
 ### 02-mccb-dimensions — done (1ebaede)
 - What exists: ampergate/calc/maindevices.py (`main_devices`, `choose_device`, `MainDevicesResult`, `MainDevice`), `CalcResult.main_devices`, rule AG-MCCB-001 (`_main_devices`), table `main_devices`, seed main-incoming-too-large; tests/test_main_devices.py (hand case 103.83 A -> 160 A)
 - Next step will use: `calc.main_devices.devices` (rated_a, loss_w_per_pole, poles, dimensions) for busbar and heat loss
@@ -65,9 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Run: uv run ampergate data show illustrative
 - Decision: D-065 (vendor data only in private packs until redistribution is granted)
 - Open: owner picks first vendors and whether to ask for redistribution permission
-
-### 05-phase7-gate — done (08c25ea)
-- What exists: scripts/gate_phase7.py (10 items, ~8 s, CI) -> evals/phase7_gate.json; docs/steps/phase-8/01..05
-- Next step will use: data pack schema (ampergate/data/model.py, data/README.md) for a catalogue section
-- Run: uv run python scripts/gate_phase7.py --no-ci-check
-- Open: 8/01 needs the owner's vendor-data and licence decision before real data

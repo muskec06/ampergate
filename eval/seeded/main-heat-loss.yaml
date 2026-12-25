@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/apartment-block.yaml
+fault: a 520 kW three-phase load on the main panel; device losses exceed the enclosure dissipation value
+patch:
+  - {op: set, path: panels/main/circuits, value: [{id: big, kind: fixed-load, power_w: 520000, phase: L123, length_m: 5}]}
+expect: {rule: AG-HEAT-001, element: main}
+also: ["AG-SEL-003 main-big", "not-calculated main-big", "AG-COMP-002 main"]

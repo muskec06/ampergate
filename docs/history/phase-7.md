@@ -36,3 +36,9 @@ Older handoff notes.
 - Next step will use: tests/dxf_fixtures.py `riser_dxf`, `read_dxf`, `extract`, `build_draft`, `audit` for the gate
 - Run: uv run ampergate audit drawing.dxf --spec confirmed.yaml --out out/
 - Decision: D-064 (own drop compared; owner to confirm)
+
+### 05-phase7-gate — done (08c25ea)
+- What exists: scripts/gate_phase7.py (10 items, ~8 s, CI) -> evals/phase7_gate.json; docs/steps/phase-8/01..05
+- Next step will use: data pack schema (ampergate/data/model.py, data/README.md) for a catalogue section
+- Run: uv run python scripts/gate_phase7.py --no-ci-check
+- Open: 8/01 needs the owner's vendor-data and licence decision before real data

@@ -42,5 +42,22 @@ def test_example_main_incoming() -> None:
         85,
     )
     table = next(t for t in build_tables(spec, calc) if t.name == "main_devices")
-    assert table.rows[0]["loss_w"] == 22.5 and table.rows[0]["size"] == "105 x 160 x 85"
+    assert table.rows[0]["size"] == "105 x 160 x 85"
+    assert table.rows[1]["device"] == "cu-demo-12x5"
     assert not [f for f in run_checks(spec, calc).findings if f.rule_id == "AG-MCCB-001"]
+
+
+def test_busbar_and_heat_loss() -> None:
+    """Hand case: incoming load 103.834 A on a 160 A device with 7.5 W per pole:
+    P = 3 x 7.5 x (103.834 / 160)^2 = 22.5 x 0.42115 = 9.476 W (Joule scaling, unverified source).
+    Busbar: smallest illustrative bar at or above 103.83 A is cu-demo-12x5 (150 A, 60 mm2).
+    Main enclosure enc-4x18-demo dissipates 60 W (invented), so no AG-HEAT-001."""
+    spec = load_spec(EXAMPLE)
+    calc = calculate(spec)
+    md = calc.main_devices
+    assert md is not None
+    assert round(md.loss_w, 3) == 9.476
+    assert (md.busbar, md.busbar_rated_a, md.busbar_mm2) == ("cu-demo-12x5", 150, 60)
+    assert (md.enclosure, md.max_dissipation_w) == ("enc-4x18-demo", 60)
+    ids = {f.rule_id for f in run_checks(spec, calc).findings}
+    assert not ids & {"AG-BUS-001", "AG-HEAT-001"}

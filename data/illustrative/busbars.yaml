@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# ILLUSTRATIVE: invented busbar ratings for tests (see pack.yaml); not from any standard or catalogue.
+busbars:
+  cu-demo-12x5: {material: cu, width_mm: 12, thickness_mm: 5, rated_a: 150, source: "invented for tests"}
+  cu-demo-20x5: {material: cu, width_mm: 20, thickness_mm: 5, rated_a: 250, source: "invented for tests"}
+  cu-demo-30x5: {material: cu, width_mm: 30, thickness_mm: 5, rated_a: 380, source: "invented for tests"}
+  cu-demo-40x10: {material: cu, width_mm: 40, thickness_mm: 10, rated_a: 700, source: "invented for tests"}

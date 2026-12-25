@@ -5,4 +5,4 @@ fault: an 800 kW three-phase load on the main panel; no catalogue MCCB reaches t
 patch:
   - {op: set, path: panels/main/circuits, value: [{id: big, kind: fixed-load, power_w: 800000, phase: L123, length_m: 5}]}
 expect: {rule: AG-MCCB-001, element: main}
-also: ["AG-SEL-003 main-big", "not-calculated main-big", "AG-COMP-002 main"]
+also: ["AG-SEL-003 main-big", "not-calculated main-big", "AG-COMP-002 main", "AG-BUS-001 main"]

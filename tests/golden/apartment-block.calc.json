@@ -777,6 +777,10 @@
     "roof_conductor_m": 85.0
   },
   "main_devices": {
+    "busbar": "cu-demo-12x5",
+    "busbar_largest_a": 700.0,
+    "busbar_mm2": 60.0,
+    "busbar_rated_a": 150.0,
     "devices": [
       {
         "depth_mm": 85.0,
@@ -784,6 +788,8 @@
         "element_id": "main",
         "height_mm": 160.0,
         "largest_a": 630.0,
+        "load_a": 103.83,
+        "loss_w": 9,
         "loss_w_per_pole": 7.5,
         "poles": 3,
         "rated_a": 160.0,
@@ -792,6 +798,10 @@
         "width_mm": 105.0
       }
     ],
+    "enclosure": "enc-4x18-demo",
+    "loss_source": "device losses scale with the square of the current (Joule heating, P = P_rated x (I/I_rated)^2); reference to be confirmed by the owner",
+    "loss_w": 9,
+    "max_dissipation_w": 60,
     "pack": "illustrative",
     "panel": "main"
   },
