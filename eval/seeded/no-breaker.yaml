@@ -9,3 +9,4 @@ also:
   - AG-SEL-003 common      # common feeds the lift, so its design current exceeds the series too
   - not-calculated common  # no breaker -> no cable selected -> no voltage drop
   - not-calculated lift
+  - AG-GEN-001 gen         # the generator backs common, which now carries the lift

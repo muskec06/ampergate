@@ -30,6 +30,7 @@ MODELS: dict[str, type[BaseModel]] = {
     "lightning": model.Lightning,
     "document": model.Document,
     "supply": model.Supply,
+    "generator": model.Generator,
     "compensation": model.Compensation,
     "site": model.Site,
     "earthing": model.Earthing,

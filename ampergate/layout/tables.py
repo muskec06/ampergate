@@ -418,6 +418,35 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
             TextContent(key="table.note.selectivity", args={"source": SEL_SOURCE}),
         ]
         tables.append(TableData(name="selectivity", definition=cfg.tables["selectivity"], rows=prows, notes=pnotes))
+    gr = calc.generator
+    if gr is not None:
+        grows: list[dict[str, Cell]] = [
+            {
+                "id": x.id,
+                "role": TextContent(key=f"gen.role.{x.kind}"),
+                "power_kw": x.power_w / 1000,
+                "power_factor": x.power_factor,
+                "kva": x.apparent_va / 1000,
+                "device": None,
+            }
+            for x in gr.loads
+        ]
+        grows.append(
+            {
+                "id": gr.id,
+                "role": TextContent(key="gen.role.required"),
+                "power_kw": gr.required_kw,
+                "power_factor": None,
+                "kva": gr.required_kva,
+                "device": gr.chosen,
+            }
+        )
+        dsrc = gr.derating_source or "-"
+        gnotes = [
+            TextContent(key="table.note.draft"),
+            TextContent(key="table.note.generator", args={"d": f"{gr.derating:g}", "source": dsrc, "pack": gr.pack}),
+        ]
+        tables.append(TableData(name="generator", definition=cfg.tables["generator"], rows=grows, notes=gnotes))
     if spec.project.data_pack is not None:
         from ampergate.layout.bom import build_bom
 

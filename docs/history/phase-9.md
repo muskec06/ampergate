@@ -31,3 +31,9 @@ and plumbing riser diagrams, MV/transformer single-line diagram, generator sizin
 - Next step will use: `FaultPoint` (location, ik3max_ka, instant_trip_a), selection breaker ratings per element, parent panel chain
 - Run: uv run pytest -q tests/test_shortcircuit.py
 - Decision: D-072
+
+### 04-selectivity — done (6627059)
+- What exists: shortcircuit.py `SelPair` (ratio, current_selective), `ShortCircuitResult.pairs`, `FaultPoint.rated_a`, SEL_SOURCE; profile check `selectivity_ratio` (IL-SELECT 1.6); rules AG-SEL-101/102; table selectivity; seed sel-ratio-low; baseline lists the new example findings; test that rule texts use only element/value/unit (fixed AG-LUX-001)
+- Next step will use: `calc.short_circuit` (points, pairs), seeds sc-breaking-exceeded / sc-min-fault-low / sel-ratio-low
+- Run: uv run pytest -q tests/test_shortcircuit.py
+- Decision: D-073

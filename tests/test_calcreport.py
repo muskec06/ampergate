@@ -48,6 +48,7 @@ def test_xlsx_sheets(tmp_path: Path) -> None:
         "Main panel devices",
         "Short-circuit",
         "Selectivity",
+        "Generator",
         "Bill of materials",
         "Labels",
         "Sources",

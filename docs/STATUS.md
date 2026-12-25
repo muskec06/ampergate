@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-10/02-generator-sizing](steps/phase-10/02-generator-sizing.md)
-**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-10/03-motor-starting](steps/phase-10/03-motor-starting.md)
+**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-25 phase 9 phase-end](reports/2026-12-25-phase-9-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md))
 
@@ -32,7 +32,7 @@ and plumbing riser diagrams, MV/transformer single-line diagram.
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-generator-model](steps/phase-10/01-generator-model.md) | done | dff4b9b |
-| [02-generator-sizing](steps/phase-10/02-generator-sizing.md) | pending | |
+| [02-generator-sizing](steps/phase-10/02-generator-sizing.md) | done | (see note) |
 | [03-motor-starting](steps/phase-10/03-motor-starting.md) | pending | |
 | [04-generator-diagram](steps/phase-10/04-generator-diagram.md) | pending | |
 | [05-phase10-gate](steps/phase-10/05-phase10-gate.md) | pending | |
@@ -61,6 +61,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 02-generator-sizing — done (see git log)
+- What exists: ampergate/calc/generator.py (`generator` -> `GeneratorResult`, `BackedLoad`); CalcResult.generator; rule AG-GEN-001 (+ fix hints, `generator` section kind); table generator (XLSX sheet, report, sources list derating); seed gen-too-small; no-breaker seed lists the new side effect
+- Next step will use: `GeneratorResult.loads`, `spec.generator.motor_start_multiple`, motor circuits (kind motor) inside backed panels, `GeneratorSet.motor_start_kva/dip_pct`
+- Run: uv run pytest -q tests/test_generator.py
+- Decision: D-076
+
 ### 01-generator-model — done (dff4b9b)
 - What exists: spec `Generator` (spec.generator; checks in expand `_check_site`), data `GeneratorSet`/`GeneratorTables`, `DataPack.generator_sets`, data/illustrative/generators.yaml (20/33/66/110 kVA); example backs panel common; tests/test_generator.py
 - Next step will use: `spec.generator`, `calc.panels[pid].demand_w/power_factor`, `calc.circuits[cid]`, `pack.generator_sets`
@@ -72,9 +78,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: owner's choice of a later candidate, or real data for the open items
 - Run: uv run python scripts/gate_phase9.py --no-ci-check
 - Open: every short-circuit constant and the example fault level are unverified (D-070..D-073)
-
-### 04-selectivity — done (6627059)
-- What exists: shortcircuit.py `SelPair` (ratio, current_selective), `ShortCircuitResult.pairs`, `FaultPoint.rated_a`, SEL_SOURCE; profile check `selectivity_ratio` (IL-SELECT 1.6); rules AG-SEL-101/102; table selectivity; seed sel-ratio-low; baseline lists the new example findings; test that rule texts use only element/value/unit (fixed AG-LUX-001)
-- Next step will use: `calc.short_circuit` (points, pairs), seeds sc-breaking-exceeded / sc-min-fault-low / sel-ratio-low
-- Run: uv run pytest -q tests/test_shortcircuit.py
-- Decision: D-073

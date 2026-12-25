@@ -39,6 +39,7 @@ from pydantic import BaseModel, ConfigDict
 
 from ampergate.calc.compensation import CompResult, compensate
 from ampergate.calc.earthing import EarthResult, earth_resistance
+from ampergate.calc.generator import GeneratorResult, generator
 from ampergate.calc.lighting import LightingResult, lighting
 from ampergate.calc.lightning import LightningResult, lightning
 from ampergate.calc.maindevices import MainDevicesResult, main_devices
@@ -104,6 +105,7 @@ class CalcResult(_Result):
     modules: ModulesResult | None = None
     main_devices: MainDevicesResult | None = None
     short_circuit: ShortCircuitResult | None = None
+    generator: GeneratorResult | None = None
 
 
 def _q(p: float, pf: float) -> float:
@@ -346,7 +348,8 @@ def calculate(spec: Spec) -> CalcResult:
     )
     result = result.model_copy(update={"modules": count_modules(spec, result, pack)})
     result = result.model_copy(update={"main_devices": main_devices(spec, result, pack)})
-    return result.model_copy(update={"short_circuit": short_circuit(spec, selection, result.main_devices, pack)})
+    result = result.model_copy(update={"short_circuit": short_circuit(spec, selection, result.main_devices, pack)})
+    return result.model_copy(update={"generator": generator(spec, result.panels, result.circuits, pack)})
 
 
 def _compensation(spec: Spec, panels: dict[str, PanelResult], pack: DataPack | None) -> CompResult | None:

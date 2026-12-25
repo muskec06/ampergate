@@ -224,6 +224,27 @@ def _lightning(spec: Spec, calc: CalcResult) -> list[Finding]:
     return out
 
 
+def _generator(calc: CalcResult) -> list[Finding]:
+    """AG-GEN-001: no generator set in the pack covers the required apparent and active power
+    (value: required kVA, limit: largest set in the pack)."""
+    g = calc.generator
+    if g is None or g.chosen is not None:
+        return []
+    derating = f"; derating {g.derating:g} ({g.derating_source})" if g.derating_source else ""
+    return [
+        Finding(
+            rule_id="AG-GEN-001",
+            severity="error",
+            element_id=g.id,
+            value=round(g.required_kva, 3),
+            limit=g.largest_kva,
+            unit="kVA",
+            source=f"data pack {g.pack}{derating}",
+            verified=False,
+        )
+    ]
+
+
 def _selectivity(spec: Spec, calc: CalcResult, skipped: list[Skipped]) -> list[Finding]:
     """AG-SEL-101 (warning): rated-current ratio upstream/downstream below the profile limit
     `selectivity_ratio` (element: downstream). AG-SEL-102 (info), once per upstream device: the largest
@@ -611,6 +632,7 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
     findings += _main_devices(calc)
     findings += _short_circuit(calc)
     findings += _selectivity(spec, calc, skipped)
+    findings += _generator(calc)
     found = {(f.rule_id, f.element_id) for f in findings}
     findings += [
         f for f in _rows(spec, calc) if not any((r, f.element_id) in found for r in ("AG-ENC-002", "AG-ENC-003"))

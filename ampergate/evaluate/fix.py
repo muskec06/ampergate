@@ -34,8 +34,9 @@ Kind = Literal[
     "earthing",
     "project",
     "supply",
+    "generator",
 ]
-SECTIONS: tuple[Kind, ...] = ("document", "compensation", "site", "earthing", "project", "supply")
+SECTIONS: tuple[Kind, ...] = ("document", "compensation", "site", "earthing", "project", "supply", "generator")
 
 
 class _M(BaseModel):

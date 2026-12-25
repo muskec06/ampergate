@@ -144,3 +144,12 @@ tables:
       - {field: ik3max_ka, header: table.col.ik3max_ka, width: 22, format: 2f}
       - {field: instant_trip_a, header: table.col.upstream_instant_a, width: 26, format: int}
       - {field: result, header: table.col.sel_result, width: 70, format: text}
+  generator:
+    title: table.title.generator
+    columns:
+      - {field: id, header: table.col.id, width: 30, format: text}
+      - {field: role, header: table.col.role, width: 30, format: text}
+      - {field: power_kw, header: table.col.power_kw, width: 20, format: 2f}
+      - {field: power_factor, header: table.col.power_factor, width: 20, format: 2f}
+      - {field: kva, header: table.col.kva, width: 20, format: 2f}
+      - {field: device, header: table.col.generator_set, width: 36, format: text}

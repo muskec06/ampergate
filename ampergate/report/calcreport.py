@@ -88,6 +88,12 @@ def collect_sources(spec: Spec, calc: CalcResult, checks: Report) -> list[Source
     if calc.short_circuit is not None:
         imp = calc.short_circuit.impedances
         add(imp.method_source, imp.method_verified, "formula.short_circuit")
+    gen = spec.generator
+    if gen is not None:
+        for name in ("derating", "motor_start_multiple"):
+            value = getattr(gen, name)
+            if value is not None:
+                add(value.source, value.verified, f"generator.{name}")
     lp = spec.lightning
     if lp is not None:
         for name in ("max_mesh_m", "max_down_spacing_m", "min_down_conductors"):

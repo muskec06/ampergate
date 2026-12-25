@@ -84,3 +84,6 @@ hints:
     - {kind: panel, fields: [feeder.breaker]}
   AG-SEL-102:
     - {kind: panel, fields: [feeder.breaker], note: selectivity in the short-circuit zone needs the manufacturer's selectivity table}
+  AG-GEN-001:
+    - {kind: generator, fields: [panels, circuits, derating]}
+    - {kind: project, fields: [data_pack], note: a larger generator set in the data pack}

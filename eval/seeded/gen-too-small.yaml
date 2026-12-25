@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+base: examples/apartment-block.yaml
+fault: the generator backs the whole building at a site derating of 0.5; no set in the pack is large enough
+patch:
+  - {op: set, path: generator/panels, value: [main]}
+  - {op: set, path: generator/derating/value, value: 0.5}
+expect: {rule: AG-GEN-001, element: gen}
+also: []
