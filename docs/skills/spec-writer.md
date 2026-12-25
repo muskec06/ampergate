@@ -14,6 +14,7 @@ never write coordinates, DXF or SVG, and never invent a limit, formula or table 
 2. Write the YAML:
    - `project` (name, language en|tr, profile `none` unless the user names one, power_factor),
      `supply` (voltage_v, phases, system; optional `source`: `{kind: network, ik_ka, source}` from the distribution company letter, or `{kind: transformer, sn_kva, uk_pct, pk_w, source}`; never guess these values, leave `source` out when unknown).
+   - `generator` only when the user mentions a standby set: `id`, `panels` it backs (subtrees included) and/or global `circuits` ids; `derating` and `motor_start_multiple` only with a cited source.
    - Repeated panels (flats, offices) use one `panel_templates` entry and a panel entry with
      `template` and `count` (or `ids`); do not copy circuits by hand.
    - Every element gets a short, stable id (letters, digits, `-`). Circuit ids are local to the

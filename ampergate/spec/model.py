@@ -399,6 +399,23 @@ class CitedValue(_Strict):
     verified: bool = False
 
 
+class Generator(_Strict):
+    """Standby generator (phase 10, D-075): the panels (with their subtree, through the panel demand)
+    and extra circuits it backs; site derating and motor-start multiple as cited values."""
+
+    id: ElementId
+    panels: list[ElementId] = []
+    circuits: list[str] = []
+    derating: CitedValue | None = None
+    motor_start_multiple: CitedValue | None = None
+
+    @model_validator(mode="after")
+    def _loads(self) -> Self:
+        if not self.panels and not self.circuits:
+            raise fail("spec_generator_empty")
+        return self
+
+
 class Reflectances(_Strict):
     ceiling: Fraction
     wall: Fraction
@@ -466,6 +483,7 @@ class SpecFile(_Strict):
     site: Site = Site()
     earthing: Earthing = Earthing()
     compensation: Compensation | None = None
+    generator: Generator | None = None
     rooms: list[Room] = []
     lightning: Lightning | None = None
     limits: Limits = Limits()
@@ -519,6 +537,7 @@ class Spec(_Strict):
     site: Site = Site()
     earthing: Earthing = Earthing()
     compensation: Compensation | None = None
+    generator: Generator | None = None
     rooms: list[Room] = []
     lightning: Lightning | None = None
     limits: Limits = Limits()

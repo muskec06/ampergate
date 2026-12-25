@@ -25,3 +25,9 @@ and plumbing riser diagrams, MV/transformer single-line diagram, generator sizin
 | [04-selectivity](steps/phase-9/04-selectivity.md) | done | 6627059 |
 | [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | done | c6c8226 |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
+
+### 03-min-fault-disconnection — done (166b942)
+- What exists: shortcircuit.py `ik1min_a`, THETA_E_C, MIN_SOURCE; `FaultPoint.ik1min_a/instant_trip_a`; BreakerSeries.instant_trip_x (illustrative B 5, C 10, MCCB 10); rule AG-SC-002 (+ fix hints); table columns; seed sc-min-fault-low; 3 older seeds list the new side effect
+- Next step will use: `FaultPoint` (location, ik3max_ka, instant_trip_a), selection breaker ratings per element, parent panel chain
+- Run: uv run pytest -q tests/test_shortcircuit.py
+- Decision: D-072

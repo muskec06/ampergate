@@ -129,9 +129,9 @@ files of the next phase from this list.
 | 7 | Import and audit | own-DXF round trip; DXF text/block extraction into AGD; assisted draft spec with confidence flags; drawing-vs-calculation diff report; gate |
 | 8 | Main panel | vendor catalogue data model; MCCB dimensions; busbar and heat-loss estimate; main panel pre-design layout; gate |
 | 9 | Short-circuit and selectivity | supply source and impedances; maximum fault current and breaking capacity; minimum fault and instantaneous trip; simplified selectivity; gate |
+| 10 | Generator sizing | generator spec section and catalogue data; continuous sizing; largest motor start; standby single-line diagram; gate |
 
-Later candidates, not scheduled: weak-current and plumbing riser diagrams, MV/transformer single-line diagram,
-generator sizing.
+Later candidates, not scheduled: weak-current and plumbing riser diagrams, MV/transformer single-line diagram.
 
 Each calculation of phases 3 and 4 follows the same pattern as phase 1:
 inputs in the spec, formula and limits from rule files with cited sources,

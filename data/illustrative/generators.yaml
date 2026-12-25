@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# ILLUSTRATIVE: invented generator sets for tests (see pack.yaml). Not vendor data.
+generator_sets:
+  gen-demo-20: {vendor: demo, rated_kva: 20, rated_power_factor: 0.8, rating: standby, motor_start_kva: 30, dip_pct: 30, source: "invented for tests"}
+  gen-demo-33: {vendor: demo, rated_kva: 33, rated_power_factor: 0.8, rating: standby, motor_start_kva: 50, dip_pct: 30, source: "invented for tests"}
+  gen-demo-66: {vendor: demo, rated_kva: 66, rated_power_factor: 0.8, rating: standby, motor_start_kva: 100, dip_pct: 30, source: "invented for tests"}
+  gen-demo-110: {vendor: demo, rated_kva: 110, rated_power_factor: 0.8, rating: standby, motor_start_kva: 170, dip_pct: 30, source: "invented for tests"}

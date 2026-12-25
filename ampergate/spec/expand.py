@@ -152,6 +152,7 @@ def expand(spec: SpecFile) -> Spec:
         site=spec.site,
         earthing=spec.earthing,
         compensation=spec.compensation,
+        generator=spec.generator,
         rooms=spec.rooms,
         lightning=spec.lightning,
         limits=spec.limits,
@@ -184,3 +185,14 @@ def _check_site(spec: SpecFile, panels: list[Panel], errors: list[Msg]) -> None:
     comp = spec.compensation
     if comp is not None and comp.panel not in {p.id for p in panels}:
         errors.append(msg("compensation.panel", "spec_unknown_panel", panel=comp.panel))
+    gen = spec.generator
+    if gen is not None:
+        if gen.id in used or gen.id in seen:
+            errors.append(msg("generator.id", "spec_duplicate_id", id=gen.id, other="panels"))
+        for pid in gen.panels:
+            if pid not in {p.id for p in panels}:
+                errors.append(msg("generator.panels", "spec_unknown_panel", panel=pid))
+        circuits = {c.id for p in panels for c in p.circuits}
+        for cid in gen.circuits:
+            if cid not in circuits:
+                errors.append(msg("generator.circuits", "spec_unknown_circuit", id=cid))

@@ -160,6 +160,24 @@ class BusbarTables(_M):
     busbars: dict[Key, Busbar]
 
 
+class GeneratorSet(_M):
+    """A generator set (phase 10, D-075): rated apparent power at its rated power factor, the rating
+    kind, and optionally the motor-start kVA the maker gives with its voltage dip; source per row."""
+
+    vendor: Annotated[str, Field(min_length=1)]
+    rated_kva: Annotated[float, Field(gt=0)]
+    rated_power_factor: Annotated[float, Field(gt=0, le=1)]
+    rating: Literal["standby", "prime"]
+    motor_start_kva: Annotated[float, Field(gt=0)] | None = None
+    dip_pct: Annotated[float, Field(gt=0, lt=100)] | None = None
+    source: Annotated[str, Field(min_length=1)]
+    verified: bool = False
+
+
+class GeneratorTables(_M):
+    generator_sets: dict[Key, GeneratorSet]
+
+
 class EnclosureTables(_M):
     enclosures: dict[Key, Enclosure]
 
@@ -188,6 +206,7 @@ class DataPack(_M):
     enclosures: dict[str, Enclosure] = {}
     devices: dict[str, Device] = {}
     busbars: dict[str, Busbar] = {}
+    generator_sets: dict[str, GeneratorSet] = {}
 
     @model_validator(mode="after")
     def _methods(self) -> Self:

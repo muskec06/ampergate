@@ -72,6 +72,16 @@ compensation:
   step_series: cap-demo
   source: "illustrative target for tests, not a design value"
 
+generator:
+  id: gen
+  panels: [common]          # common area and the lift below it
+  derating:
+    value: 0.95
+    source: "illustrative site derating for tests; the real value comes from the set maker's derating table"
+  motor_start_multiple:
+    value: 6
+    source: "illustrative starting kVA multiple for tests; the real value comes from the motor or starter data"
+
 supply:
   voltage_v: 400
   phases: 3
