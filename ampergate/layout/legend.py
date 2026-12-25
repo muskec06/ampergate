@@ -7,6 +7,7 @@ from __future__ import annotations
 from ampergate.drawing.io import symbol_library
 from ampergate.drawing.model import Item, SymbolRef, Text, TextContent
 from ampergate.drawing.textwidth import box_width
+from ampergate.layout.template import BOLD
 
 ROW = 15.0
 SYMBOL_W = 24.0
@@ -34,18 +35,19 @@ def _extent(name: str) -> tuple[float, float, float, float]:
     return min(xs), min(ys), max(xs), max(ys)
 
 
-def legend(names: list[str], notes: list[str], x: float, top: float, height: float) -> tuple[list[Item], float]:
+def legend(names: list[str], notes: list[TextContent], x: float, top: float, height: float) -> tuple[list[Item], float]:
     """Legend items with the top-left corner at (x, top), filling columns of `height`; and its width.
-    `names` are symbols (text key `legend.<name>`), `notes` are i18n keys set below the symbols."""
+    `names` are symbols (text key `legend.<name>`), `notes` are set below the symbols."""
     items: list[Item] = []
 
-    def text(role: str, key: str, tx: float, ty: float, h: float, anchor: str) -> float:
-        w = round(box_width(key, h) * (1.08 if role == "heading" else 1), 2)
+    def text(role: str, content: TextContent, tx: float, ty: float, h: float, anchor: str) -> float:
+        assert content.key is not None
+        w = round(box_width(content.key, h, **content.args) * (BOLD if role == "heading" else 1), 2)
         data = {"ref": "sheet", "role": role, "x": tx, "y": ty, "anchor": anchor, "height": h, "box_w": w}
-        items.append(Text.model_validate({**data, "content": TextContent(key=key)}))
+        items.append(Text.model_validate({**data, "content": content}))
         return w
 
-    text("heading", "legend.title", x, top, HEADING, "tl")
+    text("heading", TextContent(key="legend.title"), x, top, HEADING, "tl")
     notes_h = len(notes) * (TEXT + 1.6) + (2 if notes else 0)
     rows = max(1, int((height - HEADING - 3 - notes_h) // ROW))
     col_x, widest, right = x, 0.0, x
@@ -60,10 +62,10 @@ def legend(names: list[str], notes: list[str], x: float, top: float, height: flo
                 ref="sheet", role="device", name=name, x=col_x + SYMBOL_W / 2 - 2 - (x0 + x1) / 2, y=cy - (y0 + y1) / 2
             )
         )
-        widest = max(widest, text("label", f"legend.{name}", col_x + SYMBOL_W, cy, TEXT, "ml"))
+        widest = max(widest, text("label", TextContent(key=f"legend.{name}"), col_x + SYMBOL_W, cy, TEXT, "ml"))
         right = max(right, col_x + SYMBOL_W + widest)
     base = top - HEADING - 3 - min(rows, len(names)) * ROW - 2
-    for i, key in enumerate(notes):
-        w = text("note", key, x, base - i * (TEXT + 1.6), TEXT, "tl")
+    for i, note in enumerate(notes):
+        w = text("note", note, x, base - i * (TEXT + 1.6), TEXT, "tl")
         right = max(right, x + w)
     return items, right - x

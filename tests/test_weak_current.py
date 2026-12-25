@@ -12,7 +12,7 @@ from typer.testing import CliRunner
 
 from ampergate.calc import calculate
 from ampergate.cli import app
-from ampergate.drawing.model import Rect
+from ampergate.drawing.model import SymbolRef
 from ampergate.i18n.errors import AgError
 from ampergate.layout.weak_riser import layout_weak_riser
 from ampergate.rules.builtin import run_checks
@@ -93,6 +93,6 @@ def test_riser_rows_follow_tree() -> None:
     spec = parse_spec(data)
     drawing = layout_weak_riser(spec, calculate(spec), "tv")
     assert drawing is not None
-    boxes = [i.ref for i in drawing.items if isinstance(i, Rect) and i.role == "device"]
+    boxes = [i.ref for i in drawing.items if isinstance(i, SymbolRef) and i.ref != "sheet"]
     assert boxes == ["common", "lift"]
     assert layout_weak_riser(spec, calculate(spec), "missing") is None

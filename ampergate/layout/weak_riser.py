@@ -1,11 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 Mustafa Keceli
-"""Weak-current riser diagram, one sheet per system (phase 11 step 03, D-082).
+"""Weak-current riser diagram, one sheet per system (phase 11 step 03, D-082; by storeys D-102).
 
-Nodes: the head-end panel and every panel on a path from it down to a space with outlets. One row
-per node in depth-first panel order, indented by depth; a vertical trunk under each parent with a
-tick to each child. Box label: space id and outlet count (head: system kind and name); the riser
-length estimate to the right. Refs are panel ids.
+Spaces: the head-end panel and every panel on a path from it down to a space with outlets. Beside
+each symbol the panel name and outlet count, on its branch the riser length estimate from the head;
+a panel without outlets is a branch box. Refs are panel ids.
 """
 
 from __future__ import annotations
@@ -13,12 +12,13 @@ from __future__ import annotations
 from ampergate.calc.load import CalcResult
 from ampergate.calc.weakcurrent import WcSystemResult
 from ampergate.drawing.model import Drawing, TextContent
-from ampergate.layout.tree_riser import TreeRow, tree_sheet
+from ampergate.layout.parts import Label, key_label, literal_label
+from ampergate.layout.tree_riser import TreeEntry, grid, tree_sheet
 from ampergate.spec.model import Spec
 
 
-def _rows(spec: Spec, ws: WcSystemResult) -> list[tuple[str, int]]:
-    """(panel id, depth) in depth-first panel order, limited to the head and paths to spaces."""
+def _panels(spec: Spec, ws: WcSystemResult) -> list[str]:
+    """The head and every panel on a path from it to a space with outlets, in spec order."""
     parent = {p.id: p.parent for p in spec.panels}
     keep = {ws.head}
     for b in ws.boxes:
@@ -26,42 +26,38 @@ def _rows(spec: Spec, ws: WcSystemResult) -> list[tuple[str, int]]:
         while cur is not None and cur not in keep:
             keep.add(cur)
             cur = parent[cur]
-    children: dict[str, list[str]] = {}
-    for p in spec.panels:
-        if p.parent is not None and p.id in keep and p.parent in keep:
-            children.setdefault(p.parent, []).append(p.id)
-    out: list[tuple[str, int]] = []
-
-    def walk(pid: str, depth: int) -> None:
-        out.append((pid, depth))
-        for c in children.get(pid, []):
-            walk(c, depth + 1)
-
-    walk(ws.head, 0)
-    return out
+    return [p.id for p in spec.panels if p.id in keep]
 
 
 def layout_weak_riser(spec: Spec, calc: CalcResult, system_id: str) -> Drawing | None:
     ws = next((w for w in calc.weak_current if w.id == system_id), None)
     if ws is None:
         return None
+    g = grid()
+    h, note = g.text_height, g.note_height
     boxes = {b.panel: b for b in ws.boxes}
     spec_ws = next(w for w in spec.weak_current if w.id == system_id)
-    parent = {p.id: p.parent for p in spec.panels}
-    rows: list[TreeRow] = []
-    for pid, depth in _rows(spec, ws):
+    names = {p.id: p.name for p in spec.panels}
+    entries: dict[str, TreeEntry] = {}
+    for pid in _panels(spec, ws):
+        above = [literal_label(names[pid], g.heading_height, "heading")]
+        below: list[Label] = []
+        feed: list[Label] = []
+        box = boxes.get(pid)
+        if box is not None:
+            below.append(key_label("wc.riser.outlets", h, n=str(box.outlets)))
         if pid == ws.head:
-            label = TextContent(key=f"wc.riser.head.{ws.kind}", args={"name": spec_ws.name or ws.id, "id": pid})
-        elif pid in boxes:
-            label = TextContent(key="wc.riser.space", args={"id": pid, "n": boxes[pid].outlets})
+            below.insert(0, key_label(f"wc.riser.head.{ws.kind}", h, name=spec_ws.name or ws.id))
+            symbol = "wc-head"
         else:
-            label = TextContent(key="wc.riser.junction", args={"id": pid})
-        side = None
-        if pid in boxes and boxes[pid].riser_m is not None and pid != ws.head:
-            side = TextContent(key="wc.riser.length", args={"m": f"{boxes[pid].riser_m:g}"})
-        rows.append(
-            TreeRow(ref=pid, depth=depth, parent=None if pid == ws.head else parent[pid], label=label, side=side)
-        )
-    caption = TextContent(key="wc.riser.caption", args={"n": ws.total_outlets, "cable": ws.cable or "-"})
+            symbol = f"wc-{ws.kind}" if box is not None else "branch-box"
+            if box is not None and box.riser_m is not None:
+                feed.append(key_label("riser.length", h, length=f"{box.riser_m:.1f}"))
+        below.append(literal_label(pid, note, "note"))
+        entries[pid] = TreeEntry(symbol, above, below, feed_below=feed)
+    notes = [
+        TextContent(key="wc.riser.total", args={"n": str(ws.total_outlets), "cable": ws.cable or "-"}),
+        TextContent(key="wc.riser.note"),
+    ]
     name = TextContent(key=f"drawing.title.weak_riser.{ws.kind}", args={"name": spec_ws.name or ws.id})
-    return tree_sheet(spec, rows, caption, name)
+    return tree_sheet(spec, ws.head, entries, notes, name)

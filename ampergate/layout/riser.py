@@ -23,24 +23,10 @@ import yaml
 from pydantic import BaseModel, ConfigDict
 
 from ampergate.calc.load import CalcResult
-from ampergate.drawing.io import symbols
-from ampergate.drawing.model import (
-    Circle,
-    Drawing,
-    Item,
-    Line,
-    Polyline,
-    Rect,
-    Role,
-    Sheet,
-    SymbolRef,
-    Text,
-    TextContent,
-)
-from ampergate.drawing.textwidth import box_width, text_width
+from ampergate.drawing.model import Drawing, Line, SymbolRef, TextContent
 from ampergate.layout.legend import legend
-from ampergate.layout.template import block_height, fit_sheet, load_template, title_block
-from ampergate.rules.builtin import spec_hash
+from ampergate.layout.parts import Canvas, Label, finish, key_label, literal_label, num, storey_bands, widest
+from ampergate.layout.template import block_height, fit_sheet, load_template
 from ampergate.spec.model import Panel, Spec
 
 
@@ -74,41 +60,18 @@ def grid() -> RiserGrid:
     return RiserGrid.model_validate(cast(object, yaml.safe_load(text)))
 
 
-def num(value: float, decimals: int = 2) -> str:
-    """Fixed decimals for labels (layout formats numbers; AGD args are strings)."""
-    return f"{value:.{decimals}f}"
-
-
-@dataclass(frozen=True)
-class _Label:
-    content: TextContent
-    width: float
-    height: float
-    role: Role = "label"
-
-
-def _key(key: str, height: float, role: Role = "label", **args: str) -> _Label:
-    return _Label(TextContent(key=key, args=dict(args)), box_width(key, height, **args), height, role)
-
-
-def _literal(text: str, height: float, role: Role = "label") -> _Label:
-    wide = 1.08 if role == "heading" else 1.0
-    w = -(-round(text_width(text, height) * wide * 100, 6) // 1) / 100
-    return _Label(TextContent(literal=text), max(w, 0.01), height, role)
-
-
 @dataclass
-class _Node:
+class Node:
     panel: Panel
     level: int
-    children: list[_Node] = field(default_factory=lambda: list[_Node]())
-    above: list[_Label] = field(default_factory=lambda: list[_Label]())
+    children: list[Node] = field(default_factory=lambda: list[Node]())
+    above: list[Label] = field(default_factory=lambda: list[Label]())
     """Texts above the row axis outside the panel symbol, the nearest first; `below` likewise."""
-    below: list[_Label] = field(default_factory=lambda: list[_Label]())
-    way: _Label | None = None
+    below: list[Label] = field(default_factory=lambda: list[Label]())
+    way: Label | None = None
     """Breaker text at the busbar (or on the branch behind a sub-panel)."""
-    feed_above: list[_Label] = field(default_factory=lambda: list[_Label]())
-    feed_below: list[_Label] = field(default_factory=lambda: list[_Label]())
+    feed_above: list[Label] = field(default_factory=lambda: list[Label]())
+    feed_below: list[Label] = field(default_factory=lambda: list[Label]())
     gear: list[str] = field(default_factory=lambda: list[str]())
     side: int = 0
     tier: int = 0
@@ -118,39 +81,39 @@ class _Node:
     y: float = 0.0
 
 
-def _labels(node: _Node, calc: CalcResult) -> None:
+def _labels(node: Node, calc: CalcResult) -> None:
     g = grid()
     h = g.text_height
     p = node.panel
     pr = calc.panels[p.id]
-    node.above = [_literal(p.name, g.heading_height, "heading")]
+    node.above = [literal_label(p.name, g.heading_height, "heading")]
     node.below = [
-        _key("riser.panel.load", h, power=num(pr.demand_w / 1000), current=num(pr.current_a)),
-        _literal(p.id, g.note_height, "note"),
+        key_label("riser.panel.load", h, power=num(pr.demand_w / 1000), current=num(pr.current_a)),
+        literal_label(p.id, g.note_height, "note"),
     ]
     if p.parent is None or p.feeder is None:
         return
     node.gear = ["breaker"]
     sel = calc.selection.items.get(p.id) if calc.selection is not None else None
     if sel is not None and sel.breaker is not None:
-        node.way = _key("riser.breaker", h, series=sel.breaker.series, rated=num(sel.breaker.rated_a, 0))
+        node.way = key_label("riser.breaker", h, series=sel.breaker.series, rated=num(sel.breaker.rated_a, 0))
     if sel is not None and sel.cable is not None:
-        node.feed_above.append(_key("riser.cable", h, type=sel.cable.type, mm2=f"{sel.cable.mm2:g}"))
+        node.feed_above.append(key_label("riser.cable", h, type=sel.cable.type, mm2=f"{sel.cable.mm2:g}"))
     vd = calc.voltage_drop.items.get(p.id) if calc.voltage_drop is not None else None
     length = num(p.feeder.length_m, 1)
     if vd is not None:
         node.feed_below.append(
-            _key("riser.length_vd", h, length=length, vd=num(vd.drop_pct), total=num(vd.cumulative_pct))
+            key_label("riser.length_vd", h, length=length, vd=num(vd.drop_pct), total=num(vd.cumulative_pct))
         )
     else:
-        node.feed_below.append(_key("riser.length", h, length=length))
+        node.feed_below.append(key_label("riser.length", h, length=length))
     meter = p.feeder.meter
     if meter is not None and meter.kind != "none":
         node.gear.append("meter")
-        node.feed_below.append(_key(f"riser.meter.{meter.kind}", g.note_height, "note", id=meter.id or ""))
+        node.feed_below.append(key_label(f"riser.meter.{meter.kind}", g.note_height, "note", id=meter.id or ""))
 
 
-def _arrange(root: _Node, n_levels: int) -> dict[tuple[int, int, int], int]:
+def arrange(root: Node) -> dict[tuple[int, int, int], int]:
     """Side, tier (column) and row of every panel; returns the rows used per (level, side, tier)."""
     taken: dict[tuple[int, int, int], dict[int, str]] = {}
 
@@ -170,7 +133,7 @@ def _arrange(root: _Node, n_levels: int) -> dict[tuple[int, int, int], int]:
         for q in column:
             if q.children:
                 used(q.level, q.side, q.tier + 1)[q.row] = f"line {q.panel.id}"
-        following: list[_Node] = []
+        following: list[Node] = []
         for q in column:
             for c in q.children:
                 c.side, c.tier = q.side, q.tier + 1
@@ -185,16 +148,12 @@ def _arrange(root: _Node, n_levels: int) -> dict[tuple[int, int, int], int]:
     return {k: max(v) + 1 for k, v in taken.items() if v}
 
 
-def _wide(labels: list[_Label]) -> float:
-    return max((lb.width for lb in labels), default=0.0)
-
-
 def layout_riser(spec: Spec, calc: CalcResult) -> Drawing:
     """Lay out the riser diagram of the whole panel tree on one sheet."""
     g = grid()
     levels = spec.building.levels if spec.building is not None else []
     index = {x.id: i for i, x in enumerate(levels)}
-    nodes = {p.id: _Node(panel=p, level=index[p.level] if p.level is not None else 0) for p in spec.panels}
+    nodes = {p.id: Node(panel=p, level=index[p.level] if p.level is not None else 0) for p in spec.panels}
     root = next(n for n in nodes.values() if n.panel.parent is None)
     for p in spec.panels:
         if p.parent is not None:
@@ -202,7 +161,7 @@ def layout_riser(spec: Spec, calc: CalcResult) -> Drawing:
     for n in nodes.values():
         _labels(n, calc)
     n_levels = max(1, len(levels))
-    used = _arrange(root, n_levels)
+    used = arrange(root)
     rows = [max((v for (lv, _, _), v in used.items() if lv == i), default=0) for i in range(n_levels)]
 
     # Lanes of the root feeders, nearest target outermost; feeders to lower storeys leave downwards,
@@ -210,7 +169,7 @@ def layout_riser(spec: Spec, calc: CalcResult) -> Drawing:
     main = calc.main_devices
     incoming = next((d for d in main.devices if d.role == "incoming"), None) if main is not None else None
     supply = [
-        _key(
+        key_label(
             "riser.supply",
             g.text_height,
             phases=str(spec.supply.phases),
@@ -219,8 +178,8 @@ def layout_riser(spec: Spec, calc: CalcResult) -> Drawing:
         )
     ]
     if incoming is not None and incoming.device is not None and incoming.rated_a is not None:
-        supply.append(_key("riser.breaker", g.text_height, series=incoming.device, rated=num(incoming.rated_a, 0)))
-    main_half = g.panel_w / 2 + g.gap * 2 + max(_wide(root.above), _wide(root.below), _wide(supply))
+        supply.append(key_label("riser.breaker", g.text_height, series=incoming.device, rated=num(incoming.rated_a, 0)))
+    main_half = g.panel_w / 2 + g.gap * 2 + max(widest(root.above), widest(root.below), widest(supply))
     edge = {-1: 0.0, 1: 0.0}
     for s in (-1, 1):
         kids = [c for c in root.children if c.side == s]
@@ -232,7 +191,7 @@ def layout_riser(spec: Spec, calc: CalcResult) -> Drawing:
         for i, c in enumerate(down):
             c.lane = s * (first + i * g.lane_pitch)
         edge[s] = max([abs(c.lane) for c in kids], default=0.0) + g.lane_pitch / 2 + 2
-    way_len = _wide([c.way for c in root.children if c.way is not None])
+    way_len = widest([c.way for c in root.children if c.way is not None])
     gear_len = 2 * g.gear_h + g.gear_gap
     block = g.busbar + 3 + max(way_len, gear_len) + g.gap
 
@@ -240,7 +199,7 @@ def layout_riser(spec: Spec, calc: CalcResult) -> Drawing:
     depth = max((n.tier for n in nodes.values()), default=0)
     feed_w: dict[tuple[int, int], float] = {}
     text_w: dict[tuple[int, int], float] = {}
-    inner: dict[tuple[int, int], list[_Node]] = {}
+    inner: dict[tuple[int, int], list[Node]] = {}
     for s in (-1, 1):
         for tier in range(1, depth + 1):
             col = [n for n in nodes.values() if n.side == s and n.tier == tier]
@@ -248,9 +207,9 @@ def layout_riser(spec: Spec, calc: CalcResult) -> Drawing:
                 continue
             gear = (max(len(n.gear) for n in col) * (g.gear_h + g.gear_gap) + 3) if tier > 1 else 0.0
             above = [lb for n in col for lb in ([*n.feed_above, n.way] if tier > 1 and n.way else n.feed_above)]
-            feed_w[s, tier] = gear + max(_wide(above), _wide([lb for n in col for lb in n.feed_below])) + 2 * g.gap
-            text_w[s, tier] = max(_wide(n.above) for n in col)
-            text_w[s, tier] = max(text_w[s, tier], *(_wide(n.below) for n in col)) + 2 * g.gap
+            feed_w[s, tier] = gear + max(widest(above), widest([lb for n in col for lb in n.feed_below])) + 2 * g.gap
+            text_w[s, tier] = max(widest(n.above) for n in col)
+            text_w[s, tier] = max(text_w[s, tier], *(widest(n.below) for n in col)) + 2 * g.gap
             inner[s, tier] = [c for q in col for c in q.children]
 
     def extent(s: int) -> float:
@@ -268,7 +227,9 @@ def layout_riser(spec: Spec, calc: CalcResult) -> Drawing:
         used_symbols.append("meter")
     if spec.earthing.electrodes:
         used_symbols.append("earth")
-    notes = ["legend.note.riser_load", *(["legend.note.riser_vd"] if calc.voltage_drop is not None else [])]
+    notes = [TextContent(key="legend.note.riser_load")]
+    if calc.voltage_drop is not None:
+        notes.append(TextContent(key="legend.note.riser_vd"))
     lx, ly = g.margin + 2, g.frame_inset + strip - 3
     legend_items, legend_w = legend(used_symbols, notes, lx, ly, strip - 5)
     width, height = fit_sheet(
@@ -321,56 +282,12 @@ def layout_riser(spec: Spec, calc: CalcResult) -> Drawing:
     for c in nodes.values():
         c.lane += cx
 
-    items: list[Item] = []
-
-    def text(ref: str, x: float, y: float, lb: _Label, anchor: str = "bl", rotation: int = 0) -> None:
-        data = {"ref": ref, "role": lb.role, "x": x, "y": y, "anchor": anchor, "rotation": rotation}
-        items.append(Text.model_validate({**data, "height": lb.height, "box_w": lb.width, "content": lb.content}))
-
-    def stack(ref: str, x: float, y: float, above: list[_Label], below: list[_Label], align: str) -> None:
-        up, dn = y + 1.4, y - 1.4
-        for lb in above:
-            text(ref, x, up, lb, "b" + align)
-            up += lb.height + 1.4
-        for lb in below:
-            text(ref, x, dn, lb, "t" + align)
-            dn -= lb.height + 1.4
-
-    def wire(ref: str, *pts: tuple[float, float]) -> None:
-        path = [p for i, p in enumerate(pts) if i == 0 or p != pts[i - 1]]
-        if len(path) == 2:
-            (x1, y1), (x2, y2) = path
-            items.append(Line(ref=ref, role="wire", x1=x1, y1=y1, x2=x2, y2=y2))
-        elif len(path) > 2:
-            items.append(Polyline(ref=ref, role="wire", points=path))
-
-    def node(ref: str, x: float, y: float) -> None:
-        items.append(Circle(ref=ref, role="node", cx=x, cy=y, r=0.9))
+    canvas = Canvas()
+    items = canvas.items
+    text, stack, wire, node = canvas.text, canvas.stack, canvas.wire, canvas.node
 
     fi = g.frame_inset
-    for i in range(n_levels):
-        if levels and i % 2 == 0:
-            items.append(Rect(ref="sheet", role="zone", x=fi, y=base[i], w=width - 2 * fi, h=base[i + 1] - base[i]))
-        if levels:
-            items.append(Line(ref="sheet", role="grid", x1=fi, y1=base[i], x2=width - fi, y2=base[i]))
-            lv = levels[i]
-            title = _literal(lv.name, g.heading_height, "heading")
-            text(
-                "sheet",
-                g.margin,
-                base[i] + 6.5,
-                _Label(title.content, min(title.width, g.level_w), title.height, "heading"),
-            )
-            if lv.elevation_m is not None:
-                sign = "±" if lv.elevation_m == 0 else "+" if lv.elevation_m > 0 else "\u2212"
-                text(
-                    "sheet",
-                    g.margin,
-                    base[i] + 2,
-                    _literal(f"{sign}{abs(lv.elevation_m):.2f} m", g.note_height, "note"),
-                )
-    if levels:
-        items.append(Line(ref="sheet", role="grid", x1=fi, y1=base[-1], x2=width - fi, y2=base[-1]))
+    storey_bands(canvas, levels, base, (fi, width - fi), g.margin, g.level_w, g.heading_height, g.note_height)
 
     # Main panel: supply from below, busbar above, earth to the left.
     rid = root.panel.id
@@ -398,7 +315,7 @@ def layout_riser(spec: Spec, calc: CalcResult) -> Drawing:
         lo, hi = min(ends) - 4, max(ends) + 4
         items.append(Line(ref=rid, role="bus", x1=lo, y1=bus_y, x2=hi, y2=bus_y))
         if main is not None and main.busbar is not None and main.busbar_rated_a is not None:
-            bar = _key("riser.busbar", g.note_height, "note", name=main.busbar, rated=num(main.busbar_rated_a, 0))
+            bar = key_label("riser.busbar", g.note_height, "note", name=main.busbar, rated=num(main.busbar_rated_a, 0))
             text(rid, hi + g.gap, bus_y, bar, "ml")
 
     for n in nodes.values():
@@ -454,19 +371,5 @@ def layout_riser(spec: Spec, calc: CalcResult) -> Drawing:
             last = max((c.lane for c in n.children), key=lambda v: s * v)
             wire(pid, (n.x + s * g.panel_w / 2, n.y), (last, n.y))
 
-    # Frame, legend and title block.
-    items.append(Rect(ref="sheet", role="frame", x=fi, y=fi, w=width - 2 * fi, h=height - 2 * fi))
-    items += legend_items
-    filled = {
-        "title": TextContent(key="drawing.title.riser"),
-        "scale": TextContent(key="tb.scale.none"),
-        "sheet": TextContent(key="tb.sheet_of", args={"page": "1", "pages": "1"}),
-    }
-    items += title_block(spec, tpl, (width - fi, fi), filled, spec_hash(spec)[:12])
-    title = {"drawing": TextContent(key="drawing.title.riser"), "project": TextContent(literal=spec.project.name)}
-    return Drawing(
-        spec_hash=spec_hash(spec),
-        sheet=Sheet(width=width, height=height, title=title),
-        symbols=symbols(*used_symbols),
-        items=items,
-    )
+    canvas.items += legend_items
+    return finish(spec, canvas, (width, height), TextContent(key="drawing.title.riser"), fi, used_symbols)

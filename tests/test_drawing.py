@@ -6,7 +6,7 @@ import json
 import random
 from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from typing import Any, get_args
 
 import pytest
 from pydantic import ValidationError
@@ -17,7 +17,8 @@ from ampergate.drawing import TextContent, describe, dump_agd, parse_agd, read_a
 from ampergate.drawing.io import symbol_library
 from ampergate.drawing.model import Circle, Drawing
 from ampergate.drawing.textwidth import box_width, text_width
-from ampergate.i18n import t
+from ampergate.i18n import strings, t
+from ampergate.spec.model import WeakKind
 from tests.agd_sample import sample
 
 ROOT = Path(__file__).parent.parent
@@ -92,18 +93,12 @@ def test_literal_takes_no_args() -> None:
 
 
 def test_symbol_library() -> None:
-    assert set(symbol_library()) == {
-        "breaker",
-        "rcd",
-        "meter",
-        "panel",
-        "earth",
-        "load",
-        "contactor",
-        "capacitor",
-        "relay",
-        "terminal",
-    }
+    """Every symbol has a legend text, every weak-current kind and plumbing service its symbol."""
+    library = set(symbol_library())
+    for lang in ("en", "tr"):
+        assert not [n for n in library if f"legend.{n}" not in strings(lang)]
+    assert {f"wc-{kind}" for kind in get_args(WeakKind)} <= library
+    assert {"pl-supply", "pl-drainage", "pl-head", "wc-head", "branch-box"} <= library
 
 
 def test_text_width() -> None:

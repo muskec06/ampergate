@@ -97,14 +97,14 @@ def test_riser_golden_and_describe(tmp_path: Path) -> None:
 
 def test_riser_rows_and_missing() -> None:
     from ampergate.calc import calculate
-    from ampergate.drawing.model import Rect
+    from ampergate.drawing.model import SymbolRef
     from ampergate.layout.plumbing_riser import layout_plumbing_riser
 
     spec = load_spec(EXAMPLE)
     calc = calculate(spec)
     drawing = layout_plumbing_riser(spec, calc, "dr")
     assert drawing is not None
-    boxes = [i.ref for i in drawing.items if isinstance(i, Rect) and i.role == "device"]
+    boxes = [i.ref for i in drawing.items if isinstance(i, SymbolRef) and i.ref != "sheet"]
     assert boxes[0] == "main" and len(boxes) == 11 and "common" not in boxes
     assert layout_plumbing_riser(spec, calc, "missing") is None
 

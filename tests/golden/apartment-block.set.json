@@ -4,11 +4,11 @@
  "pdf": [
   {
    "file": "set.en.pdf",
-   "sha256": "36589aa2baaa21f0d0126762ace4da6bb102c1e6241dc3986adedf8d5c7991bf"
+   "sha256": "8077f2ebd4592ace4e84e513bea6983a3e70c5ddc1f6de43282d335ca500517f"
   },
   {
    "file": "set.tr.pdf",
-   "sha256": "159cc1e3469c7c3751ecc2fa9eb7e3c2e2ec6a3454c4f41899ad907aeed691e9"
+   "sha256": "05dbfa1c6369feca581ad30d138c2cc093efd55e459402938ea6affede3007e8"
   }
  ],
  "sheets": [
@@ -1282,23 +1282,23 @@
    "files": [
     {
      "file": "E-43-wc-tv.agd.json",
-     "sha256": "d91a20e00c948d10ab4c77caa387a5cedd184da0c90e0f7e0585bc3546cda241"
+     "sha256": "dc5ac79b889896ef69ff832c5f891b158bb38a8fb6a1c2360724e83df2503faa"
     },
     {
      "file": "E-43-wc-tv.en.svg",
-     "sha256": "d2a8b59631b03580aaeb0f19bc8c07f3187acf84c5ec4ad8d980c4d8b56690dd"
+     "sha256": "030cbcf7a85958ee85077d5ed1f313c027fc6d2c20d0c853262187afa7ad7708"
     },
     {
      "file": "E-43-wc-tv.en.dxf",
-     "sha256": "c9741e1f7859540bc13f787d9d4c4f1fb8c44b2074e4245db7afc0cc69202566"
+     "sha256": "61f9d5acb056fc72166799ab19d46ad88fca0a4e1bd5a0ce02367fba80444547"
     },
     {
      "file": "E-43-wc-tv.tr.svg",
-     "sha256": "c83c78781fffb447c486ae2c8586db554e765c313ef967f54bf0045fd29626cf"
+     "sha256": "f8ae5fa15a7ee9ec8fabbe9a1930e12b1f8ceb9414359610a1e252d9c1f7e3fa"
     },
     {
      "file": "E-43-wc-tv.tr.dxf",
-     "sha256": "de0f64ab3542d4292d863e56e5bba4d626592a14539dc8bf206526aa38da6ee8"
+     "sha256": "ef281358b92ed4f354626035e152ee0c7f176cbe952124bde548a745658d1af6"
     }
    ]
   },
@@ -1312,23 +1312,23 @@
    "files": [
     {
      "file": "E-44-wc-data.agd.json",
-     "sha256": "3dd6ef91d38dc5fbf95f1fb0cfc875c12e668def0252fb9a1cadf0c1722dd437"
+     "sha256": "9f5ff3d3849618bbeb1e7b602192eb0e0b1a15fb0abe7b45801cc89c4654062b"
     },
     {
      "file": "E-44-wc-data.en.svg",
-     "sha256": "e9af8b9ab648d21f876eb52dfbc1796ac6ca793aaef5b9dbd24952a0fbeee31b"
+     "sha256": "54ee12204a62001b8f71cda6b059ceaf9f943aee38aef085295de911aa8ad161"
     },
     {
      "file": "E-44-wc-data.en.dxf",
-     "sha256": "04e92d787831e906eca376b06aa2cdcd4a7cafd4bf224ff5c9a1694e80cce75c"
+     "sha256": "184a7f31468a8205a819bacb1b9d288d42dc5390dddd6b708648408607e5fa95"
     },
     {
      "file": "E-44-wc-data.tr.svg",
-     "sha256": "f5664c537a5bfbfa9234185f3333b56b6149406b196a6f3ca717622907341dfe"
+     "sha256": "80eba2e57555b61c71941962b26a60d2cd32fcf1f63a1c9c2598e5a7f12b88b3"
     },
     {
      "file": "E-44-wc-data.tr.dxf",
-     "sha256": "e8393d4ca42d07c2cbd96f28bd4c5436859b5492e05e4edb76da00e9bab7f780"
+     "sha256": "4c81ed414d7dcf012ccc1e6b2cf482bbd3ef8e3c08425a77d08acdd3ea85d0ce"
     }
    ]
   },
@@ -1342,23 +1342,23 @@
    "files": [
     {
      "file": "E-45-pl-cw.agd.json",
-     "sha256": "36b4aa108b058015c05a4035ff1d27e349217215694a3844354468c8b4b111c3"
+     "sha256": "94e4ef332a7b3bd12fcc25763b7668593863f51120dcb0ff818129af2d668ae6"
     },
     {
      "file": "E-45-pl-cw.en.svg",
-     "sha256": "28df8d70454a7918bcb740899562cd654eb3696d7612018f5e0cf3acde2f2168"
+     "sha256": "39c80a5dbc043560a9f7368d1846cc2ba2e340e2c7973a76a2fec8c3f4022008"
     },
     {
      "file": "E-45-pl-cw.en.dxf",
-     "sha256": "d75a8ace1963cc3a7c355944244d287a8ea51da4f41e45bfd4329e7bed73eef8"
+     "sha256": "948853ba3c0ebfab3781d29f9cb27b49c32399cf9f90bb5fb63e15889ed8401d"
     },
     {
      "file": "E-45-pl-cw.tr.svg",
-     "sha256": "6dcda994ecc0f1ed685ac463464917b82226ca0f3e96d738adf5252568577a9e"
+     "sha256": "c827254f027751085bd874af7ac8785948b71a36f78921a2f7a764fee794018d"
     },
     {
      "file": "E-45-pl-cw.tr.dxf",
-     "sha256": "ee983fd00e6973fa2c96f222909031c1bbeb9da8f38ca7a0064d8113cc5b5d07"
+     "sha256": "4d096af13c1b9416408c624c127de4c34d42a00df187c4b8f2454c2e6dfb1532"
     }
    ]
   },
@@ -1372,23 +1372,23 @@
    "files": [
     {
      "file": "E-46-pl-dr.agd.json",
-     "sha256": "a6b26395e3828da133d76de6a13fa958b8b6345d24836c4c331b3023721a58b7"
+     "sha256": "2681327e8bbb48501439d5af49eb6b30179c386d6cf77220f650ae1ac69c1236"
     },
     {
      "file": "E-46-pl-dr.en.svg",
-     "sha256": "a584975fed4d41a8d123a568cfc6a51a1e108b171eb34a1b96d40d12598e14fd"
+     "sha256": "5a9159089fbe6749bcea38d78f60821cd14b42af90b4b00dd1e5582e968586f2"
     },
     {
      "file": "E-46-pl-dr.en.dxf",
-     "sha256": "96d02e6fece054b610947df3634a4abb51117107232c44ca2c94bd2ad8128442"
+     "sha256": "9b83cd299f4e9f9fc883ab868ce68d5401563d92fec0a533cb1cdfbacb594346"
     },
     {
      "file": "E-46-pl-dr.tr.svg",
-     "sha256": "ff2e5bda7a539ae186955e779c39fa02951d256fe1d52d8b94f70cb881c71d3e"
+     "sha256": "5069592868990b4ec2dbf4a14a64ec13a6277f17662c6435ed9ce047bafa103d"
     },
     {
      "file": "E-46-pl-dr.tr.dxf",
-     "sha256": "95037ef355800374bc4e3ab2d111afa4eef3886cac4617fb604e1df194c68735"
+     "sha256": "90a12dd6d6baaef60f10313f7f28dfbe993a31d70c90ce8127fa528a03aba731"
     }
    ]
   }

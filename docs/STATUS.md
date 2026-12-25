@@ -3,9 +3,9 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-15/03-title-block-cover](steps/phase-15/03-title-block-cover.md)
-**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-25 phase 14 phase-end](reports/2026-12-25-phase-14-phase-end.md)
+**Next step:** [phase-15/04b-single-line](steps/phase-15/04b-single-line.md)
+**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Last report:** [2026-12-25 phase 15 interim](reports/2026-12-25-phase15-interim.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md), [phase-11](history/phase-11.md), [phase-12](history/phase-12.md), [phase-13](history/phase-13.md), [phase-14](history/phase-14.md))
 
 ## Phases
@@ -27,7 +27,7 @@ Rules: CLAUDE.md -> "Session routine".
 | 12 | MV/LV substation single-line | 4 | done |
 | 13 | Plumbing risers | 4 | done |
 | 14 | Project document set | 4 | done |
-| 15 | Drawing quality | 6 | in progress |
+| 15 | Drawing quality | 7 | in progress |
 
 ## Phase 15 — drawing quality
 
@@ -36,7 +36,8 @@ Rules: CLAUDE.md -> "Session routine".
 | [01-levels-and-roles](steps/phase-15/01-levels-and-roles.md) | done | 6e34385 |
 | [02-riser-by-storeys](steps/phase-15/02-riser-by-storeys.md) | done | 6e34385 |
 | [03-title-block-cover](steps/phase-15/03-title-block-cover.md) | done | 29392b1 |
-| [04-diagrams](steps/phase-15/04-diagrams.md) | pending |  |
+| [04a-tree-risers](steps/phase-15/04a-tree-risers.md) | done | (see note) |
+| [04b-single-line](steps/phase-15/04b-single-line.md) | pending |  |
 | [05-panels-and-types](steps/phase-15/05-panels-and-types.md) | pending |  |
 | [06-phase15-gate](steps/phase-15/06-phase15-gate.md) | pending |  |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
@@ -69,6 +70,13 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 04a-tree-risers — done (see note)
+- What exists: layout/parts.py (`Canvas`, `Label`, `key_label`, `literal_label`, `storey_bands`, `finish`), layout/tree_riser.py (`tree_sheet(spec, head, entries, notes, name)`), wc-*/pl-* symbols, tests/drawing_checks.py
+- Next step will use: `Canvas`, `finish`, `legend(names, notes, ...)`, `check_overlaps`, `check_wires`, `check_inside`
+- Run: uv run ampergate weak-current examples/apartment-block.yaml --out out/
+- Decision: D-102
+- Open: plumbing spaces carry panel names (the model hangs fixtures on panels)
+
 ### 03-title-block-cover — done (29392b1)
 - What exists: layout/template.py (`title_block`, `block_height(spec, tpl, all_revisions)`, `sheet_number_box`), title block sizes in templates/*.yaml, spec `Revision`/`Document.revisions`, layout/sheetset.py `_cover` (register columns, project and installation data)
 - Next step will use: `block_height(spec, tpl)`, `legend`, storey bands of layout/riser.py
@@ -82,9 +90,3 @@ States: pending · partial · done · skipped · deferred
 - Run: uv run ampergate riser examples/apartment-block.yaml --out out/
 - Decision: D-100
 - Open: very many feeders make a wide busbar (14 mm per lane); owner's sample riser drawing still wanted
-
-### 01-levels-and-roles — done (6e34385)
-- What exists: spec `Building`/`Level`, `Panel.level` (expand `_levels`); AGD roles zone, grid, bus, node, heading, note; RoleStyle fill/dash/text/bold in style.yaml; bold PDF font
-- Next step will use: roles in layout code, `spec.building.levels`
-- Run: uv run ampergate validate examples/apartment-block.yaml
-- Decision: D-098, D-099

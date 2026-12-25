@@ -2,7 +2,6 @@
 # Copyright (C) 2026 Mustafa Keceli
 from __future__ import annotations
 
-from itertools import combinations, pairwise
 from pathlib import Path
 
 import pytest
@@ -11,11 +10,12 @@ from typer.testing import CliRunner
 from ampergate.calc import calculate
 from ampergate.cli import app
 from ampergate.drawing import describe, dump_agd
-from ampergate.drawing.describe import Box, item_box
-from ampergate.drawing.model import Drawing, Line, Polyline, SymbolRef, Text
+from ampergate.drawing.describe import item_box
+from ampergate.drawing.model import Drawing, Line, SymbolRef, Text
 from ampergate.layout.riser import layout_riser
 from ampergate.spec import SpecError, load_spec, parse_spec
 from ampergate.spec.model import Spec
+from tests.drawing_checks import check_no_shared_lines, check_overlaps, check_wires
 
 ROOT = Path(__file__).parent.parent
 EXAMPLE = ROOT / "examples" / "apartment-block.yaml"
@@ -70,52 +70,19 @@ def cases() -> list[tuple[Spec, Drawing]]:
     return out
 
 
-def crosses(a: Box, b: Box) -> bool:
-    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
-
-
 def test_no_overlap_of_symbols_and_texts() -> None:
-    for spec, d in cases():
-        boxes = [(i, item_box(i, d)) for i in d.items if isinstance(i, SymbolRef | Text)]
-        for (ia, a), (ib, b) in combinations(boxes, 2):
-            assert not crosses(a, b), (spec.project.name, ia, ib)
-
-
-def segments(d: Drawing) -> list[tuple[str, Box]]:
-    out: list[tuple[str, Box]] = []
-    for i in d.items:
-        if isinstance(i, Line) and i.role in ("wire", "bus"):
-            out.append((i.ref, item_box(i, d)))
-        elif isinstance(i, Polyline):
-            for (x1, y1), (x2, y2) in pairwise(i.points):
-                out.append((i.ref, (min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2))))
-    return out
+    for _, d in cases():
+        check_overlaps(d)
 
 
 def test_wires_clear_of_texts_and_foreign_symbols() -> None:
-    for spec, d in cases():
-        segs = segments(d)
-        for i in d.items:
-            if not isinstance(i, SymbolRef | Text):
-                continue
-            x0, y0, x1, y1 = item_box(i, d)
-            for ref, (a0, b0, a1, b1) in segs:
-                if isinstance(i, SymbolRef) and ref == i.ref:
-                    continue
-                hit = a0 < x1 - 0.01 and a1 > x0 + 0.01 and b0 < y1 - 0.01 and b1 > y0 + 0.01
-                assert not hit, (spec.project.name, ref, i)
+    for _, d in cases():
+        check_wires(d)
 
 
 def test_feeders_never_share_a_line() -> None:
-    """Wires of different panels may cross at a point but never run on top of each other."""
     for spec, d in cases():
-        parent = {p.id: p.parent for p in spec.panels}
-        for (ra, a), (rb, b) in combinations(segments(d), 2):
-            if ra == rb or parent[ra] == rb or parent[rb] == ra:
-                continue
-            same_h = a[1] == a[3] == b[1] == b[3] and min(a[2], b[2]) - max(a[0], b[0]) > 0.01
-            same_v = a[0] == a[2] == b[0] == b[2] and min(a[3], b[3]) - max(a[1], b[1]) > 0.01
-            assert not (same_h or same_v), (spec.project.name, ra, rb)
+        check_no_shared_lines(d, {p.id: p.parent for p in spec.panels})
 
 
 def test_panels_stand_in_their_storey() -> None:

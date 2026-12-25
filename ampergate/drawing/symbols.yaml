@@ -65,3 +65,82 @@ terminal:
   ports: {in: [0, 4], out: [0, 0]}
   shapes:
     - {type: rect, x: -15, y: 0, w: 30, h: 4}
+# Boxes of the weak-current and plumbing risers: centred, so that a branch can enter from either side.
+branch-box:
+  ports: {in: [0, -3], out: [0, 3]}
+  shapes:
+    - {type: rect, x: -3, y: -3, w: 6, h: 6}
+    - {type: circle, cx: 0, cy: 0, r: 0.8}
+wc-head:
+  ports: {in: [0, -6], out: [0, 6]}
+  shapes:
+    - {type: rect, x: -6, y: -6, w: 12, h: 12}
+    - {type: line, x1: -6, y1: 2, x2: 6, y2: 2}
+    - {type: line, x1: -6, y1: -2, x2: 6, y2: -2}
+    - {type: circle, cx: 4, cy: 4, r: 0.6}
+    - {type: circle, cx: 4, cy: 0, r: 0.6}
+    - {type: circle, cx: 4, cy: -4, r: 0.6}
+wc-tv:
+  ports: {in: [0, -6], out: [0, 6]}
+  shapes:
+    - {type: rect, x: -6, y: -6, w: 12, h: 12}
+    - {type: rect, x: -4, y: -2, w: 8, h: 5.5}
+    - {type: line, x1: 0, y1: -2, x2: 0, y2: -4}
+    - {type: line, x1: -2.5, y1: -4, x2: 2.5, y2: -4}
+wc-data:
+  ports: {in: [0, -6], out: [0, 6]}
+  shapes:
+    - {type: rect, x: -6, y: -6, w: 12, h: 12}
+    - {type: polyline, points: [[-3.5, -3], [-3.5, 2], [-1.5, 2], [-1.5, 3.5], [1.5, 3.5], [1.5, 2], [3.5, 2], [3.5, -3]], closed: true}
+    - {type: line, x1: -1.5, y1: -3, x2: -1.5, y2: -1}
+    - {type: line, x1: 0, y1: -3, x2: 0, y2: -1}
+    - {type: line, x1: 1.5, y1: -3, x2: 1.5, y2: -1}
+wc-phone:
+  ports: {in: [0, -6], out: [0, 6]}
+  shapes:
+    - {type: rect, x: -6, y: -6, w: 12, h: 12}
+    - {type: arc, cx: 0, cy: 0, r: 4, start_deg: 0, end_deg: 180}
+    - {type: rect, x: -5, y: -2.5, w: 2.5, h: 2.5}
+    - {type: rect, x: 2.5, y: -2.5, w: 2.5, h: 2.5}
+wc-intercom:
+  ports: {in: [0, -6], out: [0, 6]}
+  shapes:
+    - {type: rect, x: -6, y: -6, w: 12, h: 12}
+    - {type: rect, x: -3, y: -4.5, w: 6, h: 9}
+    - {type: circle, cx: 0, cy: 2, r: 1.5}
+    - {type: circle, cx: 0, cy: -2.5, r: 0.7}
+wc-fire-alarm:
+  ports: {in: [0, -6], out: [0, 6]}
+  shapes:
+    - {type: rect, x: -6, y: -6, w: 12, h: 12}
+    - {type: circle, cx: 0, cy: 0, r: 4}
+    - {type: circle, cx: 0, cy: 0, r: 1.5}
+wc-cctv:
+  ports: {in: [0, -6], out: [0, 6]}
+  shapes:
+    - {type: rect, x: -6, y: -6, w: 12, h: 12}
+    - {type: rect, x: -4, y: -2, w: 5.5, h: 4}
+    - {type: polyline, points: [[1.5, 0], [4, 2], [4, -2]], closed: true}
+pl-head:
+  ports: {in: [0, -6], out: [0, 6]}
+  shapes:
+    - {type: circle, cx: 0, cy: 0, r: 6}
+    - {type: line, x1: 0, y1: -3, x2: 0, y2: 3}
+    - {type: polyline, points: [[-2, 1], [0, 3], [2, 1]]}
+    - {type: polyline, points: [[-2, -1], [0, -3], [2, -1]]}
+pl-supply:
+  ports: {in: [0, -6], out: [0, 6]}
+  shapes:
+    - {type: rect, x: -6, y: -6, w: 12, h: 12}
+    - {type: polyline, points: [[-4, 1], [2.5, 1], [2.5, -1.5]]}
+    - {type: line, x1: -0.5, y1: 1, x2: -0.5, y2: 3.5}
+    - {type: line, x1: -2.5, y1: 3.5, x2: 1.5, y2: 3.5}
+    - {type: circle, cx: 2.5, cy: -3.5, r: 0.6}
+pl-drainage:
+  ports: {in: [0, -6], out: [0, 6]}
+  shapes:
+    - {type: rect, x: -6, y: -6, w: 12, h: 12}
+    - {type: line, x1: -4, y1: 3.5, x2: 1, y2: 3.5}
+    - {type: line, x1: -1.5, y1: 3.5, x2: -1.5, y2: 0}
+    - {type: arc, cx: 0, cy: 0, r: 1.5, start_deg: 180, end_deg: 360}
+    - {type: line, x1: 1.5, y1: 0, x2: 4, y2: 0}
