@@ -3,10 +3,10 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-14/04-phase14-gate](steps/phase-14/04-phase14-gate.md)
-**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-25 phase 13 phase-end](reports/2026-12-25-phase-13-phase-end.md)
-**Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md), [phase-11](history/phase-11.md), [phase-12](history/phase-12.md), [phase-13](history/phase-13.md))
+**Next step:** none scheduled — owner names a new phase, or supplies data for the open items below
+**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Last report:** [2026-12-25 phase 14 phase-end](reports/2026-12-25-phase-14-phase-end.md)
+**Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md), [phase-11](history/phase-11.md), [phase-12](history/phase-12.md), [phase-13](history/phase-13.md), [phase-14](history/phase-14.md))
 
 ## Phases
 
@@ -26,18 +26,16 @@ Rules: CLAUDE.md -> "Session routine".
 | 11 | Weak-current risers | 4 | done |
 | 12 | MV/LV substation single-line | 4 | done |
 | 13 | Plumbing risers | 4 | done |
-| 14 | Project document set | 4 | active |
+| 14 | Project document set | 4 | done |
 
-## Phase 14 — Project document set
+## After phase 14
 
-Chosen by the owner (D-091).
+Phases 0-14 are done. No later candidate is listed (docs/PROJECT.md section 7). Next work: owner
+data for the open items below (verified limits, licensed packs, real projects), or a new phase the
+owner names (ideas raised: quantity take-off and cost estimate, PV systems, cable tray fill).
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-sheet-set](steps/phase-14/01-sheet-set.md) | done | 9ae51e1 |
-| [02-pdf-renderer](steps/phase-14/02-pdf-renderer.md) | done | 3cbf8a0 |
-| [03-set-pdf](steps/phase-14/03-set-pdf.md) | done | 06e53c1 |
-| [04-phase14-gate](steps/phase-14/04-phase14-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 ## Open items
@@ -58,6 +56,7 @@ Chosen by the owner (D-091).
 - Owner to supply (phase 11): a cited source for weak-current minimums (outlets per flat, cable categories), if they should be checked; preferred cable labels and outlet allowance; whether a star topology fits the systems in use (D-081).
 - Owner to supply (phase 12): a cited transformer loading limit (illustrative 80 % today), whether MV cells or MV protection should be checked and against which source; real transformer data for examples (D-083, D-085).
 - Owner to supply (phase 13): a plumbing data pack with a recorded source and a license that allows it (fixture units and pipe steps per TS EN 806-3 / EN 12056-2 or the method in use); hot-water and simultaneity treatment if wanted (D-087, D-089).
+- Owner to confirm (phase 14): set order and contents, sheet numbering format (prefix E-NN) against the distribution company, whether the cover needs more fields (D-092).
 
 States: pending · partial · done · skipped · deferred
 
@@ -66,6 +65,12 @@ States: pending · partial · done · skipped · deferred
 - Comparing DXF only within one process: hid ezdxf set-order nondeterminism (D-039); compare across processes.
 
 ## Handoff notes (last 3)
+
+### 04-phase14-gate — done (see git log)
+- What exists: scripts/gate_phase14.py (9 items, ~5 s, CI) -> evals/phase14_gate.json; STATUS "After phase 14"; phase-14 phase-end report
+- Next step will use: owner's new phase or real data for the open items
+- Run: uv run python scripts/gate_phase14.py --no-ci-check
+- Open: numbering format and set contents unconfirmed (D-092)
 
 ### 03-set-pdf — done (06e53c1)
 - What exists: CLI `project-set` writes set.<lang>.pdf with bookmarks and set.json {project, spec_hash, pdf[{file, sha256}], sheets[{number, key, size_mm, files[{file, sha256}]}]}; tests in tests/test_sheetset.py
@@ -78,9 +83,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: `render_pdf_pages([s.drawing ...], lang, outline=[f"{s.number} {title}"])`, `build_set`
 - Run: uv run ampergate render out/riser.agd.json --format pdf --lang tr
 - Decision: D-093; checked visually with pdftoppm (dev only, not a dependency)
-
-### 01-sheet-set — done (9ae51e1)
-- What exists: ampergate/layout/sheetset.py (`collect_sheets`, `build_set` -> list[SetSheet key/number/drawing], `_cover`, `_numbered`) + sheetset.yaml; spec `document.drawing_prefix`; CLI `project-set` (files <number>-<key>.*, set.json); goldens set.json, E-01-cover.agd.json
-- Next step will use: `Drawing` items as rendered by render/svg.py (same text box and squeeze rules), `render.style.default_style()`
-- Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
-- Decision: D-091 (phase 14), D-092; apartment 46 sheets, office 17

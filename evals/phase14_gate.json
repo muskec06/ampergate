@@ -1,0 +1,46 @@
+{
+  "gate": "phase-14",
+  "items": [
+    {
+      "item": "apartment-block: 46 sheets numbered E-01..E-46, cover first",
+      "pass": true
+    },
+    {
+      "item": "substation-office: 17 sheets numbered E-01..E-17, cover first",
+      "pass": true
+    },
+    {
+      "item": "set: 233 files identical across two runs",
+      "pass": true
+    },
+    {
+      "item": "manifest sha256 match (232 files)",
+      "pass": true
+    },
+    {
+      "item": "set PDFs (en, tr): xref offsets, 46 pages, outline",
+      "pass": true
+    },
+    {
+      "item": "cover describe clean",
+      "pass": true
+    },
+    {
+      "detail": "draft template (D-043); owner to confirm numbering and set contents",
+      "item": "title block and sheet numbering format of the distribution company",
+      "pass": null
+    },
+    {
+      "detail": "560 keys",
+      "item": "i18n key sets and placeholders equal",
+      "pass": true
+    },
+    {
+      "detail": "not checked (running in CI or --no-ci-check)",
+      "item": "CI green on main",
+      "pass": null
+    }
+  ],
+  "result": "PASS",
+  "run_time_s": 4.9
+}

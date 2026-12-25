@@ -29,3 +29,4 @@ jobs:
       - run: uv run python scripts/gate_phase11.py
       - run: uv run python scripts/gate_phase12.py
       - run: uv run python scripts/gate_phase13.py
+      - run: uv run python scripts/gate_phase14.py

@@ -1,7 +1,6 @@
 # Permanent decisions
 
 Every session reads this. One line: `D-NNN | date | step | decision | reason`.
-A changed decision is not deleted; append "-> replaced by D-MMM".
 
 | No | Date | Step | Decision | Reason |
 | --- | --- | --- | --- | --- |
