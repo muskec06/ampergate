@@ -99,5 +99,5 @@ def test_diagram_steps() -> None:
     spec = _spec({"target_power_factor": 0.95, "step_series": "cap-demo"})
     d = layout_compensation(spec, calculate(spec))
     assert d is not None
-    names = [i.name for i in d.items if isinstance(i, SymbolRef)]
+    names = [i.name for i in d.items if isinstance(i, SymbolRef) and i.ref != "sheet"]
     assert names.count("capacitor") == 3 and names.count("contactor") == 3 and names.count("relay") == 1

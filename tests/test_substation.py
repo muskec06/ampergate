@@ -86,14 +86,20 @@ def test_single_line_golden_and_describe(tmp_path: Path) -> None:
 
 def test_single_line_structure() -> None:
     from ampergate.calc import calculate
-    from ampergate.drawing.model import Circle, Rect
+    from ampergate.drawing.model import SymbolRef
     from ampergate.layout.substation_sld import layout_substation_sld
 
     spec = load_spec(EXAMPLE)
     drawing = layout_substation_sld(spec, calculate(spec))
     assert drawing is not None
-    boxes = [i.ref for i in drawing.items if isinstance(i, Rect) and i.role == "device"]
-    assert boxes == ["mv-in", "mv-meter", "mv-tr", "main", "f1", "f2", "plant"]
-    assert [i.ref for i in drawing.items if isinstance(i, Circle)] == ["tr1", "tr1"]
+    drawn = [(i.ref, i.name) for i in drawing.items if isinstance(i, SymbolRef) and i.ref != "sheet"]
+    assert drawn == [
+        ("mv-in", "mv-incoming"),
+        ("mv-meter", "mv-metering"),
+        ("mv-tr", "mv-transformer"),
+        ("tr1", "transformer"),
+        ("main", "breaker"),
+        *((ref, name) for ref in ("f1", "f2", "plant") for name in ("breaker", "panel")),
+    ]
     apartment = load_spec(EXAMPLE.parent / "apartment-block.yaml")
     assert layout_substation_sld(apartment, calculate(apartment)) is None

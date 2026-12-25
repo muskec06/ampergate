@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Mustafa Keceli
+# Single-line diagrams: substation, standby supply, compensation, earthing (D-103). Drawing mm.
+margin: 14
+frame_inset: 5
+strip_gap: 8        # diagram to the strip with legend and title block
+link: 7             # least wire between two devices; stretched to fill the sheet height
+stretch_y: 3.6      # up to this many times
+column_gap: 8       # least gap between columns; columns are stretched to fill the width
+stretch_x: 2.0
+gap: 2.5            # text to symbol
+bus_over: 6         # busbar beyond its outer columns
+text_height: 3
+heading_height: 3.5
+note_height: 2.5

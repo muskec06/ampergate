@@ -92,278 +92,419 @@
    "y2": 25.0
   },
   {
-   "h": 14.0,
+   "name": "panel",
    "ref": "f1",
    "role": "device",
-   "type": "rect",
-   "w": 34.0,
-   "x": 77.3,
-   "y": 73.5
+   "rotation": 0,
+   "type": "symbol",
+   "x": 97.62,
+   "y": 80.3
   },
   {
-   "h": 14.0,
+   "name": "breaker",
+   "ref": "f1",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 97.62,
+   "y": 132.36
+  },
+  {
+   "name": "panel",
    "ref": "f2",
    "role": "device",
-   "type": "rect",
-   "w": 34.0,
-   "x": 119.3,
-   "y": 73.5
+   "rotation": 0,
+   "type": "symbol",
+   "x": 207.3,
+   "y": 80.3
   },
   {
-   "h": 12.0,
+   "name": "breaker",
+   "ref": "f2",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 207.3,
+   "y": 132.36
+  },
+  {
+   "name": "breaker",
    "ref": "main",
    "role": "device",
-   "type": "rect",
-   "w": 44.0,
-   "x": 166.3,
-   "y": 113.5
+   "rotation": 0,
+   "type": "symbol",
+   "x": 282.59,
+   "y": 182.41
   },
   {
-   "h": 16.0,
+   "name": "mv-incoming",
    "ref": "mv-in",
    "role": "device",
-   "type": "rect",
-   "w": 44.0,
-   "x": 60.0,
-   "y": 181.5
+   "rotation": 0,
+   "type": "symbol",
+   "x": 43.17,
+   "y": 252.47
   },
   {
-   "h": 16.0,
+   "name": "mv-metering",
    "ref": "mv-meter",
    "role": "device",
-   "type": "rect",
-   "w": 44.0,
-   "x": 112.0,
-   "y": 181.5
+   "rotation": 0,
+   "type": "symbol",
+   "x": 158.69,
+   "y": 252.47
   },
   {
-   "h": 16.0,
+   "name": "mv-transformer",
    "ref": "mv-tr",
    "role": "device",
-   "type": "rect",
-   "w": 48.6,
-   "x": 164.0,
-   "y": 181.5
+   "rotation": 0,
+   "type": "symbol",
+   "x": 282.59,
+   "y": 252.47
   },
   {
-   "h": 14.0,
+   "name": "panel",
    "ref": "plant",
    "role": "device",
-   "type": "rect",
-   "w": 34.0,
-   "x": 161.3,
-   "y": 73.5
+   "rotation": 0,
+   "type": "symbol",
+   "x": 319.68,
+   "y": 80.3
   },
   {
-   "cx": 188.3,
-   "cy": 148.5,
-   "r": 7.0,
-   "ref": "tr1",
+   "name": "breaker",
+   "ref": "plant",
    "role": "device",
-   "type": "circle"
+   "rotation": 0,
+   "type": "symbol",
+   "x": 319.68,
+   "y": 132.36
   },
   {
-   "cx": 188.3,
-   "cy": 158.5,
-   "r": 7.0,
+   "name": "mv-metering",
+   "ref": "sheet",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 24.0,
+   "y": 32.0
+  },
+  {
+   "name": "mv-incoming",
+   "ref": "sheet",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 24.0,
+   "y": 47.0
+  },
+  {
+   "name": "transformer",
+   "ref": "sheet",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 77.25,
+   "y": 25.0
+  },
+  {
+   "name": "mv-transformer",
+   "ref": "sheet",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 77.25,
+   "y": 47.0
+  },
+  {
+   "name": "panel",
+   "ref": "sheet",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 135.25,
+   "y": 26.0
+  },
+  {
+   "name": "breaker",
+   "ref": "sheet",
+   "role": "device",
+   "rotation": 0,
+   "type": "symbol",
+   "x": 136.0,
+   "y": 42.0
+  },
+  {
+   "name": "transformer",
    "ref": "tr1",
    "role": "device",
-   "type": "circle"
+   "rotation": 0,
+   "type": "symbol",
+   "x": 282.59,
+   "y": 212.44
   },
   {
    "ref": "f1",
    "role": "wire",
    "type": "line",
-   "x1": 94.3,
-   "x2": 94.3,
-   "y1": 97.5,
-   "y2": 87.5
+   "x1": 97.62,
+   "x2": 97.62,
+   "y1": 132.36,
+   "y2": 92.3
+  },
+  {
+   "ref": "f1",
+   "role": "wire",
+   "type": "line",
+   "x1": 97.62,
+   "x2": 97.62,
+   "y1": 162.39,
+   "y2": 142.36
   },
   {
    "ref": "f2",
    "role": "wire",
    "type": "line",
-   "x1": 136.3,
-   "x2": 136.3,
-   "y1": 97.5,
-   "y2": 87.5
+   "x1": 207.3,
+   "x2": 207.3,
+   "y1": 132.36,
+   "y2": 92.3
+  },
+  {
+   "ref": "f2",
+   "role": "wire",
+   "type": "line",
+   "x1": 207.3,
+   "x2": 207.3,
+   "y1": 162.39,
+   "y2": 142.36
   },
   {
    "ref": "main",
    "role": "wire",
    "type": "line",
-   "x1": 60.0,
-   "x2": 212.6,
-   "y1": 97.5,
-   "y2": 97.5
+   "x1": 282.59,
+   "x2": 282.59,
+   "y1": 182.41,
+   "y2": 162.39
   },
   {
    "ref": "main",
    "role": "wire",
    "type": "line",
-   "x1": 188.3,
-   "x2": 188.3,
-   "y1": 113.5,
-   "y2": 97.5
-  },
-  {
-   "ref": "main",
-   "role": "wire",
-   "type": "line",
-   "x1": 188.3,
-   "x2": 188.3,
-   "y1": 141.5,
-   "y2": 125.5
+   "x1": 282.59,
+   "x2": 282.59,
+   "y1": 212.44,
+   "y2": 192.41
   },
   {
    "ref": "mv-in",
    "role": "wire",
    "type": "line",
-   "x1": 82.0,
-   "x2": 82.0,
-   "y1": 207.5,
-   "y2": 197.5
+   "x1": 43.17,
+   "x2": 43.17,
+   "y1": 278.5,
+   "y2": 258.47
   },
   {
    "ref": "mv-meter",
    "role": "wire",
    "type": "line",
-   "x1": 134.0,
-   "x2": 134.0,
-   "y1": 207.5,
-   "y2": 197.5
+   "x1": 158.69,
+   "x2": 158.69,
+   "y1": 278.5,
+   "y2": 258.47
   },
   {
    "ref": "mv-tr",
    "role": "wire",
    "type": "line",
-   "x1": 188.3,
-   "x2": 188.3,
-   "y1": 207.5,
-   "y2": 197.5
+   "x1": 282.59,
+   "x2": 282.59,
+   "y1": 278.5,
+   "y2": 258.47
   },
   {
    "ref": "plant",
    "role": "wire",
    "type": "line",
-   "x1": 178.3,
-   "x2": 178.3,
-   "y1": 97.5,
-   "y2": 87.5
+   "x1": 319.68,
+   "x2": 319.68,
+   "y1": 132.36,
+   "y2": 92.3
+  },
+  {
+   "ref": "plant",
+   "role": "wire",
+   "type": "line",
+   "x1": 319.68,
+   "x2": 319.68,
+   "y1": 162.39,
+   "y2": 142.36
+  },
+  {
+   "ref": "tr1",
+   "role": "wire",
+   "type": "line",
+   "x1": 282.59,
+   "x2": 282.59,
+   "y1": 246.47,
+   "y2": 226.44
+  },
+  {
+   "ref": "main",
+   "role": "bus",
+   "type": "line",
+   "x1": 91.62,
+   "x2": 325.68,
+   "y1": 162.39,
+   "y2": 162.39
   },
   {
    "ref": "sub",
-   "role": "wire",
+   "role": "bus",
    "type": "line",
-   "x1": 60.0,
-   "x2": 212.6,
-   "y1": 207.5,
-   "y2": 207.5
+   "x1": 37.17,
+   "x2": 288.59,
+   "y1": 278.5,
+   "y2": 278.5
   },
   {
-   "ref": "tr1",
-   "role": "wire",
-   "type": "line",
-   "x1": 188.3,
-   "x2": 188.3,
-   "y1": 181.5,
-   "y2": 165.5
+   "cx": 97.62,
+   "cy": 162.39,
+   "r": 0.9,
+   "ref": "main",
+   "role": "node",
+   "type": "circle"
   },
   {
-   "anchor": "mc",
-   "box_w": 13.8,
-   "content": {
-    "args": {
-     "a": "25",
-     "mm2": "6"
-    },
-    "key": "sub.feeder.data",
-    "literal": null
-   },
-   "height": 2.0,
-   "ref": "f1",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 94.3,
-   "y": 78.7
+   "cx": 207.3,
+   "cy": 162.39,
+   "r": 0.9,
+   "ref": "main",
+   "role": "node",
+   "type": "circle"
   },
   {
-   "anchor": "mc",
-   "box_w": 2.3,
-   "content": {
-    "args": {
-     "id": "f1"
-    },
-    "key": "sub.feeder.id",
-    "literal": null
-   },
-   "height": 2.0,
-   "ref": "f1",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 94.3,
-   "y": 82.3
+   "cx": 282.59,
+   "cy": 162.39,
+   "r": 0.9,
+   "ref": "main",
+   "role": "node",
+   "type": "circle"
   },
   {
-   "anchor": "mc",
-   "box_w": 13.8,
-   "content": {
-    "args": {
-     "a": "25",
-     "mm2": "6"
-    },
-    "key": "sub.feeder.data",
-    "literal": null
-   },
-   "height": 2.0,
-   "ref": "f2",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 136.3,
-   "y": 78.7
+   "cx": 319.68,
+   "cy": 162.39,
+   "r": 0.9,
+   "ref": "main",
+   "role": "node",
+   "type": "circle"
   },
   {
-   "anchor": "mc",
-   "box_w": 2.3,
-   "content": {
-    "args": {
-     "id": "f2"
-    },
-    "key": "sub.feeder.id",
-    "literal": null
-   },
-   "height": 2.0,
-   "ref": "f2",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 136.3,
-   "y": 82.3
+   "cx": 43.17,
+   "cy": 278.5,
+   "r": 0.9,
+   "ref": "sub",
+   "role": "node",
+   "type": "circle"
+  },
+  {
+   "cx": 158.69,
+   "cy": 278.5,
+   "r": 0.9,
+   "ref": "sub",
+   "role": "node",
+   "type": "circle"
+  },
+  {
+   "cx": 282.59,
+   "cy": 278.5,
+   "r": 0.9,
+   "ref": "sub",
+   "role": "node",
+   "type": "circle"
   },
   {
    "anchor": "ml",
-   "box_w": 16.5,
+   "box_w": 29.1,
    "content": {
     "args": {
-     "v": "400"
+     "mm2": "6",
+     "type": "cu-demo-5c"
     },
-    "key": "sub.lv_bus",
+    "key": "riser.cable",
     "literal": null
    },
-   "height": 2.0,
-   "ref": "main",
+   "height": 3.0,
+   "ref": "f1",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 20.0,
-   "y": 97.5
+   "x": 101.12,
+   "y": 112.33
   },
   {
-   "anchor": "mc",
-   "box_w": 28.0,
+   "anchor": "ml",
+   "box_w": 26.7,
+   "content": {
+    "args": {
+     "rated": "25",
+     "series": "mcb-demo-c"
+    },
+    "key": "riser.breaker",
+    "literal": null
+   },
+   "height": 3.0,
+   "ref": "f1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 101.12,
+   "y": 137.36
+  },
+  {
+   "anchor": "ml",
+   "box_w": 29.1,
+   "content": {
+    "args": {
+     "mm2": "6",
+     "type": "cu-demo-5c"
+    },
+    "key": "riser.cable",
+    "literal": null
+   },
+   "height": 3.0,
+   "ref": "f2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 210.8,
+   "y": 112.33
+  },
+  {
+   "anchor": "ml",
+   "box_w": 26.7,
+   "content": {
+    "args": {
+     "rated": "25",
+     "series": "mcb-demo-c"
+    },
+    "key": "riser.breaker",
+    "literal": null
+   },
+   "height": 3.0,
+   "ref": "f2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 210.8,
+   "y": 137.36
+  },
+  {
+   "anchor": "tl",
+   "box_w": 42.0,
    "content": {
     "args": {
      "a": "100",
@@ -372,17 +513,17 @@
     "key": "sub.lv_main.device",
     "literal": null
    },
-   "height": 2.0,
+   "height": 3.0,
    "ref": "main",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 188.3,
-   "y": 117.7
+   "x": 291.09,
+   "y": 186.01
   },
   {
-   "anchor": "mc",
-   "box_w": 19.2,
+   "anchor": "bl",
+   "box_w": 28.8,
    "content": {
     "args": {
      "id": "main"
@@ -390,17 +531,17 @@
     "key": "sub.lv_main",
     "literal": null
    },
-   "height": 2.0,
+   "height": 3.0,
    "ref": "main",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 188.3,
-   "y": 121.3
+   "x": 291.09,
+   "y": 188.81
   },
   {
-   "anchor": "mc",
-   "box_w": 16.9,
+   "anchor": "tl",
+   "box_w": 25.35,
    "content": {
     "args": {
      "id": "mv-in"
@@ -408,35 +549,17 @@
     "key": "sub.cell.incoming",
     "literal": null
    },
-   "height": 2.0,
+   "height": 3.0,
    "ref": "mv-in",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 82.0,
-   "y": 187.7
+   "x": 51.67,
+   "y": 251.07
   },
   {
-   "anchor": "mc",
-   "box_w": 28.8,
-   "content": {
-    "args": {
-     "label": "Incoming cell (example label)"
-    },
-    "key": "sub.cell.label",
-    "literal": null
-   },
-   "height": 2.0,
-   "ref": "mv-in",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 82.0,
-   "y": 191.3
-  },
-  {
-   "anchor": "mc",
-   "box_w": 21.9,
+   "anchor": "tl",
+   "box_w": 32.85,
    "content": {
     "args": {
      "id": "mv-meter"
@@ -444,35 +567,17 @@
     "key": "sub.cell.metering",
     "literal": null
    },
-   "height": 2.0,
+   "height": 3.0,
    "ref": "mv-meter",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 134.0,
-   "y": 187.7
+   "x": 167.19,
+   "y": 251.07
   },
   {
-   "anchor": "mc",
-   "box_w": 29.3,
-   "content": {
-    "args": {
-     "label": "Metering cell (example label)"
-    },
-    "key": "sub.cell.label",
-    "literal": null
-   },
-   "height": 2.0,
-   "ref": "mv-meter",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 134.0,
-   "y": 191.3
-  },
-  {
-   "anchor": "mc",
-   "box_w": 30.3,
+   "anchor": "tl",
+   "box_w": 45.45,
    "content": {
     "args": {
      "a": "630",
@@ -481,68 +586,147 @@
     "key": "sub.cell.transformer.rated",
     "literal": null
    },
-   "height": 2.0,
+   "height": 3.0,
    "ref": "mv-tr",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 188.3,
-   "y": 187.7
+   "x": 291.09,
+   "y": 251.07
   },
   {
-   "anchor": "mc",
-   "box_w": 44.6,
+   "anchor": "ml",
+   "box_w": 30.9,
    "content": {
     "args": {
-     "label": "Transformer protection cell (example label)"
+     "mm2": "16",
+     "type": "cu-demo-5c"
     },
-    "key": "sub.cell.label",
+    "key": "riser.cable",
     "literal": null
    },
-   "height": 2.0,
-   "ref": "mv-tr",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 188.3,
-   "y": 191.3
-  },
-  {
-   "anchor": "mc",
-   "box_w": 15.0,
-   "content": {
-    "args": {
-     "a": "50",
-     "mm2": "16"
-    },
-    "key": "sub.feeder.data",
-    "literal": null
-   },
-   "height": 2.0,
+   "height": 3.0,
    "ref": "plant",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 178.3,
-   "y": 78.7
+   "x": 323.18,
+   "y": 112.33
   },
   {
-   "anchor": "mc",
-   "box_w": 5.0,
+   "anchor": "ml",
+   "box_w": 26.7,
    "content": {
     "args": {
-     "id": "plant"
+     "rated": "50",
+     "series": "mcb-demo-c"
     },
-    "key": "sub.feeder.id",
+    "key": "riser.breaker",
     "literal": null
    },
-   "height": 2.0,
+   "height": 3.0,
    "ref": "plant",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 178.3,
-   "y": 82.3
+   "x": 323.18,
+   "y": 137.36
+  },
+  {
+   "anchor": "ml",
+   "box_w": 21.25,
+   "content": {
+    "args": {},
+    "key": "legend.mv-metering",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 38.0,
+   "y": 32.0
+  },
+  {
+   "anchor": "ml",
+   "box_w": 20.63,
+   "content": {
+    "args": {},
+    "key": "legend.mv-incoming",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 38.0,
+   "y": 47.0
+  },
+  {
+   "anchor": "ml",
+   "box_w": 19.13,
+   "content": {
+    "args": {},
+    "key": "legend.transformer",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 91.25,
+   "y": 32.0
+  },
+  {
+   "anchor": "ml",
+   "box_w": 26.0,
+   "content": {
+    "args": {},
+    "key": "legend.mv-transformer",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 91.25,
+   "y": 47.0
+  },
+  {
+   "anchor": "ml",
+   "box_w": 22.13,
+   "content": {
+    "args": {},
+    "key": "legend.panel",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 149.25,
+   "y": 32.0
+  },
+  {
+   "anchor": "ml",
+   "box_w": 32.38,
+   "content": {
+    "args": {},
+    "key": "legend.breaker",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 149.25,
+   "y": 47.0
   },
   {
    "anchor": "bl",
@@ -625,44 +809,8 @@
    "y": 26.25
   },
   {
-   "anchor": "ml",
-   "box_w": 18.6,
-   "content": {
-    "args": {
-     "kv": "34.5"
-    },
-    "key": "sub.mv_bus",
-    "literal": null
-   },
-   "height": 2.0,
-   "ref": "sub",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 20.0,
-   "y": 207.5
-  },
-  {
-   "anchor": "bl",
-   "box_w": 119.0,
-   "content": {
-    "args": {
-     "id": "sub"
-    },
-    "key": "sub.caption",
-    "literal": null
-   },
-   "height": 2.5,
-   "ref": "sub",
-   "role": "label",
-   "rotation": 0,
-   "type": "text",
-   "x": 20.0,
-   "y": 215.5
-  },
-  {
-   "anchor": "ml",
-   "box_w": 32.5,
+   "anchor": "tl",
+   "box_w": 48.75,
    "content": {
     "args": {
      "kva": "40.6",
@@ -671,17 +819,17 @@
     "key": "sub.tr.loading",
     "literal": null
    },
-   "height": 2.0,
+   "height": 3.0,
    "ref": "tr1",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 201.3,
-   "y": 149.9
+   "x": 291.09,
+   "y": 213.64
   },
   {
-   "anchor": "ml",
-   "box_w": 15.7,
+   "anchor": "tl",
+   "box_w": 23.55,
    "content": {
     "args": {
      "kv": "34.5",
@@ -690,17 +838,17 @@
     "key": "sub.tr.voltage",
     "literal": null
    },
-   "height": 2.0,
+   "height": 3.0,
    "ref": "tr1",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 201.3,
-   "y": 153.5
+   "x": 291.09,
+   "y": 218.04
   },
   {
-   "anchor": "ml",
-   "box_w": 29.3,
+   "anchor": "bl",
+   "box_w": 43.95,
    "content": {
     "args": {
      "group": "Dyn11",
@@ -711,13 +859,125 @@
     "key": "sub.tr.rating",
     "literal": null
    },
-   "height": 2.0,
+   "height": 3.0,
    "ref": "tr1",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 201.3,
-   "y": 157.1
+   "x": 291.09,
+   "y": 220.84
+  },
+  {
+   "anchor": "tc",
+   "box_w": 28.54,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Floor 1 offices"
+   },
+   "height": 3.5,
+   "ref": "f1",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 97.62,
+   "y": 78.9
+  },
+  {
+   "anchor": "tc",
+   "box_w": 28.54,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Floor 2 offices"
+   },
+   "height": 3.5,
+   "ref": "f2",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 207.3,
+   "y": 78.9
+  },
+  {
+   "anchor": "bl",
+   "box_w": 54.44,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Incoming cell (example label)"
+   },
+   "height": 3.5,
+   "ref": "mv-in",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 51.67,
+   "y": 253.87
+  },
+  {
+   "anchor": "bl",
+   "box_w": 55.38,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Metering cell (example label)"
+   },
+   "height": 3.5,
+   "ref": "mv-meter",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 167.19,
+   "y": 253.87
+  },
+  {
+   "anchor": "bl",
+   "box_w": 84.3,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Transformer protection cell (example label)"
+   },
+   "height": 3.5,
+   "ref": "mv-tr",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 291.09,
+   "y": 253.87
+  },
+  {
+   "anchor": "tc",
+   "box_w": 20.98,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Plant room"
+   },
+   "height": 3.5,
+   "ref": "plant",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 319.68,
+   "y": 78.9
+  },
+  {
+   "anchor": "tl",
+   "box_w": 16.04,
+   "content": {
+    "args": {},
+    "key": "legend.title",
+    "literal": null
+   },
+   "height": 3.0,
+   "ref": "sheet",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 14.0,
+   "y": 60.5
   },
   {
    "anchor": "bl",
@@ -771,6 +1031,90 @@
    "type": "text",
    "x": 374.5,
    "y": 13.25
+  },
+  {
+   "anchor": "tc",
+   "box_w": 2.88,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "f1"
+   },
+   "height": 2.5,
+   "ref": "f1",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 97.62,
+   "y": 74.0
+  },
+  {
+   "anchor": "tc",
+   "box_w": 2.88,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "f2"
+   },
+   "height": 2.5,
+   "ref": "f2",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 207.3,
+   "y": 74.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 20.63,
+   "content": {
+    "args": {
+     "v": "400"
+    },
+    "key": "sub.lv_bus",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "main",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 91.62,
+   "y": 163.99
+  },
+  {
+   "anchor": "tc",
+   "box_w": 6.25,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "plant"
+   },
+   "height": 2.5,
+   "ref": "plant",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 319.68,
+   "y": 74.0
+  },
+  {
+   "anchor": "tl",
+   "box_w": 119.0,
+   "content": {
+    "args": {
+     "id": "sub"
+    },
+    "key": "sub.caption",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 14.0,
+   "y": 22.5
   },
   {
    "anchor": "bl",
@@ -917,6 +1261,24 @@
    "type": "text",
    "x": 387.7,
    "y": 6.5
+  },
+  {
+   "anchor": "bl",
+   "box_w": 23.25,
+   "content": {
+    "args": {
+     "kv": "34.5"
+    },
+    "key": "sub.mv_bus",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sub",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 37.17,
+   "y": 280.1
   }
  ],
  "sheet": {
@@ -938,6 +1300,224 @@
   "width": 420.0
  },
  "spec_hash": "66507772cbf13aa43d1a473f920304abb90a3b150365455b1e4ff13b6ecad387",
- "symbols": {},
+ "symbols": {
+  "breaker": {
+   "ports": {
+    "in": [
+     0.0,
+     10.0
+    ],
+    "out": [
+     0.0,
+     0.0
+    ]
+   },
+   "shapes": [
+    {
+     "type": "line",
+     "x1": 0.0,
+     "x2": 0.0,
+     "y1": 0.0,
+     "y2": 3.0
+    },
+    {
+     "type": "line",
+     "x1": 0.0,
+     "x2": -2.5,
+     "y1": 3.0,
+     "y2": 7.5
+    },
+    {
+     "type": "line",
+     "x1": 0.0,
+     "x2": 0.0,
+     "y1": 7.0,
+     "y2": 10.0
+    },
+    {
+     "type": "line",
+     "x1": -1.0,
+     "x2": 1.0,
+     "y1": 6.0,
+     "y2": 8.0
+    },
+    {
+     "type": "line",
+     "x1": -1.0,
+     "x2": 1.0,
+     "y1": 8.0,
+     "y2": 6.0
+    }
+   ]
+  },
+  "mv-incoming": {
+   "ports": {
+    "in": [
+     0.0,
+     6.0
+    ],
+    "out": [
+     0.0,
+     -6.0
+    ]
+   },
+   "shapes": [
+    {
+     "h": 12.0,
+     "type": "rect",
+     "w": 12.0,
+     "x": -6.0,
+     "y": -6.0
+    },
+    {
+     "type": "line",
+     "x1": 0.0,
+     "x2": 0.0,
+     "y1": 4.0,
+     "y2": -1.0
+    },
+    {
+     "closed": true,
+     "points": [
+      [
+       -2.0,
+       -1.0
+      ],
+      [
+       2.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -4.0
+      ]
+     ],
+     "type": "polyline"
+    }
+   ]
+  },
+  "mv-metering": {
+   "ports": {
+    "in": [
+     0.0,
+     6.0
+    ],
+    "out": [
+     0.0,
+     -6.0
+    ]
+   },
+   "shapes": [
+    {
+     "h": 12.0,
+     "type": "rect",
+     "w": 12.0,
+     "x": -6.0,
+     "y": -6.0
+    },
+    {
+     "h": 6.0,
+     "type": "rect",
+     "w": 7.0,
+     "x": -3.5,
+     "y": -3.0
+    },
+    {
+     "type": "line",
+     "x1": -3.5,
+     "x2": 3.5,
+     "y1": 1.0,
+     "y2": 1.0
+    }
+   ]
+  },
+  "mv-transformer": {
+   "ports": {
+    "in": [
+     0.0,
+     6.0
+    ],
+    "out": [
+     0.0,
+     -6.0
+    ]
+   },
+   "shapes": [
+    {
+     "h": 12.0,
+     "type": "rect",
+     "w": 12.0,
+     "x": -6.0,
+     "y": -6.0
+    },
+    {
+     "cx": 0.0,
+     "cy": 1.4,
+     "r": 2.4,
+     "type": "circle"
+    },
+    {
+     "cx": 0.0,
+     "cy": -1.4,
+     "r": 2.4,
+     "type": "circle"
+    }
+   ]
+  },
+  "panel": {
+   "ports": {
+    "in": [
+     0.0,
+     12.0
+    ],
+    "out": [
+     0.0,
+     0.0
+    ]
+   },
+   "shapes": [
+    {
+     "h": 12.0,
+     "type": "rect",
+     "w": 20.0,
+     "x": -10.0,
+     "y": 0.0
+    },
+    {
+     "type": "line",
+     "x1": -10.0,
+     "x2": 10.0,
+     "y1": 0.0,
+     "y2": 12.0
+    }
+   ]
+  },
+  "transformer": {
+   "ports": {
+    "in": [
+     0.0,
+     14.0
+    ],
+    "out": [
+     0.0,
+     0.0
+    ]
+   },
+   "shapes": [
+    {
+     "cx": 0.0,
+     "cy": 9.5,
+     "r": 4.5,
+     "type": "circle"
+    },
+    {
+     "cx": 0.0,
+     "cy": 4.5,
+     "r": 4.5,
+     "type": "circle"
+    }
+   ]
+  }
+ },
  "version": 1
 }

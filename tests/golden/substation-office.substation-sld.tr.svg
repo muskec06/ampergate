@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" lang="tr">
 <desc>drawing: OG/AG tek hat şeması — Office substation; project: Example office with substation</desc>
+<defs>
+<symbol id="sym-breaker" overflow="visible"><line x1="0" y1="0" x2="0" y2="-3"/><line x1="0" y1="-3" x2="-2.5" y2="-7.5"/><line x1="0" y1="-7" x2="0" y2="-10"/><line x1="-1" y1="-6" x2="1" y2="-8"/><line x1="-1" y1="-8" x2="1" y2="-6"/></symbol>
+<symbol id="sym-mv-incoming" overflow="visible"><rect x="-6" y="-6" width="12" height="12"/><line x1="0" y1="-4" x2="0" y2="1"/><polygon points="-2,1 2,1 0,4"/></symbol>
+<symbol id="sym-mv-metering" overflow="visible"><rect x="-6" y="-6" width="12" height="12"/><rect x="-3.5" y="-3" width="7" height="6"/><line x1="-3.5" y1="-1" x2="3.5" y2="-1"/></symbol>
+<symbol id="sym-mv-transformer" overflow="visible"><rect x="-6" y="-6" width="12" height="12"/><circle cx="0" cy="-1.4" r="2.4"/><circle cx="0" cy="1.4" r="2.4"/></symbol>
+<symbol id="sym-panel" overflow="visible"><rect x="-10" y="-12" width="20" height="12"/><line x1="-10" y1="0" x2="10" y2="-12"/></symbol>
+<symbol id="sym-transformer" overflow="visible"><circle cx="0" cy="-9.5" r="4.5"/><circle cx="0" cy="-4.5" r="4.5"/></symbol>
+</defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <g data-role="frame" stroke="#000000" stroke-width="0.5" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
 <rect data-ref="sheet" x="5" y="5" width="410" height="287"/>
@@ -17,62 +25,96 @@
 <line data-ref="sheet" x1="373" y1="287" x2="373" y2="272"/>
 </g>
 <g data-role="device" stroke="#000000" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<rect data-ref="f1" x="77.3" y="209.5" width="34" height="14"/>
-<rect data-ref="f2" x="119.3" y="209.5" width="34" height="14"/>
-<rect data-ref="main" x="166.3" y="171.5" width="44" height="12"/>
-<rect data-ref="mv-in" x="60" y="99.5" width="44" height="16"/>
-<rect data-ref="mv-meter" x="112" y="99.5" width="44" height="16"/>
-<rect data-ref="mv-tr" x="164" y="99.5" width="48.6" height="16"/>
-<rect data-ref="plant" x="161.3" y="209.5" width="34" height="14"/>
-<circle data-ref="tr1" cx="188.3" cy="148.5" r="7"/>
-<circle data-ref="tr1" cx="188.3" cy="138.5" r="7"/>
+<use data-ref="f1" href="#sym-panel" transform="translate(97.62,216.7) rotate(0)"/>
+<use data-ref="f1" href="#sym-breaker" transform="translate(97.62,164.64) rotate(0)"/>
+<use data-ref="f2" href="#sym-panel" transform="translate(207.3,216.7) rotate(0)"/>
+<use data-ref="f2" href="#sym-breaker" transform="translate(207.3,164.64) rotate(0)"/>
+<use data-ref="main" href="#sym-breaker" transform="translate(282.59,114.59) rotate(0)"/>
+<use data-ref="mv-in" href="#sym-mv-incoming" transform="translate(43.17,44.53) rotate(0)"/>
+<use data-ref="mv-meter" href="#sym-mv-metering" transform="translate(158.69,44.53) rotate(0)"/>
+<use data-ref="mv-tr" href="#sym-mv-transformer" transform="translate(282.59,44.53) rotate(0)"/>
+<use data-ref="plant" href="#sym-panel" transform="translate(319.68,216.7) rotate(0)"/>
+<use data-ref="plant" href="#sym-breaker" transform="translate(319.68,164.64) rotate(0)"/>
+<use data-ref="sheet" href="#sym-mv-metering" transform="translate(24,265) rotate(0)"/>
+<use data-ref="sheet" href="#sym-mv-incoming" transform="translate(24,250) rotate(0)"/>
+<use data-ref="sheet" href="#sym-transformer" transform="translate(77.25,272) rotate(0)"/>
+<use data-ref="sheet" href="#sym-mv-transformer" transform="translate(77.25,250) rotate(0)"/>
+<use data-ref="sheet" href="#sym-panel" transform="translate(135.25,271) rotate(0)"/>
+<use data-ref="sheet" href="#sym-breaker" transform="translate(136,255) rotate(0)"/>
+<use data-ref="tr1" href="#sym-transformer" transform="translate(282.59,84.56) rotate(0)"/>
 </g>
 <g data-role="wire" stroke="#1f4e9c" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<line data-ref="f1" x1="94.3" y1="199.5" x2="94.3" y2="209.5"/>
-<line data-ref="f2" x1="136.3" y1="199.5" x2="136.3" y2="209.5"/>
-<line data-ref="main" x1="60" y1="199.5" x2="212.6" y2="199.5"/>
-<line data-ref="main" x1="188.3" y1="183.5" x2="188.3" y2="199.5"/>
-<line data-ref="main" x1="188.3" y1="155.5" x2="188.3" y2="171.5"/>
-<line data-ref="mv-in" x1="82" y1="89.5" x2="82" y2="99.5"/>
-<line data-ref="mv-meter" x1="134" y1="89.5" x2="134" y2="99.5"/>
-<line data-ref="mv-tr" x1="188.3" y1="89.5" x2="188.3" y2="99.5"/>
-<line data-ref="plant" x1="178.3" y1="199.5" x2="178.3" y2="209.5"/>
-<line data-ref="sub" x1="60" y1="89.5" x2="212.6" y2="89.5"/>
-<line data-ref="tr1" x1="188.3" y1="115.5" x2="188.3" y2="131.5"/>
+<line data-ref="f1" x1="97.62" y1="164.64" x2="97.62" y2="204.7"/>
+<line data-ref="f1" x1="97.62" y1="134.61" x2="97.62" y2="154.64"/>
+<line data-ref="f2" x1="207.3" y1="164.64" x2="207.3" y2="204.7"/>
+<line data-ref="f2" x1="207.3" y1="134.61" x2="207.3" y2="154.64"/>
+<line data-ref="main" x1="282.59" y1="114.59" x2="282.59" y2="134.61"/>
+<line data-ref="main" x1="282.59" y1="84.56" x2="282.59" y2="104.59"/>
+<line data-ref="mv-in" x1="43.17" y1="18.5" x2="43.17" y2="38.53"/>
+<line data-ref="mv-meter" x1="158.69" y1="18.5" x2="158.69" y2="38.53"/>
+<line data-ref="mv-tr" x1="282.59" y1="18.5" x2="282.59" y2="38.53"/>
+<line data-ref="plant" x1="319.68" y1="164.64" x2="319.68" y2="204.7"/>
+<line data-ref="plant" x1="319.68" y1="134.61" x2="319.68" y2="154.64"/>
+<line data-ref="tr1" x1="282.59" y1="50.53" x2="282.59" y2="70.56"/>
+</g>
+<g data-role="bus" stroke="#1f4e9c" stroke-width="1" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<line data-ref="main" x1="91.62" y1="134.61" x2="325.68" y2="134.61"/>
+<line data-ref="sub" x1="37.17" y1="18.5" x2="288.59" y2="18.5"/>
+</g>
+<g data-role="node" stroke="none" fill="#1f4e9c" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<circle data-ref="main" cx="97.62" cy="134.61" r="0.9"/>
+<circle data-ref="main" cx="207.3" cy="134.61" r="0.9"/>
+<circle data-ref="main" cx="282.59" cy="134.61" r="0.9"/>
+<circle data-ref="main" cx="319.68" cy="134.61" r="0.9"/>
+<circle data-ref="sub" cx="43.17" cy="18.5" r="0.9"/>
+<circle data-ref="sub" cx="158.69" cy="18.5" r="0.9"/>
+<circle data-ref="sub" cx="282.59" cy="18.5" r="0.9"/>
 </g>
 <g data-role="label" stroke="#000000" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<text data-ref="f1" x="94.3" y="218.9" font-size="2" text-anchor="middle" fill="#000000" stroke="none">25 A · 6 mm²</text>
-<text data-ref="f1" x="94.3" y="215.3" font-size="2" text-anchor="middle" fill="#000000" stroke="none">f1</text>
-<text data-ref="f2" x="136.3" y="218.9" font-size="2" text-anchor="middle" fill="#000000" stroke="none">25 A · 6 mm²</text>
-<text data-ref="f2" x="136.3" y="215.3" font-size="2" text-anchor="middle" fill="#000000" stroke="none">f2</text>
-<text data-ref="main" x="20" y="200.1" font-size="2" text-anchor="start" fill="#000000" stroke="none">AG bara 400 V</text>
-<text data-ref="main" x="188.3" y="179.9" font-size="2" text-anchor="middle" fill="#000000" stroke="none">mccb-demo-100-3p · 100 A</text>
-<text data-ref="main" x="188.3" y="176.3" font-size="2" text-anchor="middle" fill="#000000" stroke="none">AG ana giriş · main</text>
-<text data-ref="mv-in" x="82" y="109.9" font-size="2" text-anchor="middle" fill="#000000" stroke="none">Giriş · mv-in</text>
-<text data-ref="mv-in" x="82" y="106.3" font-size="2" text-anchor="middle" fill="#000000" stroke="none">Incoming cell (example label)</text>
-<text data-ref="mv-meter" x="134" y="109.9" font-size="2" text-anchor="middle" fill="#000000" stroke="none">Ölçü · mv-meter</text>
-<text data-ref="mv-meter" x="134" y="106.3" font-size="2" text-anchor="middle" fill="#000000" stroke="none">Metering cell (example label)</text>
-<text data-ref="mv-tr" x="188.3" y="109.9" font-size="2" text-anchor="middle" fill="#000000" stroke="none">Trafo · mv-tr · 630 A</text>
-<text data-ref="mv-tr" x="188.3" y="106.3" font-size="2" text-anchor="middle" fill="#000000" stroke="none">Transformer protection cell (example label)</text>
-<text data-ref="plant" x="178.3" y="218.9" font-size="2" text-anchor="middle" fill="#000000" stroke="none">50 A · 16 mm²</text>
-<text data-ref="plant" x="178.3" y="215.3" font-size="2" text-anchor="middle" fill="#000000" stroke="none">plant</text>
+<text data-ref="f1" x="101.12" y="185.57" font-size="3" text-anchor="start" fill="#000000" stroke="none">cu-demo-5c 6 mm²</text>
+<text data-ref="f1" x="101.12" y="160.54" font-size="3" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 25 A</text>
+<text data-ref="f2" x="210.8" y="185.57" font-size="3" text-anchor="start" fill="#000000" stroke="none">cu-demo-5c 6 mm²</text>
+<text data-ref="f2" x="210.8" y="160.54" font-size="3" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 25 A</text>
+<text data-ref="main" x="291.09" y="113.39" font-size="3" text-anchor="start" fill="#000000" stroke="none">mccb-demo-100-3p · 100 A</text>
+<text data-ref="main" x="291.09" y="107.59" font-size="3" text-anchor="start" fill="#000000" stroke="none">AG ana giriş · main</text>
+<text data-ref="mv-in" x="51.67" y="48.33" font-size="3" text-anchor="start" fill="#000000" stroke="none">Giriş · mv-in</text>
+<text data-ref="mv-meter" x="167.19" y="48.33" font-size="3" text-anchor="start" fill="#000000" stroke="none">Ölçü · mv-meter</text>
+<text data-ref="mv-tr" x="291.09" y="48.33" font-size="3" text-anchor="start" fill="#000000" stroke="none">Trafo · mv-tr · 630 A</text>
+<text data-ref="plant" x="323.18" y="185.57" font-size="3" text-anchor="start" fill="#000000" stroke="none">cu-demo-5c 16 mm²</text>
+<text data-ref="plant" x="323.18" y="160.54" font-size="3" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 50 A</text>
+<text data-ref="sheet" x="38" y="265.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">OG ölçü hücresi</text>
+<text data-ref="sheet" x="38" y="250.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">OG giriş hücresi</text>
+<text data-ref="sheet" x="91.25" y="265.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Transformatör</text>
+<text data-ref="sheet" x="91.25" y="250.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">OG trafo hücresi</text>
+<text data-ref="sheet" x="149.25" y="265.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Dağıtım panosu</text>
+<text data-ref="sheet" x="149.25" y="250.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Otomatik sigorta / şalter</text>
 <text data-ref="sheet" x="236.5" y="290.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Yetkili mühendisin incelemesi için taslak</text>
 <text data-ref="sheet" x="236.5" y="270.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Owner</text>
 <text data-ref="sheet" x="296.5" y="270.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Engineer</text>
 <text data-ref="sheet" x="344.5" y="282" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">ölçeksiz</text>
 <text data-ref="sheet" x="356.5" y="270.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">2026-12-25</text>
-<text data-ref="sub" x="20" y="90.1" font-size="2" text-anchor="start" fill="#000000" stroke="none">OG bara 34.5 kV</text>
-<text data-ref="sub" x="20" y="81" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Trafo merkezi sub: OG hücreleri ve değerleri spec'te verildiği gibidir, kontrol edilmedi. Ölçeksiz.</text>
-<text data-ref="tr1" x="201.3" y="147.7" font-size="2" text-anchor="start" fill="#000000" stroke="none">Talep 40.6 kVA, yüklenme %25.4</text>
-<text data-ref="tr1" x="201.3" y="144.1" font-size="2" text-anchor="start" fill="#000000" stroke="none">34.5 kV / 400 V</text>
-<text data-ref="tr1" x="201.3" y="140.5" font-size="2" text-anchor="start" fill="#000000" stroke="none">tr1: 160 kVA, Dyn11, u_k %4</text>
+<text data-ref="tr1" x="291.09" y="85.76" font-size="3" text-anchor="start" fill="#000000" stroke="none">Talep 40.6 kVA, yüklenme %25.4</text>
+<text data-ref="tr1" x="291.09" y="81.36" font-size="3" text-anchor="start" fill="#000000" stroke="none">34.5 kV / 400 V</text>
+<text data-ref="tr1" x="291.09" y="75.56" font-size="3" text-anchor="start" fill="#000000" stroke="none">tr1: 160 kVA, Dyn11, u_k %4</text>
 </g>
 <g data-role="heading" stroke="#000000" stroke-width="0.18" fill="none" font-weight="700" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<text data-ref="f1" x="97.62" y="220.9" font-size="3.5" text-anchor="middle" fill="#000000" stroke="none">Floor 1 offices</text>
+<text data-ref="f2" x="207.3" y="220.9" font-size="3.5" text-anchor="middle" fill="#000000" stroke="none">Floor 2 offices</text>
+<text data-ref="mv-in" x="51.67" y="42.43" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Incoming cell (example label)</text>
+<text data-ref="mv-meter" x="167.19" y="42.43" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Metering cell (example label)</text>
+<text data-ref="mv-tr" x="291.09" y="42.43" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Transformer protection cell (example label)</text>
+<text data-ref="plant" x="319.68" y="220.9" font-size="3.5" text-anchor="middle" fill="#000000" stroke="none">Plant room</text>
+<text data-ref="sheet" x="14" y="238.9" font-size="3" text-anchor="start" fill="#000000" stroke="none">Semboller</text>
 <text data-ref="sheet" x="236.5" y="282.6" font-size="4.5" text-anchor="start" fill="#000000" stroke="none">OG/AG tek hat şeması — Office substation</text>
 <text data-ref="sheet" x="281.5" y="258.8" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Example office with substation</text>
 <text data-ref="sheet" x="374.5" y="282.75" font-size="5" text-anchor="start" fill="#000000" stroke="none">1 / 1</text>
 </g>
 <g data-role="note" stroke="#5b6573" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<text data-ref="f1" x="97.62" y="225" font-size="2.5" text-anchor="middle" fill="#5b6573" stroke="none">f1</text>
+<text data-ref="f2" x="207.3" y="225" font-size="2.5" text-anchor="middle" fill="#5b6573" stroke="none">f2</text>
+<text data-ref="main" x="91.62" y="132.51" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">AG bara 400 V</text>
+<text data-ref="plant" x="319.68" y="225" font-size="2.5" text-anchor="middle" fill="#5b6573" stroke="none">plant</text>
+<text data-ref="sheet" x="14" y="276.5" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">Trafo merkezi sub: OG hücreleri ve değerleri spec'te verildiği gibidir, kontrol edilmedi. Ölçeksiz.</text>
 <text data-ref="sheet" x="236.5" y="274.4" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Çizim</text>
 <text data-ref="sheet" x="236.5" y="265.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Yapı sahibi</text>
 <text data-ref="sheet" x="236.5" y="250.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Proje bürosu</text>
@@ -82,5 +124,6 @@
 <text data-ref="sheet" x="356.5" y="265.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Tarih</text>
 <text data-ref="sheet" x="374.5" y="274.4" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Pafta no</text>
 <text data-ref="sheet" x="387.7" y="290.1" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Spec özeti: 66507772cbf1</text>
+<text data-ref="sub" x="37.17" y="16.4" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">OG bara 34.5 kV</text>
 </g>
 </svg>

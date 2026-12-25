@@ -13,7 +13,7 @@ from typer.testing import CliRunner
 from ampergate.calc import calculate
 from ampergate.cli import app
 from ampergate.data import load_pack
-from ampergate.drawing.model import Rect
+from ampergate.drawing.model import SymbolRef
 from ampergate.i18n.errors import AgError
 from ampergate.layout.generator_sld import layout_generator_sld
 from ampergate.rules.builtin import run_checks
@@ -121,8 +121,14 @@ def test_diagram_one_box_per_load() -> None:
     spec = parse_spec(data)
     drawing = layout_generator_sld(spec, calculate(spec))
     assert drawing is not None
-    boxes = {i.ref for i in drawing.items if isinstance(i, Rect) and i.role == "device"}
-    assert {"common", "floor1-1-k1", "gen", "main"} <= boxes
+    drawn = [(i.ref, i.name) for i in drawing.items if isinstance(i, SymbolRef) and i.ref != "sheet"]
+    assert sorted(drawn) == [
+        ("common", "panel"),
+        ("floor1-1-k1", "load"),
+        ("gen", "ats"),
+        ("gen", "generator"),
+        ("main", "network"),
+    ]
 
 
 def test_diagram_none_without_generator() -> None:

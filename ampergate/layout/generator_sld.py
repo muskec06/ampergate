@@ -1,63 +1,25 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 Mustafa Keceli
-"""Standby supply single-line block diagram (phase 10 step 04, D-078).
+"""Standby supply single-line diagram (phase 10 step 04, D-078; symbols D-103).
 
-Network supply (ref: the root panel, the supply point) and the generator (ref: generator id) on the
-top level, both wired into the transfer switch (ref: generator id) below; the transfer switch feeds
-a bus with one box per backed load (ref: panel or circuit id). Labels inside the boxes; sizes from
-generator_sld.yaml.
+Network supply (ref: the root panel, the supply point) and generator (ref: generator id) meet in
+the transfer switch (ref: generator id); below it the bus with one symbol per backed load (ref:
+panel or circuit id) with its apparent power. Not to scale.
 """
 
 from __future__ import annotations
 
-from functools import cache
-from importlib.resources import files
-from typing import cast
-
-import yaml
-from pydantic import BaseModel, ConfigDict
-
 from ampergate.calc.load import CalcResult
-from ampergate.drawing.model import Anchor, Drawing, Item, Line, Rect, Sheet, Text, TextContent
-from ampergate.drawing.textwidth import box_width
-from ampergate.layout.template import block_height, fit_sheet, load_template, title_block
-from ampergate.rules.builtin import spec_hash
+from ampergate.drawing.model import Drawing, TextContent
+from ampergate.layout.parts import Canvas, finish, key_label, literal_label, widest
+from ampergate.layout.single_line import bus, centres, circuit_kind, grid, id_note, plan, under, under_height
 from ampergate.spec.model import Spec
 
-
-class SldGrid(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
-    box_w: float
-    box_h: float
-    source_gap: float
-    level_gap: float
-    load_gap: float
-    margin: float
-    frame_inset: float
-    text_height: float
-    label_h: float
-    title_gap: float
-    block_gap: float
-
-
-@cache
-def grid() -> SldGrid:
-    text = files("ampergate.layout").joinpath("generator_sld.yaml").read_text(encoding="utf-8")
-    return SldGrid.model_validate(cast(object, yaml.safe_load(text)))
-
-
-def _text(ref: str, x: float, y: float, h: float, content: TextContent, anchor: Anchor = "mc") -> Text:
-    assert content.key is not None
-    return Text(
-        ref=ref,
-        role="label",
-        x=x,
-        y=y,
-        anchor=anchor,
-        height=h,
-        box_w=box_width(content.key, h, **content.args),
-        content=content,
-    )
+SOURCE = 12.0  # symbol heights (symbols.yaml)
+SWITCH = 14.0
+SWITCH_IN = 10.0  # x of the transfer switch inputs
+PANEL = 12.0
+LOAD = 6.5
 
 
 def layout_generator_sld(spec: Spec, calc: CalcResult) -> Drawing | None:
@@ -65,81 +27,64 @@ def layout_generator_sld(spec: Spec, calc: CalcResult) -> Drawing | None:
     if gr is None:
         return None
     g = grid()
+    h = g.text_height
     root = next(p.id for p in spec.panels if p.parent is None)
-    n = len(gr.loads)
-    loads_w = n * g.box_w + (n - 1) * g.load_gap
-    sources_w = 2 * g.box_w + g.source_gap
-    body_w = max(loads_w, sources_w)
-    body_h = 2 * g.level_gap + 3 * g.box_h + 4 * g.label_h
-    tpl = load_template(spec.project.template)
-    th = g.text_height
-    x0 = g.margin + 20
-    y0 = g.margin + block_height(spec, tpl) + g.block_gap
-    width, height = fit_sheet(
-        tpl,
-        max(x0 + body_w + 40 + g.margin, tpl.title_block.width + 2 * g.margin),
-        y0 + body_h + g.title_gap + 3 * th + g.margin,
-    )
-    cx = x0 + body_w / 2
-    top = y0 + body_h
-    items: list[Item] = []
-    # level 1: network and generator
-    ys = top - g.box_h
-    nx = cx - g.source_gap / 2 - g.box_w
-    gx = cx + g.source_gap / 2
     src = spec.supply.source
+    s = spec.supply
+    net = [key_label("gen.sld.network", g.heading_height, "heading")]
+    net_below = [key_label("riser.supply", h, phases=str(s.phases), voltage=f"{s.voltage_v:g}", system=s.system)]
     if src is not None and src.kind == "network" and src.ik_ka is not None:
-        net = TextContent(key="gen.sld.network_ik", args={"ik": f"{src.ik_ka:g}"})
-    else:
-        net = TextContent(key="gen.sld.network")
-    gen_label = TextContent(
-        key="gen.sld.generator",
-        args={"id": gr.id, "set": gr.chosen or "-", "kva": f"{gr.rated_kva or 0:g}"},
-    )
-    items += [
-        Rect(ref=root, role="device", x=nx, y=ys, w=g.box_w, h=g.box_h),
-        Rect(ref=gr.id, role="device", x=gx, y=ys, w=g.box_w, h=g.box_h),
-        _text(root, nx + g.box_w / 2, ys + g.box_h / 2, g.label_h, net),
-        _text(gr.id, gx + g.box_w / 2, ys + g.box_h / 2, g.label_h, gen_label),
+        net_below.append(key_label("gen.sld.ik", h, ik=f"{src.ik_ka:g}"))
+    gen = [key_label("gen.sld.generator", g.heading_height, "heading")]
+    gen_below = [key_label("gen.sld.set", h, set=gr.chosen or "-", kva=f"{gr.rated_kva or 0:g}"), id_note(gr.id)]
+    ats = key_label("gen.sld.ats", g.heading_height, "heading")
+    names = {p.id: literal_label(p.name, g.heading_height, "heading") for p in spec.panels}
+    names |= {c.id: circuit_kind(c.kind) for c in spec.circuits}
+    loads = [
+        (x, [names[x.id], key_label("gen.sld.kva", h, kva=f"{x.apparent_va / 1000:.1f}"), id_note(x.id)])
+        for x in gr.loads
     ]
-    # level 2: transfer switch
-    ya = ys - g.level_gap - g.box_h
-    ax = cx - g.box_w / 2
-    items += [
-        Rect(ref=gr.id, role="device", x=ax, y=ya, w=g.box_w, h=g.box_h),
-        _text(gr.id, cx, ya + g.box_h / 2, g.label_h, TextContent(key="gen.sld.ats")),
-        Line(ref=root, role="wire", x1=nx + g.box_w / 2, y1=ys, x2=cx - g.box_w / 4, y2=ya + g.box_h),
-        Line(ref=gr.id, role="wire", x1=gx + g.box_w / 2, y1=ys, x2=cx + g.box_w / 4, y2=ya + g.box_h),
-    ]
-    # level 3: bus and backed loads
-    yl = ya - g.level_gap - g.box_h
-    bus_y = yl + g.box_h + g.level_gap / 3
-    lx = cx - loads_w / 2
-    items.append(Line(ref=gr.id, role="wire", x1=cx, y1=ya, x2=cx, y2=bus_y))
-    if n > 1:
-        first, last = lx + g.box_w / 2, lx + loads_w - g.box_w / 2
-        items.append(Line(ref=gr.id, role="wire", x1=first, y1=bus_y, x2=last, y2=bus_y))
-    for i, load in enumerate(gr.loads):
-        x = lx + i * (g.box_w + g.load_gap)
-        label = TextContent(key="gen.sld.load", args={"id": load.id, "kva": f"{load.apparent_va / 1000:.1f}"})
-        items += [
-            Line(ref=load.id, role="wire", x1=x + g.box_w / 2, y1=bus_y, x2=x + g.box_w / 2, y2=yl + g.box_h),
-            Rect(ref=load.id, role="device", x=x, y=yl, w=g.box_w, h=g.box_h),
-            _text(load.id, x + g.box_w / 2, yl + g.box_h / 2, g.label_h, label),
-        ]
-    caption = TextContent(
-        key="gen.sld.caption",
-        args={"kva": f"{gr.required_kva:.1f}", "d": f"{gr.derating:g}"},
-    )
-    items.append(_text(gr.id, x0, top + g.title_gap, th, caption, anchor="bl"))
-    fi = g.frame_inset
-    items.append(Rect(ref="sheet", role="frame", x=fi, y=fi, w=width - 2 * fi, h=height - 2 * fi))
+    load_w = [max(20.0, widest(labels)) + g.column_gap for _, labels in loads]
+    text_w = max(widest([*net, *net_below]), widest([*gen, *gen_below]))
+    # Sources stand left and right of the switch, their texts outside.
+    source_x = 30.0
+    body_w = max(sum(load_w), 2 * (source_x + SOURCE / 2 + g.gap + text_w))
+    used = ["network", "generator", "ats"]
+    used += ["panel"] if any(x.kind == "panel" for x, _ in loads) else []
+    used += ["load"] if any(x.kind == "circuit" for x, _ in loads) else []
+    fixed = SOURCE + SWITCH + PANEL + max(under_height(labels) for _, labels in loads)
+    notes = [TextContent(key="gen.sld.caption", args={"kva": f"{gr.required_kva:.1f}", "d": f"{gr.derating:g}"})]
+    pl = plan(spec, body_w, fixed, 4, used, notes)
+    canvas = Canvas()
+
+    source_x *= pl.kx
+    y = pl.top - SOURCE
+    y_ats = y - 2 * pl.link - SWITCH
+    for ref, name, d, above, below in ((root, "network", -1, net, net_below), (gr.id, "generator", 1, gen, gen_below)):
+        x = pl.cx + d * source_x
+        canvas.symbol(ref, name, x, y)
+        canvas.stack(ref, x + d * (SOURCE / 2 + g.gap), y + SOURCE / 2, above, below, "l" if d > 0 else "r")
+        x_in = pl.cx + d * SWITCH_IN
+        canvas.wire(ref, (x, y), (x, y - pl.link), (x_in, y - pl.link), (x_in, y_ats + SWITCH))
+    canvas.symbol(gr.id, "ats", pl.cx, y_ats)
+    canvas.text(gr.id, pl.cx + SWITCH_IN + g.gap, y_ats + SWITCH / 2, ats, "ml")
+    y_bus = y_ats - pl.link
+    canvas.wire(gr.id, (pl.cx, y_ats), (pl.cx, y_bus))
+    xs = centres(load_w, pl.kx, pl.cx)
+    if len(loads) > 1:
+        canvas.node(gr.id, pl.cx, y_bus)
+        bus(canvas, gr.id, [pl.cx, *xs], y_bus)
+    y_end = y_bus - pl.link
+    for (load, labels), x in zip(loads, xs, strict=True):
+        if x != pl.cx:
+            canvas.node(gr.id, x, y_bus)
+        canvas.wire(load.id, (x, y_bus), (x, y_end))
+        if load.kind == "panel":
+            canvas.symbol(load.id, "panel", x, y_end - PANEL)
+            under(canvas, load.id, x, y_end - PANEL, labels)
+        else:
+            canvas.symbol(load.id, "load", x, y_end)
+            under(canvas, load.id, x, y_end - LOAD, labels)
+    canvas.items += pl.legend
     name = TextContent(key="drawing.title.generator_sld", args={"id": gr.id})
-    filled = {
-        "title": name,
-        "scale": TextContent(key="tb.scale.none"),
-        "sheet": TextContent(key="tb.sheet_of", args={"page": "1", "pages": "1"}),
-    }
-    items += title_block(spec, tpl, (width - fi, fi), filled, spec_hash(spec)[:12])
-    title = {"drawing": name, "project": TextContent(literal=spec.project.name)}
-    return Drawing(spec_hash=spec_hash(spec), sheet=Sheet(width=width, height=height, title=title), items=items)
+    return finish(spec, canvas, (pl.width, pl.height), name, g.frame_inset, used)

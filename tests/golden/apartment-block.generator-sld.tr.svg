@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" lang="tr">
 <desc>drawing: Yedek besleme tek hat şeması: gen; project: Example apartment block</desc>
+<defs>
+<symbol id="sym-ats" overflow="visible"><polyline points="-10,-14 -10,-10 -4.7,-10"/><polyline points="10,-14 10,-10 4.7,-10"/><circle cx="-4" cy="-10" r="0.7"/><circle cx="4" cy="-10" r="0.7"/><circle cx="0" cy="-3" r="0.7"/><line x1="0" y1="0" x2="0" y2="-2.3"/><line x1="-0.3" y1="-3.6" x2="-4" y2="-11.5"/></symbol>
+<symbol id="sym-generator" overflow="visible"><circle cx="0" cy="-6" r="6"/><path d="M 2.12 -8.12 A 3 3 0 1 0 3 -6"/><line x1="3" y1="-6" x2="0.8" y2="-6"/></symbol>
+<symbol id="sym-network" overflow="visible"><line x1="-5" y1="-12" x2="5" y2="-12"/><line x1="0" y1="-12" x2="0" y2="-5"/><polygon points="-2,-5 2,-5 0,0"/></symbol>
+<symbol id="sym-panel" overflow="visible"><rect x="-10" y="-12" width="20" height="12"/><line x1="-10" y1="0" x2="10" y2="-12"/></symbol>
+</defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <g data-role="frame" stroke="#000000" stroke-width="0.5" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
 <rect data-ref="sheet" x="5" y="5" width="410" height="287"/>
@@ -23,23 +29,30 @@
 <line data-ref="sheet" x1="375" y1="248.5" x2="375" y2="233.5"/>
 </g>
 <g data-role="device" stroke="#000000" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<rect data-ref="common" x="73" y="186.5" width="46" height="14"/>
-<rect data-ref="gen" x="73" y="138.5" width="46" height="14"/>
-<rect data-ref="gen" x="116" y="90.5" width="46" height="14"/>
-<rect data-ref="main" x="30" y="90.5" width="46" height="14"/>
+<use data-ref="common" href="#sym-panel" transform="translate(210,182.55) rotate(0)"/>
+<use data-ref="gen" href="#sym-ats" transform="translate(210,120.15) rotate(0)"/>
+<use data-ref="gen" href="#sym-generator" transform="translate(270,55.75) rotate(0)"/>
+<use data-ref="main" href="#sym-network" transform="translate(150,55.75) rotate(0)"/>
+<use data-ref="sheet" href="#sym-generator" transform="translate(24,271) rotate(0)"/>
+<use data-ref="sheet" href="#sym-network" transform="translate(24,256) rotate(0)"/>
+<use data-ref="sheet" href="#sym-panel" transform="translate(77.5,271) rotate(0)"/>
+<use data-ref="sheet" href="#sym-ats" transform="translate(77.5,257) rotate(0)"/>
 </g>
 <g data-role="wire" stroke="#1f4e9c" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<line data-ref="common" x1="96" y1="175.17" x2="96" y2="186.5"/>
-<line data-ref="gen" x1="96" y1="152.5" x2="96" y2="175.17"/>
-<line data-ref="gen" x1="139" y1="104.5" x2="107.5" y2="138.5"/>
-<line data-ref="main" x1="53" y1="104.5" x2="84.5" y2="138.5"/>
+<line data-ref="common" x1="210" y1="145.35" x2="210" y2="170.55"/>
+<line data-ref="gen" x1="210" y1="120.15" x2="210" y2="145.35"/>
+<polyline data-ref="gen" points="270,55.75 270,80.95 220,80.95 220,106.15"/>
+<polyline data-ref="main" points="150,55.75 150,80.95 200,80.95 200,106.15"/>
 </g>
 <g data-role="label" stroke="#000000" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<text data-ref="common" x="96" y="194.1" font-size="2" text-anchor="middle" fill="#000000" stroke="none">common 12.2 kVA</text>
-<text data-ref="gen" x="30" y="82" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Yedek besleme tek hat şeması; düşürme katsayısı 0.95 sonrası gereken 12.9 kVA</text>
-<text data-ref="gen" x="96" y="146.1" font-size="2" text-anchor="middle" fill="#000000" stroke="none">Transfer şalteri</text>
-<text data-ref="gen" x="139" y="98.1" font-size="2" text-anchor="middle" fill="#000000" stroke="none">gen: gen-demo-20 (20 kVA)</text>
-<text data-ref="main" x="53" y="98.1" font-size="2" text-anchor="middle" fill="#000000" stroke="none">Şebeke beslemesi (Ik 6 kA)</text>
+<text data-ref="common" x="210" y="191.25" font-size="3" text-anchor="middle" fill="#000000" stroke="none">12.2 kVA</text>
+<text data-ref="gen" x="278.5" y="53.55" font-size="3" text-anchor="start" fill="#000000" stroke="none">gen-demo-20, 20 kVA</text>
+<text data-ref="main" x="141.5" y="57.95" font-size="3" text-anchor="end" fill="#000000" stroke="none">Ik 6 kA</text>
+<text data-ref="main" x="141.5" y="53.55" font-size="3" text-anchor="end" fill="#000000" stroke="none">Besleme 3~ 400 V TN-C-S</text>
+<text data-ref="sheet" x="38" y="265.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Jeneratör</text>
+<text data-ref="sheet" x="38" y="250.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Şebeke beslemesi</text>
+<text data-ref="sheet" x="91.5" y="265.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Dağıtım panosu</text>
+<text data-ref="sheet" x="91.5" y="250.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Transfer şalteri</text>
 <text data-ref="sheet" x="236.5" y="290.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Yetkili mühendisin incelemesi için taslak</text>
 <text data-ref="sheet" x="236.5" y="270.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Owner</text>
 <text data-ref="sheet" x="236.5" y="246.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">0</text>
@@ -55,11 +68,19 @@
 <text data-ref="sheet" x="376.5" y="241.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Engineer</text>
 </g>
 <g data-role="heading" stroke="#000000" stroke-width="0.18" fill="none" font-weight="700" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<text data-ref="common" x="210" y="186.75" font-size="3.5" text-anchor="middle" fill="#000000" stroke="none">Common area panel</text>
+<text data-ref="gen" x="222.5" y="114.2" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Transfer şalteri</text>
+<text data-ref="gen" x="278.5" y="47.65" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Jeneratör</text>
+<text data-ref="main" x="141.5" y="47.65" font-size="3.5" text-anchor="end" fill="#000000" stroke="none">Şebeke beslemesi</text>
+<text data-ref="sheet" x="14" y="238.9" font-size="3" text-anchor="start" fill="#000000" stroke="none">Semboller</text>
 <text data-ref="sheet" x="236.5" y="282.72" font-size="4.9" text-anchor="start" fill="#000000" stroke="none">Yedek besleme tek hat şeması: gen</text>
 <text data-ref="sheet" x="281.5" y="258.8" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Example apartment block</text>
 <text data-ref="sheet" x="374.5" y="282.75" font-size="5" text-anchor="start" fill="#000000" stroke="none">1 / 1</text>
 </g>
 <g data-role="note" stroke="#5b6573" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<text data-ref="common" x="210" y="195.25" font-size="2.5" text-anchor="middle" fill="#5b6573" stroke="none">common</text>
+<text data-ref="gen" x="278.5" y="57.55" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">gen</text>
+<text data-ref="sheet" x="14" y="276.5" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">Yedek besleme tek hat şeması; düşürme katsayısı 0.95 sonrası gereken 12.9 kVA</text>
 <text data-ref="sheet" x="236.5" y="274.4" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Çizim</text>
 <text data-ref="sheet" x="236.5" y="265.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Yapı sahibi</text>
 <text data-ref="sheet" x="236.5" y="250.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Proje bürosu</text>

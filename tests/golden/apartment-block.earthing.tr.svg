@@ -1,84 +1,106 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210" lang="tr">
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" lang="tr">
 <desc>drawing: Topraklama şeması; project: Example apartment block</desc>
 <defs>
-<symbol id="sym-earth" overflow="visible"><line x1="0" y1="0" x2="0" y2="3"/><line x1="-3" y1="3" x2="3" y2="3"/><line x1="-2" y1="4" x2="2" y2="4"/><line x1="-1" y1="5" x2="1" y2="5"/></symbol>
-<symbol id="sym-terminal" overflow="visible"><rect x="-15" y="-4" width="30" height="4"/></symbol>
+<symbol id="sym-earth-foundation" overflow="visible"><line x1="0" y1="0" x2="0" y2="8.5"/><polygon points="-10,6 -6,6 -6,5 6,5 6,6 10,6 10,12 -10,12"/><line x1="-8.5" y1="8.5" x2="8.5" y2="8.5"/><circle cx="0" cy="8.5" r="0.7"/></symbol>
+<symbol id="sym-earth-rod" overflow="visible"><rect x="-0.8" y="0" width="1.6" height="10"/><polyline points="-0.8,10 0,12 0.8,10"/></symbol>
+<symbol id="sym-terminal" overflow="visible"><rect x="-10" y="-4" width="20" height="4"/><circle cx="-6" cy="-2" r="0.8"/><circle cx="-2" cy="-2" r="0.8"/><circle cx="2" cy="-2" r="0.8"/><circle cx="6" cy="-2" r="0.8"/></symbol>
 </defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
+<g data-role="zone" stroke="none" fill="#f4f6f9" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<rect data-ref="sheet" x="5" y="120.8" width="410" height="104.7"/>
+</g>
 <g data-role="frame" stroke="#000000" stroke-width="0.5" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<rect data-ref="sheet" x="5" y="5" width="287" height="200"/>
-<rect data-ref="sheet" x="112" y="146.5" width="180" height="58.5"/>
-<line data-ref="sheet" x1="112" y1="185" x2="292" y2="185"/>
-<line data-ref="sheet" x1="112" y1="161.5" x2="292" y2="161.5"/>
+<rect data-ref="sheet" x="5" y="5" width="410" height="287"/>
+<rect data-ref="sheet" x="235" y="233.5" width="180" height="58.5"/>
+<line data-ref="sheet" x1="235" y1="272" x2="415" y2="272"/>
+<line data-ref="sheet" x1="235" y1="248.5" x2="415" y2="248.5"/>
 </g>
 <g data-role="table" stroke="#000000" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<line data-ref="sheet" x1="112" y1="200" x2="292" y2="200"/>
-<line data-ref="sheet" x1="112" y1="176.5" x2="292" y2="176.5"/>
-<line data-ref="sheet" x1="112" y1="156.5" x2="292" y2="156.5"/>
-<line data-ref="sheet" x1="112" y1="151.5" x2="292" y2="151.5"/>
-<line data-ref="sheet" x1="124" y1="161.5" x2="124" y2="146.5"/>
-<line data-ref="sheet" x1="148" y1="161.5" x2="148" y2="146.5"/>
-<line data-ref="sheet" x1="157" y1="176.5" x2="157" y2="161.5"/>
-<line data-ref="sheet" x1="172" y1="185" x2="172" y2="176.5"/>
-<line data-ref="sheet" x1="220" y1="200" x2="220" y2="185"/>
-<line data-ref="sheet" x1="232" y1="185" x2="232" y2="176.5"/>
-<line data-ref="sheet" x1="250" y1="200" x2="250" y2="185"/>
-<line data-ref="sheet" x1="252" y1="161.5" x2="252" y2="146.5"/>
+<line data-ref="sheet" x1="5" y1="120.8" x2="415" y2="120.8"/>
+<line data-ref="sheet" x1="235" y1="287" x2="415" y2="287"/>
+<line data-ref="sheet" x1="235" y1="263.5" x2="415" y2="263.5"/>
+<line data-ref="sheet" x1="235" y1="243.5" x2="415" y2="243.5"/>
+<line data-ref="sheet" x1="235" y1="238.5" x2="415" y2="238.5"/>
+<line data-ref="sheet" x1="247" y1="248.5" x2="247" y2="233.5"/>
+<line data-ref="sheet" x1="271" y1="248.5" x2="271" y2="233.5"/>
+<line data-ref="sheet" x1="280" y1="263.5" x2="280" y2="248.5"/>
+<line data-ref="sheet" x1="295" y1="272" x2="295" y2="263.5"/>
+<line data-ref="sheet" x1="343" y1="287" x2="343" y2="272"/>
+<line data-ref="sheet" x1="355" y1="272" x2="355" y2="263.5"/>
+<line data-ref="sheet" x1="373" y1="287" x2="373" y2="272"/>
+<line data-ref="sheet" x1="375" y1="248.5" x2="375" y2="233.5"/>
 </g>
 <g data-role="device" stroke="#000000" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<use data-ref="e-found" href="#sym-earth" transform="translate(40,70) rotate(0)"/>
-<use data-ref="e-rod1" href="#sym-earth" transform="translate(85,70) rotate(0)"/>
-<use data-ref="sheet" href="#sym-terminal" transform="translate(40,30) rotate(0)"/>
+<use data-ref="e-found" href="#sym-earth-foundation" transform="translate(159.6,146) rotate(0)"/>
+<use data-ref="e-rod1" href="#sym-earth-rod" transform="translate(265.51,146) rotate(0)"/>
+<use data-ref="sheet" href="#sym-earth-foundation" transform="translate(24,259) rotate(0)"/>
+<use data-ref="sheet" href="#sym-terminal" transform="translate(24,252) rotate(0)"/>
+<use data-ref="sheet" href="#sym-earth-rod" transform="translate(84.5,244) rotate(0)"/>
+<use data-ref="sheet" href="#sym-terminal" transform="translate(210,70.4) rotate(0)"/>
 </g>
 <g data-role="wire" stroke="#1f4e9c" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<line data-ref="e-found" x1="40" y1="50" x2="40" y2="70"/>
-<line data-ref="e-rod1" x1="85" y1="50" x2="85" y2="70"/>
-<line data-ref="sheet" x1="40" y1="50" x2="85" y2="50"/>
-<line data-ref="sheet" x1="40" y1="30" x2="40" y2="50"/>
+<line data-ref="e-found" x1="159.6" y1="95.6" x2="159.6" y2="146"/>
+<line data-ref="e-rod1" x1="265.51" y1="95.6" x2="265.51" y2="146"/>
+<line data-ref="sheet" x1="210" y1="70.4" x2="210" y2="95.6"/>
+</g>
+<g data-role="bus" stroke="#1f4e9c" stroke-width="1" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<line data-ref="sheet" x1="153.6" y1="95.6" x2="271.51" y2="95.6"/>
+</g>
+<g data-role="node" stroke="none" fill="#1f4e9c" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<circle data-ref="sheet" cx="159.6" cy="95.6" r="0.9"/>
+<circle data-ref="sheet" cx="210" cy="95.6" r="0.9"/>
+<circle data-ref="sheet" cx="265.51" cy="95.6" r="0.9"/>
 </g>
 <g data-role="label" stroke="#000000" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<text data-ref="e-found" x="30" y="91.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">R = 2.22 Ω</text>
-<text data-ref="e-found" x="30" y="86.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Temel topraklayıcı</text>
-<text data-ref="e-found" x="30" y="81.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">e-found</text>
-<text data-ref="e-rod1" x="75" y="91.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">R = 60.52 Ω</text>
-<text data-ref="e-rod1" x="75" y="86.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Çubuk topraklayıcı</text>
-<text data-ref="e-rod1" x="75" y="81.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">e-rod1</text>
-<text data-ref="sheet" x="10" y="98.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Toplam direnç 2.14 Ω (etkileşimsiz) ile 2.22 Ω (en iyi tek topraklayıcı) arasında; etkileşim hesaplanmadı.</text>
-<text data-ref="sheet" x="57" y="28.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Ana topraklama barası</text>
-<text data-ref="sheet" x="113.5" y="203.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Yetkili mühendisin incelemesi için taslak</text>
-<text data-ref="sheet" x="113.5" y="183.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Owner</text>
-<text data-ref="sheet" x="113.5" y="159.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">0</text>
-<text data-ref="sheet" x="113.5" y="154.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">1</text>
-<text data-ref="sheet" x="125.5" y="159.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">2026-12-24</text>
-<text data-ref="sheet" x="125.5" y="154.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">2026-12-25</text>
-<text data-ref="sheet" x="149.5" y="159.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Draft, first issue</text>
-<text data-ref="sheet" x="149.5" y="154.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Storeys added to panels</text>
-<text data-ref="sheet" x="173.5" y="183.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Engineer</text>
-<text data-ref="sheet" x="221.5" y="195" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">ölçeksiz</text>
-<text data-ref="sheet" x="233.5" y="183.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">2026-12-24</text>
-<text data-ref="sheet" x="253.5" y="159.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Engineer</text>
-<text data-ref="sheet" x="253.5" y="154.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Engineer</text>
+<text data-ref="e-found" x="159.6" y="171.1" font-size="3" text-anchor="middle" fill="#000000" stroke="none">R = 2.22 Ω</text>
+<text data-ref="e-found" x="159.6" y="166.7" font-size="3" text-anchor="middle" fill="#000000" stroke="none">L 80 m, derinlik 0.8 m</text>
+<text data-ref="e-rod1" x="265.51" y="171.1" font-size="3" text-anchor="middle" fill="#000000" stroke="none">R = 60.52 Ω</text>
+<text data-ref="e-rod1" x="265.51" y="166.7" font-size="3" text-anchor="middle" fill="#000000" stroke="none">L 1.5 m</text>
+<text data-ref="sheet" x="38" y="265.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Temel topraklayıcı</text>
+<text data-ref="sheet" x="38" y="250.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Ana topraklama barası</text>
+<text data-ref="sheet" x="98.5" y="250.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Çubuk topraklayıcı</text>
+<text data-ref="sheet" x="236.5" y="290.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Yetkili mühendisin incelemesi için taslak</text>
+<text data-ref="sheet" x="236.5" y="270.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Owner</text>
+<text data-ref="sheet" x="236.5" y="246.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">0</text>
+<text data-ref="sheet" x="236.5" y="241.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">1</text>
+<text data-ref="sheet" x="248.5" y="246.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">2026-12-24</text>
+<text data-ref="sheet" x="248.5" y="241.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">2026-12-25</text>
+<text data-ref="sheet" x="272.5" y="246.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Draft, first issue</text>
+<text data-ref="sheet" x="272.5" y="241.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Storeys added to panels</text>
+<text data-ref="sheet" x="296.5" y="270.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Engineer</text>
+<text data-ref="sheet" x="344.5" y="282" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">ölçeksiz</text>
+<text data-ref="sheet" x="356.5" y="270.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">2026-12-24</text>
+<text data-ref="sheet" x="376.5" y="246.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Engineer</text>
+<text data-ref="sheet" x="376.5" y="241.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Engineer</text>
 </g>
 <g data-role="heading" stroke="#000000" stroke-width="0.18" fill="none" font-weight="700" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<text data-ref="sheet" x="113.5" y="195.75" font-size="5" text-anchor="start" fill="#000000" stroke="none">Topraklama şeması</text>
-<text data-ref="sheet" x="158.5" y="171.8" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Example apartment block</text>
-<text data-ref="sheet" x="251.5" y="195.75" font-size="5" text-anchor="start" fill="#000000" stroke="none">1 / 1</text>
+<text data-ref="e-found" x="159.6" y="162.2" font-size="3.5" text-anchor="middle" fill="#000000" stroke="none">Temel topraklayıcı</text>
+<text data-ref="e-rod1" x="265.51" y="162.2" font-size="3.5" text-anchor="middle" fill="#000000" stroke="none">Çubuk topraklayıcı</text>
+<text data-ref="sheet" x="14" y="238.9" font-size="3" text-anchor="start" fill="#000000" stroke="none">Semboller</text>
+<text data-ref="sheet" x="210" y="62.7" font-size="3.5" text-anchor="middle" fill="#000000" stroke="none">Ana topraklama barası</text>
+<text data-ref="sheet" x="236.5" y="282.75" font-size="5" text-anchor="start" fill="#000000" stroke="none">Topraklama şeması</text>
+<text data-ref="sheet" x="281.5" y="258.8" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Example apartment block</text>
+<text data-ref="sheet" x="374.5" y="282.75" font-size="5" text-anchor="start" fill="#000000" stroke="none">1 / 1</text>
 </g>
 <g data-role="note" stroke="#5b6573" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<text data-ref="sheet" x="113.5" y="187.4" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Çizim</text>
-<text data-ref="sheet" x="113.5" y="178.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Yapı sahibi</text>
-<text data-ref="sheet" x="113.5" y="163.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Proje bürosu</text>
-<text data-ref="sheet" x="113.5" y="149.6" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Rev.</text>
-<text data-ref="sheet" x="125.5" y="149.6" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Tarih</text>
-<text data-ref="sheet" x="149.5" y="149.6" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Revizyon</text>
-<text data-ref="sheet" x="158.5" y="163.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Proje</text>
-<text data-ref="sheet" x="173.5" y="178.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Projeyi yapan</text>
-<text data-ref="sheet" x="221.5" y="187.4" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Ölçek</text>
-<text data-ref="sheet" x="233.5" y="178.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Tarih</text>
-<text data-ref="sheet" x="251.5" y="187.4" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Pafta no</text>
-<text data-ref="sheet" x="253.5" y="149.6" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Yapan</text>
-<text data-ref="sheet" x="265" y="203.1" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Spec özeti: bb1d18f262dd</text>
-<text data-ref="sheet" x="284.4" y="187.4" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Rev. 1</text>
+<text data-ref="e-found" x="159.6" y="175.1" font-size="2.5" text-anchor="middle" fill="#5b6573" stroke="none">e-found</text>
+<text data-ref="e-rod1" x="265.51" y="175.1" font-size="2.5" text-anchor="middle" fill="#5b6573" stroke="none">e-rod1</text>
+<text data-ref="sheet" x="14" y="276.5" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">Toplam direnç 2.14 Ω (etkileşimsiz) ile 2.22 Ω (en iyi tek topraklayıcı) arasında; etkileşim hesaplanmadı.</text>
+<text data-ref="sheet" x="14" y="118.7" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">Zemin</text>
+<text data-ref="sheet" x="236.5" y="274.4" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Çizim</text>
+<text data-ref="sheet" x="236.5" y="265.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Yapı sahibi</text>
+<text data-ref="sheet" x="236.5" y="250.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Proje bürosu</text>
+<text data-ref="sheet" x="236.5" y="236.6" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Rev.</text>
+<text data-ref="sheet" x="248.5" y="236.6" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Tarih</text>
+<text data-ref="sheet" x="272.5" y="236.6" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Revizyon</text>
+<text data-ref="sheet" x="281.5" y="250.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Proje</text>
+<text data-ref="sheet" x="296.5" y="265.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Projeyi yapan</text>
+<text data-ref="sheet" x="344.5" y="274.4" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Ölçek</text>
+<text data-ref="sheet" x="356.5" y="265.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Tarih</text>
+<text data-ref="sheet" x="374.5" y="274.4" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Pafta no</text>
+<text data-ref="sheet" x="376.5" y="236.6" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Yapan</text>
+<text data-ref="sheet" x="388" y="290.1" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Spec özeti: bb1d18f262dd</text>
+<text data-ref="sheet" x="407.4" y="274.4" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Rev. 1</text>
 </g>
 </svg>

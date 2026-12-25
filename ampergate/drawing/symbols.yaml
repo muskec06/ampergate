@@ -59,12 +59,110 @@ capacitor:
 relay:
   ports: {in: [0, 10]}
   shapes:
-    - {type: rect, x: -8, y: 0, w: 16, h: 10}
-    - {type: line, x1: -8, y1: 0, x2: 8, y2: 10}
+    - {type: rect, x: -6, y: 0, w: 12, h: 10}
+    - {type: arc, cx: 0, cy: 3, r: 4, start_deg: 0, end_deg: 180}
+    - {type: line, x1: 0, y1: 3, x2: 2, y2: 5.5}
 terminal:
   ports: {in: [0, 4], out: [0, 0]}
   shapes:
-    - {type: rect, x: -15, y: 0, w: 30, h: 4}
+    - {type: rect, x: -10, y: 0, w: 20, h: 4}
+    - {type: circle, cx: -6, cy: 2, r: 0.8}
+    - {type: circle, cx: -2, cy: 2, r: 0.8}
+    - {type: circle, cx: 2, cy: 2, r: 0.8}
+    - {type: circle, cx: 6, cy: 2, r: 0.8}
+transformer:
+  ports: {in: [0, 14], out: [0, 0]}
+  shapes:
+    - {type: circle, cx: 0, cy: 9.5, r: 4.5}
+    - {type: circle, cx: 0, cy: 4.5, r: 4.5}
+generator:
+  ports: {out: [0, 0]}
+  shapes:
+    - {type: circle, cx: 0, cy: 6, r: 6}
+    - {type: arc, cx: 0, cy: 6, r: 3, start_deg: 45, end_deg: 360}
+    - {type: line, x1: 3, y1: 6, x2: 0.8, y2: 6}
+network:
+  ports: {out: [0, 0]}
+  shapes:
+    - {type: line, x1: -5, y1: 12, x2: 5, y2: 12}
+    - {type: line, x1: 0, y1: 12, x2: 0, y2: 5}
+    - {type: polyline, points: [[-2, 5], [2, 5], [0, 0]], closed: true}
+ats:
+  ports: {in: [-10, 14], in2: [10, 14], out: [0, 0]}
+  shapes:
+    - {type: polyline, points: [[-10, 14], [-10, 10], [-4.7, 10]]}
+    - {type: polyline, points: [[10, 14], [10, 10], [4.7, 10]]}
+    - {type: circle, cx: -4, cy: 10, r: 0.7}
+    - {type: circle, cx: 4, cy: 10, r: 0.7}
+    - {type: circle, cx: 0, cy: 3, r: 0.7}
+    - {type: line, x1: 0, y1: 0, x2: 0, y2: 2.3}
+    - {type: line, x1: -0.3, y1: 3.6, x2: -4, y2: 11.5}
+# MV cells: the kind of the cell, centred like the boxes below.
+mv-incoming:
+  ports: {in: [0, 6], out: [0, -6]}
+  shapes:
+    - {type: rect, x: -6, y: -6, w: 12, h: 12}
+    - {type: line, x1: 0, y1: 4, x2: 0, y2: -1}
+    - {type: polyline, points: [[-2, -1], [2, -1], [0, -4]], closed: true}
+mv-metering:
+  ports: {in: [0, 6], out: [0, -6]}
+  shapes:
+    - {type: rect, x: -6, y: -6, w: 12, h: 12}
+    - {type: rect, x: -3.5, y: -3, w: 7, h: 6}
+    - {type: line, x1: -3.5, y1: 1, x2: 3.5, y2: 1}
+mv-protection:
+  ports: {in: [0, 6], out: [0, -6]}
+  shapes:
+    - {type: rect, x: -6, y: -6, w: 12, h: 12}
+    - {type: line, x1: 0, y1: -4, x2: 0, y2: -2}
+    - {type: line, x1: 0, y1: -2, x2: -2, y2: 1.8}
+    - {type: line, x1: 0, y1: 2, x2: 0, y2: 4}
+    - {type: line, x1: -1, y1: 1, x2: 1, y2: 3}
+    - {type: line, x1: -1, y1: 3, x2: 1, y2: 1}
+mv-coupling:
+  ports: {in: [0, 6], out: [0, -6]}
+  shapes:
+    - {type: rect, x: -6, y: -6, w: 12, h: 12}
+    - {type: line, x1: -4, y1: 0, x2: -2, y2: 0}
+    - {type: line, x1: -2, y1: 0, x2: 1.8, y2: 2}
+    - {type: line, x1: 2, y1: 0, x2: 4, y2: 0}
+mv-transformer:
+  ports: {in: [0, 6], out: [0, -6]}
+  shapes:
+    - {type: rect, x: -6, y: -6, w: 12, h: 12}
+    - {type: circle, cx: 0, cy: 1.4, r: 2.4}
+    - {type: circle, cx: 0, cy: -1.4, r: 2.4}
+# Earth electrodes by type, hanging from the earthing conductor.
+earth-rod:
+  ports: {in: [0, 0]}
+  shapes:
+    - {type: rect, x: -0.8, y: -10, w: 1.6, h: 10}
+    - {type: polyline, points: [[-0.8, -10], [0, -12], [0.8, -10]]}
+earth-strip:
+  ports: {in: [0, 0]}
+  shapes:
+    - {type: line, x1: 0, y1: 0, x2: 0, y2: -9}
+    - {type: rect, x: -10, y: -10.5, w: 20, h: 1.5}
+earth-plate:
+  ports: {in: [0, 0]}
+  shapes:
+    - {type: line, x1: 0, y1: 0, x2: 0, y2: -4}
+    - {type: rect, x: -4, y: -12, w: 8, h: 8}
+    - {type: line, x1: -4, y1: -12, x2: 4, y2: -4}
+    - {type: line, x1: -4, y1: -4, x2: 4, y2: -12}
+earth-ring:
+  ports: {in: [0, 0]}
+  shapes:
+    - {type: line, x1: 0, y1: 0, x2: 0, y2: -5}
+    - {type: rect, x: -9, y: -12, w: 18, h: 7}
+    - {type: rect, x: -8, y: -11, w: 16, h: 5}
+earth-foundation:
+  ports: {in: [0, 0]}
+  shapes:
+    - {type: line, x1: 0, y1: 0, x2: 0, y2: -8.5}
+    - {type: polyline, points: [[-10, -6], [-6, -6], [-6, -5], [6, -5], [6, -6], [10, -6], [10, -12], [-10, -12]], closed: true}
+    - {type: line, x1: -8.5, y1: -8.5, x2: 8.5, y2: -8.5}
+    - {type: circle, cx: 0, cy: -8.5, r: 0.7}
 # Boxes of the weak-current and plumbing risers: centred, so that a branch can enter from either side.
 branch-box:
   ports: {in: [0, -3], out: [0, 3]}
