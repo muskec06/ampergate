@@ -64,7 +64,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 06-phase15-gate — done (see note)
+### 06-phase15-gate — done (89ed34e)
 - What exists: scripts/gate_phase15.py (overlap, wires, inside, text fit, text size, `fill`), `Text.lines` + drawing/lines.py `single_lines`, parts.py `wrapped`, panel_front.py `panel_groups`/`layout_panels`; sets of 20 and 6 sheets
 - Next step will use: owner's new phase or real data for the open items
 - Run: uv run python scripts/gate_phase15.py --no-ci-check

@@ -38,7 +38,7 @@
 | [04b-single-line](steps/phase-15/04b-single-line.md) | done | 43408a9 |
 | [05a-panel-fronts](steps/phase-15/05a-panel-fronts.md) | done | fa2336c |
 | [05b-tables-and-plan](steps/phase-15/05b-tables-and-plan.md) | done | a5e6466 |
-| [06-phase15-gate](steps/phase-15/06-phase15-gate.md) | done | (see note) |
+| [06-phase15-gate](steps/phase-15/06-phase15-gate.md) | done | 89ed34e |
 
 ### 04b-single-line — done (43408a9)
 - What exists: layout/single_line.py (`plan`, `centres`, `bus`, `under`), single_line.yaml, new substation_sld, generator_sld, compensation, earthing layouts; symbols transformer, generator, network, ats, mv-*, earth-*; tests/test_single_line.py
