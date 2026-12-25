@@ -6,7 +6,7 @@
 <symbol id="sym-terminal" overflow="visible"><rect x="-15" y="-4" width="30" height="4"/></symbol>
 </defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<g data-role="frame" stroke="#000000" stroke-width="0.5" fill="none" stroke-linecap="round" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<g data-role="frame" stroke="#000000" stroke-width="0.5" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
 <rect data-ref="sheet" x="5" y="5" width="287" height="200"/>
 <rect data-ref="sheet" x="162" y="151" width="130" height="54"/>
 <rect data-ref="sheet" x="162" y="199" width="130" height="6"/>
@@ -19,18 +19,18 @@
 <rect data-ref="sheet" x="162" y="157" width="130" height="6"/>
 <line data-ref="sheet" x1="202" y1="193" x2="202" y2="157"/>
 </g>
-<g data-role="device" stroke="#000000" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<g data-role="device" stroke="#000000" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
 <use data-ref="e-found" href="#sym-earth" transform="translate(40,70) rotate(0)"/>
 <use data-ref="e-rod1" href="#sym-earth" transform="translate(85,70) rotate(0)"/>
 <use data-ref="sheet" href="#sym-terminal" transform="translate(40,30) rotate(0)"/>
 </g>
-<g data-role="wire" stroke="#1f4e9c" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<g data-role="wire" stroke="#1f4e9c" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
 <line data-ref="e-found" x1="40" y1="50" x2="40" y2="70"/>
 <line data-ref="e-rod1" x1="85" y1="50" x2="85" y2="70"/>
 <line data-ref="sheet" x1="40" y1="50" x2="85" y2="50"/>
 <line data-ref="sheet" x1="40" y1="30" x2="40" y2="50"/>
 </g>
-<g data-role="label" stroke="#000000" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<g data-role="label" stroke="#000000" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
 <text data-ref="e-found" x="30" y="91.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">R = 2.22 Ω</text>
 <text data-ref="e-found" x="30" y="86.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Foundation electrode</text>
 <text data-ref="e-found" x="30" y="81.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">e-found</text>
@@ -40,7 +40,7 @@
 <text data-ref="sheet" x="10" y="98.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Combined resistance between 2.14 Ω (no coupling) and 2.22 Ω (best single electrode); coupling not calculated.</text>
 <text data-ref="sheet" x="57" y="28.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Main earthing terminal</text>
 <text data-ref="sheet" x="163" y="202.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Draft for review by a licensed engineer</text>
-<text data-ref="sheet" x="163" y="196.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Spec hash: 6ca795aa06e0</text>
+<text data-ref="sheet" x="163" y="196.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Spec hash: 4fac1ff0cb4c</text>
 <text data-ref="sheet" x="163" y="190.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Sheet</text>
 <text data-ref="sheet" x="163" y="184.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Scale</text>
 <text data-ref="sheet" x="163" y="178.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Date</text>

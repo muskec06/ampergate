@@ -43,8 +43,16 @@ def test_audit_and_layers() -> None:
     auditor = doc.audit()
     assert not auditor.has_errors and not auditor.has_fixes
     layers = Counter(e.dxf.layer for e in doc.modelspace())
-    assert layers == {"AG-LABEL": 89, "AG-DEVICE": 36, "AG-WIRE": 17, "AG-FRAME": 11}
-    assert {b.name for b in doc.blocks if b.name.startswith("AG-")} == {"AG-BREAKER", "AG-METER", "AG-PANEL"}
+    want = {"AG-LABEL", "AG-HEADING", "AG-NOTE", "AG-DEVICE", "AG-WIRE", "AG-FRAME"}
+    assert set(layers) == want | {"AG-ZONE", "AG-GRID", "AG-BUS", "AG-NODE"}
+    # A filled role is a solid hatch plus its outline.
+    assert layers["AG-ZONE"] == 2 * 4 and layers["AG-GRID"] == 8 and layers["AG-BUS"] == 1
+    assert {b.name for b in doc.blocks if b.name.startswith("AG-")} == {
+        "AG-BREAKER",
+        "AG-EARTH",
+        "AG-METER",
+        "AG-PANEL",
+    }
 
 
 def test_spec_payload_round_trip() -> None:

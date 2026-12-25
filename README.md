@@ -9,7 +9,7 @@ Deterministic code calculates, checks, lays out and draws. Drawings are kept
 in a small diffable format (AGD) and rendered to SVG and DXF. Interface in
 English, output in English or Turkish.
 
-**Status:** early development; phases 0-14 of docs/PROJECT.md are done. The calculations, findings,
+**Status:** early development; phases 0-14 of docs/PROJECT.md are done, phase 15 (drawing quality) runs. The calculations, findings,
 tables and drawings listed below work end to end on the example specs (AGD, SVG, DXF, PDF, XLSX,
 HTML; English and Turkish). Every limit, cable, breaker, pipe and catalogue value shipped so far is
 illustrative or unverified, and no real project has been compared yet: the output is not usable for

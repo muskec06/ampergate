@@ -1,171 +1,275 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="841mm" height="594mm" viewBox="0 0 841 594" lang="tr">
+<svg xmlns="http://www.w3.org/2000/svg" width="594mm" height="420mm" viewBox="0 0 594 420" lang="tr">
 <desc>drawing: Kolon şeması; project: Example apartment block</desc>
 <defs>
 <symbol id="sym-breaker" overflow="visible"><line x1="0" y1="0" x2="0" y2="-3"/><line x1="0" y1="-3" x2="-2.5" y2="-7.5"/><line x1="0" y1="-7" x2="0" y2="-10"/><line x1="-1" y1="-6" x2="1" y2="-8"/><line x1="-1" y1="-8" x2="1" y2="-6"/></symbol>
+<symbol id="sym-earth" overflow="visible"><line x1="0" y1="0" x2="0" y2="3"/><line x1="-3" y1="3" x2="3" y2="3"/><line x1="-2" y1="4" x2="2" y2="4"/><line x1="-1" y1="5" x2="1" y2="5"/></symbol>
 <symbol id="sym-meter" overflow="visible"><line x1="0" y1="0" x2="0" y2="-1"/><rect x="-4" y="-9" width="8" height="8"/><line x1="-4" y1="-6.5" x2="4" y2="-6.5"/><line x1="0" y1="-9" x2="0" y2="-10"/></symbol>
 <symbol id="sym-panel" overflow="visible"><rect x="-10" y="-12" width="20" height="12"/><line x1="-10" y1="0" x2="10" y2="-12"/></symbol>
 </defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<g data-role="frame" stroke="#000000" stroke-width="0.5" fill="none" stroke-linecap="round" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
-<rect data-ref="sheet" x="5" y="5" width="831" height="584"/>
-<rect data-ref="sheet" x="706" y="535" width="130" height="54"/>
-<rect data-ref="sheet" x="706" y="583" width="130" height="6"/>
-<rect data-ref="sheet" x="706" y="577" width="130" height="6"/>
-<rect data-ref="sheet" x="706" y="571" width="130" height="6"/>
-<rect data-ref="sheet" x="706" y="565" width="130" height="6"/>
-<rect data-ref="sheet" x="706" y="559" width="130" height="6"/>
-<rect data-ref="sheet" x="706" y="553" width="130" height="6"/>
-<rect data-ref="sheet" x="706" y="547" width="130" height="6"/>
-<rect data-ref="sheet" x="706" y="541" width="130" height="6"/>
-<line data-ref="sheet" x1="746" y1="577" x2="746" y2="541"/>
+<g data-role="zone" stroke="none" fill="#f4f6f9" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<rect data-ref="sheet" x="5" y="238.69" width="584" height="111.31"/>
+<rect data-ref="sheet" x="5" y="162.46" width="584" height="38.11"/>
+<rect data-ref="sheet" x="5" y="86.23" width="584" height="38.11"/>
+<rect data-ref="sheet" x="5" y="10" width="584" height="38.11"/>
 </g>
-<g data-role="device" stroke="#000000" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
-<use data-ref="common" href="#sym-panel" transform="translate(620.5,115) rotate(0)"/>
-<use data-ref="common" href="#sym-meter" transform="translate(620.5,87) rotate(0)"/>
-<use data-ref="common" href="#sym-breaker" transform="translate(620.5,63) rotate(0)"/>
-<use data-ref="floor1-1" href="#sym-panel" transform="translate(20,115) rotate(0)"/>
-<use data-ref="floor1-1" href="#sym-meter" transform="translate(20,87) rotate(0)"/>
-<use data-ref="floor1-1" href="#sym-breaker" transform="translate(20,63) rotate(0)"/>
-<use data-ref="floor1-2" href="#sym-panel" transform="translate(79.75,115) rotate(0)"/>
-<use data-ref="floor1-2" href="#sym-meter" transform="translate(79.75,87) rotate(0)"/>
-<use data-ref="floor1-2" href="#sym-breaker" transform="translate(79.75,63) rotate(0)"/>
-<use data-ref="floor2-1" href="#sym-panel" transform="translate(139.5,115) rotate(0)"/>
-<use data-ref="floor2-1" href="#sym-meter" transform="translate(139.5,87) rotate(0)"/>
-<use data-ref="floor2-1" href="#sym-breaker" transform="translate(139.5,63) rotate(0)"/>
-<use data-ref="floor2-2" href="#sym-panel" transform="translate(199.25,115) rotate(0)"/>
-<use data-ref="floor2-2" href="#sym-meter" transform="translate(199.25,87) rotate(0)"/>
-<use data-ref="floor2-2" href="#sym-breaker" transform="translate(199.25,63) rotate(0)"/>
-<use data-ref="floor3-1" href="#sym-panel" transform="translate(259,115) rotate(0)"/>
-<use data-ref="floor3-1" href="#sym-meter" transform="translate(259,87) rotate(0)"/>
-<use data-ref="floor3-1" href="#sym-breaker" transform="translate(259,63) rotate(0)"/>
-<use data-ref="floor3-2" href="#sym-panel" transform="translate(319.25,115) rotate(0)"/>
-<use data-ref="floor3-2" href="#sym-meter" transform="translate(319.25,87) rotate(0)"/>
-<use data-ref="floor3-2" href="#sym-breaker" transform="translate(319.25,63) rotate(0)"/>
-<use data-ref="floor4-1" href="#sym-panel" transform="translate(379.5,115) rotate(0)"/>
-<use data-ref="floor4-1" href="#sym-meter" transform="translate(379.5,87) rotate(0)"/>
-<use data-ref="floor4-1" href="#sym-breaker" transform="translate(379.5,63) rotate(0)"/>
-<use data-ref="floor4-2" href="#sym-panel" transform="translate(439.75,115) rotate(0)"/>
-<use data-ref="floor4-2" href="#sym-meter" transform="translate(439.75,87) rotate(0)"/>
-<use data-ref="floor4-2" href="#sym-breaker" transform="translate(439.75,63) rotate(0)"/>
-<use data-ref="floor5-1" href="#sym-panel" transform="translate(500,115) rotate(0)"/>
-<use data-ref="floor5-1" href="#sym-meter" transform="translate(500,87) rotate(0)"/>
-<use data-ref="floor5-1" href="#sym-breaker" transform="translate(500,63) rotate(0)"/>
-<use data-ref="floor5-2" href="#sym-panel" transform="translate(560.25,115) rotate(0)"/>
-<use data-ref="floor5-2" href="#sym-meter" transform="translate(560.25,87) rotate(0)"/>
-<use data-ref="floor5-2" href="#sym-breaker" transform="translate(560.25,63) rotate(0)"/>
-<use data-ref="lift" href="#sym-panel" transform="translate(623.25,187) rotate(0)"/>
-<use data-ref="lift" href="#sym-breaker" transform="translate(623.25,135) rotate(0)"/>
-<use data-ref="main" href="#sym-panel" transform="translate(320.25,43) rotate(0)"/>
+<g data-role="grid" stroke="#8a94a3" stroke-width="0.18" fill="none" stroke-dasharray="6 1.5 1 1.5" stroke-linecap="butt" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<line data-ref="sheet" x1="5" y1="350" x2="589" y2="350"/>
+<line data-ref="sheet" x1="5" y1="238.69" x2="589" y2="238.69"/>
+<line data-ref="sheet" x1="5" y1="200.57" x2="589" y2="200.57"/>
+<line data-ref="sheet" x1="5" y1="162.46" x2="589" y2="162.46"/>
+<line data-ref="sheet" x1="5" y1="124.34" x2="589" y2="124.34"/>
+<line data-ref="sheet" x1="5" y1="86.23" x2="589" y2="86.23"/>
+<line data-ref="sheet" x1="5" y1="48.11" x2="589" y2="48.11"/>
+<line data-ref="sheet" x1="5" y1="10" x2="589" y2="10"/>
 </g>
-<g data-role="wire" stroke="#1f4e9c" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
-<line data-ref="common" x1="620.5" y1="121" x2="623.25" y2="121"/>
-<line data-ref="common" x1="620.5" y1="115" x2="620.5" y2="121"/>
-<line data-ref="common" x1="620.5" y1="49" x2="620.5" y2="103"/>
-<line data-ref="floor1-1" x1="20" y1="49" x2="20" y2="103"/>
-<line data-ref="floor1-2" x1="79.75" y1="49" x2="79.75" y2="103"/>
-<line data-ref="floor2-1" x1="139.5" y1="49" x2="139.5" y2="103"/>
-<line data-ref="floor2-2" x1="199.25" y1="49" x2="199.25" y2="103"/>
-<line data-ref="floor3-1" x1="259" y1="49" x2="259" y2="103"/>
-<line data-ref="floor3-2" x1="319.25" y1="49" x2="319.25" y2="103"/>
-<line data-ref="floor4-1" x1="379.5" y1="49" x2="379.5" y2="103"/>
-<line data-ref="floor4-2" x1="439.75" y1="49" x2="439.75" y2="103"/>
-<line data-ref="floor5-1" x1="500" y1="49" x2="500" y2="103"/>
-<line data-ref="floor5-2" x1="560.25" y1="49" x2="560.25" y2="103"/>
-<line data-ref="lift" x1="623.25" y1="121" x2="623.25" y2="175"/>
-<line data-ref="main" x1="20" y1="49" x2="620.5" y2="49"/>
-<line data-ref="main" x1="320.25" y1="43" x2="320.25" y2="49"/>
-<line data-ref="main" x1="320.25" y1="15" x2="320.25" y2="31"/>
+<g data-role="frame" stroke="#000000" stroke-width="0.5" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<rect data-ref="sheet" x="5" y="5" width="584" height="410"/>
+<rect data-ref="sheet" x="459" y="361" width="130" height="54"/>
+<rect data-ref="sheet" x="459" y="409" width="130" height="6"/>
+<rect data-ref="sheet" x="459" y="403" width="130" height="6"/>
+<rect data-ref="sheet" x="459" y="397" width="130" height="6"/>
+<rect data-ref="sheet" x="459" y="391" width="130" height="6"/>
+<rect data-ref="sheet" x="459" y="385" width="130" height="6"/>
+<rect data-ref="sheet" x="459" y="379" width="130" height="6"/>
+<rect data-ref="sheet" x="459" y="373" width="130" height="6"/>
+<rect data-ref="sheet" x="459" y="367" width="130" height="6"/>
+<line data-ref="sheet" x1="499" y1="403" x2="499" y2="367"/>
 </g>
-<g data-role="label" stroke="#000000" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
-<text data-ref="common" x="624.5" y="69.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">trifaze sayaç </text>
-<text data-ref="common" x="624.5" y="64.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L 5.0 m, ΔU 0.20 % (Σ 0.20 %)</text>
-<text data-ref="common" x="624.5" y="59.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-5c 4 mm²</text>
-<text data-ref="common" x="624.5" y="54.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 25 A</text>
-<text data-ref="common" x="632.5" y="111" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Pd 10.84 kW, I 17.64 A</text>
-<text data-ref="common" x="632.5" y="106.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Common area panel (common)</text>
-<text data-ref="floor1-1" x="24" y="69.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">monofaze sayaç </text>
-<text data-ref="floor1-1" x="24" y="64.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L 6.0 m, ΔU 0.23 % (Σ 0.23 %)</text>
-<text data-ref="floor1-1" x="24" y="59.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
-<text data-ref="floor1-1" x="24" y="54.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
-<text data-ref="floor1-1" x="32" y="111" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
-<text data-ref="floor1-1" x="32" y="106.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 1 flat 1 (floor1-1)</text>
-<text data-ref="floor1-2" x="83.75" y="69.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">monofaze sayaç </text>
-<text data-ref="floor1-2" x="83.75" y="64.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L 6.0 m, ΔU 0.23 % (Σ 0.23 %)</text>
-<text data-ref="floor1-2" x="83.75" y="59.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
-<text data-ref="floor1-2" x="83.75" y="54.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
-<text data-ref="floor1-2" x="91.75" y="111" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
-<text data-ref="floor1-2" x="91.75" y="106.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 1 flat 2 (floor1-2)</text>
-<text data-ref="floor2-1" x="143.5" y="69.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">monofaze sayaç </text>
-<text data-ref="floor2-1" x="143.5" y="64.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L 9.0 m, ΔU 0.34 % (Σ 0.34 %)</text>
-<text data-ref="floor2-1" x="143.5" y="59.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
-<text data-ref="floor2-1" x="143.5" y="54.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
-<text data-ref="floor2-1" x="151.5" y="111" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
-<text data-ref="floor2-1" x="151.5" y="106.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 2 flat 1 (floor2-1)</text>
-<text data-ref="floor2-2" x="203.25" y="69.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">monofaze sayaç </text>
-<text data-ref="floor2-2" x="203.25" y="64.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L 9.0 m, ΔU 0.34 % (Σ 0.34 %)</text>
-<text data-ref="floor2-2" x="203.25" y="59.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
-<text data-ref="floor2-2" x="203.25" y="54.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
-<text data-ref="floor2-2" x="211.25" y="111" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
-<text data-ref="floor2-2" x="211.25" y="106.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 2 flat 2 (floor2-2)</text>
-<text data-ref="floor3-1" x="263" y="69.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">monofaze sayaç </text>
-<text data-ref="floor3-1" x="263" y="64.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L 12.0 m, ΔU 0.46 % (Σ 0.46 %)</text>
-<text data-ref="floor3-1" x="263" y="59.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
-<text data-ref="floor3-1" x="263" y="54.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
-<text data-ref="floor3-1" x="271" y="111" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
-<text data-ref="floor3-1" x="271" y="106.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 3 flat 1 (floor3-1)</text>
-<text data-ref="floor3-2" x="323.25" y="69.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">monofaze sayaç </text>
-<text data-ref="floor3-2" x="323.25" y="64.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L 12.0 m, ΔU 0.46 % (Σ 0.46 %)</text>
-<text data-ref="floor3-2" x="323.25" y="59.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
-<text data-ref="floor3-2" x="323.25" y="54.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
-<text data-ref="floor3-2" x="331.25" y="111" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
-<text data-ref="floor3-2" x="331.25" y="106.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 3 flat 2 (floor3-2)</text>
-<text data-ref="floor4-1" x="383.5" y="69.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">monofaze sayaç </text>
-<text data-ref="floor4-1" x="383.5" y="64.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L 15.0 m, ΔU 0.57 % (Σ 0.57 %)</text>
-<text data-ref="floor4-1" x="383.5" y="59.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
-<text data-ref="floor4-1" x="383.5" y="54.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
-<text data-ref="floor4-1" x="391.5" y="111" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
-<text data-ref="floor4-1" x="391.5" y="106.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 4 flat 1 (floor4-1)</text>
-<text data-ref="floor4-2" x="443.75" y="69.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">monofaze sayaç </text>
-<text data-ref="floor4-2" x="443.75" y="64.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L 15.0 m, ΔU 0.57 % (Σ 0.57 %)</text>
-<text data-ref="floor4-2" x="443.75" y="59.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
-<text data-ref="floor4-2" x="443.75" y="54.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
-<text data-ref="floor4-2" x="451.75" y="111" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
-<text data-ref="floor4-2" x="451.75" y="106.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 4 flat 2 (floor4-2)</text>
-<text data-ref="floor5-1" x="504" y="69.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">monofaze sayaç </text>
-<text data-ref="floor5-1" x="504" y="64.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L 18.0 m, ΔU 0.69 % (Σ 0.69 %)</text>
-<text data-ref="floor5-1" x="504" y="59.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
-<text data-ref="floor5-1" x="504" y="54.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
-<text data-ref="floor5-1" x="512" y="111" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
-<text data-ref="floor5-1" x="512" y="106.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 5 flat 1 (floor5-1)</text>
-<text data-ref="floor5-2" x="564.25" y="69.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">monofaze sayaç </text>
-<text data-ref="floor5-2" x="564.25" y="64.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L 18.0 m, ΔU 0.69 % (Σ 0.69 %)</text>
-<text data-ref="floor5-2" x="564.25" y="59.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
-<text data-ref="floor5-2" x="564.25" y="54.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
-<text data-ref="floor5-2" x="572.25" y="111" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
-<text data-ref="floor5-2" x="572.25" y="106.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 5 flat 2 (floor5-2)</text>
-<text data-ref="lift" x="627.25" y="136.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L 30.0 m, ΔU 1.02 % (Σ 1.21 %)</text>
-<text data-ref="lift" x="627.25" y="131.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-5c 2.5 mm²</text>
-<text data-ref="lift" x="627.25" y="126.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 16 A</text>
-<text data-ref="lift" x="635.25" y="183" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Pd 7.50 kW, I 12.03 A</text>
-<text data-ref="lift" x="635.25" y="178.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Lift panel (lift)</text>
-<text data-ref="main" x="324.25" y="17" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Besleme 3~ 400 V TN-C-S</text>
-<text data-ref="main" x="332.25" y="39" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Pd 59.78 kW, I 89.71 A</text>
-<text data-ref="main" x="332.25" y="34.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Main panel (main)</text>
-<text data-ref="sheet" x="707" y="586.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Yetkili mühendisin incelemesi için taslak</text>
-<text data-ref="sheet" x="707" y="580.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Spec özeti: 6ca795aa06e0</text>
-<text data-ref="sheet" x="707" y="574.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Pafta no</text>
-<text data-ref="sheet" x="707" y="568.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Ölçek</text>
-<text data-ref="sheet" x="707" y="562.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Tarih</text>
-<text data-ref="sheet" x="707" y="556.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Projeyi yapan</text>
-<text data-ref="sheet" x="707" y="550.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Yapı sahibi</text>
-<text data-ref="sheet" x="707" y="544.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Proje</text>
-<text data-ref="sheet" x="707" y="539.05" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Kolon şeması</text>
-<text data-ref="sheet" x="747" y="574.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">1 / 1</text>
-<text data-ref="sheet" x="747" y="568.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">ölçeksiz</text>
-<text data-ref="sheet" x="747" y="562.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">2026-12-24</text>
-<text data-ref="sheet" x="747" y="556.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Engineer</text>
-<text data-ref="sheet" x="747" y="550.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Owner</text>
-<text data-ref="sheet" x="747" y="544.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example apartment block</text>
+<g data-role="device" stroke="#000000" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<use data-ref="common" href="#sym-panel" transform="translate(227.05,263.74) rotate(0)"/>
+<use data-ref="common" href="#sym-breaker" transform="translate(312.2,296) rotate(-180)"/>
+<use data-ref="common" href="#sym-meter" transform="translate(312.2,294) rotate(0)"/>
+<use data-ref="floor1-1" href="#sym-panel" transform="translate(227.05,225.63) rotate(0)"/>
+<use data-ref="floor1-1" href="#sym-breaker" transform="translate(326.2,296) rotate(-180)"/>
+<use data-ref="floor1-1" href="#sym-meter" transform="translate(326.2,294) rotate(0)"/>
+<use data-ref="floor1-2" href="#sym-breaker" transform="translate(452.2,296) rotate(-180)"/>
+<use data-ref="floor1-2" href="#sym-meter" transform="translate(452.2,294) rotate(0)"/>
+<use data-ref="floor1-2" href="#sym-panel" transform="translate(537.35,225.63) rotate(0)"/>
+<use data-ref="floor2-1" href="#sym-panel" transform="translate(227.05,187.51) rotate(0)"/>
+<use data-ref="floor2-1" href="#sym-breaker" transform="translate(340.2,296) rotate(-180)"/>
+<use data-ref="floor2-1" href="#sym-meter" transform="translate(340.2,294) rotate(0)"/>
+<use data-ref="floor2-2" href="#sym-breaker" transform="translate(438.2,296) rotate(-180)"/>
+<use data-ref="floor2-2" href="#sym-meter" transform="translate(438.2,294) rotate(0)"/>
+<use data-ref="floor2-2" href="#sym-panel" transform="translate(537.35,187.51) rotate(0)"/>
+<use data-ref="floor3-1" href="#sym-panel" transform="translate(227.05,149.4) rotate(0)"/>
+<use data-ref="floor3-1" href="#sym-breaker" transform="translate(354.2,296) rotate(-180)"/>
+<use data-ref="floor3-1" href="#sym-meter" transform="translate(354.2,294) rotate(0)"/>
+<use data-ref="floor3-2" href="#sym-breaker" transform="translate(424.2,296) rotate(-180)"/>
+<use data-ref="floor3-2" href="#sym-meter" transform="translate(424.2,294) rotate(0)"/>
+<use data-ref="floor3-2" href="#sym-panel" transform="translate(537.35,149.4) rotate(0)"/>
+<use data-ref="floor4-1" href="#sym-panel" transform="translate(227.05,111.29) rotate(0)"/>
+<use data-ref="floor4-1" href="#sym-breaker" transform="translate(368.2,296) rotate(-180)"/>
+<use data-ref="floor4-1" href="#sym-meter" transform="translate(368.2,294) rotate(0)"/>
+<use data-ref="floor4-2" href="#sym-breaker" transform="translate(410.2,296) rotate(-180)"/>
+<use data-ref="floor4-2" href="#sym-meter" transform="translate(410.2,294) rotate(0)"/>
+<use data-ref="floor4-2" href="#sym-panel" transform="translate(537.35,111.29) rotate(0)"/>
+<use data-ref="floor5-1" href="#sym-panel" transform="translate(227.05,73.17) rotate(0)"/>
+<use data-ref="floor5-1" href="#sym-breaker" transform="translate(382.2,296) rotate(-180)"/>
+<use data-ref="floor5-1" href="#sym-meter" transform="translate(382.2,294) rotate(0)"/>
+<use data-ref="floor5-2" href="#sym-breaker" transform="translate(396.2,296) rotate(-180)"/>
+<use data-ref="floor5-2" href="#sym-meter" transform="translate(396.2,294) rotate(0)"/>
+<use data-ref="floor5-2" href="#sym-panel" transform="translate(537.35,73.17) rotate(0)"/>
+<use data-ref="lift" href="#sym-panel" transform="translate(90.65,35.06) rotate(0)"/>
+<use data-ref="lift" href="#sym-breaker" transform="translate(159.45,29.06) rotate(-270)"/>
+<use data-ref="main" href="#sym-earth" transform="translate(367.2,324) rotate(0)"/>
+<use data-ref="main" href="#sym-breaker" transform="translate(389.2,343) rotate(0)"/>
+<use data-ref="main" href="#sym-panel" transform="translate(389.2,330) rotate(0)"/>
+<use data-ref="sheet" href="#sym-panel" transform="translate(22,383.5) rotate(0)"/>
+<use data-ref="sheet" href="#sym-breaker" transform="translate(22.75,397.5) rotate(0)"/>
+<use data-ref="sheet" href="#sym-earth" transform="translate(86.38,390) rotate(0)"/>
+<use data-ref="sheet" href="#sym-meter" transform="translate(86.38,382.5) rotate(0)"/>
+</g>
+<g data-role="wire" stroke="#1f4e9c" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<line data-ref="common" x1="217.05" y1="257.74" x2="172.45" y2="257.74"/>
+<line data-ref="common" x1="312.2" y1="309" x2="312.2" y2="306"/>
+<line data-ref="common" x1="312.2" y1="296" x2="312.2" y2="294"/>
+<polyline data-ref="common" points="312.2,284 312.2,257.74 237.05,257.74"/>
+<line data-ref="floor1-1" x1="326.2" y1="309" x2="326.2" y2="306"/>
+<line data-ref="floor1-1" x1="326.2" y1="296" x2="326.2" y2="294"/>
+<polyline data-ref="floor1-1" points="326.2,284 326.2,219.63 237.05,219.63"/>
+<line data-ref="floor1-2" x1="452.2" y1="309" x2="452.2" y2="306"/>
+<line data-ref="floor1-2" x1="452.2" y1="296" x2="452.2" y2="294"/>
+<polyline data-ref="floor1-2" points="452.2,284 452.2,219.63 527.35,219.63"/>
+<line data-ref="floor2-1" x1="340.2" y1="309" x2="340.2" y2="306"/>
+<line data-ref="floor2-1" x1="340.2" y1="296" x2="340.2" y2="294"/>
+<polyline data-ref="floor2-1" points="340.2,284 340.2,181.51 237.05,181.51"/>
+<line data-ref="floor2-2" x1="438.2" y1="309" x2="438.2" y2="306"/>
+<line data-ref="floor2-2" x1="438.2" y1="296" x2="438.2" y2="294"/>
+<polyline data-ref="floor2-2" points="438.2,284 438.2,181.51 527.35,181.51"/>
+<line data-ref="floor3-1" x1="354.2" y1="309" x2="354.2" y2="306"/>
+<line data-ref="floor3-1" x1="354.2" y1="296" x2="354.2" y2="294"/>
+<polyline data-ref="floor3-1" points="354.2,284 354.2,143.4 237.05,143.4"/>
+<line data-ref="floor3-2" x1="424.2" y1="309" x2="424.2" y2="306"/>
+<line data-ref="floor3-2" x1="424.2" y1="296" x2="424.2" y2="294"/>
+<polyline data-ref="floor3-2" points="424.2,284 424.2,143.4 527.35,143.4"/>
+<line data-ref="floor4-1" x1="368.2" y1="309" x2="368.2" y2="306"/>
+<line data-ref="floor4-1" x1="368.2" y1="296" x2="368.2" y2="294"/>
+<polyline data-ref="floor4-1" points="368.2,284 368.2,105.29 237.05,105.29"/>
+<line data-ref="floor4-2" x1="410.2" y1="309" x2="410.2" y2="306"/>
+<line data-ref="floor4-2" x1="410.2" y1="296" x2="410.2" y2="294"/>
+<polyline data-ref="floor4-2" points="410.2,284 410.2,105.29 527.35,105.29"/>
+<line data-ref="floor5-1" x1="382.2" y1="309" x2="382.2" y2="306"/>
+<line data-ref="floor5-1" x1="382.2" y1="296" x2="382.2" y2="294"/>
+<polyline data-ref="floor5-1" points="382.2,284 382.2,67.17 237.05,67.17"/>
+<line data-ref="floor5-2" x1="396.2" y1="309" x2="396.2" y2="306"/>
+<line data-ref="floor5-2" x1="396.2" y1="296" x2="396.2" y2="294"/>
+<polyline data-ref="floor5-2" points="396.2,284 396.2,67.17 527.35,67.17"/>
+<line data-ref="lift" x1="159.45" y1="29.06" x2="100.65" y2="29.06"/>
+<polyline data-ref="lift" points="172.45,257.74 172.45,29.06 169.45,29.06"/>
+<line data-ref="main" x1="379.2" y1="324" x2="367.2" y2="324"/>
+<line data-ref="main" x1="389.2" y1="348" x2="389.2" y2="343"/>
+<line data-ref="main" x1="389.2" y1="333" x2="389.2" y2="330"/>
+<line data-ref="main" x1="389.2" y1="318" x2="389.2" y2="309"/>
+</g>
+<g data-role="bus" stroke="#1f4e9c" stroke-width="1" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<line data-ref="main" x1="308.2" y1="309" x2="456.2" y2="309"/>
+</g>
+<g data-role="node" stroke="none" fill="#1f4e9c" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<circle data-ref="common" cx="312.2" cy="309" r="0.9"/>
+<circle data-ref="floor1-1" cx="326.2" cy="309" r="0.9"/>
+<circle data-ref="floor1-2" cx="452.2" cy="309" r="0.9"/>
+<circle data-ref="floor2-1" cx="340.2" cy="309" r="0.9"/>
+<circle data-ref="floor2-2" cx="438.2" cy="309" r="0.9"/>
+<circle data-ref="floor3-1" cx="354.2" cy="309" r="0.9"/>
+<circle data-ref="floor3-2" cx="424.2" cy="309" r="0.9"/>
+<circle data-ref="floor4-1" cx="368.2" cy="309" r="0.9"/>
+<circle data-ref="floor4-2" cx="410.2" cy="309" r="0.9"/>
+<circle data-ref="floor5-1" cx="382.2" cy="309" r="0.9"/>
+<circle data-ref="floor5-2" cx="396.2" cy="309" r="0.9"/>
+<circle data-ref="lift" cx="172.45" cy="257.74" r="0.9"/>
+<circle data-ref="main" cx="389.2" cy="309" r="0.9"/>
+</g>
+<g data-role="label" stroke="#000000" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<text data-ref="common" x="214.55" y="261.54" font-size="3" text-anchor="end" fill="#000000" stroke="none">Pd 10.84 kW, I 17.64 A</text>
+<text data-ref="common" x="239.55" y="261.54" font-size="3" text-anchor="start" fill="#000000" stroke="none">L 5.0 m, ΔU 0.20 % (Σ 0.20 %)</text>
+<text data-ref="common" x="239.55" y="255.74" font-size="3" text-anchor="start" fill="#000000" stroke="none">cu-demo-5c 4 mm²</text>
+<text data-ref="common" transform="translate(319.8,306) rotate(-90)" x="0" y="0" font-size="3" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 25 A</text>
+<text data-ref="floor1-1" x="214.55" y="223.43" font-size="3" text-anchor="end" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
+<text data-ref="floor1-1" x="239.55" y="223.43" font-size="3" text-anchor="start" fill="#000000" stroke="none">L 6.0 m, ΔU 0.23 % (Σ 0.23 %)</text>
+<text data-ref="floor1-1" x="239.55" y="217.63" font-size="3" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
+<text data-ref="floor1-1" transform="translate(333.8,306) rotate(-90)" x="0" y="0" font-size="3" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
+<text data-ref="floor1-2" transform="translate(459.8,306) rotate(-90)" x="0" y="0" font-size="3" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
+<text data-ref="floor1-2" x="524.85" y="223.43" font-size="3" text-anchor="end" fill="#000000" stroke="none">L 6.0 m, ΔU 0.23 % (Σ 0.23 %)</text>
+<text data-ref="floor1-2" x="524.85" y="217.63" font-size="3" text-anchor="end" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
+<text data-ref="floor1-2" x="549.85" y="223.43" font-size="3" text-anchor="start" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
+<text data-ref="floor2-1" x="214.55" y="185.31" font-size="3" text-anchor="end" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
+<text data-ref="floor2-1" x="239.55" y="185.31" font-size="3" text-anchor="start" fill="#000000" stroke="none">L 9.0 m, ΔU 0.34 % (Σ 0.34 %)</text>
+<text data-ref="floor2-1" x="239.55" y="179.51" font-size="3" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
+<text data-ref="floor2-1" transform="translate(347.8,306) rotate(-90)" x="0" y="0" font-size="3" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
+<text data-ref="floor2-2" transform="translate(445.8,306) rotate(-90)" x="0" y="0" font-size="3" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
+<text data-ref="floor2-2" x="524.85" y="185.31" font-size="3" text-anchor="end" fill="#000000" stroke="none">L 9.0 m, ΔU 0.34 % (Σ 0.34 %)</text>
+<text data-ref="floor2-2" x="524.85" y="179.51" font-size="3" text-anchor="end" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
+<text data-ref="floor2-2" x="549.85" y="185.31" font-size="3" text-anchor="start" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
+<text data-ref="floor3-1" x="214.55" y="147.2" font-size="3" text-anchor="end" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
+<text data-ref="floor3-1" x="239.55" y="147.2" font-size="3" text-anchor="start" fill="#000000" stroke="none">L 12.0 m, ΔU 0.46 % (Σ 0.46 %)</text>
+<text data-ref="floor3-1" x="239.55" y="141.4" font-size="3" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
+<text data-ref="floor3-1" transform="translate(361.8,306) rotate(-90)" x="0" y="0" font-size="3" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
+<text data-ref="floor3-2" transform="translate(431.8,306) rotate(-90)" x="0" y="0" font-size="3" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
+<text data-ref="floor3-2" x="524.85" y="147.2" font-size="3" text-anchor="end" fill="#000000" stroke="none">L 12.0 m, ΔU 0.46 % (Σ 0.46 %)</text>
+<text data-ref="floor3-2" x="524.85" y="141.4" font-size="3" text-anchor="end" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
+<text data-ref="floor3-2" x="549.85" y="147.2" font-size="3" text-anchor="start" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
+<text data-ref="floor4-1" x="214.55" y="109.09" font-size="3" text-anchor="end" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
+<text data-ref="floor4-1" x="239.55" y="109.09" font-size="3" text-anchor="start" fill="#000000" stroke="none">L 15.0 m, ΔU 0.57 % (Σ 0.57 %)</text>
+<text data-ref="floor4-1" x="239.55" y="103.29" font-size="3" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
+<text data-ref="floor4-1" transform="translate(375.8,306) rotate(-90)" x="0" y="0" font-size="3" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
+<text data-ref="floor4-2" transform="translate(417.8,306) rotate(-90)" x="0" y="0" font-size="3" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
+<text data-ref="floor4-2" x="524.85" y="109.09" font-size="3" text-anchor="end" fill="#000000" stroke="none">L 15.0 m, ΔU 0.57 % (Σ 0.57 %)</text>
+<text data-ref="floor4-2" x="524.85" y="103.29" font-size="3" text-anchor="end" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
+<text data-ref="floor4-2" x="549.85" y="109.09" font-size="3" text-anchor="start" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
+<text data-ref="floor5-1" x="214.55" y="70.97" font-size="3" text-anchor="end" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
+<text data-ref="floor5-1" x="239.55" y="70.97" font-size="3" text-anchor="start" fill="#000000" stroke="none">L 18.0 m, ΔU 0.69 % (Σ 0.69 %)</text>
+<text data-ref="floor5-1" x="239.55" y="65.17" font-size="3" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
+<text data-ref="floor5-1" transform="translate(389.8,306) rotate(-90)" x="0" y="0" font-size="3" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
+<text data-ref="floor5-2" transform="translate(403.8,306) rotate(-90)" x="0" y="0" font-size="3" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text>
+<text data-ref="floor5-2" x="524.85" y="70.97" font-size="3" text-anchor="end" fill="#000000" stroke="none">L 18.0 m, ΔU 0.69 % (Σ 0.69 %)</text>
+<text data-ref="floor5-2" x="524.85" y="65.17" font-size="3" text-anchor="end" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text>
+<text data-ref="floor5-2" x="549.85" y="70.97" font-size="3" text-anchor="start" fill="#000000" stroke="none">Pd 8.88 kW, I 39.68 A</text>
+<text data-ref="lift" x="78.15" y="32.86" font-size="3" text-anchor="end" fill="#000000" stroke="none">Pd 7.50 kW, I 12.03 A</text>
+<text data-ref="lift" x="103.15" y="32.86" font-size="3" text-anchor="start" fill="#000000" stroke="none">L 30.0 m, ΔU 1.02 % (Σ 1.21 %)</text>
+<text data-ref="lift" x="103.15" y="27.06" font-size="3" text-anchor="start" fill="#000000" stroke="none">cu-demo-5c 2.5 mm²</text>
+<text data-ref="lift" x="103.15" y="22.66" font-size="3" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 16 A</text>
+<text data-ref="main" x="394.2" y="347.4" font-size="3" text-anchor="start" fill="#000000" stroke="none">Besleme 3~ 400 V TN-C-S</text>
+<text data-ref="main" x="394.2" y="341.9" font-size="3" text-anchor="start" fill="#000000" stroke="none">mccb-demo-160-3p 160 A</text>
+<text data-ref="main" x="401.7" y="327.8" font-size="3" text-anchor="start" fill="#000000" stroke="none">Pd 59.78 kW, I 89.71 A</text>
+<text data-ref="sheet" x="36" y="393.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Otomatik sigorta / şalter</text>
+<text data-ref="sheet" x="36" y="378.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Dağıtım panosu</text>
+<text data-ref="sheet" x="100.38" y="393.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Topraklama bağlantısı</text>
+<text data-ref="sheet" x="100.38" y="378.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Elektrik sayacı</text>
+<text data-ref="sheet" x="460" y="412.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Yetkili mühendisin incelemesi için taslak</text>
+<text data-ref="sheet" x="460" y="406.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Spec özeti: 4fac1ff0cb4c</text>
+<text data-ref="sheet" x="460" y="400.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Pafta no</text>
+<text data-ref="sheet" x="460" y="394.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Ölçek</text>
+<text data-ref="sheet" x="460" y="388.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Tarih</text>
+<text data-ref="sheet" x="460" y="382.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Projeyi yapan</text>
+<text data-ref="sheet" x="460" y="376.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Yapı sahibi</text>
+<text data-ref="sheet" x="460" y="370.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Proje</text>
+<text data-ref="sheet" x="460" y="365.05" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Kolon şeması</text>
+<text data-ref="sheet" x="500" y="400.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">1 / 1</text>
+<text data-ref="sheet" x="500" y="394.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">ölçeksiz</text>
+<text data-ref="sheet" x="500" y="388.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">2026-12-24</text>
+<text data-ref="sheet" x="500" y="382.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Engineer</text>
+<text data-ref="sheet" x="500" y="376.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Owner</text>
+<text data-ref="sheet" x="500" y="370.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example apartment block</text>
+</g>
+<g data-role="heading" stroke="#000000" stroke-width="0.18" fill="none" font-weight="700" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<text data-ref="common" x="214.55" y="255.64" font-size="3.5" text-anchor="end" fill="#000000" stroke="none">Common area panel</text>
+<text data-ref="floor1-1" x="214.55" y="217.53" font-size="3.5" text-anchor="end" fill="#000000" stroke="none">Floor 1 flat 1</text>
+<text data-ref="floor1-2" x="549.85" y="217.53" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Floor 1 flat 2</text>
+<text data-ref="floor2-1" x="214.55" y="179.41" font-size="3.5" text-anchor="end" fill="#000000" stroke="none">Floor 2 flat 1</text>
+<text data-ref="floor2-2" x="549.85" y="179.41" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Floor 2 flat 2</text>
+<text data-ref="floor3-1" x="214.55" y="141.3" font-size="3.5" text-anchor="end" fill="#000000" stroke="none">Floor 3 flat 1</text>
+<text data-ref="floor3-2" x="549.85" y="141.3" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Floor 3 flat 2</text>
+<text data-ref="floor4-1" x="214.55" y="103.19" font-size="3.5" text-anchor="end" fill="#000000" stroke="none">Floor 4 flat 1</text>
+<text data-ref="floor4-2" x="549.85" y="103.19" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Floor 4 flat 2</text>
+<text data-ref="floor5-1" x="214.55" y="65.07" font-size="3.5" text-anchor="end" fill="#000000" stroke="none">Floor 5 flat 1</text>
+<text data-ref="floor5-2" x="549.85" y="65.07" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Floor 5 flat 2</text>
+<text data-ref="lift" x="78.15" y="26.96" font-size="3.5" text-anchor="end" fill="#000000" stroke="none">Lift panel</text>
+<text data-ref="main" x="401.7" y="321.9" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Main panel</text>
+<text data-ref="sheet" x="10" y="342.8" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Ground floor</text>
+<text data-ref="sheet" x="10" y="231.49" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Floor 1</text>
+<text data-ref="sheet" x="10" y="193.37" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Floor 2</text>
+<text data-ref="sheet" x="10" y="155.26" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Floor 3</text>
+<text data-ref="sheet" x="10" y="117.14" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Floor 4</text>
+<text data-ref="sheet" x="10" y="79.03" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Floor 5</text>
+<text data-ref="sheet" x="10" y="40.91" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Roof</text>
+<text data-ref="sheet" x="12" y="366.4" font-size="3" text-anchor="start" fill="#000000" stroke="none">Semboller</text>
+</g>
+<g data-role="note" stroke="#5b6573" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
+<text data-ref="common" x="214.55" y="265.54" font-size="2.5" text-anchor="end" fill="#5b6573" stroke="none">common</text>
+<text data-ref="common" x="239.55" y="265.54" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">trifaze sayaç </text>
+<text data-ref="floor1-1" x="214.55" y="227.43" font-size="2.5" text-anchor="end" fill="#5b6573" stroke="none">floor1-1</text>
+<text data-ref="floor1-1" x="239.55" y="227.43" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">monofaze sayaç </text>
+<text data-ref="floor1-2" x="524.85" y="227.43" font-size="2.5" text-anchor="end" fill="#5b6573" stroke="none">monofaze sayaç </text>
+<text data-ref="floor1-2" x="549.85" y="227.43" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">floor1-2</text>
+<text data-ref="floor2-1" x="214.55" y="189.31" font-size="2.5" text-anchor="end" fill="#5b6573" stroke="none">floor2-1</text>
+<text data-ref="floor2-1" x="239.55" y="189.31" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">monofaze sayaç </text>
+<text data-ref="floor2-2" x="524.85" y="189.31" font-size="2.5" text-anchor="end" fill="#5b6573" stroke="none">monofaze sayaç </text>
+<text data-ref="floor2-2" x="549.85" y="189.31" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">floor2-2</text>
+<text data-ref="floor3-1" x="214.55" y="151.2" font-size="2.5" text-anchor="end" fill="#5b6573" stroke="none">floor3-1</text>
+<text data-ref="floor3-1" x="239.55" y="151.2" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">monofaze sayaç </text>
+<text data-ref="floor3-2" x="524.85" y="151.2" font-size="2.5" text-anchor="end" fill="#5b6573" stroke="none">monofaze sayaç </text>
+<text data-ref="floor3-2" x="549.85" y="151.2" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">floor3-2</text>
+<text data-ref="floor4-1" x="214.55" y="113.09" font-size="2.5" text-anchor="end" fill="#5b6573" stroke="none">floor4-1</text>
+<text data-ref="floor4-1" x="239.55" y="113.09" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">monofaze sayaç </text>
+<text data-ref="floor4-2" x="524.85" y="113.09" font-size="2.5" text-anchor="end" fill="#5b6573" stroke="none">monofaze sayaç </text>
+<text data-ref="floor4-2" x="549.85" y="113.09" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">floor4-2</text>
+<text data-ref="floor5-1" x="214.55" y="74.97" font-size="2.5" text-anchor="end" fill="#5b6573" stroke="none">floor5-1</text>
+<text data-ref="floor5-1" x="239.55" y="74.97" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">monofaze sayaç </text>
+<text data-ref="floor5-2" x="524.85" y="74.97" font-size="2.5" text-anchor="end" fill="#5b6573" stroke="none">monofaze sayaç </text>
+<text data-ref="floor5-2" x="549.85" y="74.97" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">floor5-2</text>
+<text data-ref="lift" x="78.15" y="36.86" font-size="2.5" text-anchor="end" fill="#5b6573" stroke="none">lift</text>
+<text data-ref="main" x="401.7" y="331.8" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">main</text>
+<text data-ref="main" x="458.7" y="309.75" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">bara cu-demo-12x5 150 A</text>
+<text data-ref="sheet" x="10" y="347.5" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">±0.00 m</text>
+<text data-ref="sheet" x="10" y="236.19" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">+3.00 m</text>
+<text data-ref="sheet" x="10" y="198.07" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">+6.00 m</text>
+<text data-ref="sheet" x="10" y="159.96" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">+9.00 m</text>
+<text data-ref="sheet" x="10" y="121.84" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">+12.00 m</text>
+<text data-ref="sheet" x="10" y="83.73" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">+15.00 m</text>
+<text data-ref="sheet" x="10" y="45.61" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">+18.00 m</text>
+<text data-ref="sheet" x="12" y="408.1" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">ΔU: hattın gerilim düşümü, Σ: ana panodan itibaren toplam</text>
+<text data-ref="sheet" x="12" y="404" font-size="2.5" text-anchor="start" fill="#5b6573" stroke="none">Pd: talep gücü, I: talep akımı, L: hat uzunluğu</text>
 </g>
 </svg>

@@ -8,7 +8,7 @@
 <symbol id="sym-relay" overflow="visible"><rect x="-8" y="-10" width="16" height="10"/><line x1="-8" y1="0" x2="8" y2="-10"/></symbol>
 </defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<g data-role="frame" stroke="#000000" stroke-width="0.5" fill="none" stroke-linecap="round" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<g data-role="frame" stroke="#000000" stroke-width="0.5" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
 <rect data-ref="sheet" x="5" y="5" width="287" height="200"/>
 <rect data-ref="sheet" x="162" y="151" width="130" height="54"/>
 <rect data-ref="sheet" x="162" y="199" width="130" height="6"/>
@@ -21,14 +21,14 @@
 <rect data-ref="sheet" x="162" y="157" width="130" height="6"/>
 <line data-ref="sheet" x1="202" y1="193" x2="202" y2="157"/>
 </g>
-<g data-role="device" stroke="#000000" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<g data-role="device" stroke="#000000" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
 <use data-ref="main" href="#sym-relay" transform="translate(20,80) rotate(0)"/>
 <use data-ref="main" href="#sym-capacitor" transform="translate(60,102) rotate(0)"/>
 <use data-ref="main" href="#sym-contactor" transform="translate(60,88) rotate(0)"/>
 <use data-ref="main" href="#sym-breaker" transform="translate(60,70) rotate(0)"/>
 <use data-ref="main" href="#sym-breaker" transform="translate(60,44) rotate(0)"/>
 </g>
-<g data-role="wire" stroke="#1f4e9c" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<g data-role="wire" stroke="#1f4e9c" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
 <line data-ref="main" x1="20" y1="56" x2="20" y2="70"/>
 <line data-ref="main" x1="20" y1="56" x2="60" y2="56"/>
 <line data-ref="main" x1="60" y1="88" x2="60" y2="92"/>
@@ -37,14 +37,14 @@
 <line data-ref="main" x1="60" y1="44" x2="60" y2="56"/>
 <line data-ref="main" x1="60" y1="30" x2="60" y2="34"/>
 </g>
-<g data-role="label" stroke="#000000" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<g data-role="label" stroke="#000000" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
 <text data-ref="main" x="10" y="121.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Grup 5 kVAr; sonra cos φ 0.98</text>
 <text data-ref="main" x="12" y="84.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Reaktif güç rölesi</text>
 <text data-ref="main" x="54" y="114.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">5 kVAr</text>
 <text data-ref="main" x="54" y="109.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Kademe 1</text>
 <text data-ref="main" x="64" y="25.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">main panosundan</text>
 <text data-ref="sheet" x="163" y="202.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Yetkili mühendisin incelemesi için taslak</text>
-<text data-ref="sheet" x="163" y="196.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Spec özeti: 6ca795aa06e0</text>
+<text data-ref="sheet" x="163" y="196.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Spec özeti: 4fac1ff0cb4c</text>
 <text data-ref="sheet" x="163" y="190.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Pafta no</text>
 <text data-ref="sheet" x="163" y="184.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Ölçek</text>
 <text data-ref="sheet" x="163" y="178.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Tarih</text>

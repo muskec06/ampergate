@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** none scheduled — owner names a new phase, or supplies data for the open items below
-**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-15/03-title-block-cover](steps/phase-15/03-title-block-cover.md)
+**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-25 phase 14 phase-end](reports/2026-12-25-phase-14-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md), [phase-11](history/phase-11.md), [phase-12](history/phase-12.md), [phase-13](history/phase-13.md), [phase-14](history/phase-14.md))
 
@@ -27,15 +27,18 @@ Rules: CLAUDE.md -> "Session routine".
 | 12 | MV/LV substation single-line | 4 | done |
 | 13 | Plumbing risers | 4 | done |
 | 14 | Project document set | 4 | done |
+| 15 | Drawing quality | 6 | in progress |
 
-## After phase 14
-
-Phases 0-14 are done. No later candidate is listed (docs/PROJECT.md section 7). Next work: owner
-data for the open items below (verified limits, licensed packs, real projects), or a new phase the
-owner names (ideas raised: quantity take-off and cost estimate, PV systems, cable tray fill).
+## Phase 15 — drawing quality
 
 | Step | State | Commit |
 | --- | --- | --- |
+| [01-levels-and-roles](steps/phase-15/01-levels-and-roles.md) | done | (see note) |
+| [02-riser-by-storeys](steps/phase-15/02-riser-by-storeys.md) | done | (see note) |
+| [03-title-block-cover](steps/phase-15/03-title-block-cover.md) | pending |  |
+| [04-diagrams](steps/phase-15/04-diagrams.md) | pending |  |
+| [05-panels-and-types](steps/phase-15/05-panels-and-types.md) | pending |  |
+| [06-phase15-gate](steps/phase-15/06-phase15-gate.md) | pending |  |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 ## Open items
@@ -66,21 +69,22 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 02-riser-by-storeys — done (see note)
+- What exists: layout/riser.py (new `layout_riser`, `_arrange` for side/column/row, lanes), layout/riser.yaml, layout/legend.py (`legend(names, notes, x, top, height)`), tests/test_riser.py (`hard_case`, wire/text/symbol overlap checks)
+- Next step will use: `legend`, the strip beside the title block, roles heading and note
+- Run: uv run ampergate riser examples/apartment-block.yaml --out out/
+- Decision: D-100
+- Open: very many feeders make a wide busbar (14 mm per lane); owner's sample riser drawing still wanted
+
+### 01-levels-and-roles — done (see note)
+- What exists: spec `Building`/`Level`, `Panel.level` (expand `_levels`); AGD roles zone, grid, bus, node, heading, note; RoleStyle fill/dash/text/bold in style.yaml; bold PDF font
+- Next step will use: roles in layout code, `spec.building.levels`
+- Run: uv run ampergate validate examples/apartment-block.yaml
+- Decision: D-098, D-099
+
 ### review-fixes — done (5f1464a)
 - What exists: embedded font in render/pdf.py (`missing_glyphs`), CLI `_clear_old_set`, rules `_without_pack`, tests/test_pack_gaps.py, seeds earth-single-above-limit and title-block-empty, docs/spec.md sections of phases 9-14
 - Next step will use: owner data for the open items (first real project, cable catalogue)
 - Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
 - Decision: D-095 (replaces D-093), D-096, D-097
 - Open: 6 rules have a unit test but no seeded fault (four need a gap in the pack)
-
-### 04-phase14-gate — done (efb3256)
-- What exists: scripts/gate_phase14.py (9 items, ~5 s, CI) -> evals/phase14_gate.json; STATUS "After phase 14"; phase-14 phase-end report
-- Next step will use: owner's new phase or real data for the open items
-- Run: uv run python scripts/gate_phase14.py --no-ci-check
-- Open: numbering format and set contents unconfirmed (D-092)
-
-### 03-set-pdf — done (06e53c1)
-- What exists: CLI `project-set` writes set.<lang>.pdf with bookmarks and set.json {project, spec_hash, pdf[{file, sha256}], sheets[{number, key, size_mm, files[{file, sha256}]}]}; tests in tests/test_sheetset.py
-- Next step will use: `build_set`, `render_pdf_pages`, set.json
-- Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
-- Decision: D-094; apartment set PDF 46 pages (~390 kB), office 17

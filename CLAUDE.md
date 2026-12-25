@@ -157,4 +157,4 @@ Before stopping because context is nearly full or a problem cannot be solved:
 - Reply to the user in Turkish.
 
 ## Current phase
-Phases 0-14 done; next work is a new phase named by the owner or owner data for open items.
+Phase 15 (drawing quality); see docs/STATUS.md.

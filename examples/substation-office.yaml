@@ -22,6 +22,13 @@ document:
   date: "2026-12-25"
   designer: {name: Example Engineer, title: Elektrik Mühendisi}
 
+building:
+  levels:
+    - {id: b1, name: Basement, elevation_m: -4}
+    - {id: g, name: Ground floor, elevation_m: 0}
+    - {id: l1, name: Floor 1, elevation_m: 4}
+    - {id: l2, name: Floor 2, elevation_m: 8}
+
 supply:
   voltage_v: 400
   phases: 3
@@ -46,9 +53,11 @@ substation:
 panels:
   - id: main
     name: Main LV panel
+    level: g
     demand_factor: {value: 0.7, source: "illustrative value for tests, not a design value"}
   - id: f1
     name: Floor 1 offices
+    level: l1
     parent: main
     feeder: {length_m: 20}
     circuits:
@@ -57,6 +66,7 @@ panels:
       - {id: ac, kind: motor, power_w: 7500, phase: L123, length_m: 15, power_factor: 0.85}
   - id: f2
     name: Floor 2 offices
+    level: l2
     parent: main
     feeder: {length_m: 24}
     circuits:
@@ -65,6 +75,7 @@ panels:
       - {id: ac, kind: motor, power_w: 7500, phase: L123, length_m: 15, power_factor: 0.85}
   - id: plant
     name: Plant room
+    level: b1
     parent: main
     feeder: {length_m: 10}
     declared_power_w: 30000

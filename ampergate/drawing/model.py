@@ -18,8 +18,23 @@ FORMAT = "agd"
 VERSION = 1
 SHEET_REF = "sheet"
 
-Role = Literal["frame", "table", "device", "wire", "label"]
-ROLE_ORDER: tuple[Role, ...] = ("frame", "table", "device", "wire", "label")
+# What an item is, in drawing order (later roles on top): zone = background area (filled), grid =
+# reference line (storey line), bus = busbar, node = connection point (filled), heading / label /
+# note = text ranks. How a role looks is renderer style only (render/style.yaml, D-099).
+Role = Literal["zone", "grid", "frame", "table", "device", "wire", "bus", "node", "label", "heading", "note"]
+ROLE_ORDER: tuple[Role, ...] = (
+    "zone",
+    "grid",
+    "frame",
+    "table",
+    "device",
+    "wire",
+    "bus",
+    "node",
+    "label",
+    "heading",
+    "note",
+)
 
 
 def _r2(value: float) -> float:

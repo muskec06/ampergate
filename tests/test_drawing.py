@@ -74,7 +74,7 @@ CASES: list[tuple[Mutation, str]] = [
     (lambda d: key_text(d).update(key="no.such.key"), "unknown i18n key"),
     (lambda d: item_of(d, "table")["rows"][0].pop(), "row 0 has 1 cells, expected 2"),
     (lambda d: item_of(d, "rect").update(w=-1), "greater than 0"),
-    (lambda d: item_of(d, "rect").update(role="colour"), "Input should be 'frame'"),
+    (lambda d: item_of(d, "rect").update(role="colour"), "Input should be 'zone'"),
     (lambda d: item_of(d, "rect").update(ref="P 1"), "String should match pattern"),
     (lambda d: item_of(d, "rect").update(layer="0"), "Extra inputs are not permitted"),
     (lambda d: d.update(version=2), "Input should be 1"),

@@ -11,7 +11,7 @@ from typer.testing import CliRunner
 
 from ampergate.cli import app
 from ampergate.drawing import TextContent
-from ampergate.drawing.model import Drawing, Sheet, Text
+from ampergate.drawing.model import ROLE_ORDER, Drawing, Sheet, Text
 from ampergate.render import default_style, render_svg
 from tests.agd_sample import sample
 
@@ -62,7 +62,7 @@ def test_y_flip_and_anchor() -> None:
 
 
 def test_style_has_every_role() -> None:
-    assert set(default_style().roles) == {"frame", "table", "device", "wire", "label"}
+    assert set(default_style().roles) == set(ROLE_ORDER)
 
 
 def test_cli_render(tmp_path: Path) -> None:

@@ -1,221 +1,368 @@
 {
  "sheet": [
-  841.0,
-  594.0
+  594.0,
+  420.0
  ],
  "rows": [
   {
-   "x": 687.0,
+   "x": 10.0,
+   "y": 386.1,
+   "key": null,
+   "args": {},
+   "literal": "Roof"
+  },
+  {
+   "x": 10.0,
+   "y": 381.6,
+   "key": null,
+   "args": {},
+   "literal": "+18.00 m"
+  },
+  {
+   "x": 10.0,
+   "y": 355.7,
+   "key": null,
+   "args": {},
+   "literal": "Floor 5"
+  },
+  {
+   "x": 10.0,
+   "y": 351.2,
+   "key": null,
+   "args": {},
+   "literal": "+15.00 m"
+  },
+  {
+   "x": 10.0,
+   "y": 325.3,
+   "key": null,
+   "args": {},
+   "literal": "Floor 4"
+  },
+  {
+   "x": 10.0,
+   "y": 320.8,
+   "key": null,
+   "args": {},
+   "literal": "+12.00 m"
+  },
+  {
+   "x": 10.0,
+   "y": 294.9,
+   "key": null,
+   "args": {},
+   "literal": "Floor 3"
+  },
+  {
+   "x": 10.0,
+   "y": 290.4,
+   "key": null,
+   "args": {},
+   "literal": "+9.00 m"
+  },
+  {
+   "x": 10.0,
+   "y": 264.5,
+   "key": null,
+   "args": {},
+   "literal": "Floor 2"
+  },
+  {
+   "x": 10.0,
+   "y": 260.0,
+   "key": null,
+   "args": {},
+   "literal": "+6.00 m"
+  },
+  {
+   "x": 10.0,
+   "y": 234.1,
+   "key": null,
+   "args": {},
+   "literal": "Floor 1"
+  },
+  {
+   "x": 10.0,
+   "y": 229.6,
+   "key": null,
+   "args": {},
+   "literal": "+3.00 m"
+  },
+  {
+   "x": 10.0,
+   "y": 130.5,
+   "key": null,
+   "args": {},
+   "literal": "Ground floor"
+  },
+  {
+   "x": 10.0,
+   "y": 126.0,
+   "key": null,
+   "args": {},
+   "literal": "±0.00 m"
+  },
+  {
+   "x": 12.0,
+   "y": 110.0,
+   "key": "legend.title",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 440.0,
    "y": 108.25,
    "key": "drawing.title.riser",
    "args": {},
    "literal": null
   },
   {
-   "x": 687.0,
+   "x": 440.0,
    "y": 102.75,
    "key": "tb.project.name",
    "args": {},
    "literal": null
   },
   {
-   "x": 737.0,
+   "x": 490.0,
    "y": 102.75,
    "key": null,
    "args": {},
    "literal": "Example apartment block"
   },
   {
-   "x": 687.0,
+   "x": 440.0,
    "y": 96.75,
    "key": "tb.document.stage",
    "args": {},
    "literal": null
   },
   {
-   "x": 737.0,
+   "x": 490.0,
    "y": 96.75,
    "key": null,
    "args": {},
    "literal": "Kesin proje"
   },
   {
-   "x": 687.0,
+   "x": 36.0,
+   "y": 96.5,
+   "key": "legend.panel",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 440.0,
    "y": 90.75,
    "key": "tb.document.owner",
    "args": {},
    "literal": null
   },
   {
-   "x": 737.0,
+   "x": 490.0,
    "y": 90.75,
    "key": null,
    "args": {},
    "literal": "Example Owner"
   },
   {
-   "x": 687.0,
+   "x": 440.0,
    "y": 84.75,
    "key": "tb.document.address",
    "args": {},
    "literal": null
   },
   {
-   "x": 737.0,
+   "x": 490.0,
    "y": 84.75,
    "key": null,
    "args": {},
    "literal": "Example Street 1"
   },
   {
-   "x": 687.0,
+   "x": 36.0,
+   "y": 81.5,
+   "key": "legend.breaker",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 440.0,
    "y": 78.75,
    "key": "tb.document.block",
    "args": {},
    "literal": null
   },
   {
-   "x": 737.0,
+   "x": 490.0,
    "y": 78.75,
    "key": "tb.missing",
    "args": {},
    "literal": null
   },
   {
-   "x": 687.0,
+   "x": 440.0,
    "y": 72.75,
    "key": "tb.document.parcel",
    "args": {},
    "literal": null
   },
   {
-   "x": 737.0,
+   "x": 490.0,
    "y": 72.75,
    "key": "tb.missing",
    "args": {},
    "literal": null
   },
   {
-   "x": 687.0,
+   "x": 440.0,
    "y": 66.75,
    "key": "tb.document.map_sheet",
    "args": {},
    "literal": null
   },
   {
-   "x": 737.0,
+   "x": 490.0,
    "y": 66.75,
    "key": "tb.missing",
    "args": {},
    "literal": null
   },
   {
-   "x": 687.0,
+   "x": 36.0,
+   "y": 66.5,
+   "key": "legend.meter",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 440.0,
    "y": 60.75,
    "key": "tb.document.designer.name",
    "args": {},
    "literal": null
   },
   {
-   "x": 737.0,
+   "x": 490.0,
    "y": 60.75,
    "key": null,
    "args": {},
    "literal": "Example Engineer"
   },
   {
-   "x": 687.0,
+   "x": 440.0,
    "y": 54.75,
    "key": "tb.document.designer.title",
    "args": {},
    "literal": null
   },
   {
-   "x": 737.0,
+   "x": 490.0,
    "y": 54.75,
    "key": null,
    "args": {},
    "literal": "Elektrik Mühendisi"
   },
   {
-   "x": 687.0,
+   "x": 36.0,
+   "y": 51.5,
+   "key": "legend.earth",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 440.0,
    "y": 48.75,
    "key": "tb.document.designer.chamber_no",
    "args": {},
    "literal": null
   },
   {
-   "x": 737.0,
+   "x": 490.0,
    "y": 48.75,
    "key": "tb.missing",
    "args": {},
    "literal": null
   },
   {
-   "x": 687.0,
+   "x": 440.0,
    "y": 42.75,
    "key": "tb.document.drawn_by",
    "args": {},
    "literal": null
   },
   {
-   "x": 737.0,
+   "x": 490.0,
    "y": 42.75,
    "key": null,
    "args": {},
    "literal": "Example Drafter"
   },
   {
-   "x": 687.0,
+   "x": 12.0,
+   "y": 42.0,
+   "key": "legend.note.riser_load",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 12.0,
+   "y": 37.9,
+   "key": "legend.note.riser_vd",
+   "args": {},
+   "literal": null
+  },
+  {
+   "x": 440.0,
    "y": 36.75,
    "key": "tb.document.checked_by",
    "args": {},
    "literal": null
   },
   {
-   "x": 737.0,
+   "x": 490.0,
    "y": 36.75,
    "key": null,
    "args": {},
    "literal": "Example Checker"
   },
   {
-   "x": 687.0,
+   "x": 440.0,
    "y": 30.75,
    "key": "tb.document.date",
    "args": {},
    "literal": null
   },
   {
-   "x": 737.0,
+   "x": 490.0,
    "y": 30.75,
    "key": null,
    "args": {},
    "literal": "2026-12-24"
   },
   {
-   "x": 687.0,
+   "x": 440.0,
    "y": 24.75,
    "key": "tb.drawing.scale",
    "args": {},
    "literal": null
   },
   {
-   "x": 737.0,
+   "x": 490.0,
    "y": 24.75,
    "key": "tb.scale.none",
    "args": {},
    "literal": null
   },
   {
-   "x": 687.0,
+   "x": 440.0,
    "y": 18.75,
    "key": "tb.drawing.sheet",
    "args": {},
    "literal": null
   },
   {
-   "x": 737.0,
+   "x": 490.0,
    "y": 18.75,
    "key": "tb.sheet_of",
    "args": {
@@ -225,16 +372,16 @@
    "literal": null
   },
   {
-   "x": 687.0,
+   "x": 440.0,
    "y": 12.75,
    "key": "drawing.title.hash",
    "args": {
-    "hash": "744c2c5ce9dc"
+    "hash": "b3c45cdce140"
    },
    "literal": null
   },
   {
-   "x": 687.0,
+   "x": 440.0,
    "y": 6.75,
    "key": "drawing.title.draft",
    "args": {},

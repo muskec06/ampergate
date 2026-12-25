@@ -134,8 +134,10 @@ files of the next phase from this list.
 | 12 | MV/LV substation single-line | substation section in the spec; transformer loading; MV/LV single-line diagram; gate |
 | 13 | Plumbing risers | plumbing risers in the spec, fixture data pack; cumulative units and pipe size; riser diagram; gate |
 | 14 | Project document set | sheet set with numbering, cover and register; AGD -> PDF renderer; set PDF and manifest; gate |
+| 15 | Drawing quality | building levels in the spec and drawing roles (areas, reference lines, busbar, text ranks); riser diagram by storeys with legend; title block, revision table and cover; weak-current and plumbing risers by storeys, device symbols in single-line diagrams; panel fronts and one sheet per panel type; sheet fill check; gate |
 
-Later candidates, not scheduled: none listed.
+Later candidates, not scheduled: web page with an example gallery and drawings where an element shows its
+calculation, limit and source on click.
 
 Each calculation of phases 3 and 4 follows the same pattern as phase 1:
 inputs in the spec, formula and limits from rule files with cited sources,

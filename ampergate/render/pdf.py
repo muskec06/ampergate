@@ -4,7 +4,7 @@
 
 The page content is scaled by 72/25.4 so drawing coordinates stay in mm; AGD is y-up like PDF, so
 nothing is flipped. Strokes and text colours come from the renderer style, as for SVG. The font
-(fonts/Roboto-Regular-subset.ttf, Apache-2.0) is embedded, so every viewer shows the same glyphs,
+(fonts/Roboto-*-subset.ttf, Apache-2.0, regular and bold) is embedded, so every viewer shows the same glyphs,
 and has a ToUnicode map for search and copy. Text is placed by its real width: aligned in its
 reserved box, baseline at style.text.baseline x height, squeezed with Tz when it is wider than the
 box. A character the font lacks prints as '?'; `missing_glyphs` lists them so the CLI can say so.
@@ -81,8 +81,8 @@ class _Font:
 
 
 @cache
-def _font() -> _Font:
-    return _Font(files("ampergate.render").joinpath("fonts", "Roboto-Regular-subset.ttf").read_bytes())
+def _font(weight: str = "Regular") -> _Font:
+    return _Font(files("ampergate.render").joinpath("fonts", f"Roboto-{weight}-subset.ttf").read_bytes())
 
 
 def text_of(content: TextContent, lang: str) -> str:
@@ -115,6 +115,8 @@ class _Page:
         self.d = drawing
         self.lang = lang
         self.style = style
+        self.bold = False
+        self.paint = "S"
 
     def shape(self, s: Shape | Item) -> str:
         if isinstance(s, LineShape):
@@ -122,17 +124,17 @@ class _Page:
         if isinstance(s, PolylineShape):
             (x0, y0), *rest = s.points
             path = f"{n(x0)} {n(y0)} m " + " ".join(f"{n(x)} {n(y)} l" for x, y in rest)
-            return path + (" h S" if s.closed else " S")
+            return path + (f" h {self.paint}" if s.closed else " S")
         if isinstance(s, RectShape):
-            return f"{n(s.x)} {n(s.y)} {n(s.w)} {n(s.h)} re S"
+            return f"{n(s.x)} {n(s.y)} {n(s.w)} {n(s.h)} re {self.paint}"
         if isinstance(s, CircleShape):
-            return _arc_path(s.cx, s.cy, s.r, 0, 360) + " h S"
+            return _arc_path(s.cx, s.cy, s.r, 0, 360) + f" h {self.paint}"
         assert isinstance(s, ArcShape)
         return _arc_path(s.cx, s.cy, s.r, s.start_deg, s.end_deg) + " S"
 
     def text_box(self, x: float, y: float, w: float, h: float, align: str, value: str, rot: int) -> str:
         """Text in a box: x, y = box lower-left, w along the run, h text height."""
-        font = _font()
+        font = _font("Bold" if self.bold else "Regular")
         real = font.width(value, h)
         run_w = min(real, w)
         scale = 100 * w / real if real > w + 1e-9 else 100.0
@@ -142,7 +144,7 @@ class _Page:
         rotated = f"0 1 -1 0 {n(x + h - base)} {n(y + dx)} Tm"
         matrix = rotated if rot == 90 else f"1 0 0 1 {n(x + dx)} {n(y + base)} Tm"
         codes = "".join(f"{g:04X}" for g in font.glyphs(value))
-        return f"BT {matrix} {n(scale)} Tz /F1 {n(h)} Tf <{codes}> Tj ET"
+        return f"BT {matrix} {n(scale)} Tz /{'F2' if self.bold else 'F1'} {n(h)} Tf <{codes}> Tj ET"
 
     def item(self, item: Item) -> str:
         if isinstance(item, SymbolRef):
@@ -168,7 +170,11 @@ class _Page:
         rows = [[c.header for c in tb.columns], *tb.rows]
         width = sum(c.width for c in tb.columns)
         bottom = tb.y - tb.row_height * len(rows)
-        parts = [f"{n(tb.x)} {n(bottom)} {n(width)} {n(tb.y - bottom)} re S"]
+        head = f"{n(tb.x)} {n(tb.y - tb.row_height)} {n(width)} {n(tb.row_height)} re f"
+        parts = [
+            f"q {_rgb(self.style.text.table_header_fill)} rg {head} Q",
+            f"{n(tb.x)} {n(bottom)} {n(width)} {n(tb.y - bottom)} re S",
+        ]
         for r in range(1, len(rows)):
             yy = tb.y - r * tb.row_height
             parts.append(f"{n(tb.x)} {n(yy)} m {n(tb.x + width)} {n(yy)} l S")
@@ -196,7 +202,11 @@ class _Page:
             if not items:
                 continue
             rs = st.roles[role]
-            out.append(f"q {_rgb(rs.stroke)} RG {_rgb(st.text.fill)} rg {n(rs.width)} w")
+            self.bold = rs.bold
+            self.paint = "f" if rs.fill is not None else "S"
+            fill = rs.fill or rs.text or st.text.fill
+            dash = f" [{' '.join(n(v) for v in rs.dash)}] 0 d 0 J" if rs.dash else ""
+            out.append(f"q {_rgb(rs.stroke)} RG {_rgb(fill)} rg {n(rs.width)} w{dash}")
             out.extend(self.item(i) for i in items)
             out.append("Q")
         return "\n".join(out) + "\n"
@@ -233,18 +243,19 @@ def _to_unicode(font: _Font) -> bytes:
     ).encode("ascii")
 
 
-def _add_font(add: Callable[[bytes], int]) -> int:
+def _add_font(add: Callable[[bytes], int], weight: str) -> int:
     """Font objects (TrueType as a CID font with Identity-H); returns the Type0 font's object id."""
-    font = _font()
-    name = "AMPGAT+Roboto-Regular"
+    font = _font(weight)
+    name = f"AMPGAT+Roboto-{weight}"
     file = add(
         f"<< /Length {len(font.data)} /Length1 {len(font.data)} >>\nstream\n".encode() + font.data + b"\nendstream"
     )
     bbox = " ".join(map(str, font.bbox))
+    stem = 140 if weight == "Bold" else 80
     descriptor = add(
         (
             f"<< /Type /FontDescriptor /FontName /{name} /Flags 32 /FontBBox [{bbox}] /ItalicAngle 0 "
-            f"/Ascent {font.ascent} /Descent {font.descent} /CapHeight 711 /StemV 80 /FontFile2 {file} 0 R >>"
+            f"/Ascent {font.ascent} /Descent {font.descent} /CapHeight 711 /StemV {stem} /FontFile2 {file} 0 R >>"
         ).encode()
     )
     widths = " ".join(map(str, font.widths))
@@ -282,7 +293,8 @@ def render_pdf_pages(
 
     catalog = add(b"")
     pages_id = add(b"")
-    f1 = _add_font(add)
+    f1 = _add_font(add, "Regular")
+    f2 = _add_font(add, "Bold")
     page_ids: list[int] = []
     for d in pages:
         dn = normalize(d)
@@ -293,7 +305,7 @@ def render_pdf_pages(
             add(
                 (
                     f"<< /Type /Page /Parent {pages_id} 0 R /MediaBox [0 0 {n(w)} {n(h)}] "
-                    f"/Resources << /Font << /F1 {f1} 0 R >> >> /Contents {stream} 0 R >>"
+                    f"/Resources << /Font << /F1 {f1} 0 R /F2 {f2} 0 R >> >> /Contents {stream} 0 R >>"
                 ).encode("ascii")
             )
         )

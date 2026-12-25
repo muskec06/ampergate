@@ -924,10 +924,10 @@
   },
   {
    "anchor": "bl",
-   "box_w": 32.0,
+   "box_w": 31.63,
    "content": {
     "args": {
-     "hash": "6ca795aa06e0"
+     "hash": "4fac1ff0cb4c"
     },
     "key": "drawing.title.hash",
     "literal": null
@@ -1172,7 +1172,7 @@
   },
   "width": 420.0
  },
- "spec_hash": "6ca795aa06e0ac61c5ad7ca39c6c7a0718f973b9f01e4c95d1bf9a8fae47f9e9",
+ "spec_hash": "4fac1ff0cb4c43b53cd5e2ace1bf678e641e157080ba3c747483c3aee7cd6bb0",
  "symbols": {},
  "version": 1
 }

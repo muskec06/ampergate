@@ -74,6 +74,16 @@ compensation:
   step_series: cap-demo
   source: "illustrative target for tests, not a design value"
 
+building:                 # storeys, lowest first (made up)
+  levels:
+    - {id: g, name: "Zemin kat", elevation_m: 0}
+    - {id: f1, name: "1. kat", elevation_m: 3}
+    - {id: f2, name: "2. kat", elevation_m: 6}
+    - {id: f3, name: "3. kat", elevation_m: 9}
+    - {id: f4, name: "4. kat", elevation_m: 12}
+    - {id: f5, name: "5. kat", elevation_m: 15}
+    - {id: roof, name: "Çatı", elevation_m: 18}
+
 supply:
   voltage_v: 400
   phases: 3
@@ -99,34 +109,40 @@ panel_templates:
 panels:
   - id: main
     name: Main panel
+    level: g
     demand_method: tr-building
   - id: floor1
     name: Floor 1 flat
     template: flat
+    level: f1
     parent: main
     count: 2
     feeder: {length_m: 6, meter: {kind: single-phase}, installation: demo-b}
   - id: floor2
     name: Floor 2 flat
     template: flat
+    level: f2
     parent: main
     count: 2
     feeder: {length_m: 9, meter: {kind: single-phase}, installation: demo-b}
   - id: floor3
     name: Floor 3 flat
     template: flat
+    level: f3
     parent: main
     count: 2
     feeder: {length_m: 12, meter: {kind: single-phase}, installation: demo-b}
   - id: floor4
     name: Floor 4 flat
     template: flat
+    level: f4
     parent: main
     count: 2
     feeder: {length_m: 15, meter: {kind: single-phase}, installation: demo-b}
   - id: floor5
     name: Floor 5 flat
     template: flat
+    level: f5
     parent: main
     count: 2
     feeder: {length_m: 18, meter: {kind: single-phase}, installation: demo-b}
@@ -145,6 +161,7 @@ panels:
       - {id: sp1, kind: spare}
   - id: lift
     name: Lift panel
+    level: roof
     parent: common
     feeder: {length_m: 30, installation: demo-a}
     declared_power_w: 7500

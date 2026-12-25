@@ -72,6 +72,7 @@ def _instances(entry: PanelEntry, spec: SpecFile, errors: list[Msg]) -> list[Pan
             id=pid,
             name=f"{base} {suffix}",
             parent=entry.parent,
+            level=entry.level,
             feeder=entry.feeder or tpl.feeder,
             phases=_phases(spec, entry.parent, entry.feeder or tpl.feeder),
             demand_factor=entry.demand_factor or (tpl.demand_factor if entry.demand_method is None else None),
@@ -142,6 +143,7 @@ def expand(spec: SpecFile) -> Spec:
                     id=entry.id,
                     name=entry.name,
                     parent=entry.parent,
+                    level=entry.level,
                     feeder=entry.feeder,
                     phases=_phases(spec, entry.parent, entry.feeder),
                     demand_factor=entry.demand_factor,
@@ -153,6 +155,8 @@ def expand(spec: SpecFile) -> Spec:
             )
     _check_tree(panels, errors)
     _check_phases(spec, panels, errors)
+    if not errors:
+        panels = _levels(spec, panels, errors)
     _check_site(spec, panels, errors)
     weak = _weak_current(spec, panels, errors)
     plumbing = _plumbing(spec, panels, {w.id for w in weak}, errors)
@@ -162,6 +166,7 @@ def expand(spec: SpecFile) -> Spec:
         project=spec.project,
         supply=spec.supply,
         document=spec.document,
+        building=spec.building,
         site=spec.site,
         earthing=spec.earthing,
         compensation=spec.compensation,
@@ -174,6 +179,22 @@ def expand(spec: SpecFile) -> Spec:
         limits=spec.limits,
         panels=panels,
     )
+
+
+def _levels(spec: SpecFile, panels: list[Panel], errors: list[Msg]) -> list[Panel]:
+    """Panels with their storey: own `level`, else the nearest ancestor's; the root must name one."""
+    known = {x.id for x in spec.building.levels} if spec.building is not None else set[str]()
+    for p in panels:
+        if p.level is not None and p.level not in known:
+            errors.append(msg(f"panels[{p.id}].level", "spec_unknown_level", level=p.level))
+        elif p.level is None and p.parent is None and spec.building is not None:
+            errors.append(msg(f"panels[{p.id}].level", "spec_level_root"))
+    by_id = {p.id: p for p in panels}
+
+    def level(p: Panel) -> str | None:
+        return p.level if p.level is not None or p.parent is None else level(by_id[p.parent])
+
+    return [p.model_copy(update={"level": level(p)}) for p in panels]
 
 
 def _weak_current(spec: SpecFile, panels: list[Panel], errors: list[Msg]) -> list[WeakSystemX]:

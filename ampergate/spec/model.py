@@ -8,6 +8,7 @@ Units: power W, voltage V, length m.
 from __future__ import annotations
 
 import re
+from itertools import pairwise
 from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -274,6 +275,7 @@ class PanelEntry(_Strict):
     id: ElementId
     name: Annotated[str, Field(min_length=1)] | None = None
     parent: ElementId | None = None
+    level: ElementId | None = None
     feeder: Feeder | None = None
     demand_factor: DemandFactor | None = None
     demand_method: ElementId | None = None
@@ -331,6 +333,30 @@ class Document(_Strict):
     designer: Engineer = Engineer()
     drawn_by: Text | None = None
     checked_by: Text | None = None
+
+
+class Level(_Strict):
+    """A storey; `elevation_m` is the finished floor level relative to the entrance (phase 15, D-098)."""
+
+    id: ElementId
+    name: Text
+    elevation_m: float | None = None
+
+
+class Building(_Strict):
+    """Storeys from the lowest to the highest; panels name theirs with `level`."""
+
+    levels: Annotated[list[Level], Field(min_length=1)]
+
+    @model_validator(mode="after")
+    def _levels(self) -> Self:
+        ids = [x.id for x in self.levels]
+        if len(set(ids)) != len(ids):
+            raise fail("spec_level_duplicate")
+        heights = [x.elevation_m for x in self.levels if x.elevation_m is not None]
+        if any(b <= a for a, b in pairwise(heights)):
+            raise fail("spec_level_order")
+        return self
 
 
 class SoilResistivity(_Strict):
@@ -575,6 +601,7 @@ class SpecFile(_Strict):
     project: Project
     supply: Supply
     document: Document = Document()
+    building: Building | None = None
     site: Site = Site()
     earthing: Earthing = Earthing()
     compensation: Compensation | None = None
@@ -612,6 +639,8 @@ class Panel(_Strict):
     id: str
     name: str
     parent: str | None
+    level: str | None = None
+    """Storey id: the panel's own, else its parent's; None without `building`."""
     feeder: Feeder | None
     phases: Literal[1, 3]
     demand_factor: DemandFactor | None = None
@@ -632,6 +661,7 @@ class Spec(_Strict):
     project: Project
     supply: Supply
     document: Document = Document()
+    building: Building | None = None
     site: Site = Site()
     earthing: Earthing = Earthing()
     compensation: Compensation | None = None

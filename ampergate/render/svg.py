@@ -62,6 +62,7 @@ class _Svg:
         self.lang = lang
         self.style = style
         self.h = drawing.sheet.height
+        self.text_fill = style.text.fill
 
     def y(self, v: float) -> float:
         return self.h - v
@@ -96,7 +97,7 @@ class _Svg:
         anchor, frac = _ANCHOR[align]
         tx = x + frac * w
         ty = y + self.style.text.baseline * h
-        fit = f' fill="{self.style.text.fill}" stroke="none"'
+        fit = f' fill="{self.text_fill}" stroke="none"'
         if text_width(value, h) > w + 1e-9:
             fit += f' textLength="{n(w)}" lengthAdjust="spacingAndGlyphs"'
         if rot == 90:
@@ -137,7 +138,11 @@ class _Svg:
         rows = [[c.header for c in tb.columns], *tb.rows]
         width = sum(c.width for c in tb.columns)
         bottom = tb.y - tb.row_height * len(rows)
-        parts = [f'<rect x="{n(tb.x)}" y="{n(self.y(tb.y))}" width="{n(width)}" height="{n(tb.y - bottom)}"/>']
+        box = f'<rect x="{n(tb.x)}" y="{n(self.y(tb.y))}" width="{n(width)}"'
+        parts = [
+            f'{box} height="{n(tb.row_height)}" fill="{self.style.text.table_header_fill}" stroke="none"/>',
+            f'{box} height="{n(tb.y - bottom)}"/>',
+        ]
         for r in range(1, len(rows)):
             yy = self.y(tb.y - r * tb.row_height)
             parts.append(f'<line x1="{n(tb.x)}" y1="{n(yy)}" x2="{n(tb.x + width)}" y2="{n(yy)}"/>')
@@ -177,9 +182,17 @@ class _Svg:
             if not items:
                 continue
             rs = st.roles[role]
+            self.text_fill = rs.text or st.text.fill
+            paint = f'stroke="{rs.stroke}" stroke-width="{n(rs.width)}" fill="none"'
+            if rs.fill is not None:
+                paint = f'stroke="none" fill="{rs.fill}"'
+            if rs.dash:
+                paint += f' stroke-dasharray="{" ".join(n(v) for v in rs.dash)}"'
+            if rs.bold:
+                paint += ' font-weight="700"'
+            cap = "butt" if rs.dash else "round"
             out.append(
-                f'<g data-role="{role}" stroke="{rs.stroke}" stroke-width="{n(rs.width)}" fill="none" '
-                f'stroke-linecap="round" font-family={quoteattr(st.text.font_family)}>'
+                f'<g data-role="{role}" {paint} stroke-linecap="{cap}" font-family={quoteattr(st.text.font_family)}>'
             )
             out.extend(self.item(i) for i in items)
             out.append("</g>")

@@ -1,24 +1,39 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 Mustafa Keceli
-# Default renderer style: role -> stroke colour and width (mm); text font and colour.
+# Default renderer style: role -> stroke colour and width (mm), dash (mm on, off), fill, text colour,
+# bold; text font and colour. Few colours: line weight carries the ranking, so prints in black work.
 background: "#ffffff"
 text:
-  font_family: "DejaVu Sans, Arial, Helvetica, sans-serif"
+  font_family: "Roboto, Arial, Helvetica, DejaVu Sans, sans-serif"
   fill: "#000000"
   baseline: 0.2      # baseline above the box bottom, as a fraction of text height
   cell_padding: 1.0  # mm, table cells
+  table_header_fill: "#e9edf2"
 roles:
+  zone: {stroke: "#f4f6f9", width: 0.13, fill: "#f4f6f9"}
+  grid: {stroke: "#8a94a3", width: 0.18, dash: [6, 1.5, 1, 1.5]}
   frame: {stroke: "#000000", width: 0.5}
   table: {stroke: "#000000", width: 0.18}
   device: {stroke: "#000000", width: 0.35}
   wire: {stroke: "#1f4e9c", width: 0.35}
+  bus: {stroke: "#1f4e9c", width: 1.0}
+  node: {stroke: "#1f4e9c", width: 0.18, fill: "#1f4e9c"}
   label: {stroke: "#000000", width: 0.18}
+  heading: {stroke: "#000000", width: 0.18, bold: true}
+  note: {stroke: "#5b6573", width: 0.18, text: "#5b6573"}
 # DXF: role -> layer name, ACI colour, lineweight (1/100 mm); text style font file name.
 dxf:
   text_font: "DejaVuSans.ttf"
+  bold_font: "DejaVuSans-Bold.ttf"
   layers:
+    zone: {name: AG-ZONE, color: 254, lineweight: 13}
+    grid: {name: AG-GRID, color: 8, lineweight: 18, dashed: true}
     frame: {name: AG-FRAME, color: 7, lineweight: 50}
     table: {name: AG-TABLE, color: 7, lineweight: 18}
     device: {name: AG-DEVICE, color: 7, lineweight: 35}
     wire: {name: AG-WIRE, color: 5, lineweight: 35}
+    bus: {name: AG-BUS, color: 5, lineweight: 100}
+    node: {name: AG-NODE, color: 5, lineweight: 18}
     label: {name: AG-LABEL, color: 7, lineweight: 18}
+    heading: {name: AG-HEADING, color: 7, lineweight: 35}
+    note: {name: AG-NOTE, color: 8, lineweight: 18}

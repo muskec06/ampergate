@@ -89,10 +89,27 @@ class _Dxf:
         factor = min(1.0, w / need) if need > 0 else 1.0
         base = self.style.text.baseline * h
         pos = (x0 + h - base, y0 + frac * w) if rot == 90 else (x0 + frac * w, y0 + base)
-        attribs = {"layer": layer, "height": h, "style": "AG-TEXT", "rotation": rot, "width": round(factor, 4)}
+        style = "AG-BOLD" if layer == self.style.dxf.layers["heading"].name else "AG-TEXT"
+        attribs = {"layer": layer, "height": h, "style": style, "rotation": rot, "width": round(factor, 4)}
         entity = self.msp.add_text(value, dxfattribs=attribs)
         entity.set_placement(pos, align=enum)
         entity.set_xdata(APPID, [(1000, ref)])
+
+    def _solid(self, item: Item, layer: str) -> None:
+        """Solid hatch over a filled role's shape; the outline is drawn as well, so it can be picked."""
+        hatch = self.msp.add_hatch(color=256, dxfattribs={"layer": layer})
+        if isinstance(item, RectShape):
+            hatch.paths.add_polyline_path(
+                [
+                    (item.x, item.y),
+                    (item.x + item.w, item.y),
+                    (item.x + item.w, item.y + item.h),
+                    (item.x, item.y + item.h),
+                ]
+            )
+        elif isinstance(item, CircleShape):
+            hatch.paths.add_edge_path().add_arc((item.cx, item.cy), item.r, 0, 360)
+        hatch.set_xdata(APPID, [(1000, item.ref)])
 
     def item(self, item: Item) -> None:
         layer = self.style.dxf.layers[item.role].name
@@ -119,6 +136,8 @@ class _Dxf:
         elif isinstance(item, Table):
             self.table(item, layer)
         else:
+            if self.style.roles[item.role].fill is not None and isinstance(item, RectShape | CircleShape):
+                self._solid(item, layer)
             _shape(self.msp, item, {"layer": layer}).set_xdata(APPID, [(1000, item.ref)])
 
     def table(self, tb: Table, layer: str) -> None:
@@ -159,9 +178,15 @@ class _Dxf:
         doc.header["$EXTMIN"] = (0, 0, 0)
         doc.header["$EXTMAX"] = (self.d.sheet.width, self.d.sheet.height, 0)
         doc.styles.add("AG-TEXT", font=self.style.dxf.text_font)
+        doc.styles.add("AG-BOLD", font=self.style.dxf.bold_font)
+        dash = self.style.roles["grid"].dash
+        if dash:
+            # DXF pattern: total length, then dash (+) and gap (-) lengths.
+            doc.linetypes.add("AG-DASH", [sum(dash), *(v if i % 2 == 0 else -v for i, v in enumerate(dash))])
         doc.appids.add(APPID)
         for layer in self.style.dxf.layers.values():
-            doc.layers.add(layer.name, color=layer.color, lineweight=layer.lineweight)
+            linetype = "AG-DASH" if layer.dashed and dash else "Continuous"
+            doc.layers.add(layer.name, color=layer.color, lineweight=layer.lineweight, linetype=linetype)
         for name, sym in sorted(self.d.symbols.items()):
             block = doc.blocks.new(f"AG-{name.upper()}")
             for s in sym.shapes:

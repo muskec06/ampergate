@@ -10,6 +10,10 @@ and the title block fields; a required field left empty gives finding AG-TPL-001
 `block` (ada), `parcel`, `map_sheet` (pafta), `stage`, `date`, `revision`, `drawn_by`, `checked_by`,
 `designer: {name, title, chamber_no, diploma_no}`.
 
+**building** (optional, D-098): `levels: [{id, name, elevation_m (optional)}]`, lowest storey first. A panel or
+instance group names its storey with `level: <id>`; without it the parent's storey counts; the root panel needs
+one. The riser diagram draws the storeys; without `building` it draws one unnamed storey.
+
 **site**: `soil_resistivity: {value (Ω·m), source, measured: bool, verified: bool}`.
 
 **earthing**: `electrodes: [{id, type: rod|strip|plate|ring|foundation, length_m, width_m (plate
@@ -72,7 +76,7 @@ A check whose limit is missing is listed as "not checked". Run: `ampergate check
 | defaults | `cable_type_1ph`, `cable_type_3ph`, `breaker_series` (list, searched in order), `installation` (pack keys) | | |
 | import_status | `draft` (set by `draft-spec`) or `confirmed`; `check` refuses a draft (D-063) | | |
 
-**Panel** (concrete): `id`, `name`, `parent` (omit only on the one root panel), `feeder`,
+**Panel** (concrete): `id`, `name`, `parent` (omit only on the one root panel), `level` (storey, see building), `feeder`,
 and either `declared_power_w` (enough for a riser diagram) or `circuits`, never both.
 
 **Panel** (template instances): `id`, `template`, `parent`, and `count` (ids `<id>-1..<id>-n`)

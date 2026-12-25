@@ -23,3 +23,15 @@ Chosen by the owner (D-091).
 - Next step will use: `render_pdf_pages([s.drawing ...], lang, outline=[f"{s.number} {title}"])`, `build_set`
 - Run: uv run ampergate render out/riser.agd.json --format pdf --lang tr
 - Decision: D-093; checked visually with pdftoppm (dev only, not a dependency)
+
+### 04-phase14-gate — done (efb3256)
+- What exists: scripts/gate_phase14.py (9 items, ~5 s, CI) -> evals/phase14_gate.json; STATUS "After phase 14"; phase-14 phase-end report
+- Next step will use: owner's new phase or real data for the open items
+- Run: uv run python scripts/gate_phase14.py --no-ci-check
+- Open: numbering format and set contents unconfirmed (D-092)
+
+### 03-set-pdf — done (06e53c1)
+- What exists: CLI `project-set` writes set.<lang>.pdf with bookmarks and set.json {project, spec_hash, pdf[{file, sha256}], sheets[{number, key, size_mm, files[{file, sha256}]}]}; tests in tests/test_sheetset.py
+- Next step will use: `build_set`, `render_pdf_pages`, set.json
+- Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
+- Decision: D-094; apartment set PDF 46 pages (~390 kB), office 17

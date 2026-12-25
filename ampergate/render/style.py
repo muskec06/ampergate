@@ -21,6 +21,12 @@ class _M(BaseModel):
 class RoleStyle(_M):
     stroke: Annotated[str, Field(pattern=r"^#[0-9a-f]{6}$")]
     width: Annotated[float, Field(gt=0)]
+    dash: list[Annotated[float, Field(gt=0)]] = []
+    fill: Annotated[str, Field(pattern=r"^#[0-9a-f]{6}$")] | None = None
+    """Fill of closed shapes; a filled role is drawn without its outline."""
+    text: Annotated[str, Field(pattern=r"^#[0-9a-f]{6}$")] | None = None
+    """Text colour; the default is `text.fill`."""
+    bold: bool = False
 
 
 class TextStyle(_M):
@@ -28,16 +34,19 @@ class TextStyle(_M):
     fill: Annotated[str, Field(pattern=r"^#[0-9a-f]{6}$")]
     baseline: Annotated[float, Field(ge=0, lt=1)]
     cell_padding: Annotated[float, Field(ge=0)]
+    table_header_fill: Annotated[str, Field(pattern=r"^#[0-9a-f]{6}$")]
 
 
 class DxfLayer(_M):
     name: Annotated[str, Field(pattern=r"^[A-Z0-9_-]+$")]
     color: Annotated[int, Field(ge=1, le=255)]
     lineweight: Annotated[int, Field(ge=0, le=211)]
+    dashed: bool = False
 
 
 class DxfStyle(_M):
     text_font: str
+    bold_font: str
     layers: dict[Role, DxfLayer]
 
 
