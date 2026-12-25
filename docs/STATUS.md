@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-8/01-catalogue-model](steps/phase-8/01-catalogue-model.md) — STOP AND ASK about vendor data source and licence first
-**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-8/02-mccb-dimensions](steps/phase-8/02-mccb-dimensions.md)
+**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 7 phase-end](reports/2026-12-24-phase-7-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md))
 
@@ -26,7 +26,7 @@ Rules: CLAUDE.md -> "Session routine".
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-catalogue-model](steps/phase-8/01-catalogue-model.md) | pending | |
+| [01-catalogue-model](steps/phase-8/01-catalogue-model.md) | done | (see note) |
 | [02-mccb-dimensions](steps/phase-8/02-mccb-dimensions.md) | pending | |
 | [03-busbar-heat](steps/phase-8/03-busbar-heat.md) | pending | |
 | [04-main-panel-layout](steps/phase-8/04-main-panel-layout.md) | pending | |
@@ -53,6 +53,13 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 01-catalogue-model — done (see git log)
+- What exists: data/model.py (`Device`, `DeviceTables`, `DataPack.devices`), loader reads devices.yaml, data/illustrative/devices.yaml (6 invented rows), docs/research/vendor-catalogues.md (vendors seen in TR, licence position, private-pack how-to); tests/test_devices.py
+- Next step will use: `pack.devices` filtered by kind "mccb", rated_a, poles; dimensions for the layout
+- Run: uv run ampergate data show illustrative
+- Decision: D-065 (vendor data only in private packs until redistribution is granted)
+- Open: owner picks first vendors and whether to ask for redistribution permission
+
 ### 05-phase7-gate — done (08c25ea)
 - What exists: scripts/gate_phase7.py (10 items, ~8 s, CI) -> evals/phase7_gate.json; docs/steps/phase-8/01..05
 - Next step will use: data pack schema (ampergate/data/model.py, data/README.md) for a catalogue section
@@ -64,9 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: tests/dxf_fixtures.py `riser_dxf`, `read_dxf`, `extract`, `build_draft`, `audit` for the gate
 - Run: uv run ampergate audit drawing.dxf --spec confirmed.yaml --out out/
 - Decision: D-064 (own drop compared; owner to confirm)
-
-### 03-draft-spec-confidence — done (920bce6)
-- What exists: ampergate/importer/draft.py (`build_draft`, `Draft`, `SourceEntry`, `Stated`), `Project.import_status`, `_require_confirmed` in CLI check and MCP check, CLI `draft-spec` (spec + .sources.json); tests/dxf_fixtures.py (`riser_dxf`), tests/test_draft.py
-- Next step will use: `Draft.stated` (element, kind, values) vs calc selection/voltage_drop for the diff
-- Run: uv run ampergate draft-spec <file.dxf> --out out/draft.yaml
-- Decision: D-063

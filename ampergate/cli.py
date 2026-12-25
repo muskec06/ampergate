@@ -94,6 +94,7 @@ def data_show(
         "methods": len(pack.installation_methods),
         "cables": len(pack.cable_types),
         "series": len(pack.breaker_series),
+        "devices": len(pack.devices),
     }
     typer.echo(t("data.tables", lang, **sizes))
 

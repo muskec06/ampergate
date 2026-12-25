@@ -118,6 +118,29 @@ class Enclosure(_M):
     ip: Annotated[str, Field(min_length=1)]
 
 
+class Device(_M):
+    """A catalogue device for main-panel design (phase 8, D-065). One row per catalogue entry;
+    `source` names the catalogue (document, year, page or table)."""
+
+    vendor: Annotated[str, Field(min_length=1)]
+    series: Annotated[str, Field(min_length=1)]
+    kind: Literal["mccb", "mcb", "switch-disconnector", "busbar", "enclosure"]
+    rated_a: Annotated[float, Field(gt=0)]
+    poles: Annotated[int, Field(ge=1, le=4)]
+    breaking_ka: Annotated[float, Field(gt=0)] | None = None
+    width_mm: Annotated[float, Field(gt=0)]
+    height_mm: Annotated[float, Field(gt=0)]
+    depth_mm: Annotated[float, Field(gt=0)]
+    loss_w_per_pole: Annotated[float, Field(ge=0)] | None = None
+    """Power loss per pole at rated current (catalogue value)."""
+    source: Annotated[str, Field(min_length=1)]
+    verified: bool = False
+
+
+class DeviceTables(_M):
+    devices: dict[Key, Device]
+
+
 class EnclosureTables(_M):
     enclosures: dict[Key, Enclosure]
 
@@ -144,6 +167,7 @@ class DataPack(_M):
     luminaire_types: dict[str, LuminaireType] = {}
     device_modules: DeviceModules | None = None
     enclosures: dict[str, Enclosure] = {}
+    devices: dict[str, Device] = {}
 
     @model_validator(mode="after")
     def _methods(self) -> Self:

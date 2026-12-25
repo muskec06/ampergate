@@ -24,3 +24,9 @@ Older handoff notes.
 | [04-diff-report](steps/phase-7/04-diff-report.md) | done | 3701036 |
 | [05-phase7-gate](steps/phase-7/05-phase7-gate.md) | done | 08c25ea |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
+
+### 03-draft-spec-confidence — done (920bce6)
+- What exists: ampergate/importer/draft.py (`build_draft`, `Draft`, `SourceEntry`, `Stated`), `Project.import_status`, `_require_confirmed` in CLI check and MCP check, CLI `draft-spec` (spec + .sources.json); tests/dxf_fixtures.py (`riser_dxf`), tests/test_draft.py
+- Next step will use: `Draft.stated` (element, kind, values) vs calc selection/voltage_drop for the diff
+- Run: uv run ampergate draft-spec <file.dxf> --out out/draft.yaml
+- Decision: D-063

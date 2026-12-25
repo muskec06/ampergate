@@ -21,6 +21,7 @@ from ampergate.data.model import (
     CableTables,
     CapacitorTables,
     DataPack,
+    DeviceTables,
     EnclosureTables,
     LuminaireTables,
     ModuleTables,
@@ -98,6 +99,11 @@ def load_pack_dir(folder: Path) -> DataPack:
             if (folder / "enclosures.yaml").is_file()
             else {}
         )
+        devices = (
+            DeviceTables.model_validate(_read(folder / "devices.yaml")).devices
+            if (folder / "devices.yaml").is_file()
+            else {}
+        )
         if header.name != name:
             raise DataPackError([msg(f"pack {name}", "name_mismatch", file="pack.yaml", name=header.name)])
         return DataPack(
@@ -109,6 +115,7 @@ def load_pack_dir(folder: Path) -> DataPack:
             luminaire_types=luminaires.luminaire_types if luminaires else {},
             device_modules=modules,
             enclosures=enclosures,
+            devices=devices,
         )
     except ValidationError as err:
         raise DataPackError(_errors(f"pack {name}: ", err)) from None
