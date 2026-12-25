@@ -38,7 +38,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [03-title-block-cover](steps/phase-15/03-title-block-cover.md) | done | 29392b1 |
 | [04a-tree-risers](steps/phase-15/04a-tree-risers.md) | done | 4928e6b |
 | [04b-single-line](steps/phase-15/04b-single-line.md) | done | 43408a9 |
-| [05a-panel-fronts](steps/phase-15/05a-panel-fronts.md) | done | (see note) |
+| [05a-panel-fronts](steps/phase-15/05a-panel-fronts.md) | done | fa2336c |
 | [05b-tables-and-plan](steps/phase-15/05b-tables-and-plan.md) | pending |  |
 | [06-phase15-gate](steps/phase-15/06-phase15-gate.md) | pending |  |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
@@ -71,7 +71,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 05a-panel-fronts — done (see note)
+### 05a-panel-fronts — done (fa2336c)
 - What exists: layout/panel_front.py (`layout_panel_front(..., same)`, `panel_types`), layout/main_panel.py with device list and dimensions; the apartment set has 37 sheets (was 46)
 - Next step will use: layout/tables.py `layout_tables`, layout/lightning.py, `Canvas`, `finish`
 - Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
