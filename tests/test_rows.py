@@ -100,3 +100,39 @@ def test_front_view_golden_and_cli(tmp_path: Path) -> None:
     assert not doc.audit().has_errors
     result = CliRunner().invoke(app, ["describe", str(tmp_path / "panel-main.agd.json"), "--spec", str(EXAMPLE)])
     assert "refs not in spec: none" in result.output and "text over box: none" in result.output
+
+
+def test_equal_panels_share_a_type() -> None:
+    from ampergate.drawing.model import Table
+    from ampergate.layout.panel_front import layout_panel_front, panel_types
+    from tests.drawing_checks import check_inside, check_overlaps
+
+    spec = load_spec(EXAMPLE)
+    calc = calculate(spec)
+    pack = load_pack("illustrative")
+    layouts = layout_rows(spec, calc, pack)
+    types = panel_types(spec, calc, layouts)
+    flats = [p.id for p in spec.panels if p.id.startswith("floor")]
+    assert types == [["main"], flats, ["common"], ["lift"]]
+    for same in types:
+        d = layout_panel_front(spec, calc, pack, layouts[same[0]], same)
+        check_overlaps(d)
+        check_inside(d)
+        tables = [i for i in d.items if isinstance(i, Table)]
+        assert len(tables) == (2 if len(same) > 1 else 1)
+    d = layout_panel_front(spec, calc, pack, layouts[flats[0]], flats)
+    listed = [i for i in d.items if isinstance(i, Table)][1]
+    assert sorted(c.literal or "" for row in listed.rows for c in (row[0], row[2])) == sorted(flats)
+
+
+def test_another_cable_makes_another_type() -> None:
+    from ampergate.layout.panel_front import panel_types
+
+    spec = load_spec(EXAMPLE)
+    calc = calculate(spec)
+    assert calc.selection is not None
+    layouts = layout_rows(spec, calc, load_pack("illustrative"))
+    items = dict(calc.selection.items)
+    items["floor3-1-l1"] = items["floor3-1-l1"].model_copy(update={"cable": None})
+    changed = calc.model_copy(update={"selection": calc.selection.model_copy(update={"items": items})})
+    assert ["floor3-1"] in panel_types(spec, changed, layouts)

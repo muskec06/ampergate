@@ -2,13 +2,22 @@
  "format": "agd",
  "items": [
   {
-   "h": 168.0,
+   "h": 202.92,
+   "ref": "main",
+   "role": "zone",
+   "type": "rect",
+   "w": 215.0,
+   "x": 14.0,
+   "y": 73.58
+  },
+  {
+   "h": 202.92,
    "ref": "main",
    "role": "frame",
    "type": "rect",
-   "w": 178.0,
-   "x": 30.0,
-   "y": 88.5
+   "w": 215.0,
+   "x": 14.0,
+   "y": 73.58
   },
   {
    "h": 287.0,
@@ -47,40 +56,1371 @@
    "y2": 48.5
   },
   {
-   "h": 28.0,
-   "ref": "main",
+   "h": 7.44,
+   "ref": "common",
    "role": "table",
    "type": "rect",
-   "w": 27.0,
-   "x": 173.0,
-   "y": 98.5
+   "w": 22.0,
+   "x": 105.06,
+   "y": 106.63
   },
   {
-   "h": 28.0,
-   "ref": "main",
+   "cx": 116.06,
+   "cy": 95.8,
+   "r": 2.37,
+   "ref": "common",
    "role": "table",
-   "type": "rect",
-   "w": 27.0,
-   "x": 173.0,
-   "y": 138.5
+   "type": "circle"
   },
   {
-   "h": 28.0,
-   "ref": "main",
+   "h": 6.76,
+   "ref": "common",
    "role": "table",
    "type": "rect",
-   "w": 27.0,
-   "x": 173.0,
-   "y": 178.5
+   "w": 26.09,
+   "x": 157.37,
+   "y": 99.19
   },
   {
-   "h": 28.0,
+   "ref": "common",
+   "role": "table",
+   "type": "line",
+   "x1": 164.98,
+   "x2": 164.98,
+   "y1": 85.66,
+   "y2": 119.48
+  },
+  {
+   "ref": "common",
+   "role": "table",
+   "type": "line",
+   "x1": 175.85,
+   "x2": 175.85,
+   "y1": 85.66,
+   "y2": 119.48
+  },
+  {
+   "h": 7.44,
+   "ref": "floor1-1",
+   "role": "table",
+   "type": "rect",
+   "w": 22.0,
+   "x": 34.4,
+   "y": 251.57
+  },
+  {
+   "cx": 45.4,
+   "cy": 240.75,
+   "r": 2.37,
+   "ref": "floor1-1",
+   "role": "table",
+   "type": "circle"
+  },
+  {
+   "h": 6.76,
+   "ref": "floor1-1",
+   "role": "table",
+   "type": "rect",
+   "w": 4.35,
+   "x": 70.41,
+   "y": 244.13
+  },
+  {
+   "h": 7.44,
+   "ref": "floor1-2",
+   "role": "table",
+   "type": "rect",
+   "w": 22.0,
+   "x": 88.76,
+   "y": 251.57
+  },
+  {
+   "cx": 99.76,
+   "cy": 240.75,
+   "r": 2.37,
+   "ref": "floor1-2",
+   "role": "table",
+   "type": "circle"
+  },
+  {
+   "h": 6.76,
+   "ref": "floor1-2",
+   "role": "table",
+   "type": "rect",
+   "w": 4.35,
+   "x": 124.76,
+   "y": 244.13
+  },
+  {
+   "h": 7.44,
+   "ref": "floor2-1",
+   "role": "table",
+   "type": "rect",
+   "w": 22.0,
+   "x": 143.11,
+   "y": 251.57
+  },
+  {
+   "cx": 154.11,
+   "cy": 240.75,
+   "r": 2.37,
+   "ref": "floor2-1",
+   "role": "table",
+   "type": "circle"
+  },
+  {
+   "h": 6.76,
+   "ref": "floor2-1",
+   "role": "table",
+   "type": "rect",
+   "w": 4.35,
+   "x": 179.12,
+   "y": 244.13
+  },
+  {
+   "h": 7.44,
+   "ref": "floor2-2",
+   "role": "table",
+   "type": "rect",
+   "w": 22.0,
+   "x": 34.4,
+   "y": 203.26
+  },
+  {
+   "cx": 45.4,
+   "cy": 192.43,
+   "r": 2.37,
+   "ref": "floor2-2",
+   "role": "table",
+   "type": "circle"
+  },
+  {
+   "h": 6.76,
+   "ref": "floor2-2",
+   "role": "table",
+   "type": "rect",
+   "w": 4.35,
+   "x": 70.41,
+   "y": 195.81
+  },
+  {
+   "h": 7.44,
+   "ref": "floor3-1",
+   "role": "table",
+   "type": "rect",
+   "w": 22.0,
+   "x": 88.76,
+   "y": 203.26
+  },
+  {
+   "cx": 99.76,
+   "cy": 192.43,
+   "r": 2.37,
+   "ref": "floor3-1",
+   "role": "table",
+   "type": "circle"
+  },
+  {
+   "h": 6.76,
+   "ref": "floor3-1",
+   "role": "table",
+   "type": "rect",
+   "w": 4.35,
+   "x": 124.76,
+   "y": 195.81
+  },
+  {
+   "h": 7.44,
+   "ref": "floor3-2",
+   "role": "table",
+   "type": "rect",
+   "w": 22.0,
+   "x": 143.11,
+   "y": 203.26
+  },
+  {
+   "cx": 154.11,
+   "cy": 192.43,
+   "r": 2.37,
+   "ref": "floor3-2",
+   "role": "table",
+   "type": "circle"
+  },
+  {
+   "h": 6.76,
+   "ref": "floor3-2",
+   "role": "table",
+   "type": "rect",
+   "w": 4.35,
+   "x": 179.12,
+   "y": 195.81
+  },
+  {
+   "h": 7.44,
+   "ref": "floor4-1",
+   "role": "table",
+   "type": "rect",
+   "w": 22.0,
+   "x": 34.4,
+   "y": 154.94
+  },
+  {
+   "cx": 45.4,
+   "cy": 144.12,
+   "r": 2.37,
+   "ref": "floor4-1",
+   "role": "table",
+   "type": "circle"
+  },
+  {
+   "h": 6.76,
+   "ref": "floor4-1",
+   "role": "table",
+   "type": "rect",
+   "w": 4.35,
+   "x": 70.41,
+   "y": 147.5
+  },
+  {
+   "h": 7.44,
+   "ref": "floor4-2",
+   "role": "table",
+   "type": "rect",
+   "w": 22.0,
+   "x": 88.76,
+   "y": 154.94
+  },
+  {
+   "cx": 99.76,
+   "cy": 144.12,
+   "r": 2.37,
+   "ref": "floor4-2",
+   "role": "table",
+   "type": "circle"
+  },
+  {
+   "h": 6.76,
+   "ref": "floor4-2",
+   "role": "table",
+   "type": "rect",
+   "w": 4.35,
+   "x": 124.76,
+   "y": 147.5
+  },
+  {
+   "h": 7.44,
+   "ref": "floor5-1",
+   "role": "table",
+   "type": "rect",
+   "w": 22.0,
+   "x": 143.11,
+   "y": 154.94
+  },
+  {
+   "cx": 154.11,
+   "cy": 144.12,
+   "r": 2.37,
+   "ref": "floor5-1",
+   "role": "table",
+   "type": "circle"
+  },
+  {
+   "h": 6.76,
+   "ref": "floor5-1",
+   "role": "table",
+   "type": "rect",
+   "w": 4.35,
+   "x": 179.12,
+   "y": 147.5
+  },
+  {
+   "h": 7.44,
+   "ref": "floor5-2",
+   "role": "table",
+   "type": "rect",
+   "w": 22.0,
+   "x": 34.4,
+   "y": 106.63
+  },
+  {
+   "cx": 45.4,
+   "cy": 95.8,
+   "r": 2.37,
+   "ref": "floor5-2",
+   "role": "table",
+   "type": "circle"
+  },
+  {
+   "h": 6.76,
+   "ref": "floor5-2",
+   "role": "table",
+   "type": "rect",
+   "w": 4.35,
+   "x": 70.41,
+   "y": 99.19
+  },
+  {
+   "ref": "main",
+   "role": "table",
+   "type": "line",
+   "x1": 18.83,
+   "x2": 23.66,
+   "y1": 99.19,
+   "y2": 99.19
+  },
+  {
+   "ref": "main",
+   "role": "table",
+   "type": "line",
+   "x1": 18.83,
+   "x2": 23.66,
+   "y1": 105.95,
+   "y2": 105.95
+  },
+  {
+   "ref": "main",
+   "role": "table",
+   "type": "line",
+   "x1": 18.83,
+   "x2": 23.66,
+   "y1": 147.5,
+   "y2": 147.5
+  },
+  {
+   "ref": "main",
+   "role": "table",
+   "type": "line",
+   "x1": 18.83,
+   "x2": 23.66,
+   "y1": 154.26,
+   "y2": 154.26
+  },
+  {
+   "ref": "main",
+   "role": "table",
+   "type": "line",
+   "x1": 18.83,
+   "x2": 23.66,
+   "y1": 195.81,
+   "y2": 195.81
+  },
+  {
+   "ref": "main",
+   "role": "table",
+   "type": "line",
+   "x1": 18.83,
+   "x2": 23.66,
+   "y1": 202.58,
+   "y2": 202.58
+  },
+  {
+   "ref": "main",
+   "role": "table",
+   "type": "line",
+   "x1": 18.83,
+   "x2": 23.66,
+   "y1": 244.13,
+   "y2": 244.13
+  },
+  {
+   "ref": "main",
+   "role": "table",
+   "type": "line",
+   "x1": 18.83,
+   "x2": 23.66,
+   "y1": 250.89,
+   "y2": 250.89
+  },
+  {
+   "h": 33.82,
    "ref": "main",
    "role": "table",
    "type": "rect",
-   "w": 27.0,
-   "x": 173.0,
-   "y": 218.5
+   "w": 32.61,
+   "x": 186.72,
+   "y": 85.66
+  },
+  {
+   "h": 33.82,
+   "ref": "main",
+   "role": "table",
+   "type": "rect",
+   "w": 32.61,
+   "x": 186.72,
+   "y": 133.97
+  },
+  {
+   "h": 33.82,
+   "ref": "main",
+   "role": "table",
+   "type": "rect",
+   "w": 32.61,
+   "x": 186.72,
+   "y": 182.29
+  },
+  {
+   "h": 33.82,
+   "ref": "main",
+   "role": "table",
+   "type": "rect",
+   "w": 32.61,
+   "x": 186.72,
+   "y": 230.6
+  },
+  {
+   "ref": "main",
+   "role": "table",
+   "type": "line",
+   "x1": 219.34,
+   "x2": 224.17,
+   "y1": 99.19,
+   "y2": 99.19
+  },
+  {
+   "ref": "main",
+   "role": "table",
+   "type": "line",
+   "x1": 219.34,
+   "x2": 224.17,
+   "y1": 105.95,
+   "y2": 105.95
+  },
+  {
+   "ref": "main",
+   "role": "table",
+   "type": "line",
+   "x1": 219.34,
+   "x2": 224.17,
+   "y1": 147.5,
+   "y2": 147.5
+  },
+  {
+   "ref": "main",
+   "role": "table",
+   "type": "line",
+   "x1": 219.34,
+   "x2": 224.17,
+   "y1": 154.26,
+   "y2": 154.26
+  },
+  {
+   "ref": "main",
+   "role": "table",
+   "type": "line",
+   "x1": 219.34,
+   "x2": 224.17,
+   "y1": 195.81,
+   "y2": 195.81
+  },
+  {
+   "ref": "main",
+   "role": "table",
+   "type": "line",
+   "x1": 219.34,
+   "x2": 224.17,
+   "y1": 202.58,
+   "y2": 202.58
+  },
+  {
+   "ref": "main",
+   "role": "table",
+   "type": "line",
+   "x1": 219.34,
+   "x2": 224.17,
+   "y1": 244.13,
+   "y2": 244.13
+  },
+  {
+   "ref": "main",
+   "role": "table",
+   "type": "line",
+   "x1": 219.34,
+   "x2": 224.17,
+   "y1": 250.89,
+   "y2": 250.89
+  },
+  {
+   "columns": [
+    {
+     "header": {
+      "args": {},
+      "key": "front.col.mark",
+      "literal": null
+     },
+     "width": 9.0
+    },
+    {
+     "header": {
+      "args": {},
+      "key": "front.col.id",
+      "literal": null
+     },
+     "width": 26.0
+    },
+    {
+     "header": {
+      "args": {},
+      "key": "front.col.description",
+      "literal": null
+     },
+     "width": 34.0
+    },
+    {
+     "header": {
+      "args": {},
+      "key": "front.col.breaker",
+      "literal": null
+     },
+     "width": 32.0
+    },
+    {
+     "header": {
+      "args": {},
+      "key": "front.col.poles",
+      "literal": null
+     },
+     "width": 13.0
+    },
+    {
+     "header": {
+      "args": {},
+      "key": "front.col.phase",
+      "literal": null
+     },
+     "width": 19.0
+    },
+    {
+     "header": {
+      "args": {},
+      "key": "front.col.cable",
+      "literal": null
+     },
+     "width": 32.0
+    }
+   ],
+   "ref": "main",
+   "role": "table",
+   "row_height": 6.0,
+   "rows": [
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor1-1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 1 flat 1"
+     },
+     {
+      "args": {},
+      "key": "front.kwh",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor1-1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 1 flat 1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 40 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "3"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor1-2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 1 flat 2"
+     },
+     {
+      "args": {},
+      "key": "front.kwh",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L3"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "4"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor1-2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 1 flat 2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 40 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L3"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "5"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor2-1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 2 flat 1"
+     },
+     {
+      "args": {},
+      "key": "front.kwh",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "6"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor2-1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 2 flat 1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 40 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "7"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor2-2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 2 flat 2"
+     },
+     {
+      "args": {},
+      "key": "front.kwh",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "8"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor2-2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 2 flat 2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 40 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "9"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor3-1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 3 flat 1"
+     },
+     {
+      "args": {},
+      "key": "front.kwh",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L3"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "10"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor3-1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 3 flat 1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 40 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L3"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "11"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor3-2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 3 flat 2"
+     },
+     {
+      "args": {},
+      "key": "front.kwh",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "12"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor3-2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 3 flat 2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 40 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "13"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 4 flat 1"
+     },
+     {
+      "args": {},
+      "key": "front.kwh",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "14"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 4 flat 1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 40 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "15"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 4 flat 2"
+     },
+     {
+      "args": {},
+      "key": "front.kwh",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L3"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "16"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor4-2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 4 flat 2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 40 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L3"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "17"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 5 flat 1"
+     },
+     {
+      "args": {},
+      "key": "front.kwh",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "18"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 5 flat 1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 40 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "19"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 5 flat 2"
+     },
+     {
+      "args": {},
+      "key": "front.kwh",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "20"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "floor5-2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Floor 5 flat 2"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 40 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-3c 16 mm²"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "21"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "common"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Common area panel"
+     },
+     {
+      "args": {},
+      "key": "front.kwh",
+      "literal": null
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1, L2, L3"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "-"
+     }
+    ],
+    [
+     {
+      "args": {},
+      "key": null,
+      "literal": "22"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "common"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "Common area panel"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "mcb-demo-c 25 A"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "3"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "L1, L2, L3"
+     },
+     {
+      "args": {},
+      "key": null,
+      "literal": "cu-demo-5c 4 mm²"
+     }
+    ]
+   ],
+   "text_height": 2.5,
+   "type": "table",
+   "x": 241.0,
+   "y": 276.5
   },
   {
    "ref": "sheet",
@@ -191,684 +1531,557 @@
    "y2": 63.5
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "common",
    "role": "device",
    "type": "rect",
-   "w": 63.0,
-   "x": 83.0,
-   "y": 98.5
+   "w": 76.1,
+   "x": 78.02,
+   "y": 85.66
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "common",
    "role": "device",
    "type": "rect",
-   "w": 27.0,
-   "x": 146.0,
-   "y": 98.5
+   "w": 32.61,
+   "x": 154.11,
+   "y": 85.66
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor1-1",
    "role": "device",
    "type": "rect",
-   "w": 36.0,
-   "x": 38.0,
-   "y": 218.5
+   "w": 43.48,
+   "x": 23.66,
+   "y": 230.6
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor1-1",
    "role": "device",
    "type": "rect",
-   "w": 9.0,
-   "x": 74.0,
-   "y": 218.5
+   "w": 10.87,
+   "x": 67.15,
+   "y": 230.6
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor1-2",
    "role": "device",
    "type": "rect",
-   "w": 36.0,
-   "x": 83.0,
-   "y": 218.5
+   "w": 43.48,
+   "x": 78.02,
+   "y": 230.6
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor1-2",
    "role": "device",
    "type": "rect",
-   "w": 9.0,
-   "x": 119.0,
-   "y": 218.5
+   "w": 10.87,
+   "x": 121.5,
+   "y": 230.6
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor2-1",
    "role": "device",
    "type": "rect",
-   "w": 36.0,
-   "x": 128.0,
-   "y": 218.5
+   "w": 43.48,
+   "x": 132.37,
+   "y": 230.6
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor2-1",
    "role": "device",
    "type": "rect",
-   "w": 9.0,
-   "x": 164.0,
-   "y": 218.5
+   "w": 10.87,
+   "x": 175.85,
+   "y": 230.6
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor2-2",
    "role": "device",
    "type": "rect",
-   "w": 36.0,
-   "x": 38.0,
-   "y": 178.5
+   "w": 43.48,
+   "x": 23.66,
+   "y": 182.29
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor2-2",
    "role": "device",
    "type": "rect",
-   "w": 9.0,
-   "x": 74.0,
-   "y": 178.5
+   "w": 10.87,
+   "x": 67.15,
+   "y": 182.29
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor3-1",
    "role": "device",
    "type": "rect",
-   "w": 36.0,
-   "x": 83.0,
-   "y": 178.5
+   "w": 43.48,
+   "x": 78.02,
+   "y": 182.29
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor3-1",
    "role": "device",
    "type": "rect",
-   "w": 9.0,
-   "x": 119.0,
-   "y": 178.5
+   "w": 10.87,
+   "x": 121.5,
+   "y": 182.29
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor3-2",
    "role": "device",
    "type": "rect",
-   "w": 36.0,
-   "x": 128.0,
-   "y": 178.5
+   "w": 43.48,
+   "x": 132.37,
+   "y": 182.29
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor3-2",
    "role": "device",
    "type": "rect",
-   "w": 9.0,
-   "x": 164.0,
-   "y": 178.5
+   "w": 10.87,
+   "x": 175.85,
+   "y": 182.29
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor4-1",
    "role": "device",
    "type": "rect",
-   "w": 36.0,
-   "x": 38.0,
-   "y": 138.5
+   "w": 43.48,
+   "x": 23.66,
+   "y": 133.97
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor4-1",
    "role": "device",
    "type": "rect",
-   "w": 9.0,
-   "x": 74.0,
-   "y": 138.5
+   "w": 10.87,
+   "x": 67.15,
+   "y": 133.97
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor4-2",
    "role": "device",
    "type": "rect",
-   "w": 36.0,
-   "x": 83.0,
-   "y": 138.5
+   "w": 43.48,
+   "x": 78.02,
+   "y": 133.97
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor4-2",
    "role": "device",
    "type": "rect",
-   "w": 9.0,
-   "x": 119.0,
-   "y": 138.5
+   "w": 10.87,
+   "x": 121.5,
+   "y": 133.97
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor5-1",
    "role": "device",
    "type": "rect",
-   "w": 36.0,
-   "x": 128.0,
-   "y": 138.5
+   "w": 43.48,
+   "x": 132.37,
+   "y": 133.97
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor5-1",
    "role": "device",
    "type": "rect",
-   "w": 9.0,
-   "x": 164.0,
-   "y": 138.5
+   "w": 10.87,
+   "x": 175.85,
+   "y": 133.97
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor5-2",
    "role": "device",
    "type": "rect",
-   "w": 36.0,
-   "x": 38.0,
-   "y": 98.5
+   "w": 43.48,
+   "x": 23.66,
+   "y": 85.66
   },
   {
-   "h": 28.0,
+   "h": 33.82,
    "ref": "floor5-2",
    "role": "device",
    "type": "rect",
-   "w": 9.0,
-   "x": 74.0,
-   "y": 98.5
+   "w": 10.87,
+   "x": 67.15,
+   "y": 85.66
   },
   {
-   "ref": "main",
-   "role": "wire",
-   "type": "line",
-   "x1": 34.0,
-   "x2": 38.0,
-   "y1": 112.5,
-   "y2": 112.5
-  },
-  {
-   "ref": "main",
-   "role": "wire",
-   "type": "line",
-   "x1": 34.0,
-   "x2": 38.0,
-   "y1": 152.5,
-   "y2": 152.5
-  },
-  {
-   "ref": "main",
-   "role": "wire",
-   "type": "line",
-   "x1": 34.0,
-   "x2": 38.0,
-   "y1": 192.5,
-   "y2": 192.5
-  },
-  {
-   "ref": "main",
-   "role": "wire",
-   "type": "line",
-   "x1": 34.0,
-   "x2": 38.0,
-   "y1": 232.5,
-   "y2": 232.5
-  },
-  {
-   "ref": "main",
-   "role": "wire",
-   "type": "line",
-   "x1": 200.0,
-   "x2": 204.0,
-   "y1": 112.5,
-   "y2": 112.5
-  },
-  {
-   "ref": "main",
-   "role": "wire",
-   "type": "line",
-   "x1": 200.0,
-   "x2": 204.0,
-   "y1": 152.5,
-   "y2": 152.5
-  },
-  {
-   "ref": "main",
-   "role": "wire",
-   "type": "line",
-   "x1": 200.0,
-   "x2": 204.0,
-   "y1": 192.5,
-   "y2": 192.5
-  },
-  {
-   "ref": "main",
-   "role": "wire",
-   "type": "line",
-   "x1": 200.0,
-   "x2": 204.0,
-   "y1": 232.5,
-   "y2": 232.5
-  },
-  {
-   "anchor": "bc",
-   "box_w": 13.97,
+   "anchor": "mc",
+   "box_w": 4.4,
    "content": {
-    "args": {
-     "id": "common"
-    },
-    "key": "front.meter",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "kWh"
    },
    "height": 2.2,
    "ref": "common",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 114.5,
-   "y": 99.5
+   "x": 116.06,
+   "y": 110.35
   },
   {
-   "anchor": "bc",
-   "box_w": 26.0,
+   "anchor": "mc",
+   "box_w": 4.95,
    "content": {
-    "args": {
-     "id": "common",
-     "rating": "mcb-demo-c 25 A"
-    },
-    "key": "front.breaker",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "25 A"
    },
    "height": 2.2,
    "ref": "common",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 159.5,
-   "y": 99.5
+   "x": 159.55,
+   "y": 92.42
   },
   {
-   "anchor": "bc",
-   "box_w": 14.63,
+   "anchor": "mc",
+   "box_w": 4.4,
    "content": {
-    "args": {
-     "id": "floor1-1"
-    },
-    "key": "front.meter",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "kWh"
    },
    "height": 2.2,
    "ref": "floor1-1",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 56.0,
-   "y": 219.5
+   "x": 45.4,
+   "y": 255.29
   },
   {
-   "anchor": "bc",
-   "box_w": 26.0,
+   "anchor": "mc",
+   "box_w": 4.95,
    "content": {
-    "args": {
-     "id": "floor1-1",
-     "rating": "mcb-demo-c 40 A"
-    },
-    "key": "front.breaker",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "40 A"
    },
    "height": 2.2,
    "ref": "floor1-1",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 78.5,
-   "y": 219.5
+   "x": 72.58,
+   "y": 237.37
   },
   {
-   "anchor": "bc",
-   "box_w": 14.63,
+   "anchor": "mc",
+   "box_w": 4.4,
    "content": {
-    "args": {
-     "id": "floor1-2"
-    },
-    "key": "front.meter",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "kWh"
    },
    "height": 2.2,
    "ref": "floor1-2",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 101.0,
-   "y": 219.5
+   "x": 99.76,
+   "y": 255.29
   },
   {
-   "anchor": "bc",
-   "box_w": 26.0,
+   "anchor": "mc",
+   "box_w": 4.95,
    "content": {
-    "args": {
-     "id": "floor1-2",
-     "rating": "mcb-demo-c 40 A"
-    },
-    "key": "front.breaker",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "40 A"
    },
    "height": 2.2,
    "ref": "floor1-2",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 123.5,
-   "y": 219.5
+   "x": 126.94,
+   "y": 237.37
   },
   {
-   "anchor": "bc",
-   "box_w": 14.63,
+   "anchor": "mc",
+   "box_w": 4.4,
    "content": {
-    "args": {
-     "id": "floor2-1"
-    },
-    "key": "front.meter",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "kWh"
    },
    "height": 2.2,
    "ref": "floor2-1",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 146.0,
-   "y": 219.5
+   "x": 154.11,
+   "y": 255.29
   },
   {
-   "anchor": "bc",
-   "box_w": 26.0,
+   "anchor": "mc",
+   "box_w": 4.95,
    "content": {
-    "args": {
-     "id": "floor2-1",
-     "rating": "mcb-demo-c 40 A"
-    },
-    "key": "front.breaker",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "40 A"
    },
    "height": 2.2,
    "ref": "floor2-1",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 168.5,
-   "y": 219.5
+   "x": 181.29,
+   "y": 237.37
   },
   {
-   "anchor": "bc",
-   "box_w": 14.63,
+   "anchor": "mc",
+   "box_w": 4.4,
    "content": {
-    "args": {
-     "id": "floor2-2"
-    },
-    "key": "front.meter",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "kWh"
    },
    "height": 2.2,
    "ref": "floor2-2",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 56.0,
-   "y": 179.5
+   "x": 45.4,
+   "y": 206.98
   },
   {
-   "anchor": "bc",
-   "box_w": 26.0,
+   "anchor": "mc",
+   "box_w": 4.95,
    "content": {
-    "args": {
-     "id": "floor2-2",
-     "rating": "mcb-demo-c 40 A"
-    },
-    "key": "front.breaker",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "40 A"
    },
    "height": 2.2,
    "ref": "floor2-2",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 78.5,
-   "y": 179.5
+   "x": 72.58,
+   "y": 189.05
   },
   {
-   "anchor": "bc",
-   "box_w": 14.63,
+   "anchor": "mc",
+   "box_w": 4.4,
    "content": {
-    "args": {
-     "id": "floor3-1"
-    },
-    "key": "front.meter",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "kWh"
    },
    "height": 2.2,
    "ref": "floor3-1",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 101.0,
-   "y": 179.5
+   "x": 99.76,
+   "y": 206.98
   },
   {
-   "anchor": "bc",
-   "box_w": 26.0,
+   "anchor": "mc",
+   "box_w": 4.95,
    "content": {
-    "args": {
-     "id": "floor3-1",
-     "rating": "mcb-demo-c 40 A"
-    },
-    "key": "front.breaker",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "40 A"
    },
    "height": 2.2,
    "ref": "floor3-1",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 123.5,
-   "y": 179.5
+   "x": 126.94,
+   "y": 189.05
   },
   {
-   "anchor": "bc",
-   "box_w": 14.63,
+   "anchor": "mc",
+   "box_w": 4.4,
    "content": {
-    "args": {
-     "id": "floor3-2"
-    },
-    "key": "front.meter",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "kWh"
    },
    "height": 2.2,
    "ref": "floor3-2",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 146.0,
-   "y": 179.5
+   "x": 154.11,
+   "y": 206.98
   },
   {
-   "anchor": "bc",
-   "box_w": 26.0,
+   "anchor": "mc",
+   "box_w": 4.95,
    "content": {
-    "args": {
-     "id": "floor3-2",
-     "rating": "mcb-demo-c 40 A"
-    },
-    "key": "front.breaker",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "40 A"
    },
    "height": 2.2,
    "ref": "floor3-2",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 168.5,
-   "y": 179.5
+   "x": 181.29,
+   "y": 189.05
   },
   {
-   "anchor": "bc",
-   "box_w": 14.63,
+   "anchor": "mc",
+   "box_w": 4.4,
    "content": {
-    "args": {
-     "id": "floor4-1"
-    },
-    "key": "front.meter",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "kWh"
    },
    "height": 2.2,
    "ref": "floor4-1",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 56.0,
-   "y": 139.5
+   "x": 45.4,
+   "y": 158.66
   },
   {
-   "anchor": "bc",
-   "box_w": 26.0,
+   "anchor": "mc",
+   "box_w": 4.95,
    "content": {
-    "args": {
-     "id": "floor4-1",
-     "rating": "mcb-demo-c 40 A"
-    },
-    "key": "front.breaker",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "40 A"
    },
    "height": 2.2,
    "ref": "floor4-1",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 78.5,
-   "y": 139.5
+   "x": 72.58,
+   "y": 140.74
   },
   {
-   "anchor": "bc",
-   "box_w": 14.63,
+   "anchor": "mc",
+   "box_w": 4.4,
    "content": {
-    "args": {
-     "id": "floor4-2"
-    },
-    "key": "front.meter",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "kWh"
    },
    "height": 2.2,
    "ref": "floor4-2",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 101.0,
-   "y": 139.5
+   "x": 99.76,
+   "y": 158.66
   },
   {
-   "anchor": "bc",
-   "box_w": 26.0,
+   "anchor": "mc",
+   "box_w": 4.95,
    "content": {
-    "args": {
-     "id": "floor4-2",
-     "rating": "mcb-demo-c 40 A"
-    },
-    "key": "front.breaker",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "40 A"
    },
    "height": 2.2,
    "ref": "floor4-2",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 123.5,
-   "y": 139.5
+   "x": 126.94,
+   "y": 140.74
   },
   {
-   "anchor": "bc",
-   "box_w": 14.63,
+   "anchor": "mc",
+   "box_w": 4.4,
    "content": {
-    "args": {
-     "id": "floor5-1"
-    },
-    "key": "front.meter",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "kWh"
    },
    "height": 2.2,
    "ref": "floor5-1",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 146.0,
-   "y": 139.5
+   "x": 154.11,
+   "y": 158.66
   },
   {
-   "anchor": "bc",
-   "box_w": 26.0,
+   "anchor": "mc",
+   "box_w": 4.95,
    "content": {
-    "args": {
-     "id": "floor5-1",
-     "rating": "mcb-demo-c 40 A"
-    },
-    "key": "front.breaker",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "40 A"
    },
    "height": 2.2,
    "ref": "floor5-1",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 168.5,
-   "y": 139.5
+   "x": 181.29,
+   "y": 140.74
   },
   {
-   "anchor": "bc",
-   "box_w": 14.63,
+   "anchor": "mc",
+   "box_w": 4.4,
    "content": {
-    "args": {
-     "id": "floor5-2"
-    },
-    "key": "front.meter",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "kWh"
    },
    "height": 2.2,
    "ref": "floor5-2",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 56.0,
-   "y": 99.5
+   "x": 45.4,
+   "y": 110.35
   },
   {
-   "anchor": "bc",
-   "box_w": 26.0,
+   "anchor": "mc",
+   "box_w": 4.95,
    "content": {
-    "args": {
-     "id": "floor5-2",
-     "rating": "mcb-demo-c 40 A"
-    },
-    "key": "front.breaker",
-    "literal": null
+    "args": {},
+    "key": null,
+    "literal": "40 A"
    },
    "height": 2.2,
    "ref": "floor5-2",
    "role": "label",
-   "rotation": 90,
+   "rotation": 0,
    "type": "text",
-   "x": 78.5,
-   "y": 99.5
+   "x": 72.58,
+   "y": 92.42
   },
   {
-   "anchor": "bl",
+   "anchor": "tl",
    "box_w": 59.63,
    "content": {
     "args": {
@@ -884,72 +2097,8 @@
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 30.0,
-   "y": 264.5
-  },
-  {
-   "anchor": "bc",
-   "box_w": 6.05,
-   "content": {
-    "args": {},
-    "key": "front.spare",
-    "literal": null
-   },
-   "height": 2.2,
-   "ref": "main",
-   "role": "label",
-   "rotation": 90,
-   "type": "text",
-   "x": 186.5,
-   "y": 99.5
-  },
-  {
-   "anchor": "bc",
-   "box_w": 6.05,
-   "content": {
-    "args": {},
-    "key": "front.spare",
-    "literal": null
-   },
-   "height": 2.2,
-   "ref": "main",
-   "role": "label",
-   "rotation": 90,
-   "type": "text",
-   "x": 186.5,
-   "y": 139.5
-  },
-  {
-   "anchor": "bc",
-   "box_w": 6.05,
-   "content": {
-    "args": {},
-    "key": "front.spare",
-    "literal": null
-   },
-   "height": 2.2,
-   "ref": "main",
-   "role": "label",
-   "rotation": 90,
-   "type": "text",
-   "x": 186.5,
-   "y": 179.5
-  },
-  {
-   "anchor": "bc",
-   "box_w": 6.05,
-   "content": {
-    "args": {},
-    "key": "front.spare",
-    "literal": null
-   },
-   "height": 2.2,
-   "ref": "main",
-   "role": "label",
-   "rotation": 90,
-   "type": "text",
-   "x": 186.5,
-   "y": 219.5
+   "x": 14.0,
+   "y": 283.0
   },
   {
    "anchor": "bl",
@@ -1160,6 +2309,374 @@
    "y": 54.75
   },
   {
+   "anchor": "bc",
+   "box_w": 3.24,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "21"
+   },
+   "height": 2.5,
+   "ref": "common",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 116.06,
+   "y": 120.68
+  },
+  {
+   "anchor": "bc",
+   "box_w": 3.24,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "22"
+   },
+   "height": 2.5,
+   "ref": "common",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 170.42,
+   "y": 120.68
+  },
+  {
+   "anchor": "bc",
+   "box_w": 1.62,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "1"
+   },
+   "height": 2.5,
+   "ref": "floor1-1",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 45.4,
+   "y": 265.62
+  },
+  {
+   "anchor": "bc",
+   "box_w": 1.62,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "2"
+   },
+   "height": 2.5,
+   "ref": "floor1-1",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 72.58,
+   "y": 265.62
+  },
+  {
+   "anchor": "bc",
+   "box_w": 1.62,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "3"
+   },
+   "height": 2.5,
+   "ref": "floor1-2",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 99.76,
+   "y": 265.62
+  },
+  {
+   "anchor": "bc",
+   "box_w": 1.62,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "4"
+   },
+   "height": 2.5,
+   "ref": "floor1-2",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 126.94,
+   "y": 265.62
+  },
+  {
+   "anchor": "bc",
+   "box_w": 1.62,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "5"
+   },
+   "height": 2.5,
+   "ref": "floor2-1",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 154.11,
+   "y": 265.62
+  },
+  {
+   "anchor": "bc",
+   "box_w": 1.62,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "6"
+   },
+   "height": 2.5,
+   "ref": "floor2-1",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 181.29,
+   "y": 265.62
+  },
+  {
+   "anchor": "bc",
+   "box_w": 1.62,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "7"
+   },
+   "height": 2.5,
+   "ref": "floor2-2",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 45.4,
+   "y": 217.31
+  },
+  {
+   "anchor": "bc",
+   "box_w": 1.62,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "8"
+   },
+   "height": 2.5,
+   "ref": "floor2-2",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 72.58,
+   "y": 217.31
+  },
+  {
+   "anchor": "bc",
+   "box_w": 1.62,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "9"
+   },
+   "height": 2.5,
+   "ref": "floor3-1",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 99.76,
+   "y": 217.31
+  },
+  {
+   "anchor": "bc",
+   "box_w": 3.24,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "10"
+   },
+   "height": 2.5,
+   "ref": "floor3-1",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 126.94,
+   "y": 217.31
+  },
+  {
+   "anchor": "bc",
+   "box_w": 3.24,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "11"
+   },
+   "height": 2.5,
+   "ref": "floor3-2",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 154.11,
+   "y": 217.31
+  },
+  {
+   "anchor": "bc",
+   "box_w": 3.24,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "12"
+   },
+   "height": 2.5,
+   "ref": "floor3-2",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 181.29,
+   "y": 217.31
+  },
+  {
+   "anchor": "bc",
+   "box_w": 3.24,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "13"
+   },
+   "height": 2.5,
+   "ref": "floor4-1",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 45.4,
+   "y": 168.99
+  },
+  {
+   "anchor": "bc",
+   "box_w": 3.24,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "14"
+   },
+   "height": 2.5,
+   "ref": "floor4-1",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 72.58,
+   "y": 168.99
+  },
+  {
+   "anchor": "bc",
+   "box_w": 3.24,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "15"
+   },
+   "height": 2.5,
+   "ref": "floor4-2",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 99.76,
+   "y": 168.99
+  },
+  {
+   "anchor": "bc",
+   "box_w": 3.24,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "16"
+   },
+   "height": 2.5,
+   "ref": "floor4-2",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 126.94,
+   "y": 168.99
+  },
+  {
+   "anchor": "bc",
+   "box_w": 3.24,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "17"
+   },
+   "height": 2.5,
+   "ref": "floor5-1",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 154.11,
+   "y": 168.99
+  },
+  {
+   "anchor": "bc",
+   "box_w": 3.24,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "18"
+   },
+   "height": 2.5,
+   "ref": "floor5-1",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 181.29,
+   "y": 168.99
+  },
+  {
+   "anchor": "bc",
+   "box_w": 3.24,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "19"
+   },
+   "height": 2.5,
+   "ref": "floor5-2",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 45.4,
+   "y": 120.68
+  },
+  {
+   "anchor": "bc",
+   "box_w": 3.24,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "20"
+   },
+   "height": 2.5,
+   "ref": "floor5-2",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 72.58,
+   "y": 120.68
+  },
+  {
+   "anchor": "tl",
+   "box_w": 23.06,
+   "content": {
+    "args": {},
+    "key": "front.list",
+    "literal": null
+   },
+   "height": 3.5,
+   "ref": "main",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 241.0,
+   "y": 283.0
+  },
+  {
    "anchor": "bl",
    "box_w": 77.49,
    "content": {
@@ -1211,6 +2728,70 @@
    "type": "text",
    "x": 374.5,
    "y": 13.25
+  },
+  {
+   "anchor": "mc",
+   "box_w": 6.05,
+   "content": {
+    "args": {},
+    "key": "front.spare",
+    "literal": null
+   },
+   "height": 2.2,
+   "ref": "main",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.03,
+   "y": 102.57
+  },
+  {
+   "anchor": "mc",
+   "box_w": 6.05,
+   "content": {
+    "args": {},
+    "key": "front.spare",
+    "literal": null
+   },
+   "height": 2.2,
+   "ref": "main",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.03,
+   "y": 150.88
+  },
+  {
+   "anchor": "mc",
+   "box_w": 6.05,
+   "content": {
+    "args": {},
+    "key": "front.spare",
+    "literal": null
+   },
+   "height": 2.2,
+   "ref": "main",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.03,
+   "y": 199.2
+  },
+  {
+   "anchor": "mc",
+   "box_w": 6.05,
+   "content": {
+    "args": {},
+    "key": "front.spare",
+    "literal": null
+   },
+   "height": 2.2,
+   "ref": "main",
+   "role": "note",
+   "rotation": 0,
+   "type": "text",
+   "x": 203.03,
+   "y": 247.51
   },
   {
    "anchor": "bl",

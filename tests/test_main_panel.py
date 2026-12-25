@@ -15,6 +15,7 @@ from ampergate.drawing.model import Rect
 from ampergate.layout.main_panel import grid, layout_main_panel
 from ampergate.spec import load_spec
 from ampergate.spec.load import parse_spec
+from tests.drawing_checks import check_inside, check_overlaps, check_wires
 
 ROOT = Path(__file__).parent.parent
 EXAMPLE = ROOT / "examples" / "apartment-block.yaml"
@@ -54,6 +55,9 @@ def test_outgoing_mccb_row() -> None:
     plant = next(d for d in calc.main_devices.devices if d.element_id == "plant")
     box = next(i for i in drawing.items if isinstance(i, Rect) and i.ref == "plant")
     assert plant.width_mm is not None
+    check_overlaps(drawing)
+    check_wires(drawing)
+    check_inside(drawing)
     assert round(box.w, 6) == round(plant.width_mm / grid().scale, 6)
 
 

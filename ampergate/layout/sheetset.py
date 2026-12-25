@@ -26,7 +26,7 @@ from ampergate.layout.earthing import layout_earthing
 from ampergate.layout.generator_sld import layout_generator_sld
 from ampergate.layout.lightning import layout_lightning
 from ampergate.layout.main_panel import layout_main_panel
-from ampergate.layout.panel_front import layout_panel_front
+from ampergate.layout.panel_front import layout_panel_front, panel_types
 from ampergate.layout.plumbing_riser import layout_plumbing_riser
 from ampergate.layout.riser import layout_riser
 from ampergate.layout.rows import layout_rows
@@ -96,8 +96,10 @@ def collect_sheets(spec: Spec, calc: CalcResult) -> list[SetSheet]:
             out.append(SetSheet(key=key, drawing=d))
     pack = load_pack(spec.project.data_pack) if spec.project.data_pack is not None else None
     if pack is not None:
-        for pid, rows in layout_rows(spec, calc, pack).items():
-            out.append(SetSheet(key=f"panel-{pid}", drawing=layout_panel_front(spec, calc, pack, rows)))
+        layouts = layout_rows(spec, calc, pack)
+        for same in panel_types(spec, calc, layouts):
+            drawing = layout_panel_front(spec, calc, pack, layouts[same[0]], same)
+            out.append(SetSheet(key=f"panel-{same[0]}", drawing=drawing))
     for key, d in (
         ("main-panel", layout_main_panel(spec, calc)),
         ("generator-sld", layout_generator_sld(spec, calc)),

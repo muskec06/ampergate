@@ -11,9 +11,13 @@ row_gap_mm: 150       # incoming device to the outgoing row
 clearance_mm: 50      # between outgoing devices
 bottom_mm: 150        # below the lowest device
 min_width_mm: 600
-margin: 10            # sheet margin (drawing mm)
+margin: 14            # sheet margin (drawing mm)
 frame_inset: 5
+strip_gap: 8
+gap: 12               # front to device list
+dimension: 9          # room for the cubicle's dimension lines
+columns: {mark: 9, id: 24, role: 36, breaker: 36, rated: 16, load: 18, size: 26}
+row_height: 6
 text_height: 2.5
-label_h: 2.0
-title_gap: 8
-block_gap: 20
+heading_height: 3.5
+note_height: 2.2

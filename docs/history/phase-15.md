@@ -12,3 +12,10 @@
 - Run: uv run ampergate riser examples/apartment-block.yaml --out out/
 - Decision: D-100
 - Open: very many feeders make a wide busbar (14 mm per lane); owner's sample riser drawing still wanted
+
+### 03-title-block-cover — done (29392b1)
+- What exists: layout/template.py (`title_block`, `block_height(spec, tpl, all_revisions)`, `sheet_number_box`), title block sizes in templates/*.yaml, spec `Revision`/`Document.revisions`, layout/sheetset.py `_cover` (register columns, project and installation data)
+- Next step will use: `block_height(spec, tpl)`, `legend`, storey bands of layout/riser.py
+- Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
+- Decision: D-101
+- Open: owner's BEDAŞ title block sample; table pages still leave A2 half empty (moved into step 05)

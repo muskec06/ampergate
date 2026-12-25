@@ -26,10 +26,13 @@ from gate_phase0 import ci_state, i18n_equal, run  # noqa: E402
 
 from ampergate.calc import calculate  # noqa: E402
 from ampergate.drawing import describe, read_agd  # noqa: E402
-from ampergate.layout.sheetset import build_set  # noqa: E402
+from ampergate.drawing.model import Table  # noqa: E402
+from ampergate.layout.sheetset import SetSheet, build_set  # noqa: E402
 from ampergate.spec import load_spec  # noqa: E402
+from ampergate.spec.model import Spec  # noqa: E402
 
-EXAMPLES = {"apartment-block": 46, "substation-office": 17}
+# The last sheet of each example; the sheet count follows the layout and is not fixed here.
+EXAMPLES = {"apartment-block": "pl-dr", "substation-office": "substation-sld"}
 Item = dict[str, object]
 
 
@@ -40,20 +43,33 @@ def _pdf_ok(pdf: bytes, pages: int) -> bool:
     return xref and f"/Count {pages} >>".encode() in pdf and b"/Outlines" in pdf
 
 
+def _panels_covered(spec: Spec, sheets: list[SetSheet]) -> bool:
+    """Every panel has its front view or is named on the sheet of its type."""
+    named: set[str] = set()
+    for s in sheets:
+        if s.key.startswith("panel-"):
+            named.add(s.key.removeprefix("panel-"))
+            for t in (i for i in s.drawing.items if isinstance(i, Table)):
+                named |= {c.literal for row in t.rows for c in row if c.literal is not None}
+    return {p.id for p in spec.panels} <= named
+
+
 def numbering() -> list[Item]:
     items: list[Item] = []
-    for name, count in EXAMPLES.items():
+    for name, last in EXAMPLES.items():
         spec = load_spec(ROOT / "examples" / f"{name}.yaml")
         sheets = build_set(spec, calculate(spec))
         numbers = [s.number for s in sheets]
+        count = len(sheets)
         items.append(
             {
                 "item": f"{name}: {count} sheets numbered E-01..E-{count:02d}, cover first",
-                "pass": len(sheets) == count
-                and numbers == [f"E-{i:02d}" for i in range(1, count + 1)]
-                and sheets[0].key == "cover",
+                "pass": numbers == [f"E-{i:02d}" for i in range(1, count + 1)]
+                and [s.key for s in sheets[:2]] == ["cover", "riser"]
+                and sheets[-1].key == last,
             }
         )
+        items.append({"item": f"{name}: every panel on a sheet", "pass": _panels_covered(spec, sheets)})
     return items
 
 
@@ -70,15 +86,16 @@ def set_items(tmp: Path) -> list[Item]:
     doc = json.loads((out / "set.json").read_text(encoding="utf-8"))
     entries = [*doc["pdf"], *(f for s in doc["sheets"] for f in s["files"])]
     hashes = all(digests[0][e["file"]] == e["sha256"] for e in entries)
-    pdfs = all(_pdf_ok((out / f"set.{c}.pdf").read_bytes(), 46) for c in ("en", "tr"))
+    count = len(doc["sheets"])
+    pdfs = all(_pdf_ok((out / f"set.{c}.pdf").read_bytes(), count) for c in ("en", "tr"))
     cover = describe(read_agd(out / "E-01-cover.agd.json"))
     return [
         {
             "item": f"set: {len(digests[0])} files identical across two runs",
-            "pass": digests[0] == digests[1] and len(digests[0]) == 46 * 5 + 3,
+            "pass": digests[0] == digests[1] and len(digests[0]) == count * 5 + 3,
         },
         {"item": f"manifest sha256 match ({len(entries)} files)", "pass": hashes},
-        {"item": "set PDFs (en, tr): xref offsets, 46 pages, outline", "pass": pdfs},
+        {"item": f"set PDFs (en, tr): xref offsets, {count} pages, outline", "pass": pdfs},
         {
             "item": "cover describe clean",
             "pass": "inside sheet: yes" in cover and "text over box: none" in cover,

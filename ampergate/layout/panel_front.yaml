@@ -1,13 +1,18 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 Mustafa Keceli
-# Panel front view grid (mm). Schematic: one DIN module is drawn `module_w` wide, not to scale.
-margin: 10
+# Panel front view and device list (mm, D-104). Schematic: one DIN module is drawn `module_w` wide
+# and the front is stretched to fill the sheet; not to scale.
+margin: 14
 frame_inset: 5
+strip_gap: 8         # drawing to the title block
 module_w: 9
 row_pitch: 40
 device_h: 28
-pad: 8              # enclosure border around the rows
-label_h: 2.2        # device label text height (written vertically)
+pad: 8               # enclosure border around the rows
+stretch: 1.8         # the front grows up to this many times
+gap: 12              # front to device list, list to list
+columns: {mark: 9, id: 26, description: 34, breaker: 32, poles: 13, phase: 19, cable: 32}
+row_height: 6
 text_height: 2.5
-title_gap: 8        # panel caption above the enclosure
-block_gap: 20       # space between the title block top and the enclosure bottom
+heading_height: 3.5
+note_height: 2.2
