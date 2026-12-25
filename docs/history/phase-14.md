@@ -15,5 +15,5 @@ Chosen by the owner (D-091).
 | [01-sheet-set](steps/phase-14/01-sheet-set.md) | done | 9ae51e1 |
 | [02-pdf-renderer](steps/phase-14/02-pdf-renderer.md) | done | 3cbf8a0 |
 | [03-set-pdf](steps/phase-14/03-set-pdf.md) | done | 06e53c1 |
-| [04-phase14-gate](steps/phase-14/04-phase14-gate.md) | done | (see note) |
+| [04-phase14-gate](steps/phase-14/04-phase14-gate.md) | done | efb3256 |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |

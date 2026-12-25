@@ -66,7 +66,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 04-phase14-gate — done (see git log)
+### 04-phase14-gate — done (efb3256)
 - What exists: scripts/gate_phase14.py (9 items, ~5 s, CI) -> evals/phase14_gate.json; STATUS "After phase 14"; phase-14 phase-end report
 - Next step will use: owner's new phase or real data for the open items
 - Run: uv run python scripts/gate_phase14.py --no-ci-check

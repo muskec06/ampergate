@@ -14,7 +14,7 @@ manifest with sha256 hashes. The PDF renderer is in-house (stdlib only, base-14 
 | 14/01 sheet-set | 9ae51e1 | Set order, numbering in the title block, cover with register. |
 | 14/02 pdf-renderer | 3cbf8a0 | AGD -> PDF with Turkish letters and Symbol glyphs, no dependency. |
 | 14/03 set-pdf | 06e53c1 | One set PDF per language with bookmarks; hashed set.json. |
-| 14/04 phase14-gate | see STATUS | Gate over numbering, determinism, PDF structure, hashes. |
+| 14/04 phase14-gate | efb3256 | Gate over numbering, determinism, PDF structure, hashes. |
 
 ## Measurements
 | Metric | Value | Previous | Target |
