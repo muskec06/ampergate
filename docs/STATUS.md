@@ -33,7 +33,7 @@ Chosen by the owner (D-083). Remaining later candidate: plumbing riser diagrams.
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-substation-model](steps/phase-12/01-substation-model.md) | done | 62a4f9d |
-| [02-transformer-loading](steps/phase-12/02-transformer-loading.md) | done | (see note) |
+| [02-transformer-loading](steps/phase-12/02-transformer-loading.md) | done | cf14b69 |
 | [03-mv-single-line](steps/phase-12/03-mv-single-line.md) | pending | |
 | [04-phase12-gate](steps/phase-12/04-phase12-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
@@ -63,7 +63,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 02-transformer-loading — done (see git log)
+### 02-transformer-loading — done (cf14b69)
 - What exists: ampergate/calc/transformer.py (`transformer()` -> `TrResult`, CalcResult.transformer); rules AG-TR-001/002; profile check transformer_loading_pct (IL-TR-LOAD 80 %); table `transformer`; seed tr-overloaded (base substation-office)
 - Next step will use: `calc.transformer` (sn_kva, vector_group, primary_kv, incoming_device/rated_a), `spec.substation.mv_cells`, root panel feeders from calc
 - Run: uv run ampergate check examples/substation-office.yaml --out out/
