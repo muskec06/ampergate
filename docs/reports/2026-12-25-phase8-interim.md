@@ -14,7 +14,7 @@ redistribution, so real catalogue values go into private packs (D-065).
 | 8/01 catalogue-model | 957175a | devices.yaml schema, illustrative rows, vendor research note. |
 | 8/02 mccb-dimensions | 1ebaede | Incoming and MCCB outgoing devices from the catalogue; AG-MCCB-001. |
 | 8/03 busbar-heat | daf0319 | Busbar choice (AG-BUS-001); losses at load vs enclosure (AG-HEAT-001). |
-| 8/04 main-panel-layout | see STATUS | Main panel front view at 1:5 from catalogue sizes. |
+| 8/04 main-panel-layout | 9c4965a | Main panel front view at 1:5 from catalogue sizes. |
 
 ## Measurements
 | Metric | Value | Previous | Target |

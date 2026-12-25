@@ -29,7 +29,7 @@ Rules: CLAUDE.md -> "Session routine".
 | [01-catalogue-model](steps/phase-8/01-catalogue-model.md) | done | 957175a |
 | [02-mccb-dimensions](steps/phase-8/02-mccb-dimensions.md) | done | 1ebaede |
 | [03-busbar-heat](steps/phase-8/03-busbar-heat.md) | done | daf0319 |
-| [04-main-panel-layout](steps/phase-8/04-main-panel-layout.md) | done | (see note) |
+| [04-main-panel-layout](steps/phase-8/04-main-panel-layout.md) | done | 9c4965a |
 | [05-phase8-gate](steps/phase-8/05-phase8-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 04-main-panel-layout — done (see git log)
+### 04-main-panel-layout — done (9c4965a)
 - What exists: ampergate/layout/main_panel.py (`layout_main_panel`, `grid`) + main_panel.yaml, CLI `main-panel`, goldens main-panel.agd.json/.tr.svg; tests/test_main_panel.py (outgoing MCCB drawn at catalogue size / scale)
 - Next step will use: `layout_main_panel`, `calc.main_devices`, seeds main-incoming-too-large / main-heat-loss for the gate
 - Run: uv run ampergate main-panel examples/apartment-block.yaml --out out/
