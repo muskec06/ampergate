@@ -35,7 +35,7 @@ Chosen by the owner (D-087). Last listed later candidate.
 | --- | --- | --- |
 | [01-plumbing-model](steps/phase-13/01-plumbing-model.md) | done | 4121c65 |
 | [02-plumbing-sizing](steps/phase-13/02-plumbing-sizing.md) | done | b3eaf5c |
-| [03-plumbing-riser](steps/phase-13/03-plumbing-riser.md) | done | (see note) |
+| [03-plumbing-riser](steps/phase-13/03-plumbing-riser.md) | done | 56771ba |
 | [04-phase13-gate](steps/phase-13/04-phase13-gate.md) | pending | |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
@@ -65,7 +65,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 03-plumbing-riser — done (see git log)
+### 03-plumbing-riser — done (56771ba)
 - What exists: ampergate/layout/tree_riser.py (`tree_sheet(spec, rows, caption, name)`, `TreeRow`) + tree_riser.yaml (was weak_riser.yaml); layout/plumbing_riser.py (`layout_plumbing_riser(spec, calc, riser_id)`); CLI `plumbing`; goldens pl-cw.agd.json / pl-dr.tr.svg
 - Next step will use: `layout_plumbing_riser`, `calc.plumbing`, seed pl-no-pipe-step
 - Run: uv run ampergate plumbing examples/apartment-block.yaml --out out/
