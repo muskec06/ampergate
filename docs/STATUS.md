@@ -27,7 +27,7 @@ Rules: CLAUDE.md -> "Session routine".
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-catalogue-model](steps/phase-8/01-catalogue-model.md) | done | 957175a |
-| [02-mccb-dimensions](steps/phase-8/02-mccb-dimensions.md) | done | (see note) |
+| [02-mccb-dimensions](steps/phase-8/02-mccb-dimensions.md) | done | 1ebaede |
 | [03-busbar-heat](steps/phase-8/03-busbar-heat.md) | pending | |
 | [04-main-panel-layout](steps/phase-8/04-main-panel-layout.md) | pending | |
 | [05-phase8-gate](steps/phase-8/05-phase8-gate.md) | pending | |
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 02-mccb-dimensions — done (see git log)
+### 02-mccb-dimensions — done (1ebaede)
 - What exists: ampergate/calc/maindevices.py (`main_devices`, `choose_device`, `MainDevicesResult`, `MainDevice`), `CalcResult.main_devices`, rule AG-MCCB-001 (`_main_devices`), table `main_devices`, seed main-incoming-too-large; tests/test_main_devices.py (hand case 103.83 A -> 160 A)
 - Next step will use: `calc.main_devices.devices` (rated_a, loss_w_per_pole, poles, dimensions) for busbar and heat loss
 - Run: uv run ampergate tables examples/apartment-block.yaml --out out/
