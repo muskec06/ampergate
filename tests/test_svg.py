@@ -103,3 +103,31 @@ def test_table_alignment_and_strong_rows() -> None:
     doc = ezdxf.read(io.StringIO(render_dxf(d)))  # pyright: ignore
     bold = {e.dxf.text for e in doc.modelspace().query("TEXT") if e.dxf.style == "AG-BOLD"}  # pyright: ignore
     assert bold == {"id", "W", "p", "7"}
+
+
+def test_text_of_several_lines() -> None:
+    """The same lines, one below the other, in every format; the reserved box holds them all."""
+    from ampergate.drawing.describe import describe, item_box
+    from ampergate.drawing.lines import single_lines
+    from ampergate.drawing.model import Drawing, Sheet, Text, TextContent
+    from ampergate.importer.dxf import read_dxf, round_trip_diff
+    from ampergate.layout.parts import key_label, wrapped
+    from ampergate.render.dxf import render_dxf
+
+    value = "one two three four five six seven eight nine ten"
+    content = TextContent(literal=value)
+    text = Text(ref="t", role="note", x=5, y=50, anchor="tl", height=2, box_w=20, lines=4, content=content)
+    lines = single_lines(text, value)
+    assert " ".join(i.content.literal or "" for i in lines) == value and 1 < len(lines) <= 4
+    d = Drawing(sheet=Sheet(width=100, height=60), items=[text])
+    x0, y0, x1, y1 = item_box(text, d)
+    for one in lines:
+        a0, b0, a1, b1 = item_box(one, d)
+        assert x0 <= a0 and y0 <= b0 and a1 <= x1 and b1 <= y1
+    assert render_svg(d).count("<text") == len(lines)
+    assert round_trip_diff(d, read_dxf(render_dxf(d)), "en") == []
+    assert "text over box: none" in describe(d)
+    short = Drawing(sheet=d.sheet, items=[text.model_copy(update={"lines": 2})])
+    assert "text over box: none" not in describe(short)
+    label = key_label("lps.legend.schematic", 2.2, "note")
+    assert wrapped(label, label.width).lines == 1 and wrapped(label, label.width / 2).lines >= 2

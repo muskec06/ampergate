@@ -44,14 +44,15 @@ def _pdf_ok(pdf: bytes, pages: int) -> bool:
 
 
 def _panels_covered(spec: Spec, sheets: list[SetSheet]) -> bool:
-    """Every panel has its front view or is named on the sheet of its type."""
+    """Every panel with devices has its front view or is named on the sheet of its type."""
     named: set[str] = set()
     for s in sheets:
         if s.key.startswith("panel-"):
             named.add(s.key.removeprefix("panel-"))
             for t in (i for i in s.drawing.items if isinstance(i, Table)):
                 named |= {c.literal for row in t.rows for c in row if c.literal is not None}
-    return {p.id for p in spec.panels} <= named
+    fed = {p.parent for p in spec.panels}
+    return {p.id for p in spec.panels if p.circuits or p.id in fed} <= named
 
 
 def numbering() -> list[Item]:

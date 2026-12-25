@@ -154,7 +154,15 @@ class Text(_Item):
     height: PositiveMm
     box_w: PositiveMm
     rotation: Literal[0, 90] = 0
+    lines: Annotated[int, Field(ge=1)] = 1
+    """Lines reserved below each other (textwidth.LINE_PITCH); more than one only from the top (`t.`), upright."""
     content: TextContent
+
+    @model_validator(mode="after")
+    def _upright(self) -> Self:
+        if self.lines > 1 and (self.rotation != 0 or self.anchor[0] != "t"):
+            raise ValueError("a text of several lines needs a top anchor and no rotation")
+        return self
 
 
 class SymbolRef(_Item):

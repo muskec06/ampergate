@@ -546,6 +546,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "common",
    "role": "label",
    "rotation": 0,
@@ -564,6 +565,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "common",
    "role": "label",
    "rotation": 0,
@@ -582,6 +584,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor1-1",
    "role": "label",
    "rotation": 0,
@@ -600,6 +603,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor1-1",
    "role": "label",
    "rotation": 0,
@@ -618,6 +622,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor1-2",
    "role": "label",
    "rotation": 0,
@@ -636,6 +641,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor1-2",
    "role": "label",
    "rotation": 0,
@@ -654,6 +660,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor2-1",
    "role": "label",
    "rotation": 0,
@@ -672,6 +679,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor2-1",
    "role": "label",
    "rotation": 0,
@@ -690,6 +698,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor2-2",
    "role": "label",
    "rotation": 0,
@@ -708,6 +717,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor2-2",
    "role": "label",
    "rotation": 0,
@@ -726,6 +736,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor3-1",
    "role": "label",
    "rotation": 0,
@@ -744,6 +755,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor3-1",
    "role": "label",
    "rotation": 0,
@@ -762,6 +774,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor3-2",
    "role": "label",
    "rotation": 0,
@@ -780,6 +793,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor3-2",
    "role": "label",
    "rotation": 0,
@@ -798,6 +812,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor4-1",
    "role": "label",
    "rotation": 0,
@@ -816,6 +831,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor4-1",
    "role": "label",
    "rotation": 0,
@@ -834,6 +850,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor4-2",
    "role": "label",
    "rotation": 0,
@@ -852,6 +869,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor4-2",
    "role": "label",
    "rotation": 0,
@@ -870,6 +888,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor5-1",
    "role": "label",
    "rotation": 0,
@@ -888,6 +907,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor5-1",
    "role": "label",
    "rotation": 0,
@@ -906,6 +926,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor5-2",
    "role": "label",
    "rotation": 0,
@@ -924,6 +945,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "floor5-2",
    "role": "label",
    "rotation": 0,
@@ -942,6 +964,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "main",
    "role": "label",
    "rotation": 0,
@@ -958,6 +981,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -974,6 +998,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -990,6 +1015,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -1006,6 +1032,7 @@
     "literal": "Example Owner"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -1022,6 +1049,7 @@
     "literal": "0"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -1038,6 +1066,7 @@
     "literal": "1"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -1054,6 +1083,7 @@
     "literal": "2026-12-24"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -1070,6 +1100,7 @@
     "literal": "2026-12-25"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -1086,6 +1117,7 @@
     "literal": "Draft, first issue"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -1102,6 +1134,7 @@
     "literal": "Storeys added to panels"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -1118,6 +1151,7 @@
     "literal": "Example Engineer"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -1134,6 +1168,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -1150,6 +1185,7 @@
     "literal": "2026-12-24"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -1166,6 +1202,7 @@
     "literal": "Example Engineer"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -1182,6 +1219,7 @@
     "literal": "Example Engineer"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -1198,6 +1236,7 @@
     "literal": "Common area panel"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "common",
    "role": "heading",
    "rotation": 0,
@@ -1214,6 +1253,7 @@
     "literal": "Floor 1 flat 1"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "floor1-1",
    "role": "heading",
    "rotation": 0,
@@ -1230,6 +1270,7 @@
     "literal": "Floor 1 flat 2"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "floor1-2",
    "role": "heading",
    "rotation": 0,
@@ -1246,6 +1287,7 @@
     "literal": "Floor 2 flat 1"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "floor2-1",
    "role": "heading",
    "rotation": 0,
@@ -1262,6 +1304,7 @@
     "literal": "Floor 2 flat 2"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "floor2-2",
    "role": "heading",
    "rotation": 0,
@@ -1278,6 +1321,7 @@
     "literal": "Floor 3 flat 1"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "floor3-1",
    "role": "heading",
    "rotation": 0,
@@ -1294,6 +1338,7 @@
     "literal": "Floor 3 flat 2"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "floor3-2",
    "role": "heading",
    "rotation": 0,
@@ -1310,6 +1355,7 @@
     "literal": "Floor 4 flat 1"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "floor4-1",
    "role": "heading",
    "rotation": 0,
@@ -1326,6 +1372,7 @@
     "literal": "Floor 4 flat 2"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "floor4-2",
    "role": "heading",
    "rotation": 0,
@@ -1342,6 +1389,7 @@
     "literal": "Floor 5 flat 1"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "floor5-1",
    "role": "heading",
    "rotation": 0,
@@ -1358,6 +1406,7 @@
     "literal": "Floor 5 flat 2"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "floor5-2",
    "role": "heading",
    "rotation": 0,
@@ -1374,6 +1423,7 @@
     "literal": "Main panel"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "main",
    "role": "heading",
    "rotation": 0,
@@ -1390,6 +1440,7 @@
     "literal": "Ground floor"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -1406,6 +1457,7 @@
     "literal": "Floor 1"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -1422,6 +1474,7 @@
     "literal": "Floor 2"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -1438,6 +1491,7 @@
     "literal": "Floor 3"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -1454,6 +1508,7 @@
     "literal": "Floor 4"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -1470,6 +1525,7 @@
     "literal": "Floor 5"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -1486,6 +1542,7 @@
     "literal": "Roof"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -1502,6 +1559,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -1520,6 +1578,7 @@
     "literal": null
    },
    "height": 5.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -1536,6 +1595,7 @@
     "literal": "Example apartment block"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -1555,6 +1615,7 @@
     "literal": null
    },
    "height": 5.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -1571,6 +1632,7 @@
     "literal": "common"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "common",
    "role": "note",
    "rotation": 0,
@@ -1587,6 +1649,7 @@
     "literal": "floor1-1"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor1-1",
    "role": "note",
    "rotation": 0,
@@ -1603,6 +1666,7 @@
     "literal": "floor1-2"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor1-2",
    "role": "note",
    "rotation": 0,
@@ -1619,6 +1683,7 @@
     "literal": "floor2-1"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor2-1",
    "role": "note",
    "rotation": 0,
@@ -1635,6 +1700,7 @@
     "literal": "floor2-2"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor2-2",
    "role": "note",
    "rotation": 0,
@@ -1651,6 +1717,7 @@
     "literal": "floor3-1"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor3-1",
    "role": "note",
    "rotation": 0,
@@ -1667,6 +1734,7 @@
     "literal": "floor3-2"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor3-2",
    "role": "note",
    "rotation": 0,
@@ -1683,6 +1751,7 @@
     "literal": "floor4-1"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor4-1",
    "role": "note",
    "rotation": 0,
@@ -1699,6 +1768,7 @@
     "literal": "floor4-2"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor4-2",
    "role": "note",
    "rotation": 0,
@@ -1715,6 +1785,7 @@
     "literal": "floor5-1"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor5-1",
    "role": "note",
    "rotation": 0,
@@ -1731,6 +1802,7 @@
     "literal": "floor5-2"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor5-2",
    "role": "note",
    "rotation": 0,
@@ -1747,6 +1819,7 @@
     "literal": "main"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "main",
    "role": "note",
    "rotation": 0,
@@ -1763,6 +1836,7 @@
     "literal": "±0.00 m"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1779,6 +1853,7 @@
     "literal": "+3.00 m"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1795,6 +1870,7 @@
     "literal": "+6.00 m"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1811,6 +1887,7 @@
     "literal": "+9.00 m"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1827,6 +1904,7 @@
     "literal": "+12.00 m"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1843,6 +1921,7 @@
     "literal": "+15.00 m"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1859,6 +1938,7 @@
     "literal": "+18.00 m"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1875,6 +1955,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1894,6 +1975,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1910,6 +1992,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1926,6 +2009,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1942,6 +2026,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1958,6 +2043,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1974,6 +2060,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1990,6 +2077,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -2006,6 +2094,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -2022,6 +2111,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -2038,6 +2128,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -2054,6 +2145,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -2070,6 +2162,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -2086,6 +2179,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -2104,6 +2198,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -2122,6 +2217,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,

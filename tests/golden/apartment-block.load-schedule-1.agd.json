@@ -4495,6 +4495,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -4511,6 +4512,7 @@
     "literal": "Example Owner"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -4527,6 +4529,7 @@
     "literal": "0"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -4543,6 +4546,7 @@
     "literal": "1"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -4559,6 +4563,7 @@
     "literal": "2026-12-24"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -4575,6 +4580,7 @@
     "literal": "2026-12-25"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -4591,6 +4597,7 @@
     "literal": "Draft, first issue"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -4607,6 +4614,7 @@
     "literal": "Storeys added to panels"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -4623,6 +4631,7 @@
     "literal": "Example Engineer"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -4639,6 +4648,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -4655,6 +4665,7 @@
     "literal": "2026-12-24"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -4671,6 +4682,7 @@
     "literal": "Example Engineer"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -4687,6 +4699,7 @@
     "literal": "Example Engineer"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -4706,6 +4719,7 @@
     "literal": null
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -4725,6 +4739,7 @@
     "literal": null
    },
    "height": 5.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -4741,6 +4756,7 @@
     "literal": "Example apartment block"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -4760,6 +4776,7 @@
     "literal": null
    },
    "height": 5.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -4768,7 +4785,7 @@
    "y": 13.25
   },
   {
-   "anchor": "bl",
+   "anchor": "tl",
    "box_w": 78.76,
    "content": {
     "args": {
@@ -4778,15 +4795,16 @@
     "literal": null
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
    "type": "text",
    "x": 14.0,
-   "y": 393.2
+   "y": 396.0
   },
   {
-   "anchor": "bl",
+   "anchor": "tl",
    "box_w": 91.19,
    "content": {
     "args": {},
@@ -4794,12 +4812,13 @@
     "literal": null
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
    "type": "text",
    "x": 14.0,
-   "y": 397.7
+   "y": 400.5
   },
   {
    "anchor": "bl",
@@ -4810,6 +4829,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -4826,6 +4846,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -4842,6 +4863,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -4858,6 +4880,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -4874,6 +4897,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -4890,6 +4914,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -4906,6 +4931,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -4922,6 +4948,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -4938,6 +4965,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -4954,6 +4982,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -4970,6 +4999,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -4986,6 +5016,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -5004,6 +5035,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -5022,6 +5054,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,

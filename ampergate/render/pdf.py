@@ -23,6 +23,7 @@ from typing import Any
 from fontTools.ttLib import TTFont  # pyright: ignore[reportMissingTypeStubs]
 
 from ampergate.drawing.io import normalize
+from ampergate.drawing.lines import single_lines
 from ampergate.drawing.model import (
     ROLE_ORDER,
     ArcShape,
@@ -153,6 +154,8 @@ class _Page:
             c, s = math.cos(a), math.sin(a)
             body = " ".join(self.shape(x) for x in sym.shapes)
             return f"q {n(c)} {n(s)} {n(-s)} {n(c)} {n(item.x)} {n(item.y)} cm {body} Q"
+        if isinstance(item, Text) and item.lines > 1:
+            return " ".join(self.item(one) for one in single_lines(item, text_of(item.content, self.lang)))
         if isinstance(item, Text):
             value = text_of(item.content, self.lang)
             w, h = (item.box_w, item.height) if item.rotation == 0 else (item.height, item.box_w)

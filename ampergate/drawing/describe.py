@@ -22,7 +22,7 @@ from ampergate.drawing.model import (
     Table,
     Text,
 )
-from ampergate.drawing.textwidth import text_width
+from ampergate.drawing.textwidth import block_h, text_width, wrap
 
 MAX_LINES = 40
 Box = tuple[float, float, float, float]
@@ -67,6 +67,7 @@ def item_box(item: Item, drawing: Drawing) -> Box:
     if isinstance(item, Text):
         w, h = (item.box_w, item.height) if item.rotation == 0 else (item.height, item.box_w)
         x0 = item.x - _ANCHOR_X[item.anchor[1]] * w
+        h = block_h(item.lines, h) if item.lines > 1 else h
         y0 = item.y - _ANCHOR_Y[item.anchor[0]] * h
         return x0, y0, x0 + w, y0 + h
     if isinstance(item, SymbolRef):
@@ -85,7 +86,8 @@ def _overflow(drawing: Drawing) -> list[str]:
     out: list[str] = []
     for item in drawing.items:
         if isinstance(item, Text) and item.content.literal is not None:
-            need = text_width(item.content.literal, item.height)
+            parts = wrap(item.content.literal, item.height, item.box_w) if item.lines > 1 else [item.content.literal]
+            need = max(text_width(p, item.height) for p in parts) if len(parts) <= item.lines else float("inf")
             if need > item.box_w + 1e-9:
                 out.append(f"{item.ref} ({_fmt(need)} > {_fmt(item.box_w)} mm)")
     return out

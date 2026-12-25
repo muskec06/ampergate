@@ -20,7 +20,7 @@ from ampergate.calc.load import CalcResult
 from ampergate.calc.shortcircuit import MIN_SOURCE, SEL_SOURCE
 from ampergate.data import load_pack
 from ampergate.drawing.model import Column, Drawing, Table, TextContent
-from ampergate.layout.parts import Canvas, Label, finish, key_label
+from ampergate.layout.parts import Canvas, Label, finish, key_label, wrapped
 from ampergate.layout.template import Template, block_height, fit_sheet, load_template
 from ampergate.spec.model import Spec
 
@@ -51,6 +51,7 @@ class Page(_M):
     title_height: float
     note_line: float
     note_height: float
+    min_note_w: float
     frame_inset: float
     block_gap: float
     column_gap: float
@@ -79,7 +80,7 @@ def config() -> TablesConfig:
     return TablesConfig.model_validate(cast(object, yaml.safe_load(text)))
 
 
-def _notes(spec: Spec, calc: CalcResult, vd: bool) -> list[TextContent]:
+def _calc_notes(spec: Spec, calc: CalcResult, vd: bool) -> list[TextContent]:
     notes = [TextContent(key="table.note.draft")]
     sel = calc.selection
     if sel is not None:
@@ -157,7 +158,7 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
             name="load_schedule",
             definition=cfg.tables["load_schedule"],
             rows=load,
-            notes=_notes(spec, calc, False),
+            notes=_calc_notes(spec, calc, False),
             strong=_panel_rows(spec, load),
         )
     ]
@@ -189,7 +190,7 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
                 name="voltage_drop",
                 definition=cfg.tables["voltage_drop"],
                 rows=rows,
-                notes=_notes(spec, calc, True),
+                notes=_calc_notes(spec, calc, True),
                 strong=_panel_rows(spec, rows),
             )
         )
@@ -617,12 +618,22 @@ def _heading_h() -> float:
     return 2 * config().page.title_height
 
 
-def _notes_h(table: TableData) -> float:
-    return config().page.note_line * len(table.notes)
+def _notes(table: TableData, width: float) -> list[Label]:
+    pg = config().page
+    return [
+        wrapped(key_label(n.key, pg.note_height, "note", **_args(n)), width) for n in table.notes if n.key is not None
+    ]
+
+
+def _notes_h(table: TableData, width: float) -> float:
+    gap = config().page.note_line - config().page.note_height
+    return sum(lb.block + gap for lb in _notes(table, width))
 
 
 def _height(table: TableData) -> float:
-    return _heading_h() + (len(table.rows) + 1) * config().page.row_height + _notes_h(table)
+    """Title, rows and notes of a table that shares its sheet."""
+    rows = (len(table.rows) + 1) * config().page.row_height
+    return _heading_h() + rows + _notes_h(table, _width(table))
 
 
 def _table_w(table: TableData) -> float:
@@ -630,10 +641,8 @@ def _table_w(table: TableData) -> float:
 
 
 def _width(table: TableData) -> float:
-    """Room the table needs with its title and notes."""
-    pg = config().page
-    notes = [key_label(n.key, pg.note_height, "note", **_args(n)).width for n in table.notes if n.key is not None]
-    return max(_table_w(table), _title(table, 99, 99).width, *notes)
+    """Room the table needs with its title; notes are broken to it."""
+    return max(_table_w(table), _title(table, 99, 99).width, config().page.min_note_w)
 
 
 def _args(content: TextContent) -> dict[str, str]:
@@ -645,12 +654,13 @@ def _title(table: TableData, page: int, pages: int) -> Label:
     return key_label(table.definition.title, pg.title_height, "heading", page=str(page), pages=str(pages))
 
 
-def _fill(table: TableData, first: int, slots: list[_Slot], top: float) -> list[range]:
+def _fill(table: TableData, first: int, slots: list[_Slot], size: Size) -> list[range]:
     """Rows from `first` on, one range per column; a strong row is not left last in a column."""
     pg = config().page
+    top = size[1] - pg.margin - _heading_h() - _notes_h(table, size[0] - 2 * pg.margin)
     out: list[range] = []
     for slot in slots:
-        room = top - _heading_h() - slot.bottom - _notes_h(table)
+        room = top - slot.bottom
         end = min(first + max(int((room + 1e-6) // pg.row_height) - 1, 0), len(table.rows))
         while first < end < len(table.rows) and end - 1 in table.strong:
             end -= 1
@@ -667,7 +677,7 @@ def _paginate(spec: Spec, tpl: Template, table: TableData, size: Size, w: float)
     pages: list[list[range]] = []
     first = 0
     while first < len(table.rows):
-        page = _fill(table, first, slots, size[1] - config().page.margin)
+        page = _fill(table, first, slots, size)
         if not page:
             return None
         pages.append(page)
@@ -694,12 +704,12 @@ def _grid(table: TableData, rows: range, x: float, y: float) -> Table:
     )
 
 
-def _notes_below(canvas: Canvas, table: TableData, x: float, y: float) -> None:
-    pg = config().page
-    for note in table.notes:
-        assert note.key is not None
-        canvas.text("sheet", x, y - pg.note_line, key_label(note.key, pg.note_height, "note", **_args(note)))
-        y -= pg.note_line
+def _put_notes(canvas: Canvas, table: TableData, x: float, y: float, width: float) -> None:
+    """The notes with their top at y."""
+    gap = config().page.note_line - config().page.note_height
+    for lb in _notes(table, width):
+        canvas.text("sheet", x, y, lb, "tl")
+        y -= lb.block + gap
 
 
 def layout_tables(spec: Spec, table: TableData) -> list[Drawing]:
@@ -712,7 +722,7 @@ def layout_tables(spec: Spec, table: TableData) -> list[Drawing]:
     size: Size = (0.0, 0.0)
     pages: list[list[range]] = []
     sizes = _sizes(tpl)
-    for s in (s for s in sizes if table.rows and _width(table) <= s[0] - 2 * pg.margin):
+    for s in sizes if table.rows else []:
         found = _paginate(spec, tpl, table, s, w)
         if found is not None and (best is None or (len(found), s[0] * s[1]) < best):
             best, size, pages = (len(found), s[0] * s[1]), s, found
@@ -725,18 +735,19 @@ def layout_tables(spec: Spec, table: TableData) -> list[Drawing]:
         here = size
         if n == len(pages) > 1:  # the rest may need a smaller sheet only
             for s in sizes:
-                rest = _fill(table, page[0].start, _slots(spec, tpl, s, w), s[1] - pg.margin)
-                if rest and rest[-1].stop == len(table.rows) and _width(table) <= s[0] - 2 * pg.margin:
+                rest = _fill(table, page[0].start, _slots(spec, tpl, s, w), s)
+                if rest and rest[-1].stop == len(table.rows):
                     here, page = s, rest
                     break
         canvas = Canvas()
         top = here[1] - pg.margin
         title = _title(table, n, len(pages))
         canvas.text("sheet", pg.margin, top, title, "tl")
-        _notes_below(canvas, table, pg.margin, top - _heading_h() + pg.note_height + 1)
+        note_w = here[0] - 2 * pg.margin
+        _put_notes(canvas, table, pg.margin, top - pg.title_height - 2, note_w)
         for i, rows in enumerate(page):
             x = pg.margin + i * (w + pg.column_gap)
-            canvas.items.append(_grid(table, rows, x, top - _heading_h() - _notes_h(table)))
+            canvas.items.append(_grid(table, rows, x, top - _heading_h() - _notes_h(table, note_w)))
         out.append(finish(spec, canvas, here, title.content, pg.frame_inset, [], page=(n, len(pages))))
     return out
 
@@ -744,8 +755,8 @@ def layout_tables(spec: Spec, table: TableData) -> list[Drawing]:
 def _stack(
     spec: Spec, tpl: Template, tables: list[TableData], size: Size
 ) -> list[tuple[TableData, float, float]] | None:
-    """Whole tables below each other in columns, the widest first so that a long note widens one
-    column only: (table, x, top); None when they do not fit."""
+    """Whole tables below each other in columns, the widest first so that
+    columns waste little: (table, x, top); None when they do not fit."""
     pg = config().page
     out: list[tuple[TableData, float, float]] = []
     top = size[1] - pg.margin
@@ -794,7 +805,8 @@ def layout_results(spec: Spec, tables: list[TableData]) -> tuple[list[Drawing], 
         for tb, x, y in placed:
             canvas.text("sheet", x, y, _title(tb, 1, 1), "tl")
             canvas.items.append(_grid(tb, range(len(tb.rows)), x, y - _heading_h()))
-            _notes_below(canvas, tb, x, y - _heading_h() - (len(tb.rows) + 1) * pg.row_height)
+            below = y - _heading_h() - (len(tb.rows) + 1) * pg.row_height
+            _put_notes(canvas, tb, x, below - pg.note_line + pg.note_height, _width(tb))
         name = TextContent(key="drawing.title.results", args={"page": str(n), "pages": str(len(groups))})
         out.append(finish(spec, canvas, size, name, pg.frame_inset, []))
     return out, own

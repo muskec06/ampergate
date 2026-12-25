@@ -3,10 +3,10 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-15/06-phase15-gate](steps/phase-15/06-phase15-gate.md)
-**Report counter:** 3/4 finished steps (interim report at 4; phase report at phase end)
-**Last report:** [2026-12-25 phase 15 interim](reports/2026-12-25-phase15-interim.md)
-**Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md), [phase-11](history/phase-11.md), [phase-12](history/phase-12.md), [phase-13](history/phase-13.md), [phase-14](history/phase-14.md))
+**Next step:** none scheduled — owner names a new phase, or supplies data for the open items below
+**Report counter:** 0/4 finished steps (interim report at 4; phase report at phase end)
+**Last report:** [2026-12-25 phase 15 phase-end](reports/2026-12-25-phase-15-phase-end.md)
+**Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md), [phase-8](history/phase-8.md), [phase-9](history/phase-9.md), [phase-10](history/phase-10.md), [phase-11](history/phase-11.md), [phase-12](history/phase-12.md), [phase-13](history/phase-13.md), [phase-14](history/phase-14.md), [phase-15](history/phase-15.md))
 
 ## Phases
 
@@ -27,20 +27,12 @@ Rules: CLAUDE.md -> "Session routine".
 | 12 | MV/LV substation single-line | 4 | done |
 | 13 | Plumbing risers | 4 | done |
 | 14 | Project document set | 4 | done |
-| 15 | Drawing quality | 8 | in progress |
+| 15 | Drawing quality | 8 | done |
 
-## Phase 15 — drawing quality
+## After phase 15
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-levels-and-roles](steps/phase-15/01-levels-and-roles.md) | done | 6e34385 |
-| [02-riser-by-storeys](steps/phase-15/02-riser-by-storeys.md) | done | 6e34385 |
-| [03-title-block-cover](steps/phase-15/03-title-block-cover.md) | done | 29392b1 |
-| [04a-tree-risers](steps/phase-15/04a-tree-risers.md) | done | 4928e6b |
-| [04b-single-line](steps/phase-15/04b-single-line.md) | done | 43408a9 |
-| [05a-panel-fronts](steps/phase-15/05a-panel-fronts.md) | done | fa2336c |
-| [05b-tables-and-plan](steps/phase-15/05b-tables-and-plan.md) | done | a5e6466 |
-| [06-phase15-gate](steps/phase-15/06-phase15-gate.md) | pending |  |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |
 
 ## Open items
@@ -62,6 +54,7 @@ Rules: CLAUDE.md -> "Session routine".
 - Owner to supply (phase 12): a cited transformer loading limit (illustrative 80 % today), whether MV cells or MV protection should be checked and against which source; real transformer data for examples (D-083, D-085).
 - Owner to supply (phase 13): a plumbing data pack with a recorded source and a license that allows it (fixture units and pipe steps per TS EN 806-3 / EN 12056-2 or the method in use); hot-water and simultaneity treatment if wanted (D-087, D-089).
 - Owner to confirm (phase 14): set order and contents, sheet numbering format (prefix E-NN) against the distribution company, whether the cover needs more fields (D-092).
+- Owner to supply (phase 15): an approved riser sheet and panel drawing to compare the drawing style with; confirm that equal panels may share a type sheet (D-104).
 
 States: pending · partial · done · skipped · deferred
 
@@ -70,6 +63,12 @@ States: pending · partial · done · skipped · deferred
 - Comparing DXF only within one process: hid ezdxf set-order nondeterminism (D-039); compare across processes.
 
 ## Handoff notes (last 3)
+
+### 06-phase15-gate — done (see note)
+- What exists: scripts/gate_phase15.py (overlap, wires, inside, text fit, text size, `fill`), `Text.lines` + drawing/lines.py `single_lines`, parts.py `wrapped`, panel_front.py `panel_groups`/`layout_panels`; sets of 20 and 6 sheets
+- Next step will use: owner's new phase or real data for the open items
+- Run: uv run python scripts/gate_phase15.py --no-ci-check
+- Decision: D-106
 
 ### 05b-tables-and-plan — done (a5e6466)
 - What exists: layout/tables.py (`layout_tables` columns, `layout_results` shared sheets), `Column.align`, `Table.strong`, layout/lightning.py with dimensions and legend; the apartment set has 22 sheets (was 46), the office 10
@@ -83,10 +82,3 @@ States: pending · partial · done · skipped · deferred
 - Run: uv run ampergate project-set examples/apartment-block.yaml --out out/set
 - Decision: D-104
 - Open: YAML reads a bare `no` key as false; use another key (`rev`, `mark`)
-
-### 04b-single-line — done (43408a9)
-- What exists: layout/single_line.py (`plan`, `centres`, `bus`, `under`), single_line.yaml, new substation_sld, generator_sld, compensation, earthing layouts; symbols transformer, generator, network, ats, mv-*, earth-*; tests/test_single_line.py
-- Next step will use: `Canvas`, `finish`, `plan` for panel fronts; `block_height(spec, tpl)` in tables
-- Run: uv run ampergate substation-diagram examples/substation-office.yaml --out out/
-- Decision: D-103
-- Open: the lightning roof plan, panel fronts and tables still have the old look (step 05)

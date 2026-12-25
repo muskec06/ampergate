@@ -33,10 +33,10 @@ def _sheet_fields(sheets: list[SetSheet]) -> list[str]:
 def test_set_numbering_and_order() -> None:
     spec = load_spec(APARTMENT)
     sheets = build_set(spec, calculate(spec))
-    assert len(sheets) == 22
+    assert len(sheets) == 20
     assert [s.key for s in sheets[:3]] == ["cover", "riser", "table-load_schedule-1"]
-    assert sheets[-1].key == "pl-dr" and sheets[-1].number == "E-22"
-    assert _sheet_fields(sheets) == [f"E-{i:02d} / 22" for i in range(1, 23)]
+    assert sheets[-1].key == "pl-dr" and sheets[-1].number == "E-20"
+    assert _sheet_fields(sheets) == [f"E-{i:02d} / 20" for i in range(1, 21)]
     register = [r for i in sheets[0].drawing.items if isinstance(i, Table) for r in i.rows]
     assert [r[0].literal for r in register] == [s.number for s in sheets[1:]]
     assert {r[2].literal for r in register} <= {"A4", "A3", "A2"}
@@ -46,7 +46,7 @@ def test_office_set_and_prefix() -> None:
     spec = load_spec(OFFICE)
     spec = spec.model_copy(update={"document": spec.document.model_copy(update={"drawing_prefix": "EL"})})
     sheets = build_set(spec, calculate(spec))
-    assert len(sheets) == 10 and sheets[-1].key == "substation-sld" and sheets[-1].number == "EL-10"
+    assert len(sheets) == 6 and sheets[-1].key == "substation-sld" and sheets[-1].number == "EL-06"
 
 
 def test_cli_set_golden_and_describe(tmp_path: Path) -> None:
@@ -55,7 +55,7 @@ def test_cli_set_golden_and_describe(tmp_path: Path) -> None:
     for name in ("set.json", "E-01-cover.agd.json"):
         assert (tmp_path / name).read_bytes() == (GOLDEN / f"apartment-block.{name}").read_bytes(), name
     doc = json.loads((tmp_path / "set.json").read_text(encoding="utf-8"))
-    assert len(doc["sheets"]) == 22
+    assert len(doc["sheets"]) == 20
     assert all((tmp_path / f["file"]).is_file() for s in doc["sheets"] for f in s["files"])
     assert [p["file"] for p in doc["pdf"]] == ["set.en.pdf", "set.tr.pdf"]
     res = CliRunner().invoke(app, ["describe", str(tmp_path / "E-01-cover.agd.json")])
@@ -70,7 +70,7 @@ def test_set_pdf_and_hashes(tmp_path: Path) -> None:
     doc = json.loads((tmp_path / "set.json").read_text(encoding="utf-8"))
     assert [p["file"] for p in doc["pdf"]] == ["set.tr.pdf"]
     pdf = (tmp_path / "set.tr.pdf").read_bytes()
-    assert b"/Count 10" in pdf and b"/Outlines" in pdf
+    assert b"/Count 6" in pdf and b"/Outlines" in pdf
     for entry in [*doc["pdf"], *(f for s in doc["sheets"] for f in s["files"])]:
         assert hashlib.sha256((tmp_path / entry["file"]).read_bytes()).hexdigest() == entry["sha256"]
 

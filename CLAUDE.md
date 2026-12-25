@@ -157,4 +157,4 @@ Before stopping because context is nearly full or a problem cannot be solved:
 - Reply to the user in Turkish.
 
 ## Current phase
-Phase 15 (drawing quality); see docs/STATUS.md.
+Phases 0-15 done; no phase scheduled, see docs/STATUS.md.

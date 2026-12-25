@@ -22,6 +22,7 @@ import ezdxf
 from ezdxf.document import Drawing as DxfDocument
 from pydantic import BaseModel, ConfigDict
 
+from ampergate.drawing.lines import single_lines
 from ampergate.drawing.model import Drawing, SymbolRef, Table, Text
 from ampergate.render.dxf import APPID, read_payload
 from ampergate.render.style import Style, default_style
@@ -132,7 +133,8 @@ def expected_content(drawing: Drawing, lang: str) -> tuple[Counter[tuple[str, st
     blocks: Counter[tuple[str, str]] = Counter()
     for item in drawing.items:
         if isinstance(item, Text):
-            texts[(item.ref, text_of(item.content, lang))] += 1
+            for one in single_lines(item, text_of(item.content, lang)):
+                texts[(item.ref, text_of(one.content, lang))] += 1
         elif isinstance(item, Table):
             for cell in [c.header for c in item.columns] + [c for row in item.rows for c in row]:
                 texts[(item.ref, text_of(cell, lang))] += 1

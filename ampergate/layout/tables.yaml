@@ -9,6 +9,7 @@ page:
   title_height: 3.5
   note_line: 4.5
   note_height: 2.2
+  min_note_w: 160      # notes of a table on a shared sheet break at the table width, or at this
   block_gap: 8         # table to title block, table to table
   column_gap: 10       # between columns of rows
   max_sheet_w: 594     # widest sheet used for tables (A2)

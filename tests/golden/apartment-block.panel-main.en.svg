@@ -3,71 +3,71 @@
 <desc>drawing: Panel front view: Main panel; project: Example apartment block</desc>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <g data-role="zone" stroke="none" fill="#f4f6f9" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<rect data-ref="main" x="14" y="20.5" width="215" height="202.92"/>
+<rect data-ref="main" x="15.55" y="25.5" width="211.9" height="200"/>
 </g>
 <g data-role="frame" stroke="#000000" stroke-width="0.5" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<rect data-ref="main" x="14" y="20.5" width="215" height="202.92"/>
+<rect data-ref="main" x="15.55" y="25.5" width="211.9" height="200"/>
 <rect data-ref="sheet" x="5" y="5" width="410" height="287"/>
 <rect data-ref="sheet" x="235" y="233.5" width="180" height="58.5"/>
 <line data-ref="sheet" x1="235" y1="272" x2="415" y2="272"/>
 <line data-ref="sheet" x1="235" y1="248.5" x2="415" y2="248.5"/>
 </g>
 <g data-role="table" stroke="#000000" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<rect data-ref="common" x="105.06" y="182.93" width="22" height="7.44"/>
-<circle data-ref="common" cx="116.06" cy="201.2" r="2.37"/>
-<rect data-ref="common" x="157.37" y="191.05" width="26.09" height="6.76"/>
-<line data-ref="common" x1="164.98" y1="211.34" x2="164.98" y2="177.52"/>
-<line data-ref="common" x1="175.85" y1="211.34" x2="175.85" y2="177.52"/>
-<rect data-ref="floor1-1" x="34.4" y="37.99" width="22" height="7.44"/>
-<circle data-ref="floor1-1" cx="45.4" cy="56.25" r="2.37"/>
-<rect data-ref="floor1-1" x="70.41" y="46.11" width="4.35" height="6.76"/>
-<rect data-ref="floor1-2" x="88.76" y="37.99" width="22" height="7.44"/>
-<circle data-ref="floor1-2" cx="99.76" cy="56.25" r="2.37"/>
-<rect data-ref="floor1-2" x="124.76" y="46.11" width="4.35" height="6.76"/>
-<rect data-ref="floor2-1" x="143.11" y="37.99" width="22" height="7.44"/>
-<circle data-ref="floor2-1" cx="154.11" cy="56.25" r="2.37"/>
-<rect data-ref="floor2-1" x="179.12" y="46.11" width="4.35" height="6.76"/>
-<rect data-ref="floor2-2" x="34.4" y="86.3" width="22" height="7.44"/>
-<circle data-ref="floor2-2" cx="45.4" cy="104.57" r="2.37"/>
-<rect data-ref="floor2-2" x="70.41" y="94.43" width="4.35" height="6.76"/>
-<rect data-ref="floor3-1" x="88.76" y="86.3" width="22" height="7.44"/>
-<circle data-ref="floor3-1" cx="99.76" cy="104.57" r="2.37"/>
-<rect data-ref="floor3-1" x="124.76" y="94.43" width="4.35" height="6.76"/>
-<rect data-ref="floor3-2" x="143.11" y="86.3" width="22" height="7.44"/>
-<circle data-ref="floor3-2" cx="154.11" cy="104.57" r="2.37"/>
-<rect data-ref="floor3-2" x="179.12" y="94.43" width="4.35" height="6.76"/>
-<rect data-ref="floor4-1" x="34.4" y="134.62" width="22" height="7.44"/>
-<circle data-ref="floor4-1" cx="45.4" cy="152.88" r="2.37"/>
-<rect data-ref="floor4-1" x="70.41" y="142.74" width="4.35" height="6.76"/>
-<rect data-ref="floor4-2" x="88.76" y="134.62" width="22" height="7.44"/>
-<circle data-ref="floor4-2" cx="99.76" cy="152.88" r="2.37"/>
-<rect data-ref="floor4-2" x="124.76" y="142.74" width="4.35" height="6.76"/>
-<rect data-ref="floor5-1" x="143.11" y="134.62" width="22" height="7.44"/>
-<circle data-ref="floor5-1" cx="154.11" cy="152.88" r="2.37"/>
-<rect data-ref="floor5-1" x="179.12" y="142.74" width="4.35" height="6.76"/>
-<rect data-ref="floor5-2" x="34.4" y="182.93" width="22" height="7.44"/>
-<circle data-ref="floor5-2" cx="45.4" cy="201.2" r="2.37"/>
-<rect data-ref="floor5-2" x="70.41" y="191.05" width="4.35" height="6.76"/>
-<line data-ref="main" x1="18.83" y1="197.81" x2="23.66" y2="197.81"/>
-<line data-ref="main" x1="18.83" y1="191.05" x2="23.66" y2="191.05"/>
-<line data-ref="main" x1="18.83" y1="149.5" x2="23.66" y2="149.5"/>
-<line data-ref="main" x1="18.83" y1="142.74" x2="23.66" y2="142.74"/>
-<line data-ref="main" x1="18.83" y1="101.19" x2="23.66" y2="101.19"/>
-<line data-ref="main" x1="18.83" y1="94.42" x2="23.66" y2="94.42"/>
-<line data-ref="main" x1="18.83" y1="52.87" x2="23.66" y2="52.87"/>
-<line data-ref="main" x1="18.83" y1="46.11" x2="23.66" y2="46.11"/>
-<rect data-ref="main" x="186.72" y="177.52" width="32.61" height="33.82"/>
-<rect data-ref="main" x="186.72" y="129.21" width="32.61" height="33.82"/>
-<rect data-ref="main" x="186.72" y="80.89" width="32.61" height="33.82"/>
-<rect data-ref="main" x="186.72" y="32.58" width="32.61" height="33.82"/>
-<line data-ref="main" x1="219.34" y1="197.81" x2="224.17" y2="197.81"/>
-<line data-ref="main" x1="219.34" y1="191.05" x2="224.17" y2="191.05"/>
-<line data-ref="main" x1="219.34" y1="149.5" x2="224.17" y2="149.5"/>
-<line data-ref="main" x1="219.34" y1="142.74" x2="224.17" y2="142.74"/>
-<line data-ref="main" x1="219.34" y1="101.19" x2="224.17" y2="101.19"/>
-<line data-ref="main" x1="219.34" y1="94.42" x2="224.17" y2="94.42"/>
-<line data-ref="main" x1="219.34" y1="52.87" x2="224.17" y2="52.87"/>
-<line data-ref="main" x1="219.34" y1="46.11" x2="224.17" y2="46.11"/>
+<rect data-ref="common" x="105.14" y="185.6" width="22" height="7.33"/>
+<circle data-ref="common" cx="116.14" cy="203.6" r="2.33"/>
+<rect data-ref="common" x="156.86" y="193.59" width="25.71" height="6.67"/>
+<line data-ref="common" x1="164.36" y1="213.6" x2="164.36" y2="180.26"/>
+<line data-ref="common" x1="175.07" y1="213.6" x2="175.07" y2="180.26"/>
+<rect data-ref="floor1-1" x="35.5" y="42.74" width="22" height="7.33"/>
+<circle data-ref="floor1-1" cx="46.5" cy="60.74" r="2.33"/>
+<rect data-ref="floor1-1" x="71.14" y="50.73" width="4.29" height="6.67"/>
+<rect data-ref="floor1-2" x="89.07" y="42.74" width="22" height="7.33"/>
+<circle data-ref="floor1-2" cx="100.07" cy="60.74" r="2.33"/>
+<rect data-ref="floor1-2" x="124.71" y="50.73" width="4.29" height="6.67"/>
+<rect data-ref="floor2-1" x="142.64" y="42.74" width="22" height="7.33"/>
+<circle data-ref="floor2-1" cx="153.64" cy="60.74" r="2.33"/>
+<rect data-ref="floor2-1" x="178.29" y="50.73" width="4.29" height="6.67"/>
+<rect data-ref="floor2-2" x="35.5" y="90.36" width="22" height="7.33"/>
+<circle data-ref="floor2-2" cx="46.5" cy="108.36" r="2.33"/>
+<rect data-ref="floor2-2" x="71.14" y="98.35" width="4.29" height="6.67"/>
+<rect data-ref="floor3-1" x="89.07" y="90.36" width="22" height="7.33"/>
+<circle data-ref="floor3-1" cx="100.07" cy="108.36" r="2.33"/>
+<rect data-ref="floor3-1" x="124.71" y="98.35" width="4.29" height="6.67"/>
+<rect data-ref="floor3-2" x="142.64" y="90.36" width="22" height="7.33"/>
+<circle data-ref="floor3-2" cx="153.64" cy="108.36" r="2.33"/>
+<rect data-ref="floor3-2" x="178.29" y="98.35" width="4.29" height="6.67"/>
+<rect data-ref="floor4-1" x="35.5" y="137.98" width="22" height="7.33"/>
+<circle data-ref="floor4-1" cx="46.5" cy="155.98" r="2.33"/>
+<rect data-ref="floor4-1" x="71.14" y="145.97" width="4.29" height="6.67"/>
+<rect data-ref="floor4-2" x="89.07" y="137.98" width="22" height="7.33"/>
+<circle data-ref="floor4-2" cx="100.07" cy="155.98" r="2.33"/>
+<rect data-ref="floor4-2" x="124.71" y="145.97" width="4.29" height="6.67"/>
+<rect data-ref="floor5-1" x="142.64" y="137.98" width="22" height="7.33"/>
+<circle data-ref="floor5-1" cx="153.64" cy="155.98" r="2.33"/>
+<rect data-ref="floor5-1" x="178.29" y="145.97" width="4.29" height="6.67"/>
+<rect data-ref="floor5-2" x="35.5" y="185.6" width="22" height="7.33"/>
+<circle data-ref="floor5-2" cx="46.5" cy="203.6" r="2.33"/>
+<rect data-ref="floor5-2" x="71.14" y="193.59" width="4.29" height="6.67"/>
+<line data-ref="main" x1="20.31" y1="200.26" x2="25.07" y2="200.26"/>
+<line data-ref="main" x1="20.31" y1="193.6" x2="25.07" y2="193.6"/>
+<line data-ref="main" x1="20.31" y1="152.64" x2="25.07" y2="152.64"/>
+<line data-ref="main" x1="20.31" y1="145.98" x2="25.07" y2="145.98"/>
+<line data-ref="main" x1="20.31" y1="105.02" x2="25.07" y2="105.02"/>
+<line data-ref="main" x1="20.31" y1="98.36" x2="25.07" y2="98.36"/>
+<line data-ref="main" x1="20.31" y1="57.4" x2="25.07" y2="57.4"/>
+<line data-ref="main" x1="20.31" y1="50.74" x2="25.07" y2="50.74"/>
+<rect data-ref="main" x="185.79" y="180.27" width="32.14" height="33.33"/>
+<rect data-ref="main" x="185.79" y="132.65" width="32.14" height="33.33"/>
+<rect data-ref="main" x="185.79" y="85.03" width="32.14" height="33.33"/>
+<rect data-ref="main" x="185.79" y="37.41" width="32.14" height="33.33"/>
+<line data-ref="main" x1="217.93" y1="200.26" x2="222.69" y2="200.26"/>
+<line data-ref="main" x1="217.93" y1="193.6" x2="222.69" y2="193.6"/>
+<line data-ref="main" x1="217.93" y1="152.64" x2="222.69" y2="152.64"/>
+<line data-ref="main" x1="217.93" y1="145.98" x2="222.69" y2="145.98"/>
+<line data-ref="main" x1="217.93" y1="105.02" x2="222.69" y2="105.02"/>
+<line data-ref="main" x1="217.93" y1="98.36" x2="222.69" y2="98.36"/>
+<line data-ref="main" x1="217.93" y1="57.4" x2="222.69" y2="57.4"/>
+<line data-ref="main" x1="217.93" y1="50.74" x2="222.69" y2="50.74"/>
 <g data-ref="main"><rect x="241" y="20.5" width="165" height="6" fill="#e9edf2" stroke="none"/><rect x="241" y="20.5" width="165" height="138"/><line x1="241" y1="26.5" x2="406" y2="26.5"/><line x1="241" y1="32.5" x2="406" y2="32.5"/><line x1="241" y1="38.5" x2="406" y2="38.5"/><line x1="241" y1="44.5" x2="406" y2="44.5"/><line x1="241" y1="50.5" x2="406" y2="50.5"/><line x1="241" y1="56.5" x2="406" y2="56.5"/><line x1="241" y1="62.5" x2="406" y2="62.5"/><line x1="241" y1="68.5" x2="406" y2="68.5"/><line x1="241" y1="74.5" x2="406" y2="74.5"/><line x1="241" y1="80.5" x2="406" y2="80.5"/><line x1="241" y1="86.5" x2="406" y2="86.5"/><line x1="241" y1="92.5" x2="406" y2="92.5"/><line x1="241" y1="98.5" x2="406" y2="98.5"/><line x1="241" y1="104.5" x2="406" y2="104.5"/><line x1="241" y1="110.5" x2="406" y2="110.5"/><line x1="241" y1="116.5" x2="406" y2="116.5"/><line x1="241" y1="122.5" x2="406" y2="122.5"/><line x1="241" y1="128.5" x2="406" y2="128.5"/><line x1="241" y1="134.5" x2="406" y2="134.5"/><line x1="241" y1="140.5" x2="406" y2="140.5"/><line x1="241" y1="146.5" x2="406" y2="146.5"/><line x1="241" y1="152.5" x2="406" y2="152.5"/><line x1="250" y1="20.5" x2="250" y2="158.5"/><line x1="276" y1="20.5" x2="276" y2="158.5"/><line x1="310" y1="20.5" x2="310" y2="158.5"/><line x1="342" y1="20.5" x2="342" y2="158.5"/><line x1="355" y1="20.5" x2="355" y2="158.5"/><line x1="374" y1="20.5" x2="374" y2="158.5"/><text font-weight="700" x="242" y="24.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">No</text><text font-weight="700" x="251" y="24.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Id</text><text font-weight="700" x="277" y="24.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Description</text><text font-weight="700" x="311" y="24.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Device</text><text font-weight="700" x="343" y="24.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Poles</text><text font-weight="700" x="356" y="24.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Phase</text><text font-weight="700" x="375" y="24.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Cable</text><text x="242" y="30.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">1</text><text x="251" y="30.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor1-1</text><text x="277" y="30.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 1 flat 1</text><text x="311" y="30.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">kWh meter</text><text x="343" y="30.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="356" y="30.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L1</text><text x="375" y="30.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="242" y="36.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">2</text><text x="251" y="36.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor1-1</text><text x="277" y="36.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 1 flat 1</text><text x="311" y="36.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text><text x="343" y="36.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">1</text><text x="356" y="36.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L1</text><text x="375" y="36.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text><text x="242" y="42.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">3</text><text x="251" y="42.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor1-2</text><text x="277" y="42.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 1 flat 2</text><text x="311" y="42.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">kWh meter</text><text x="343" y="42.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="356" y="42.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L3</text><text x="375" y="42.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="242" y="48.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">4</text><text x="251" y="48.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor1-2</text><text x="277" y="48.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 1 flat 2</text><text x="311" y="48.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text><text x="343" y="48.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">1</text><text x="356" y="48.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L3</text><text x="375" y="48.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text><text x="242" y="54.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">5</text><text x="251" y="54.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor2-1</text><text x="277" y="54.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 2 flat 1</text><text x="311" y="54.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">kWh meter</text><text x="343" y="54.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="356" y="54.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L2</text><text x="375" y="54.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="242" y="60.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">6</text><text x="251" y="60.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor2-1</text><text x="277" y="60.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 2 flat 1</text><text x="311" y="60.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text><text x="343" y="60.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">1</text><text x="356" y="60.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L2</text><text x="375" y="60.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text><text x="242" y="66.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">7</text><text x="251" y="66.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor2-2</text><text x="277" y="66.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 2 flat 2</text><text x="311" y="66.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">kWh meter</text><text x="343" y="66.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="356" y="66.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L1</text><text x="375" y="66.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="242" y="72.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">8</text><text x="251" y="72.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor2-2</text><text x="277" y="72.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 2 flat 2</text><text x="311" y="72.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text><text x="343" y="72.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">1</text><text x="356" y="72.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L1</text><text x="375" y="72.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text><text x="242" y="78.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">9</text><text x="251" y="78.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor3-1</text><text x="277" y="78.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 3 flat 1</text><text x="311" y="78.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">kWh meter</text><text x="343" y="78.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="356" y="78.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L3</text><text x="375" y="78.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="242" y="84.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">10</text><text x="251" y="84.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor3-1</text><text x="277" y="84.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 3 flat 1</text><text x="311" y="84.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text><text x="343" y="84.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">1</text><text x="356" y="84.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L3</text><text x="375" y="84.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text><text x="242" y="90.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">11</text><text x="251" y="90.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor3-2</text><text x="277" y="90.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 3 flat 2</text><text x="311" y="90.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">kWh meter</text><text x="343" y="90.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="356" y="90.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L2</text><text x="375" y="90.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="242" y="96.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">12</text><text x="251" y="96.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor3-2</text><text x="277" y="96.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 3 flat 2</text><text x="311" y="96.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text><text x="343" y="96.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">1</text><text x="356" y="96.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L2</text><text x="375" y="96.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text><text x="242" y="102.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">13</text><text x="251" y="102.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor4-1</text><text x="277" y="102.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 4 flat 1</text><text x="311" y="102.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">kWh meter</text><text x="343" y="102.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="356" y="102.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L1</text><text x="375" y="102.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="242" y="108.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">14</text><text x="251" y="108.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor4-1</text><text x="277" y="108.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 4 flat 1</text><text x="311" y="108.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text><text x="343" y="108.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">1</text><text x="356" y="108.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L1</text><text x="375" y="108.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text><text x="242" y="114.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">15</text><text x="251" y="114.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor4-2</text><text x="277" y="114.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 4 flat 2</text><text x="311" y="114.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">kWh meter</text><text x="343" y="114.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="356" y="114.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L3</text><text x="375" y="114.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="242" y="120.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">16</text><text x="251" y="120.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor4-2</text><text x="277" y="120.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 4 flat 2</text><text x="311" y="120.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text><text x="343" y="120.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">1</text><text x="356" y="120.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L3</text><text x="375" y="120.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text><text x="242" y="126.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">17</text><text x="251" y="126.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor5-1</text><text x="277" y="126.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 5 flat 1</text><text x="311" y="126.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">kWh meter</text><text x="343" y="126.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="356" y="126.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L2</text><text x="375" y="126.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="242" y="132.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">18</text><text x="251" y="132.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor5-1</text><text x="277" y="132.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 5 flat 1</text><text x="311" y="132.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text><text x="343" y="132.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">1</text><text x="356" y="132.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L2</text><text x="375" y="132.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text><text x="242" y="138.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">19</text><text x="251" y="138.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor5-2</text><text x="277" y="138.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 5 flat 2</text><text x="311" y="138.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">kWh meter</text><text x="343" y="138.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="356" y="138.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L1</text><text x="375" y="138.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="242" y="144.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">20</text><text x="251" y="144.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">floor5-2</text><text x="277" y="144.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Floor 5 flat 2</text><text x="311" y="144.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 40 A</text><text x="343" y="144.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">1</text><text x="356" y="144.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L1</text><text x="375" y="144.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-3c 16 mm²</text><text x="242" y="150.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">21</text><text x="251" y="150.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">common</text><text x="277" y="150.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Common area panel</text><text x="311" y="150.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">kWh meter</text><text x="343" y="150.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="356" y="150.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L1, L2, L3</text><text x="375" y="150.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">-</text><text x="242" y="156.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">22</text><text x="251" y="156.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">common</text><text x="277" y="156.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Common area panel</text><text x="311" y="156.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">mcb-demo-c 25 A</text><text x="343" y="156.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">3</text><text x="356" y="156.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">L1, L2, L3</text><text x="375" y="156.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">cu-demo-5c 4 mm²</text></g>
 <line data-ref="sheet" x1="235" y1="287" x2="415" y2="287"/>
 <line data-ref="sheet" x1="235" y1="263.5" x2="415" y2="263.5"/>
@@ -83,53 +83,53 @@
 <line data-ref="sheet" x1="375" y1="248.5" x2="375" y2="233.5"/>
 </g>
 <g data-role="device" stroke="#000000" stroke-width="0.35" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<rect data-ref="common" x="78.02" y="177.52" width="76.1" height="33.82"/>
-<rect data-ref="common" x="154.11" y="177.52" width="32.61" height="33.82"/>
-<rect data-ref="floor1-1" x="23.66" y="32.58" width="43.48" height="33.82"/>
-<rect data-ref="floor1-1" x="67.15" y="32.58" width="10.87" height="33.82"/>
-<rect data-ref="floor1-2" x="78.02" y="32.58" width="43.48" height="33.82"/>
-<rect data-ref="floor1-2" x="121.5" y="32.58" width="10.87" height="33.82"/>
-<rect data-ref="floor2-1" x="132.37" y="32.58" width="43.48" height="33.82"/>
-<rect data-ref="floor2-1" x="175.85" y="32.58" width="10.87" height="33.82"/>
-<rect data-ref="floor2-2" x="23.66" y="80.89" width="43.48" height="33.82"/>
-<rect data-ref="floor2-2" x="67.15" y="80.89" width="10.87" height="33.82"/>
-<rect data-ref="floor3-1" x="78.02" y="80.89" width="43.48" height="33.82"/>
-<rect data-ref="floor3-1" x="121.5" y="80.89" width="10.87" height="33.82"/>
-<rect data-ref="floor3-2" x="132.37" y="80.89" width="43.48" height="33.82"/>
-<rect data-ref="floor3-2" x="175.85" y="80.89" width="10.87" height="33.82"/>
-<rect data-ref="floor4-1" x="23.66" y="129.21" width="43.48" height="33.82"/>
-<rect data-ref="floor4-1" x="67.15" y="129.21" width="10.87" height="33.82"/>
-<rect data-ref="floor4-2" x="78.02" y="129.21" width="43.48" height="33.82"/>
-<rect data-ref="floor4-2" x="121.5" y="129.21" width="10.87" height="33.82"/>
-<rect data-ref="floor5-1" x="132.37" y="129.21" width="43.48" height="33.82"/>
-<rect data-ref="floor5-1" x="175.85" y="129.21" width="10.87" height="33.82"/>
-<rect data-ref="floor5-2" x="23.66" y="177.52" width="43.48" height="33.82"/>
-<rect data-ref="floor5-2" x="67.15" y="177.52" width="10.87" height="33.82"/>
+<rect data-ref="common" x="78.64" y="180.27" width="75" height="33.33"/>
+<rect data-ref="common" x="153.64" y="180.27" width="32.14" height="33.33"/>
+<rect data-ref="floor1-1" x="25.07" y="37.41" width="42.86" height="33.33"/>
+<rect data-ref="floor1-1" x="67.93" y="37.41" width="10.71" height="33.33"/>
+<rect data-ref="floor1-2" x="78.64" y="37.41" width="42.86" height="33.33"/>
+<rect data-ref="floor1-2" x="121.5" y="37.41" width="10.71" height="33.33"/>
+<rect data-ref="floor2-1" x="132.21" y="37.41" width="42.86" height="33.33"/>
+<rect data-ref="floor2-1" x="175.07" y="37.41" width="10.71" height="33.33"/>
+<rect data-ref="floor2-2" x="25.07" y="85.03" width="42.86" height="33.33"/>
+<rect data-ref="floor2-2" x="67.93" y="85.03" width="10.71" height="33.33"/>
+<rect data-ref="floor3-1" x="78.64" y="85.03" width="42.86" height="33.33"/>
+<rect data-ref="floor3-1" x="121.5" y="85.03" width="10.71" height="33.33"/>
+<rect data-ref="floor3-2" x="132.21" y="85.03" width="42.86" height="33.33"/>
+<rect data-ref="floor3-2" x="175.07" y="85.03" width="10.71" height="33.33"/>
+<rect data-ref="floor4-1" x="25.07" y="132.65" width="42.86" height="33.33"/>
+<rect data-ref="floor4-1" x="67.93" y="132.65" width="10.71" height="33.33"/>
+<rect data-ref="floor4-2" x="78.64" y="132.65" width="42.86" height="33.33"/>
+<rect data-ref="floor4-2" x="121.5" y="132.65" width="10.71" height="33.33"/>
+<rect data-ref="floor5-1" x="132.21" y="132.65" width="42.86" height="33.33"/>
+<rect data-ref="floor5-1" x="175.07" y="132.65" width="10.71" height="33.33"/>
+<rect data-ref="floor5-2" x="25.07" y="180.27" width="42.86" height="33.33"/>
+<rect data-ref="floor5-2" x="67.93" y="180.27" width="10.71" height="33.33"/>
 </g>
 <g data-role="label" stroke="#000000" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<text data-ref="common" x="116.06" y="187.31" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
-<text data-ref="common" x="159.55" y="205.24" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">25 A</text>
-<text data-ref="floor1-1" x="45.4" y="42.37" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
-<text data-ref="floor1-1" x="72.58" y="60.29" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
-<text data-ref="floor1-2" x="99.76" y="42.37" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
-<text data-ref="floor1-2" x="126.94" y="60.29" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
-<text data-ref="floor2-1" x="154.11" y="42.37" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
-<text data-ref="floor2-1" x="181.29" y="60.29" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
-<text data-ref="floor2-2" x="45.4" y="90.68" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
-<text data-ref="floor2-2" x="72.58" y="108.61" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
-<text data-ref="floor3-1" x="99.76" y="90.68" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
-<text data-ref="floor3-1" x="126.94" y="108.61" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
-<text data-ref="floor3-2" x="154.11" y="90.68" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
-<text data-ref="floor3-2" x="181.29" y="108.61" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
-<text data-ref="floor4-1" x="45.4" y="139" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
-<text data-ref="floor4-1" x="72.58" y="156.92" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
-<text data-ref="floor4-2" x="99.76" y="139" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
-<text data-ref="floor4-2" x="126.94" y="156.92" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
-<text data-ref="floor5-1" x="154.11" y="139" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
-<text data-ref="floor5-1" x="181.29" y="156.92" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
-<text data-ref="floor5-2" x="45.4" y="187.31" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
-<text data-ref="floor5-2" x="72.58" y="205.24" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
-<text data-ref="main" x="14" y="16" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Enclosure enc-4x18-demo: 4 rows x 18 modules</text>
+<text data-ref="common" x="116.14" y="189.92" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
+<text data-ref="common" x="159" y="207.59" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">25 A</text>
+<text data-ref="floor1-1" x="46.5" y="47.06" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
+<text data-ref="floor1-1" x="73.29" y="64.73" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
+<text data-ref="floor1-2" x="100.07" y="47.06" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
+<text data-ref="floor1-2" x="126.86" y="64.73" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
+<text data-ref="floor2-1" x="153.64" y="47.06" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
+<text data-ref="floor2-1" x="180.43" y="64.73" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
+<text data-ref="floor2-2" x="46.5" y="94.68" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
+<text data-ref="floor2-2" x="73.29" y="112.35" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
+<text data-ref="floor3-1" x="100.07" y="94.68" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
+<text data-ref="floor3-1" x="126.86" y="112.35" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
+<text data-ref="floor3-2" x="153.64" y="94.68" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
+<text data-ref="floor3-2" x="180.43" y="112.35" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
+<text data-ref="floor4-1" x="46.5" y="142.3" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
+<text data-ref="floor4-1" x="73.29" y="159.97" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
+<text data-ref="floor4-2" x="100.07" y="142.3" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
+<text data-ref="floor4-2" x="126.86" y="159.97" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
+<text data-ref="floor5-1" x="153.64" y="142.3" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
+<text data-ref="floor5-1" x="180.43" y="159.97" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
+<text data-ref="floor5-2" x="46.5" y="189.92" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">kWh</text>
+<text data-ref="floor5-2" x="73.29" y="207.59" font-size="2.2" text-anchor="middle" fill="#000000" stroke="none">40 A</text>
+<text data-ref="main" x="15.55" y="22.5" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Enclosure enc-4x18-demo: 4 rows x 18 modules</text>
 <text data-ref="sheet" x="236.5" y="290.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Draft for review by a licensed engineer</text>
 <text data-ref="sheet" x="236.5" y="270.25" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Owner</text>
 <text data-ref="sheet" x="236.5" y="246.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">0</text>
@@ -145,38 +145,39 @@
 <text data-ref="sheet" x="376.5" y="241.75" font-size="2.5" text-anchor="start" fill="#000000" stroke="none">Example Engineer</text>
 </g>
 <g data-role="heading" stroke="#000000" stroke-width="0.18" fill="none" font-weight="700" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<text data-ref="common" x="116.06" y="175.82" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">21</text>
-<text data-ref="common" x="170.42" y="175.82" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">22</text>
-<text data-ref="floor1-1" x="45.4" y="30.88" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">1</text>
-<text data-ref="floor1-1" x="72.58" y="30.88" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">2</text>
-<text data-ref="floor1-2" x="99.76" y="30.88" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">3</text>
-<text data-ref="floor1-2" x="126.94" y="30.88" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">4</text>
-<text data-ref="floor2-1" x="154.11" y="30.88" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">5</text>
-<text data-ref="floor2-1" x="181.29" y="30.88" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">6</text>
-<text data-ref="floor2-2" x="45.4" y="79.19" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">7</text>
-<text data-ref="floor2-2" x="72.58" y="79.19" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">8</text>
-<text data-ref="floor3-1" x="99.76" y="79.19" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">9</text>
-<text data-ref="floor3-1" x="126.94" y="79.19" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">10</text>
-<text data-ref="floor3-2" x="154.11" y="79.19" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">11</text>
-<text data-ref="floor3-2" x="181.29" y="79.19" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">12</text>
-<text data-ref="floor4-1" x="45.4" y="127.51" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">13</text>
-<text data-ref="floor4-1" x="72.58" y="127.51" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">14</text>
-<text data-ref="floor4-2" x="99.76" y="127.51" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">15</text>
-<text data-ref="floor4-2" x="126.94" y="127.51" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">16</text>
-<text data-ref="floor5-1" x="154.11" y="127.51" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">17</text>
-<text data-ref="floor5-1" x="181.29" y="127.51" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">18</text>
-<text data-ref="floor5-2" x="45.4" y="175.82" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">19</text>
-<text data-ref="floor5-2" x="72.58" y="175.82" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">20</text>
+<text data-ref="common" x="116.14" y="178.56" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">21</text>
+<text data-ref="common" x="169.71" y="178.56" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">22</text>
+<text data-ref="floor1-1" x="46.5" y="35.7" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">1</text>
+<text data-ref="floor1-1" x="73.29" y="35.7" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">2</text>
+<text data-ref="floor1-2" x="100.07" y="35.7" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">3</text>
+<text data-ref="floor1-2" x="126.86" y="35.7" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">4</text>
+<text data-ref="floor2-1" x="153.64" y="35.7" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">5</text>
+<text data-ref="floor2-1" x="180.43" y="35.7" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">6</text>
+<text data-ref="floor2-2" x="46.5" y="83.32" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">7</text>
+<text data-ref="floor2-2" x="73.29" y="83.32" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">8</text>
+<text data-ref="floor3-1" x="100.07" y="83.32" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">9</text>
+<text data-ref="floor3-1" x="126.86" y="83.32" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">10</text>
+<text data-ref="floor3-2" x="153.64" y="83.32" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">11</text>
+<text data-ref="floor3-2" x="180.43" y="83.32" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">12</text>
+<text data-ref="floor4-1" x="46.5" y="130.94" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">13</text>
+<text data-ref="floor4-1" x="73.29" y="130.94" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">14</text>
+<text data-ref="floor4-2" x="100.07" y="130.94" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">15</text>
+<text data-ref="floor4-2" x="126.86" y="130.94" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">16</text>
+<text data-ref="floor5-1" x="153.64" y="130.94" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">17</text>
+<text data-ref="floor5-1" x="180.43" y="130.94" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">18</text>
+<text data-ref="floor5-2" x="46.5" y="178.56" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">19</text>
+<text data-ref="floor5-2" x="73.29" y="178.56" font-size="2.5" text-anchor="middle" fill="#000000" stroke="none">20</text>
+<text data-ref="main" x="15.55" y="16.8" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Main panel</text>
 <text data-ref="main" x="241" y="16.8" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Devices</text>
 <text data-ref="sheet" x="236.5" y="282.75" font-size="5" text-anchor="start" fill="#000000" stroke="none">Panel front view: Main panel</text>
 <text data-ref="sheet" x="281.5" y="258.8" font-size="3.5" text-anchor="start" fill="#000000" stroke="none">Example apartment block</text>
 <text data-ref="sheet" x="374.5" y="282.75" font-size="5" text-anchor="start" fill="#000000" stroke="none">1 of 1</text>
 </g>
 <g data-role="note" stroke="#5b6573" stroke-width="0.18" fill="none" stroke-linecap="round" font-family="Roboto, Arial, Helvetica, DejaVu Sans, sans-serif">
-<text data-ref="main" x="203.03" y="195.09" font-size="2.2" text-anchor="middle" fill="#5b6573" stroke="none">spare</text>
-<text data-ref="main" x="203.03" y="146.78" font-size="2.2" text-anchor="middle" fill="#5b6573" stroke="none">spare</text>
-<text data-ref="main" x="203.03" y="98.46" font-size="2.2" text-anchor="middle" fill="#5b6573" stroke="none">spare</text>
-<text data-ref="main" x="203.03" y="50.15" font-size="2.2" text-anchor="middle" fill="#5b6573" stroke="none">spare</text>
+<text data-ref="main" x="201.86" y="197.59" font-size="2.2" text-anchor="middle" fill="#5b6573" stroke="none">spare</text>
+<text data-ref="main" x="201.86" y="149.97" font-size="2.2" text-anchor="middle" fill="#5b6573" stroke="none">spare</text>
+<text data-ref="main" x="201.86" y="102.35" font-size="2.2" text-anchor="middle" fill="#5b6573" stroke="none">spare</text>
+<text data-ref="main" x="201.86" y="54.73" font-size="2.2" text-anchor="middle" fill="#5b6573" stroke="none">spare</text>
 <text data-ref="sheet" x="236.5" y="274.4" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Drawing</text>
 <text data-ref="sheet" x="236.5" y="265.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Owner</text>
 <text data-ref="sheet" x="236.5" y="250.9" font-size="2" text-anchor="start" fill="#5b6573" stroke="none">Design office</text>

@@ -294,6 +294,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "common",
    "role": "label",
    "rotation": 0,
@@ -313,6 +314,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "gen",
    "role": "label",
    "rotation": 0,
@@ -331,6 +333,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "main",
    "role": "label",
    "rotation": 0,
@@ -351,6 +354,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "main",
    "role": "label",
    "rotation": 0,
@@ -367,6 +371,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -383,6 +388,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -399,6 +405,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -415,6 +422,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -431,6 +439,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -447,6 +456,7 @@
     "literal": "Example Owner"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -463,6 +473,7 @@
     "literal": "0"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -479,6 +490,7 @@
     "literal": "1"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -495,6 +507,7 @@
     "literal": "2026-12-24"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -511,6 +524,7 @@
     "literal": "2026-12-25"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -527,6 +541,7 @@
     "literal": "Draft, first issue"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -543,6 +558,7 @@
     "literal": "Storeys added to panels"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -559,6 +575,7 @@
     "literal": "Example Engineer"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -575,6 +592,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -591,6 +609,7 @@
     "literal": "2026-12-24"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -607,6 +626,7 @@
     "literal": "Example Engineer"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -623,6 +643,7 @@
     "literal": "Example Engineer"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -639,6 +660,7 @@
     "literal": "Common area panel"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "common",
    "role": "heading",
    "rotation": 0,
@@ -655,6 +677,7 @@
     "literal": null
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "gen",
    "role": "heading",
    "rotation": 0,
@@ -671,6 +694,7 @@
     "literal": null
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "gen",
    "role": "heading",
    "rotation": 0,
@@ -687,6 +711,7 @@
     "literal": null
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "main",
    "role": "heading",
    "rotation": 0,
@@ -703,6 +728,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -721,6 +747,7 @@
     "literal": null
    },
    "height": 4.9,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -737,6 +764,7 @@
     "literal": "Example apartment block"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -756,6 +784,7 @@
     "literal": null
    },
    "height": 5.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -772,6 +801,7 @@
     "literal": "common"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "common",
    "role": "note",
    "rotation": 0,
@@ -788,6 +818,7 @@
     "literal": "gen"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "gen",
    "role": "note",
    "rotation": 0,
@@ -807,6 +838,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -823,6 +855,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -839,6 +872,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -855,6 +889,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -871,6 +906,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -887,6 +923,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -903,6 +940,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -919,6 +957,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -935,6 +974,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -951,6 +991,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -967,6 +1008,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -983,6 +1025,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -999,6 +1042,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1017,6 +1061,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1035,6 +1080,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,

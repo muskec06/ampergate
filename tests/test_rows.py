@@ -104,7 +104,7 @@ def test_front_view_golden_and_cli(tmp_path: Path) -> None:
 
 def test_equal_panels_share_a_type() -> None:
     from ampergate.drawing.model import Table
-    from ampergate.layout.panel_front import layout_panel_front, panel_types
+    from ampergate.layout.panel_front import layout_panels, panel_types
     from tests.drawing_checks import check_inside, check_overlaps
 
     spec = load_spec(EXAMPLE)
@@ -115,14 +115,29 @@ def test_equal_panels_share_a_type() -> None:
     flats = [p.id for p in spec.panels if p.id.startswith("floor")]
     assert types == [["main"], flats, ["common"], ["lift"]]
     for same in types:
-        d = layout_panel_front(spec, calc, pack, layouts[same[0]], same)
+        d = layout_panels(spec, calc, pack, layouts, [same])
         check_overlaps(d)
         check_inside(d)
         tables = [i for i in d.items if isinstance(i, Table)]
         assert len(tables) == (2 if len(same) > 1 else 1)
-    d = layout_panel_front(spec, calc, pack, layouts[flats[0]], flats)
+    d = layout_panels(spec, calc, pack, layouts, [flats])
     listed = [i for i in d.items if isinstance(i, Table)][1]
     assert sorted(c.literal or "" for row in listed.rows for c in (row[0], row[2])) == sorted(flats)
+
+
+def test_small_panels_share_a_sheet() -> None:
+    from ampergate.layout.panel_front import layout_panels, panel_groups
+    from tests.drawing_checks import check_inside, check_overlaps
+
+    spec = load_spec(EXAMPLE.parent / "substation-office.yaml")
+    calc = calculate(spec)
+    pack = load_pack("illustrative")
+    layouts = layout_rows(spec, calc, pack)
+    groups = panel_groups(spec, calc, pack, layouts)
+    assert groups == [[["main"], ["f1", "f2"]]]  # the plant room panel has no devices to show
+    d = layout_panels(spec, calc, pack, layouts, groups[0])
+    check_overlaps(d)
+    check_inside(d)
 
 
 def test_another_cable_makes_another_type() -> None:

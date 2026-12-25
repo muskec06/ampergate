@@ -15,6 +15,7 @@ import math
 from xml.sax.saxutils import escape, quoteattr
 
 from ampergate.drawing.io import normalize
+from ampergate.drawing.lines import single_lines
 from ampergate.drawing.model import (
     ROLE_ORDER,
     Arc,
@@ -121,6 +122,8 @@ class _Svg:
                 f'<use{ref} href="#sym-{item.name}" '
                 f'transform="translate({n(item.x)},{n(self.y(item.y))}) rotate({-item.rotation})"/>'
             )
+        if isinstance(item, Text) and item.lines > 1:
+            return "".join(self.item(one) for one in single_lines(item, text_of(item.content, self.lang)))
         if isinstance(item, Text):
             w, h = (item.box_w, item.height) if item.rotation == 0 else (item.height, item.box_w)
             x0 = item.x - _ANCHOR[item.anchor[1]][1] * w

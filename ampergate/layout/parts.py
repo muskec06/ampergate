@@ -5,7 +5,7 @@ bands and the last step that adds the frame and the title block."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from ampergate.drawing.io import symbols
 from ampergate.drawing.model import (
@@ -21,7 +21,8 @@ from ampergate.drawing.model import (
     Text,
     TextContent,
 )
-from ampergate.drawing.textwidth import box_width, text_width
+from ampergate.drawing.textwidth import block_h, box_width, text_width, wrap
+from ampergate.i18n import LANGUAGES, t
 from ampergate.layout.template import BOLD, load_template, title_block
 from ampergate.rules.builtin import spec_hash
 from ampergate.spec.model import Level, Spec
@@ -42,6 +43,11 @@ class Label:
     width: float
     height: float
     role: Role = "label"
+    lines: int = 1
+
+    @property
+    def block(self) -> float:
+        return block_h(self.lines, self.height)
 
 
 def key_label(key: str, height: float, role: Role = "label", **args: str) -> Label:
@@ -56,6 +62,16 @@ def literal_label(text: str, height: float, role: Role = "label") -> Label:
     return Label(TextContent(literal=text), max(w, 0.01), height, role)
 
 
+def wrapped(lb: Label, width: float) -> Label:
+    """The label broken into lines of at most `width`; the language that needs most lines counts."""
+    if lb.width <= width:
+        return lb
+    key = lb.content.key
+    assert key is not None
+    values = [t(key, lang, **lb.content.args) for lang in LANGUAGES]
+    return replace(lb, width=width, lines=max(len(wrap(v, lb.height, width)) for v in values))
+
+
 def widest(labels: list[Label]) -> float:
     return max((lb.width for lb in labels), default=0.0)
 
@@ -66,7 +82,11 @@ class Canvas:
 
     def text(self, ref: str, x: float, y: float, lb: Label, anchor: str = "bl", rotation: int = 0) -> None:
         data = {"ref": ref, "role": lb.role, "x": x, "y": y, "anchor": anchor, "rotation": rotation}
-        self.items.append(Text.model_validate({**data, "height": lb.height, "box_w": lb.width, "content": lb.content}))
+        self.items.append(
+            Text.model_validate(
+                {**data, "height": lb.height, "box_w": lb.width, "content": lb.content, "lines": lb.lines}
+            )
+        )
 
     def stack(self, ref: str, x: float, y: float, above: list[Label], below: list[Label], align: str) -> None:
         """Texts on both sides of the axis y, the nearest first; align is l, c or r."""

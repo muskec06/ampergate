@@ -26,7 +26,7 @@ weights. AGD holds no styling, layers or fonts.
 | rect | x, y (lower-left), w, h |
 | circle | cx, cy, r |
 | arc | cx, cy, r, start_deg, end_deg (counter-clockwise) |
-| text | x, y, anchor (`bl` ... `tr`: b/m/t + l/c/r), height, box_w, rotation 0/90, content |
+| text | x, y, anchor (`bl` ... `tr`: b/m/t + l/c/r), height, box_w, rotation 0/90, lines (default 1; more: broken at spaces by our own estimate, top anchor only), content |
 | symbol | name (in `symbols`), x, y, rotation 0/90/180/270 |
 | table | x, y (top-left), row_height, text_height, columns [{width, header, align l or r}], rows [[content]], strong [row numbers set in bold] |
 

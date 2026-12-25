@@ -1,0 +1,138 @@
+{
+  "gate": "phase-15",
+  "items": [
+    {
+      "detail": "",
+      "item": "apartment-block/generic (20 sheets): no overlapping texts and symbols",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block/generic (20 sheets): no wire through a text or a symbol of another element",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block/generic (20 sheets): everything inside the sheet",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block/generic (20 sheets): texts fit their boxes and cells, none on a table",
+      "pass": true
+    },
+    {
+      "item": "apartment-block/generic (20 sheets): smallest text 2 mm >= 2",
+      "pass": true
+    },
+    {
+      "detail": "least: compensation",
+      "item": "apartment-block/generic (20 sheets): sheet fill mean 0.50 >= 0.35, least 0.16 >= 0.15",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block/bedas (20 sheets): no overlapping texts and symbols",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block/bedas (20 sheets): no wire through a text or a symbol of another element",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block/bedas (20 sheets): everything inside the sheet",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "apartment-block/bedas (20 sheets): texts fit their boxes and cells, none on a table",
+      "pass": true
+    },
+    {
+      "item": "apartment-block/bedas (20 sheets): smallest text 2 mm >= 2",
+      "pass": true
+    },
+    {
+      "detail": "least: compensation",
+      "item": "apartment-block/bedas (20 sheets): sheet fill mean 0.51 >= 0.35, least 0.19 >= 0.15",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "substation-office/generic (6 sheets): no overlapping texts and symbols",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "substation-office/generic (6 sheets): no wire through a text or a symbol of another element",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "substation-office/generic (6 sheets): everything inside the sheet",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "substation-office/generic (6 sheets): texts fit their boxes and cells, none on a table",
+      "pass": true
+    },
+    {
+      "item": "substation-office/generic (6 sheets): smallest text 2 mm >= 2",
+      "pass": true
+    },
+    {
+      "detail": "least: cover",
+      "item": "substation-office/generic (6 sheets): sheet fill mean 0.39 >= 0.35, least 0.19 >= 0.15",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "substation-office/bedas (6 sheets): no overlapping texts and symbols",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "substation-office/bedas (6 sheets): no wire through a text or a symbol of another element",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "substation-office/bedas (6 sheets): everything inside the sheet",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "item": "substation-office/bedas (6 sheets): texts fit their boxes and cells, none on a table",
+      "pass": true
+    },
+    {
+      "item": "substation-office/bedas (6 sheets): smallest text 2 mm >= 2",
+      "pass": true
+    },
+    {
+      "detail": "least: cover",
+      "item": "substation-office/bedas (6 sheets): sheet fill mean 0.41 >= 0.35, least 0.22 >= 0.15",
+      "pass": true
+    },
+    {
+      "detail": "owner to supply an approved riser sheet",
+      "item": "look of the sheets compared with an approved project",
+      "pass": null
+    },
+    {
+      "detail": "641 keys",
+      "item": "i18n key sets and placeholders equal",
+      "pass": true
+    },
+    {
+      "detail": "not checked (running in CI or --no-ci-check)",
+      "item": "CI green on main",
+      "pass": null
+    }
+  ],
+  "result": "PASS",
+  "run_time_s": 1.5
+}

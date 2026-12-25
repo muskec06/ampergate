@@ -2,22 +2,22 @@
  "format": "agd",
  "items": [
   {
-   "h": 202.92,
+   "h": 200.0,
    "ref": "main",
    "role": "zone",
    "type": "rect",
-   "w": 215.0,
-   "x": 14.0,
-   "y": 73.58
+   "w": 211.9,
+   "x": 15.55,
+   "y": 71.5
   },
   {
-   "h": 202.92,
+   "h": 200.0,
    "ref": "main",
    "role": "frame",
    "type": "rect",
-   "w": 215.0,
-   "x": 14.0,
-   "y": 73.58
+   "w": 211.9,
+   "x": 15.55,
+   "y": 71.5
   },
   {
    "h": 287.0,
@@ -56,488 +56,488 @@
    "y2": 48.5
   },
   {
-   "h": 7.44,
+   "h": 7.33,
    "ref": "common",
    "role": "table",
    "type": "rect",
    "w": 22.0,
-   "x": 105.06,
-   "y": 106.63
+   "x": 105.14,
+   "y": 104.07
   },
   {
-   "cx": 116.06,
-   "cy": 95.8,
-   "r": 2.37,
+   "cx": 116.14,
+   "cy": 93.4,
+   "r": 2.33,
    "ref": "common",
    "role": "table",
    "type": "circle"
   },
   {
-   "h": 6.76,
+   "h": 6.67,
    "ref": "common",
    "role": "table",
    "type": "rect",
-   "w": 26.09,
-   "x": 157.37,
-   "y": 99.19
+   "w": 25.71,
+   "x": 156.86,
+   "y": 96.74
   },
   {
    "ref": "common",
    "role": "table",
    "type": "line",
-   "x1": 164.98,
-   "x2": 164.98,
-   "y1": 85.66,
-   "y2": 119.48
+   "x1": 164.36,
+   "x2": 164.36,
+   "y1": 83.4,
+   "y2": 116.74
   },
   {
    "ref": "common",
    "role": "table",
    "type": "line",
-   "x1": 175.85,
-   "x2": 175.85,
-   "y1": 85.66,
-   "y2": 119.48
+   "x1": 175.07,
+   "x2": 175.07,
+   "y1": 83.4,
+   "y2": 116.74
   },
   {
-   "h": 7.44,
+   "h": 7.33,
    "ref": "floor1-1",
    "role": "table",
    "type": "rect",
    "w": 22.0,
-   "x": 34.4,
-   "y": 251.57
+   "x": 35.5,
+   "y": 246.93
   },
   {
-   "cx": 45.4,
-   "cy": 240.75,
-   "r": 2.37,
+   "cx": 46.5,
+   "cy": 236.26,
+   "r": 2.33,
    "ref": "floor1-1",
    "role": "table",
    "type": "circle"
   },
   {
-   "h": 6.76,
+   "h": 6.67,
    "ref": "floor1-1",
    "role": "table",
    "type": "rect",
-   "w": 4.35,
-   "x": 70.41,
-   "y": 244.13
+   "w": 4.29,
+   "x": 71.14,
+   "y": 239.6
   },
   {
-   "h": 7.44,
+   "h": 7.33,
    "ref": "floor1-2",
    "role": "table",
    "type": "rect",
    "w": 22.0,
-   "x": 88.76,
-   "y": 251.57
+   "x": 89.07,
+   "y": 246.93
   },
   {
-   "cx": 99.76,
-   "cy": 240.75,
-   "r": 2.37,
+   "cx": 100.07,
+   "cy": 236.26,
+   "r": 2.33,
    "ref": "floor1-2",
    "role": "table",
    "type": "circle"
   },
   {
-   "h": 6.76,
+   "h": 6.67,
    "ref": "floor1-2",
    "role": "table",
    "type": "rect",
-   "w": 4.35,
-   "x": 124.76,
-   "y": 244.13
+   "w": 4.29,
+   "x": 124.71,
+   "y": 239.6
   },
   {
-   "h": 7.44,
+   "h": 7.33,
    "ref": "floor2-1",
    "role": "table",
    "type": "rect",
    "w": 22.0,
-   "x": 143.11,
-   "y": 251.57
+   "x": 142.64,
+   "y": 246.93
   },
   {
-   "cx": 154.11,
-   "cy": 240.75,
-   "r": 2.37,
+   "cx": 153.64,
+   "cy": 236.26,
+   "r": 2.33,
    "ref": "floor2-1",
    "role": "table",
    "type": "circle"
   },
   {
-   "h": 6.76,
+   "h": 6.67,
    "ref": "floor2-1",
    "role": "table",
    "type": "rect",
-   "w": 4.35,
-   "x": 179.12,
-   "y": 244.13
+   "w": 4.29,
+   "x": 178.29,
+   "y": 239.6
   },
   {
-   "h": 7.44,
+   "h": 7.33,
    "ref": "floor2-2",
    "role": "table",
    "type": "rect",
    "w": 22.0,
-   "x": 34.4,
-   "y": 203.26
+   "x": 35.5,
+   "y": 199.31
   },
   {
-   "cx": 45.4,
-   "cy": 192.43,
-   "r": 2.37,
+   "cx": 46.5,
+   "cy": 188.64,
+   "r": 2.33,
    "ref": "floor2-2",
    "role": "table",
    "type": "circle"
   },
   {
-   "h": 6.76,
+   "h": 6.67,
    "ref": "floor2-2",
    "role": "table",
    "type": "rect",
-   "w": 4.35,
-   "x": 70.41,
-   "y": 195.81
+   "w": 4.29,
+   "x": 71.14,
+   "y": 191.98
   },
   {
-   "h": 7.44,
+   "h": 7.33,
    "ref": "floor3-1",
    "role": "table",
    "type": "rect",
    "w": 22.0,
-   "x": 88.76,
-   "y": 203.26
+   "x": 89.07,
+   "y": 199.31
   },
   {
-   "cx": 99.76,
-   "cy": 192.43,
-   "r": 2.37,
+   "cx": 100.07,
+   "cy": 188.64,
+   "r": 2.33,
    "ref": "floor3-1",
    "role": "table",
    "type": "circle"
   },
   {
-   "h": 6.76,
+   "h": 6.67,
    "ref": "floor3-1",
    "role": "table",
    "type": "rect",
-   "w": 4.35,
-   "x": 124.76,
-   "y": 195.81
+   "w": 4.29,
+   "x": 124.71,
+   "y": 191.98
   },
   {
-   "h": 7.44,
+   "h": 7.33,
    "ref": "floor3-2",
    "role": "table",
    "type": "rect",
    "w": 22.0,
-   "x": 143.11,
-   "y": 203.26
+   "x": 142.64,
+   "y": 199.31
   },
   {
-   "cx": 154.11,
-   "cy": 192.43,
-   "r": 2.37,
+   "cx": 153.64,
+   "cy": 188.64,
+   "r": 2.33,
    "ref": "floor3-2",
    "role": "table",
    "type": "circle"
   },
   {
-   "h": 6.76,
+   "h": 6.67,
    "ref": "floor3-2",
    "role": "table",
    "type": "rect",
-   "w": 4.35,
-   "x": 179.12,
-   "y": 195.81
+   "w": 4.29,
+   "x": 178.29,
+   "y": 191.98
   },
   {
-   "h": 7.44,
+   "h": 7.33,
    "ref": "floor4-1",
    "role": "table",
    "type": "rect",
    "w": 22.0,
-   "x": 34.4,
-   "y": 154.94
+   "x": 35.5,
+   "y": 151.69
   },
   {
-   "cx": 45.4,
-   "cy": 144.12,
-   "r": 2.37,
+   "cx": 46.5,
+   "cy": 141.02,
+   "r": 2.33,
    "ref": "floor4-1",
    "role": "table",
    "type": "circle"
   },
   {
-   "h": 6.76,
+   "h": 6.67,
    "ref": "floor4-1",
    "role": "table",
    "type": "rect",
-   "w": 4.35,
-   "x": 70.41,
-   "y": 147.5
+   "w": 4.29,
+   "x": 71.14,
+   "y": 144.36
   },
   {
-   "h": 7.44,
+   "h": 7.33,
    "ref": "floor4-2",
    "role": "table",
    "type": "rect",
    "w": 22.0,
-   "x": 88.76,
-   "y": 154.94
+   "x": 89.07,
+   "y": 151.69
   },
   {
-   "cx": 99.76,
-   "cy": 144.12,
-   "r": 2.37,
+   "cx": 100.07,
+   "cy": 141.02,
+   "r": 2.33,
    "ref": "floor4-2",
    "role": "table",
    "type": "circle"
   },
   {
-   "h": 6.76,
+   "h": 6.67,
    "ref": "floor4-2",
    "role": "table",
    "type": "rect",
-   "w": 4.35,
-   "x": 124.76,
-   "y": 147.5
+   "w": 4.29,
+   "x": 124.71,
+   "y": 144.36
   },
   {
-   "h": 7.44,
+   "h": 7.33,
    "ref": "floor5-1",
    "role": "table",
    "type": "rect",
    "w": 22.0,
-   "x": 143.11,
-   "y": 154.94
+   "x": 142.64,
+   "y": 151.69
   },
   {
-   "cx": 154.11,
-   "cy": 144.12,
-   "r": 2.37,
+   "cx": 153.64,
+   "cy": 141.02,
+   "r": 2.33,
    "ref": "floor5-1",
    "role": "table",
    "type": "circle"
   },
   {
-   "h": 6.76,
+   "h": 6.67,
    "ref": "floor5-1",
    "role": "table",
    "type": "rect",
-   "w": 4.35,
-   "x": 179.12,
-   "y": 147.5
+   "w": 4.29,
+   "x": 178.29,
+   "y": 144.36
   },
   {
-   "h": 7.44,
+   "h": 7.33,
    "ref": "floor5-2",
    "role": "table",
    "type": "rect",
    "w": 22.0,
-   "x": 34.4,
-   "y": 106.63
+   "x": 35.5,
+   "y": 104.07
   },
   {
-   "cx": 45.4,
-   "cy": 95.8,
-   "r": 2.37,
+   "cx": 46.5,
+   "cy": 93.4,
+   "r": 2.33,
    "ref": "floor5-2",
    "role": "table",
    "type": "circle"
   },
   {
-   "h": 6.76,
+   "h": 6.67,
    "ref": "floor5-2",
    "role": "table",
    "type": "rect",
-   "w": 4.35,
-   "x": 70.41,
-   "y": 99.19
+   "w": 4.29,
+   "x": 71.14,
+   "y": 96.74
   },
   {
    "ref": "main",
    "role": "table",
    "type": "line",
-   "x1": 18.83,
-   "x2": 23.66,
-   "y1": 99.19,
-   "y2": 99.19
+   "x1": 20.31,
+   "x2": 25.07,
+   "y1": 96.74,
+   "y2": 96.74
   },
   {
    "ref": "main",
    "role": "table",
    "type": "line",
-   "x1": 18.83,
-   "x2": 23.66,
-   "y1": 105.95,
-   "y2": 105.95
+   "x1": 20.31,
+   "x2": 25.07,
+   "y1": 103.4,
+   "y2": 103.4
   },
   {
    "ref": "main",
    "role": "table",
    "type": "line",
-   "x1": 18.83,
-   "x2": 23.66,
-   "y1": 147.5,
-   "y2": 147.5
+   "x1": 20.31,
+   "x2": 25.07,
+   "y1": 144.36,
+   "y2": 144.36
   },
   {
    "ref": "main",
    "role": "table",
    "type": "line",
-   "x1": 18.83,
-   "x2": 23.66,
-   "y1": 154.26,
-   "y2": 154.26
+   "x1": 20.31,
+   "x2": 25.07,
+   "y1": 151.02,
+   "y2": 151.02
   },
   {
    "ref": "main",
    "role": "table",
    "type": "line",
-   "x1": 18.83,
-   "x2": 23.66,
-   "y1": 195.81,
-   "y2": 195.81
+   "x1": 20.31,
+   "x2": 25.07,
+   "y1": 191.98,
+   "y2": 191.98
   },
   {
    "ref": "main",
    "role": "table",
    "type": "line",
-   "x1": 18.83,
-   "x2": 23.66,
-   "y1": 202.58,
-   "y2": 202.58
+   "x1": 20.31,
+   "x2": 25.07,
+   "y1": 198.64,
+   "y2": 198.64
   },
   {
    "ref": "main",
    "role": "table",
    "type": "line",
-   "x1": 18.83,
-   "x2": 23.66,
-   "y1": 244.13,
-   "y2": 244.13
+   "x1": 20.31,
+   "x2": 25.07,
+   "y1": 239.6,
+   "y2": 239.6
   },
   {
    "ref": "main",
    "role": "table",
    "type": "line",
-   "x1": 18.83,
-   "x2": 23.66,
-   "y1": 250.89,
-   "y2": 250.89
+   "x1": 20.31,
+   "x2": 25.07,
+   "y1": 246.26,
+   "y2": 246.26
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "main",
    "role": "table",
    "type": "rect",
-   "w": 32.61,
-   "x": 186.72,
-   "y": 85.66
+   "w": 32.14,
+   "x": 185.79,
+   "y": 83.4
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "main",
    "role": "table",
    "type": "rect",
-   "w": 32.61,
-   "x": 186.72,
-   "y": 133.97
+   "w": 32.14,
+   "x": 185.79,
+   "y": 131.02
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "main",
    "role": "table",
    "type": "rect",
-   "w": 32.61,
-   "x": 186.72,
-   "y": 182.29
+   "w": 32.14,
+   "x": 185.79,
+   "y": 178.64
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "main",
    "role": "table",
    "type": "rect",
-   "w": 32.61,
-   "x": 186.72,
-   "y": 230.6
+   "w": 32.14,
+   "x": 185.79,
+   "y": 226.26
   },
   {
    "ref": "main",
    "role": "table",
    "type": "line",
-   "x1": 219.34,
-   "x2": 224.17,
-   "y1": 99.19,
-   "y2": 99.19
+   "x1": 217.93,
+   "x2": 222.69,
+   "y1": 96.74,
+   "y2": 96.74
   },
   {
    "ref": "main",
    "role": "table",
    "type": "line",
-   "x1": 219.34,
-   "x2": 224.17,
-   "y1": 105.95,
-   "y2": 105.95
+   "x1": 217.93,
+   "x2": 222.69,
+   "y1": 103.4,
+   "y2": 103.4
   },
   {
    "ref": "main",
    "role": "table",
    "type": "line",
-   "x1": 219.34,
-   "x2": 224.17,
-   "y1": 147.5,
-   "y2": 147.5
+   "x1": 217.93,
+   "x2": 222.69,
+   "y1": 144.36,
+   "y2": 144.36
   },
   {
    "ref": "main",
    "role": "table",
    "type": "line",
-   "x1": 219.34,
-   "x2": 224.17,
-   "y1": 154.26,
-   "y2": 154.26
+   "x1": 217.93,
+   "x2": 222.69,
+   "y1": 151.02,
+   "y2": 151.02
   },
   {
    "ref": "main",
    "role": "table",
    "type": "line",
-   "x1": 219.34,
-   "x2": 224.17,
-   "y1": 195.81,
-   "y2": 195.81
+   "x1": 217.93,
+   "x2": 222.69,
+   "y1": 191.98,
+   "y2": 191.98
   },
   {
    "ref": "main",
    "role": "table",
    "type": "line",
-   "x1": 219.34,
-   "x2": 224.17,
-   "y1": 202.58,
-   "y2": 202.58
+   "x1": 217.93,
+   "x2": 222.69,
+   "y1": 198.64,
+   "y2": 198.64
   },
   {
    "ref": "main",
    "role": "table",
    "type": "line",
-   "x1": 219.34,
-   "x2": 224.17,
-   "y1": 244.13,
-   "y2": 244.13
+   "x1": 217.93,
+   "x2": 222.69,
+   "y1": 239.6,
+   "y2": 239.6
   },
   {
    "ref": "main",
    "role": "table",
    "type": "line",
-   "x1": 219.34,
-   "x2": 224.17,
-   "y1": 250.89,
-   "y2": 250.89
+   "x1": 217.93,
+   "x2": 222.69,
+   "y1": 246.26,
+   "y2": 246.26
   },
   {
    "columns": [
@@ -1539,202 +1539,202 @@
    "y2": 63.5
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "common",
    "role": "device",
    "type": "rect",
-   "w": 76.1,
-   "x": 78.02,
-   "y": 85.66
+   "w": 75.0,
+   "x": 78.64,
+   "y": 83.4
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "common",
    "role": "device",
    "type": "rect",
-   "w": 32.61,
-   "x": 154.11,
-   "y": 85.66
+   "w": 32.14,
+   "x": 153.64,
+   "y": 83.4
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor1-1",
    "role": "device",
    "type": "rect",
-   "w": 43.48,
-   "x": 23.66,
-   "y": 230.6
+   "w": 42.86,
+   "x": 25.07,
+   "y": 226.26
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor1-1",
    "role": "device",
    "type": "rect",
-   "w": 10.87,
-   "x": 67.15,
-   "y": 230.6
+   "w": 10.71,
+   "x": 67.93,
+   "y": 226.26
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor1-2",
    "role": "device",
    "type": "rect",
-   "w": 43.48,
-   "x": 78.02,
-   "y": 230.6
+   "w": 42.86,
+   "x": 78.64,
+   "y": 226.26
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor1-2",
    "role": "device",
    "type": "rect",
-   "w": 10.87,
+   "w": 10.71,
    "x": 121.5,
-   "y": 230.6
+   "y": 226.26
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor2-1",
    "role": "device",
    "type": "rect",
-   "w": 43.48,
-   "x": 132.37,
-   "y": 230.6
+   "w": 42.86,
+   "x": 132.21,
+   "y": 226.26
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor2-1",
    "role": "device",
    "type": "rect",
-   "w": 10.87,
-   "x": 175.85,
-   "y": 230.6
+   "w": 10.71,
+   "x": 175.07,
+   "y": 226.26
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor2-2",
    "role": "device",
    "type": "rect",
-   "w": 43.48,
-   "x": 23.66,
-   "y": 182.29
+   "w": 42.86,
+   "x": 25.07,
+   "y": 178.64
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor2-2",
    "role": "device",
    "type": "rect",
-   "w": 10.87,
-   "x": 67.15,
-   "y": 182.29
+   "w": 10.71,
+   "x": 67.93,
+   "y": 178.64
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor3-1",
    "role": "device",
    "type": "rect",
-   "w": 43.48,
-   "x": 78.02,
-   "y": 182.29
+   "w": 42.86,
+   "x": 78.64,
+   "y": 178.64
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor3-1",
    "role": "device",
    "type": "rect",
-   "w": 10.87,
+   "w": 10.71,
    "x": 121.5,
-   "y": 182.29
+   "y": 178.64
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor3-2",
    "role": "device",
    "type": "rect",
-   "w": 43.48,
-   "x": 132.37,
-   "y": 182.29
+   "w": 42.86,
+   "x": 132.21,
+   "y": 178.64
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor3-2",
    "role": "device",
    "type": "rect",
-   "w": 10.87,
-   "x": 175.85,
-   "y": 182.29
+   "w": 10.71,
+   "x": 175.07,
+   "y": 178.64
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor4-1",
    "role": "device",
    "type": "rect",
-   "w": 43.48,
-   "x": 23.66,
-   "y": 133.97
+   "w": 42.86,
+   "x": 25.07,
+   "y": 131.02
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor4-1",
    "role": "device",
    "type": "rect",
-   "w": 10.87,
-   "x": 67.15,
-   "y": 133.97
+   "w": 10.71,
+   "x": 67.93,
+   "y": 131.02
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor4-2",
    "role": "device",
    "type": "rect",
-   "w": 43.48,
-   "x": 78.02,
-   "y": 133.97
+   "w": 42.86,
+   "x": 78.64,
+   "y": 131.02
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor4-2",
    "role": "device",
    "type": "rect",
-   "w": 10.87,
+   "w": 10.71,
    "x": 121.5,
-   "y": 133.97
+   "y": 131.02
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor5-1",
    "role": "device",
    "type": "rect",
-   "w": 43.48,
-   "x": 132.37,
-   "y": 133.97
+   "w": 42.86,
+   "x": 132.21,
+   "y": 131.02
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor5-1",
    "role": "device",
    "type": "rect",
-   "w": 10.87,
-   "x": 175.85,
-   "y": 133.97
+   "w": 10.71,
+   "x": 175.07,
+   "y": 131.02
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor5-2",
    "role": "device",
    "type": "rect",
-   "w": 43.48,
-   "x": 23.66,
-   "y": 85.66
+   "w": 42.86,
+   "x": 25.07,
+   "y": 83.4
   },
   {
-   "h": 33.82,
+   "h": 33.33,
    "ref": "floor5-2",
    "role": "device",
    "type": "rect",
-   "w": 10.87,
-   "x": 67.15,
-   "y": 85.66
+   "w": 10.71,
+   "x": 67.93,
+   "y": 83.4
   },
   {
    "anchor": "mc",
@@ -1745,12 +1745,13 @@
     "literal": "kWh"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "common",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 116.06,
-   "y": 110.35
+   "x": 116.14,
+   "y": 107.74
   },
   {
    "anchor": "mc",
@@ -1761,12 +1762,13 @@
     "literal": "25 A"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "common",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 159.55,
-   "y": 92.42
+   "x": 159.0,
+   "y": 90.07
   },
   {
    "anchor": "mc",
@@ -1777,12 +1779,13 @@
     "literal": "kWh"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor1-1",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 45.4,
-   "y": 255.29
+   "x": 46.5,
+   "y": 250.6
   },
   {
    "anchor": "mc",
@@ -1793,12 +1796,13 @@
     "literal": "40 A"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor1-1",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 72.58,
-   "y": 237.37
+   "x": 73.29,
+   "y": 232.93
   },
   {
    "anchor": "mc",
@@ -1809,12 +1813,13 @@
     "literal": "kWh"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor1-2",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 99.76,
-   "y": 255.29
+   "x": 100.07,
+   "y": 250.6
   },
   {
    "anchor": "mc",
@@ -1825,12 +1830,13 @@
     "literal": "40 A"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor1-2",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 126.94,
-   "y": 237.37
+   "x": 126.86,
+   "y": 232.93
   },
   {
    "anchor": "mc",
@@ -1841,12 +1847,13 @@
     "literal": "kWh"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor2-1",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 154.11,
-   "y": 255.29
+   "x": 153.64,
+   "y": 250.6
   },
   {
    "anchor": "mc",
@@ -1857,12 +1864,13 @@
     "literal": "40 A"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor2-1",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 181.29,
-   "y": 237.37
+   "x": 180.43,
+   "y": 232.93
   },
   {
    "anchor": "mc",
@@ -1873,12 +1881,13 @@
     "literal": "kWh"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor2-2",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 45.4,
-   "y": 206.98
+   "x": 46.5,
+   "y": 202.98
   },
   {
    "anchor": "mc",
@@ -1889,12 +1898,13 @@
     "literal": "40 A"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor2-2",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 72.58,
-   "y": 189.05
+   "x": 73.29,
+   "y": 185.31
   },
   {
    "anchor": "mc",
@@ -1905,12 +1915,13 @@
     "literal": "kWh"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor3-1",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 99.76,
-   "y": 206.98
+   "x": 100.07,
+   "y": 202.98
   },
   {
    "anchor": "mc",
@@ -1921,12 +1932,13 @@
     "literal": "40 A"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor3-1",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 126.94,
-   "y": 189.05
+   "x": 126.86,
+   "y": 185.31
   },
   {
    "anchor": "mc",
@@ -1937,12 +1949,13 @@
     "literal": "kWh"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor3-2",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 154.11,
-   "y": 206.98
+   "x": 153.64,
+   "y": 202.98
   },
   {
    "anchor": "mc",
@@ -1953,12 +1966,13 @@
     "literal": "40 A"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor3-2",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 181.29,
-   "y": 189.05
+   "x": 180.43,
+   "y": 185.31
   },
   {
    "anchor": "mc",
@@ -1969,12 +1983,13 @@
     "literal": "kWh"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor4-1",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 45.4,
-   "y": 158.66
+   "x": 46.5,
+   "y": 155.36
   },
   {
    "anchor": "mc",
@@ -1985,12 +2000,13 @@
     "literal": "40 A"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor4-1",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 72.58,
-   "y": 140.74
+   "x": 73.29,
+   "y": 137.69
   },
   {
    "anchor": "mc",
@@ -2001,12 +2017,13 @@
     "literal": "kWh"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor4-2",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 99.76,
-   "y": 158.66
+   "x": 100.07,
+   "y": 155.36
   },
   {
    "anchor": "mc",
@@ -2017,12 +2034,13 @@
     "literal": "40 A"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor4-2",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 126.94,
-   "y": 140.74
+   "x": 126.86,
+   "y": 137.69
   },
   {
    "anchor": "mc",
@@ -2033,12 +2051,13 @@
     "literal": "kWh"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor5-1",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 154.11,
-   "y": 158.66
+   "x": 153.64,
+   "y": 155.36
   },
   {
    "anchor": "mc",
@@ -2049,12 +2068,13 @@
     "literal": "40 A"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor5-1",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 181.29,
-   "y": 140.74
+   "x": 180.43,
+   "y": 137.69
   },
   {
    "anchor": "mc",
@@ -2065,12 +2085,13 @@
     "literal": "kWh"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor5-2",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 45.4,
-   "y": 110.35
+   "x": 46.5,
+   "y": 107.74
   },
   {
    "anchor": "mc",
@@ -2081,12 +2102,13 @@
     "literal": "40 A"
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "floor5-2",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 72.58,
-   "y": 92.42
+   "x": 73.29,
+   "y": 90.07
   },
   {
    "anchor": "tl",
@@ -2101,12 +2123,13 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "main",
    "role": "label",
    "rotation": 0,
    "type": "text",
-   "x": 14.0,
-   "y": 283.0
+   "x": 15.55,
+   "y": 276.5
   },
   {
    "anchor": "bl",
@@ -2117,6 +2140,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -2133,6 +2157,7 @@
     "literal": "Example Owner"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -2149,6 +2174,7 @@
     "literal": "0"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -2165,6 +2191,7 @@
     "literal": "1"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -2181,6 +2208,7 @@
     "literal": "2026-12-24"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -2197,6 +2225,7 @@
     "literal": "2026-12-25"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -2213,6 +2242,7 @@
     "literal": "Draft, first issue"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -2229,6 +2259,7 @@
     "literal": "Storeys added to panels"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -2245,6 +2276,7 @@
     "literal": "Example Engineer"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -2261,6 +2293,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -2277,6 +2310,7 @@
     "literal": "2026-12-24"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -2293,6 +2327,7 @@
     "literal": "Example Engineer"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -2309,6 +2344,7 @@
     "literal": "Example Engineer"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -2325,12 +2361,13 @@
     "literal": "21"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "common",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 116.06,
-   "y": 120.68
+   "x": 116.14,
+   "y": 117.94
   },
   {
    "anchor": "bc",
@@ -2341,12 +2378,13 @@
     "literal": "22"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "common",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 170.42,
-   "y": 120.68
+   "x": 169.71,
+   "y": 117.94
   },
   {
    "anchor": "bc",
@@ -2357,12 +2395,13 @@
     "literal": "1"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor1-1",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 45.4,
-   "y": 265.62
+   "x": 46.5,
+   "y": 260.8
   },
   {
    "anchor": "bc",
@@ -2373,12 +2412,13 @@
     "literal": "2"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor1-1",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 72.58,
-   "y": 265.62
+   "x": 73.29,
+   "y": 260.8
   },
   {
    "anchor": "bc",
@@ -2389,12 +2429,13 @@
     "literal": "3"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor1-2",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 99.76,
-   "y": 265.62
+   "x": 100.07,
+   "y": 260.8
   },
   {
    "anchor": "bc",
@@ -2405,12 +2446,13 @@
     "literal": "4"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor1-2",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 126.94,
-   "y": 265.62
+   "x": 126.86,
+   "y": 260.8
   },
   {
    "anchor": "bc",
@@ -2421,12 +2463,13 @@
     "literal": "5"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor2-1",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 154.11,
-   "y": 265.62
+   "x": 153.64,
+   "y": 260.8
   },
   {
    "anchor": "bc",
@@ -2437,12 +2480,13 @@
     "literal": "6"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor2-1",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 181.29,
-   "y": 265.62
+   "x": 180.43,
+   "y": 260.8
   },
   {
    "anchor": "bc",
@@ -2453,12 +2497,13 @@
     "literal": "7"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor2-2",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 45.4,
-   "y": 217.31
+   "x": 46.5,
+   "y": 213.18
   },
   {
    "anchor": "bc",
@@ -2469,12 +2514,13 @@
     "literal": "8"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor2-2",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 72.58,
-   "y": 217.31
+   "x": 73.29,
+   "y": 213.18
   },
   {
    "anchor": "bc",
@@ -2485,12 +2531,13 @@
     "literal": "9"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor3-1",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 99.76,
-   "y": 217.31
+   "x": 100.07,
+   "y": 213.18
   },
   {
    "anchor": "bc",
@@ -2501,12 +2548,13 @@
     "literal": "10"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor3-1",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 126.94,
-   "y": 217.31
+   "x": 126.86,
+   "y": 213.18
   },
   {
    "anchor": "bc",
@@ -2517,12 +2565,13 @@
     "literal": "11"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor3-2",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 154.11,
-   "y": 217.31
+   "x": 153.64,
+   "y": 213.18
   },
   {
    "anchor": "bc",
@@ -2533,12 +2582,13 @@
     "literal": "12"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor3-2",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 181.29,
-   "y": 217.31
+   "x": 180.43,
+   "y": 213.18
   },
   {
    "anchor": "bc",
@@ -2549,12 +2599,13 @@
     "literal": "13"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor4-1",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 45.4,
-   "y": 168.99
+   "x": 46.5,
+   "y": 165.56
   },
   {
    "anchor": "bc",
@@ -2565,12 +2616,13 @@
     "literal": "14"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor4-1",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 72.58,
-   "y": 168.99
+   "x": 73.29,
+   "y": 165.56
   },
   {
    "anchor": "bc",
@@ -2581,12 +2633,13 @@
     "literal": "15"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor4-2",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 99.76,
-   "y": 168.99
+   "x": 100.07,
+   "y": 165.56
   },
   {
    "anchor": "bc",
@@ -2597,12 +2650,13 @@
     "literal": "16"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor4-2",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 126.94,
-   "y": 168.99
+   "x": 126.86,
+   "y": 165.56
   },
   {
    "anchor": "bc",
@@ -2613,12 +2667,13 @@
     "literal": "17"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor5-1",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 154.11,
-   "y": 168.99
+   "x": 153.64,
+   "y": 165.56
   },
   {
    "anchor": "bc",
@@ -2629,12 +2684,13 @@
     "literal": "18"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor5-1",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 181.29,
-   "y": 168.99
+   "x": 180.43,
+   "y": 165.56
   },
   {
    "anchor": "bc",
@@ -2645,12 +2701,13 @@
     "literal": "19"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor5-2",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 45.4,
-   "y": 120.68
+   "x": 46.5,
+   "y": 117.94
   },
   {
    "anchor": "bc",
@@ -2661,12 +2718,30 @@
     "literal": "20"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "floor5-2",
    "role": "heading",
    "rotation": 0,
    "type": "text",
-   "x": 72.58,
-   "y": 120.68
+   "x": 73.29,
+   "y": 117.94
+  },
+  {
+   "anchor": "tl",
+   "box_w": 19.47,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Main panel"
+   },
+   "height": 3.5,
+   "lines": 1,
+   "ref": "main",
+   "role": "heading",
+   "rotation": 0,
+   "type": "text",
+   "x": 15.55,
+   "y": 283.0
   },
   {
    "anchor": "tl",
@@ -2677,6 +2752,7 @@
     "literal": null
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "main",
    "role": "heading",
    "rotation": 0,
@@ -2695,6 +2771,7 @@
     "literal": null
    },
    "height": 5.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -2711,6 +2788,7 @@
     "literal": "Example apartment block"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -2730,6 +2808,7 @@
     "literal": null
    },
    "height": 5.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -2746,12 +2825,13 @@
     "literal": null
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "main",
    "role": "note",
    "rotation": 0,
    "type": "text",
-   "x": 203.03,
-   "y": 102.57
+   "x": 201.86,
+   "y": 100.07
   },
   {
    "anchor": "mc",
@@ -2762,12 +2842,13 @@
     "literal": null
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "main",
    "role": "note",
    "rotation": 0,
    "type": "text",
-   "x": 203.03,
-   "y": 150.88
+   "x": 201.86,
+   "y": 147.69
   },
   {
    "anchor": "mc",
@@ -2778,12 +2859,13 @@
     "literal": null
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "main",
    "role": "note",
    "rotation": 0,
    "type": "text",
-   "x": 203.03,
-   "y": 199.2
+   "x": 201.86,
+   "y": 195.31
   },
   {
    "anchor": "mc",
@@ -2794,12 +2876,13 @@
     "literal": null
    },
    "height": 2.2,
+   "lines": 1,
    "ref": "main",
    "role": "note",
    "rotation": 0,
    "type": "text",
-   "x": 203.03,
-   "y": 247.51
+   "x": 201.86,
+   "y": 242.93
   },
   {
    "anchor": "bl",
@@ -2810,6 +2893,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -2826,6 +2910,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -2842,6 +2927,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -2858,6 +2944,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -2874,6 +2961,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -2890,6 +2978,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -2906,6 +2995,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -2922,6 +3012,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -2938,6 +3029,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -2954,6 +3046,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -2970,6 +3063,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -2986,6 +3080,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -3004,6 +3099,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -3022,6 +3118,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,

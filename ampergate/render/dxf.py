@@ -28,6 +28,7 @@ from ezdxf.layouts import BlockLayout, Modelspace
 from ezdxf.sections.classes import REQ_R2004, REQUIRED_CLASSES
 
 from ampergate.drawing.io import normalize
+from ampergate.drawing.lines import single_lines
 from ampergate.drawing.model import (
     ArcShape,
     CircleShape,
@@ -128,6 +129,9 @@ class _Dxf:
                 f"AG-{item.name.upper()}", (item.x, item.y), dxfattribs={"layer": layer, "rotation": item.rotation}
             )
             ref.set_xdata(APPID, [(1000, item.ref)])
+        elif isinstance(item, Text) and item.lines > 1:
+            for one in single_lines(item, text_of(item.content, self.lang)):
+                self.item(one)
         elif isinstance(item, Text):
             w, h = (item.box_w, item.height) if item.rotation == 0 else (item.height, item.box_w)
             x0 = item.x - _ALIGN[item.anchor[1]][1] * w

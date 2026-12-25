@@ -185,6 +185,7 @@
     "literal": "Çağrı ışığı ölçü İŞ ünitesi"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "p1",
    "role": "label",
    "rotation": 90,
@@ -201,6 +202,7 @@
     "literal": "P1"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "p1",
    "role": "label",
    "rotation": 0,
@@ -219,6 +221,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "p1-c1",
    "role": "label",
    "rotation": 0,
@@ -237,6 +240,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "p1-c2",
    "role": "label",
    "rotation": 0,
@@ -253,6 +257,7 @@
     "literal": null
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,

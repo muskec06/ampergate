@@ -438,6 +438,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "f1",
    "role": "label",
    "rotation": 0,
@@ -457,6 +458,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "f1",
    "role": "label",
    "rotation": 0,
@@ -476,6 +478,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "f2",
    "role": "label",
    "rotation": 0,
@@ -495,6 +498,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "f2",
    "role": "label",
    "rotation": 0,
@@ -514,6 +518,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "main",
    "role": "label",
    "rotation": 0,
@@ -532,6 +537,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "main",
    "role": "label",
    "rotation": 0,
@@ -550,6 +556,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "mv-in",
    "role": "label",
    "rotation": 0,
@@ -568,6 +575,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "mv-meter",
    "role": "label",
    "rotation": 0,
@@ -587,6 +595,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "mv-tr",
    "role": "label",
    "rotation": 0,
@@ -606,6 +615,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "plant",
    "role": "label",
    "rotation": 0,
@@ -625,6 +635,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "plant",
    "role": "label",
    "rotation": 0,
@@ -641,6 +652,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -657,6 +669,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -673,6 +686,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -689,6 +703,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -705,6 +720,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -721,6 +737,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -737,6 +754,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -753,6 +771,7 @@
     "literal": "Example Owner"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -769,6 +788,7 @@
     "literal": "Example Engineer"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -785,6 +805,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -801,6 +822,7 @@
     "literal": "2026-12-25"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "label",
    "rotation": 0,
@@ -820,6 +842,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "tr1",
    "role": "label",
    "rotation": 0,
@@ -839,6 +862,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "tr1",
    "role": "label",
    "rotation": 0,
@@ -860,6 +884,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "tr1",
    "role": "label",
    "rotation": 0,
@@ -876,6 +901,7 @@
     "literal": "Floor 1 offices"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "f1",
    "role": "heading",
    "rotation": 0,
@@ -892,6 +918,7 @@
     "literal": "Floor 2 offices"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "f2",
    "role": "heading",
    "rotation": 0,
@@ -908,6 +935,7 @@
     "literal": "Incoming cell (example label)"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "mv-in",
    "role": "heading",
    "rotation": 0,
@@ -924,6 +952,7 @@
     "literal": "Metering cell (example label)"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "mv-meter",
    "role": "heading",
    "rotation": 0,
@@ -940,6 +969,7 @@
     "literal": "Transformer protection cell (example label)"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "mv-tr",
    "role": "heading",
    "rotation": 0,
@@ -956,6 +986,7 @@
     "literal": "Plant room"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "plant",
    "role": "heading",
    "rotation": 0,
@@ -972,6 +1003,7 @@
     "literal": null
    },
    "height": 3.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -990,6 +1022,7 @@
     "literal": null
    },
    "height": 4.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -1006,6 +1039,7 @@
     "literal": "Example office with substation"
    },
    "height": 3.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -1025,6 +1059,7 @@
     "literal": null
    },
    "height": 5.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "heading",
    "rotation": 0,
@@ -1041,6 +1076,7 @@
     "literal": "f1"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "f1",
    "role": "note",
    "rotation": 0,
@@ -1057,6 +1093,7 @@
     "literal": "f2"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "f2",
    "role": "note",
    "rotation": 0,
@@ -1075,6 +1112,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "main",
    "role": "note",
    "rotation": 0,
@@ -1091,6 +1129,7 @@
     "literal": "plant"
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "plant",
    "role": "note",
    "rotation": 0,
@@ -1109,6 +1148,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1125,6 +1165,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1141,6 +1182,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1157,6 +1199,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1173,6 +1216,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1189,6 +1233,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1205,6 +1250,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1221,6 +1267,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1237,6 +1284,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1255,6 +1303,7 @@
     "literal": null
    },
    "height": 2.0,
+   "lines": 1,
    "ref": "sheet",
    "role": "note",
    "rotation": 0,
@@ -1273,6 +1322,7 @@
     "literal": null
    },
    "height": 2.5,
+   "lines": 1,
    "ref": "sub",
    "role": "note",
    "rotation": 0,
