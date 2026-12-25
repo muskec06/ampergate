@@ -32,7 +32,8 @@ def data() -> list[TableData]:
 
 
 def test_rows() -> None:
-    load, vd, comp, earth, light, lps, mods, bom, labels = data()
+    load, vd, comp, earth, light, lps, mods, main, bom, labels = data()
+    assert main.name == "main_devices" and [r["device"] for r in main.rows] == ["mccb-demo-160-3p"]
     assert comp.name == "compensation" and comp.rows[0]["steps"] == "5 kvar"
     assert earth.name == "earthing" and [r["id"] for r in earth.rows] == ["e-found", "e-rod1"]
     assert light.name == "lighting" and [r["count"] for r in light.rows] == [8, 8]
@@ -81,7 +82,7 @@ def test_xlsx(lang: str, header: str, sheet: str) -> None:
     assert ws.cell(row=2, column=1).value == "main"
     assert isinstance(ws.cell(row=2, column=5).value, int | float)
     assert ws.cell(row=2, column=5).number_format == "0"
-    assert len(wb.sheetnames) == 9
+    assert len(wb.sheetnames) == 10
 
 
 def test_golden_and_cli(tmp_path: Path) -> None:

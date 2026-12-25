@@ -320,6 +320,29 @@ def build_tables(spec: Spec, calc: CalcResult) -> list[TableData]:
         else:
             mnotes.append(TextContent(key="table.note.spare_none"))
         tables.append(TableData(name="panel_modules", definition=cfg.tables["panel_modules"], rows=mrows, notes=mnotes))
+    md = calc.main_devices
+    if md is not None:
+        drows: list[dict[str, Cell]] = []
+        for dev in md.devices:
+            size = None if dev.width_mm is None else f"{dev.width_mm:g} x {dev.height_mm:g} x {dev.depth_mm:g}"
+            loss = None if dev.loss_w_per_pole is None else dev.loss_w_per_pole * dev.poles
+            drows.append(
+                {
+                    "id": dev.element_id,
+                    "role": TextContent(key=f"main.role.{dev.role}"),
+                    "required_a": dev.required_a,
+                    "poles": dev.poles,
+                    "device": dev.device,
+                    "rated_a": dev.rated_a,
+                    "size": size,
+                    "loss_w": loss,
+                }
+            )
+        dnotes = [
+            TextContent(key="table.note.draft"),
+            TextContent(key="table.note.main_devices", args={"pack": md.pack}),
+        ]
+        tables.append(TableData(name="main_devices", definition=cfg.tables["main_devices"], rows=drows, notes=dnotes))
     if spec.project.data_pack is not None:
         from ampergate.layout.bom import build_bom
 

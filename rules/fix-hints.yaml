@@ -61,3 +61,6 @@ hints:
     - {kind: panel, fields: [enclosure, circuits]}
   AG-ROW-001:
     - {kind: panel, fields: [enclosure, circuits]}
+  AG-MCCB-001:
+    - {kind: panel, fields: [demand_factor, demand_method, declared_power_w, feeder.breaker]}
+    - {kind: project, fields: [data_pack]}

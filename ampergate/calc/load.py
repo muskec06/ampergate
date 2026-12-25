@@ -41,6 +41,7 @@ from ampergate.calc.compensation import CompResult, compensate
 from ampergate.calc.earthing import EarthResult, earth_resistance
 from ampergate.calc.lighting import LightingResult, lighting
 from ampergate.calc.lightning import LightningResult, lightning
+from ampergate.calc.maindevices import MainDevicesResult, main_devices
 from ampergate.calc.modules import ModulesResult, count_modules
 from ampergate.calc.select import SelectionResult, select
 from ampergate.calc.vdrop import VdResult, voltage_drop
@@ -100,6 +101,7 @@ class CalcResult(_Result):
     lighting: LightingResult | None = None
     lightning: LightningResult | None = None
     modules: ModulesResult | None = None
+    main_devices: MainDevicesResult | None = None
 
 
 def _q(p: float, pf: float) -> float:
@@ -340,7 +342,8 @@ def calculate(spec: Spec) -> CalcResult:
         lighting=lighting(spec, pack),
         lightning=lightning(spec),
     )
-    return result.model_copy(update={"modules": count_modules(spec, result, pack)})
+    result = result.model_copy(update={"modules": count_modules(spec, result, pack)})
+    return result.model_copy(update={"main_devices": main_devices(spec, result, pack)})
 
 
 def _compensation(spec: Spec, panels: dict[str, PanelResult], pack: DataPack | None) -> CompResult | None:

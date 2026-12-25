@@ -30,3 +30,9 @@ Older handoff notes.
 - Next step will use: `Draft.stated` (element, kind, values) vs calc selection/voltage_drop for the diff
 - Run: uv run ampergate draft-spec <file.dxf> --out out/draft.yaml
 - Decision: D-063
+
+### 04-diff-report — done (3701036)
+- What exists: ampergate/importer/diff.py (`audit`, `audit_table`, `DiffRow`, `QUANTITIES`), table `audit` in layout/tables.yaml, CLI `audit <dxf> --spec <confirmed>`; tests/test_audit.py
+- Next step will use: tests/dxf_fixtures.py `riser_dxf`, `read_dxf`, `extract`, `build_draft`, `audit` for the gate
+- Run: uv run ampergate audit drawing.dxf --spec confirmed.yaml --out out/
+- Decision: D-064 (own drop compared; owner to confirm)

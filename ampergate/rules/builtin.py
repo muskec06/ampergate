@@ -223,6 +223,27 @@ def _lightning(spec: Spec, calc: CalcResult) -> list[Finding]:
     return out
 
 
+def _main_devices(calc: CalcResult) -> list[Finding]:
+    """AG-MCCB-001: no catalogue MCCB with the poles reaches the required current (limit: largest rating)."""
+    md = calc.main_devices
+    if md is None:
+        return []
+    return [
+        Finding(
+            rule_id="AG-MCCB-001",
+            severity="error",
+            element_id=d.element_id,
+            value=d.required_a,
+            limit=d.largest_a,
+            unit="A",
+            source=f"data pack {md.pack}",
+            verified=False,
+        )
+        for d in md.devices
+        if d.device is None
+    ]
+
+
 def _enclosures(spec: Spec, calc: CalcResult) -> list[Finding]:
     """AG-ENC-001: no pack enclosure holds the modules plus spare. AG-ENC-002: the spec's fixed
     enclosure holds fewer modules than the devices need. AG-ENC-003: it holds the devices but not
@@ -452,6 +473,7 @@ def run_checks(spec: Spec, calc: CalcResult) -> Report:
     findings += _lighting(spec, calc)
     findings += _lightning(spec, calc)
     findings += _enclosures(spec, calc)
+    findings += _main_devices(calc)
     found = {(f.rule_id, f.element_id) for f in findings}
     findings += [
         f for f in _rows(spec, calc) if not any((r, f.element_id) in found for r in ("AG-ENC-002", "AG-ENC-003"))

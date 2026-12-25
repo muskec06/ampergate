@@ -776,6 +776,25 @@
     "required_down": 5,
     "roof_conductor_m": 85.0
   },
+  "main_devices": {
+    "devices": [
+      {
+        "depth_mm": 85.0,
+        "device": "mccb-demo-160-3p",
+        "element_id": "main",
+        "height_mm": 160.0,
+        "largest_a": 630.0,
+        "loss_w_per_pole": 7.5,
+        "poles": 3,
+        "rated_a": 160.0,
+        "required_a": 103.83,
+        "role": "incoming",
+        "width_mm": 105.0
+      }
+    ],
+    "pack": "illustrative",
+    "panel": "main"
+  },
   "modules": {
     "pack": "illustrative",
     "panels": {

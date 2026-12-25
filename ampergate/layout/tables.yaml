@@ -113,3 +113,14 @@ tables:
       - {field: rule, header: table.col.rule, width: 26, format: text}
       - {field: limit, header: table.col.limit, width: 18, format: 2f}
       - {field: source, header: table.col.source, width: 90, format: text}
+  main_devices:
+    title: table.title.main_devices
+    columns:
+      - {field: id, header: table.col.id, width: 30, format: text}
+      - {field: role, header: table.col.role, width: 24, format: text}
+      - {field: required_a, header: table.col.required_a, width: 22, format: 1f}
+      - {field: poles, header: table.col.poles, width: 14, format: int}
+      - {field: device, header: table.col.device, width: 40, format: text}
+      - {field: rated_a, header: table.col.rated_a, width: 20, format: int}
+      - {field: size, header: table.col.size_mm, width: 36, format: text}
+      - {field: loss_w, header: table.col.loss_w, width: 20, format: 1f}

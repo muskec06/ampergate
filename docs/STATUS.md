@@ -3,8 +3,8 @@
 Each session does the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md -> "Session routine".
 
-**Next step:** [phase-8/02-mccb-dimensions](steps/phase-8/02-mccb-dimensions.md)
-**Report counter:** 1/4 finished steps (interim report at 4; phase report at phase end)
+**Next step:** [phase-8/03-busbar-heat](steps/phase-8/03-busbar-heat.md)
+**Report counter:** 2/4 finished steps (interim report at 4; phase report at phase end)
 **Last report:** [2026-12-24 phase 7 phase-end](reports/2026-12-24-phase-7-phase-end.md)
 **Finished phases:** 0, 1, 2, 3, 4, 5, 6, 7 (history: [phase-0](history/phase-0.md), [phase-1](history/phase-1.md), [phase-2](history/phase-2.md), [phase-3](history/phase-3.md), [phase-4](history/phase-4.md), [phase-5](history/phase-5.md), [phase-6](history/phase-6.md), [phase-7](history/phase-7.md))
 
@@ -27,7 +27,7 @@ Rules: CLAUDE.md -> "Session routine".
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-catalogue-model](steps/phase-8/01-catalogue-model.md) | done | 957175a |
-| [02-mccb-dimensions](steps/phase-8/02-mccb-dimensions.md) | pending | |
+| [02-mccb-dimensions](steps/phase-8/02-mccb-dimensions.md) | done | (see note) |
 | [03-busbar-heat](steps/phase-8/03-busbar-heat.md) | pending | |
 | [04-main-panel-layout](steps/phase-8/04-main-panel-layout.md) | pending | |
 | [05-phase8-gate](steps/phase-8/05-phase8-gate.md) | pending | |
@@ -53,6 +53,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### 02-mccb-dimensions — done (see git log)
+- What exists: ampergate/calc/maindevices.py (`main_devices`, `choose_device`, `MainDevicesResult`, `MainDevice`), `CalcResult.main_devices`, rule AG-MCCB-001 (`_main_devices`), table `main_devices`, seed main-incoming-too-large; tests/test_main_devices.py (hand case 103.83 A -> 160 A)
+- Next step will use: `calc.main_devices.devices` (rated_a, loss_w_per_pole, poles, dimensions) for busbar and heat loss
+- Run: uv run ampergate tables examples/apartment-block.yaml --out out/
+- Decision: D-066; Open: devices fixed by the spec (given) not supported yet
+
 ### 01-catalogue-model — done (957175a)
 - What exists: data/model.py (`Device`, `DeviceTables`, `DataPack.devices`), loader reads devices.yaml, data/illustrative/devices.yaml (6 invented rows), docs/research/vendor-catalogues.md (vendors seen in TR, licence position, private-pack how-to); tests/test_devices.py
 - Next step will use: `pack.devices` filtered by kind "mccb", rated_a, poles; dimensions for the layout
@@ -65,9 +71,3 @@ States: pending · partial · done · skipped · deferred
 - Next step will use: data pack schema (ampergate/data/model.py, data/README.md) for a catalogue section
 - Run: uv run python scripts/gate_phase7.py --no-ci-check
 - Open: 8/01 needs the owner's vendor-data and licence decision before real data
-
-### 04-diff-report — done (3701036)
-- What exists: ampergate/importer/diff.py (`audit`, `audit_table`, `DiffRow`, `QUANTITIES`), table `audit` in layout/tables.yaml, CLI `audit <dxf> --spec <confirmed>`; tests/test_audit.py
-- Next step will use: tests/dxf_fixtures.py `riser_dxf`, `read_dxf`, `extract`, `build_draft`, `audit` for the gate
-- Run: uv run ampergate audit drawing.dxf --spec confirmed.yaml --out out/
-- Decision: D-064 (own drop compared; owner to confirm)
