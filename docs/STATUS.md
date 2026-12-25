@@ -62,7 +62,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### 04-phase12-gate — done (see git log)
+### 04-phase12-gate — done (9671a22)
 - What exists: scripts/gate_phase12.py (9 items, ~6 s, CI) -> evals/phase12_gate.json; STATUS "After phase 12"; phase-12 phase-end report
 - Next step will use: owner's choice (plumbing risers), or real data for the open items
 - Run: uv run python scripts/gate_phase12.py --no-ci-check

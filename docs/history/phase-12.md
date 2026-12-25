@@ -15,5 +15,5 @@ Chosen by the owner (D-083). Remaining later candidate: plumbing riser diagrams.
 | [01-substation-model](steps/phase-12/01-substation-model.md) | done | 62a4f9d |
 | [02-transformer-loading](steps/phase-12/02-transformer-loading.md) | done | cf14b69 |
 | [03-mv-single-line](steps/phase-12/03-mv-single-line.md) | done | d9a4567 |
-| [04-phase12-gate](steps/phase-12/04-phase12-gate.md) | done | (see note) |
+| [04-phase12-gate](steps/phase-12/04-phase12-gate.md) | done | 9671a22 |
 | deferred: [phase-2/05-first-audit](steps/phase-2/05-first-audit.md) | deferred | runs when the owner supplies an approved project |

@@ -13,7 +13,7 @@ reports transformer loading and draws the MV/LV single-line. MV equipment is dra
 | 12/01 substation-model | 62a4f9d | Spec `substation` and a second example, substation-office. |
 | 12/02 transformer-loading | cf14b69 | Loading and LV rated current; AG-TR-001/002; transformer table. |
 | 12/03 mv-single-line | d9a4567 | MV busbar, cells, transformer, LV main, LV busbar, feeders (en, tr). |
-| 12/04 phase12-gate | see STATUS | Gate over hand case, seed and drawing determinism. |
+| 12/04 phase12-gate | 9671a22 | Gate over hand case, seed and drawing determinism. |
 
 ## Measurements
 | Metric | Value | Previous | Target |
