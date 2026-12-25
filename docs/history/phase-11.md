@@ -29,3 +29,9 @@ Chosen by the owner (weak-current part of the candidate; plumbing risers stay a 
 - Next step will use: `layout_weak_riser`, `calc.weak_current`, seed wc-no-feeder-length
 - Run: uv run ampergate weak-current examples/apartment-block.yaml --out out/
 - Decision: D-082
+
+### 04-phase11-gate — done (ea8e1d1)
+- What exists: scripts/gate_phase11.py (10 items, ~6 s, CI) -> evals/phase11_gate.json; STATUS "After phase 11"; phase-11 phase-end report
+- Next step will use: owner's choice of a later candidate, or real data for the open items
+- Run: uv run python scripts/gate_phase11.py --no-ci-check
+- Open: no regulation minimums for weak current yet (D-079)

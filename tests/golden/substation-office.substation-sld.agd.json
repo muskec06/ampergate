@@ -1,0 +1,920 @@
+{
+ "format": "agd",
+ "items": [
+  {
+   "h": 287.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 410.0,
+   "x": 5.0,
+   "y": 5.0
+  },
+  {
+   "h": 54.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 285.0,
+   "y": 5.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 285.0,
+   "y": 5.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 285.0,
+   "y": 11.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 285.0,
+   "y": 17.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 285.0,
+   "y": 23.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 285.0,
+   "y": 29.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 285.0,
+   "y": 35.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 285.0,
+   "y": 41.0
+  },
+  {
+   "h": 6.0,
+   "ref": "sheet",
+   "role": "frame",
+   "type": "rect",
+   "w": 130.0,
+   "x": 285.0,
+   "y": 47.0
+  },
+  {
+   "ref": "sheet",
+   "role": "frame",
+   "type": "line",
+   "x1": 325.0,
+   "x2": 325.0,
+   "y1": 17.0,
+   "y2": 53.0
+  },
+  {
+   "h": 14.0,
+   "ref": "f1",
+   "role": "device",
+   "type": "rect",
+   "w": 34.0,
+   "x": 77.3,
+   "y": 84.0
+  },
+  {
+   "h": 14.0,
+   "ref": "f2",
+   "role": "device",
+   "type": "rect",
+   "w": 34.0,
+   "x": 119.3,
+   "y": 84.0
+  },
+  {
+   "h": 12.0,
+   "ref": "main",
+   "role": "device",
+   "type": "rect",
+   "w": 44.0,
+   "x": 166.3,
+   "y": 124.0
+  },
+  {
+   "h": 16.0,
+   "ref": "mv-in",
+   "role": "device",
+   "type": "rect",
+   "w": 44.0,
+   "x": 60.0,
+   "y": 192.0
+  },
+  {
+   "h": 16.0,
+   "ref": "mv-meter",
+   "role": "device",
+   "type": "rect",
+   "w": 44.0,
+   "x": 112.0,
+   "y": 192.0
+  },
+  {
+   "h": 16.0,
+   "ref": "mv-tr",
+   "role": "device",
+   "type": "rect",
+   "w": 48.6,
+   "x": 164.0,
+   "y": 192.0
+  },
+  {
+   "h": 14.0,
+   "ref": "plant",
+   "role": "device",
+   "type": "rect",
+   "w": 34.0,
+   "x": 161.3,
+   "y": 84.0
+  },
+  {
+   "cx": 188.3,
+   "cy": 159.0,
+   "r": 7.0,
+   "ref": "tr1",
+   "role": "device",
+   "type": "circle"
+  },
+  {
+   "cx": 188.3,
+   "cy": 169.0,
+   "r": 7.0,
+   "ref": "tr1",
+   "role": "device",
+   "type": "circle"
+  },
+  {
+   "ref": "f1",
+   "role": "wire",
+   "type": "line",
+   "x1": 94.3,
+   "x2": 94.3,
+   "y1": 108.0,
+   "y2": 98.0
+  },
+  {
+   "ref": "f2",
+   "role": "wire",
+   "type": "line",
+   "x1": 136.3,
+   "x2": 136.3,
+   "y1": 108.0,
+   "y2": 98.0
+  },
+  {
+   "ref": "main",
+   "role": "wire",
+   "type": "line",
+   "x1": 60.0,
+   "x2": 212.6,
+   "y1": 108.0,
+   "y2": 108.0
+  },
+  {
+   "ref": "main",
+   "role": "wire",
+   "type": "line",
+   "x1": 188.3,
+   "x2": 188.3,
+   "y1": 124.0,
+   "y2": 108.0
+  },
+  {
+   "ref": "main",
+   "role": "wire",
+   "type": "line",
+   "x1": 188.3,
+   "x2": 188.3,
+   "y1": 152.0,
+   "y2": 136.0
+  },
+  {
+   "ref": "mv-in",
+   "role": "wire",
+   "type": "line",
+   "x1": 82.0,
+   "x2": 82.0,
+   "y1": 218.0,
+   "y2": 208.0
+  },
+  {
+   "ref": "mv-meter",
+   "role": "wire",
+   "type": "line",
+   "x1": 134.0,
+   "x2": 134.0,
+   "y1": 218.0,
+   "y2": 208.0
+  },
+  {
+   "ref": "mv-tr",
+   "role": "wire",
+   "type": "line",
+   "x1": 188.3,
+   "x2": 188.3,
+   "y1": 218.0,
+   "y2": 208.0
+  },
+  {
+   "ref": "plant",
+   "role": "wire",
+   "type": "line",
+   "x1": 178.3,
+   "x2": 178.3,
+   "y1": 108.0,
+   "y2": 98.0
+  },
+  {
+   "ref": "sub",
+   "role": "wire",
+   "type": "line",
+   "x1": 60.0,
+   "x2": 212.6,
+   "y1": 218.0,
+   "y2": 218.0
+  },
+  {
+   "ref": "tr1",
+   "role": "wire",
+   "type": "line",
+   "x1": 188.3,
+   "x2": 188.3,
+   "y1": 192.0,
+   "y2": 176.0
+  },
+  {
+   "anchor": "mc",
+   "box_w": 13.8,
+   "content": {
+    "args": {
+     "a": "25",
+     "mm2": "6"
+    },
+    "key": "sub.feeder.data",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "f1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 94.3,
+   "y": 89.2
+  },
+  {
+   "anchor": "mc",
+   "box_w": 2.3,
+   "content": {
+    "args": {
+     "id": "f1"
+    },
+    "key": "sub.feeder.id",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "f1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 94.3,
+   "y": 92.8
+  },
+  {
+   "anchor": "mc",
+   "box_w": 13.8,
+   "content": {
+    "args": {
+     "a": "25",
+     "mm2": "6"
+    },
+    "key": "sub.feeder.data",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "f2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 136.3,
+   "y": 89.2
+  },
+  {
+   "anchor": "mc",
+   "box_w": 2.3,
+   "content": {
+    "args": {
+     "id": "f2"
+    },
+    "key": "sub.feeder.id",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "f2",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 136.3,
+   "y": 92.8
+  },
+  {
+   "anchor": "ml",
+   "box_w": 16.5,
+   "content": {
+    "args": {
+     "v": "400"
+    },
+    "key": "sub.lv_bus",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "main",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 20.0,
+   "y": 108.0
+  },
+  {
+   "anchor": "mc",
+   "box_w": 28.0,
+   "content": {
+    "args": {
+     "a": "100",
+     "device": "mccb-demo-100-3p"
+    },
+    "key": "sub.lv_main.device",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "main",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 188.3,
+   "y": 128.2
+  },
+  {
+   "anchor": "mc",
+   "box_w": 19.2,
+   "content": {
+    "args": {
+     "id": "main"
+    },
+    "key": "sub.lv_main",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "main",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 188.3,
+   "y": 131.8
+  },
+  {
+   "anchor": "mc",
+   "box_w": 16.9,
+   "content": {
+    "args": {
+     "id": "mv-in"
+    },
+    "key": "sub.cell.incoming",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "mv-in",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 82.0,
+   "y": 198.2
+  },
+  {
+   "anchor": "mc",
+   "box_w": 28.8,
+   "content": {
+    "args": {
+     "label": "Incoming cell (example label)"
+    },
+    "key": "sub.cell.label",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "mv-in",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 82.0,
+   "y": 201.8
+  },
+  {
+   "anchor": "mc",
+   "box_w": 21.9,
+   "content": {
+    "args": {
+     "id": "mv-meter"
+    },
+    "key": "sub.cell.metering",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "mv-meter",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 134.0,
+   "y": 198.2
+  },
+  {
+   "anchor": "mc",
+   "box_w": 29.3,
+   "content": {
+    "args": {
+     "label": "Metering cell (example label)"
+    },
+    "key": "sub.cell.label",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "mv-meter",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 134.0,
+   "y": 201.8
+  },
+  {
+   "anchor": "mc",
+   "box_w": 30.3,
+   "content": {
+    "args": {
+     "a": "630",
+     "id": "mv-tr"
+    },
+    "key": "sub.cell.transformer.rated",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "mv-tr",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 188.3,
+   "y": 198.2
+  },
+  {
+   "anchor": "mc",
+   "box_w": 44.6,
+   "content": {
+    "args": {
+     "label": "Transformer protection cell (example label)"
+    },
+    "key": "sub.cell.label",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "mv-tr",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 188.3,
+   "y": 201.8
+  },
+  {
+   "anchor": "mc",
+   "box_w": 15.0,
+   "content": {
+    "args": {
+     "a": "50",
+     "mm2": "16"
+    },
+    "key": "sub.feeder.data",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "plant",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 178.3,
+   "y": 89.2
+  },
+  {
+   "anchor": "mc",
+   "box_w": 5.0,
+   "content": {
+    "args": {
+     "id": "plant"
+    },
+    "key": "sub.feeder.id",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "plant",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 178.3,
+   "y": 92.8
+  },
+  {
+   "anchor": "bl",
+   "box_w": 49.63,
+   "content": {
+    "args": {},
+    "key": "drawing.title.draft",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 286.0,
+   "y": 6.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 32.38,
+   "content": {
+    "args": {
+     "hash": "b5e803741508"
+    },
+    "key": "drawing.title.hash",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 286.0,
+   "y": 12.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 10.88,
+   "content": {
+    "args": {},
+    "key": "tb.drawing.sheet",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 286.0,
+   "y": 18.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 6.63,
+   "content": {
+    "args": {},
+    "key": "tb.drawing.scale",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 286.0,
+   "y": 24.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 6.63,
+   "content": {
+    "args": {},
+    "key": "tb.document.date",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 286.0,
+   "y": 30.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 16.5,
+   "content": {
+    "args": {},
+    "key": "tb.document.designer.name",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 286.0,
+   "y": 36.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 13.13,
+   "content": {
+    "args": {},
+    "key": "tb.document.owner",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 286.0,
+   "y": 42.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 9.38,
+   "content": {
+    "args": {},
+    "key": "tb.project.name",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 286.0,
+   "y": 48.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 74.38,
+   "content": {
+    "args": {
+     "name": "Office substation"
+    },
+    "key": "drawing.title.substation_sld",
+    "literal": null
+   },
+   "height": 3.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 286.0,
+   "y": 54.25
+  },
+  {
+   "anchor": "bl",
+   "box_w": 7.5,
+   "content": {
+    "args": {
+     "page": "1",
+     "pages": "1"
+    },
+    "key": "tb.sheet_of",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 326.0,
+   "y": 18.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 14.88,
+   "content": {
+    "args": {},
+    "key": "tb.scale.none",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 326.0,
+   "y": 24.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 15.0,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "2026-12-25"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 326.0,
+   "y": 30.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 21.88,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example Engineer"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 326.0,
+   "y": 36.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 19.25,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example Owner"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 326.0,
+   "y": 42.75
+  },
+  {
+   "anchor": "bl",
+   "box_w": 39.38,
+   "content": {
+    "args": {},
+    "key": null,
+    "literal": "Example office with substation"
+   },
+   "height": 2.5,
+   "ref": "sheet",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 326.0,
+   "y": 48.75
+  },
+  {
+   "anchor": "ml",
+   "box_w": 18.6,
+   "content": {
+    "args": {
+     "kv": "34.5"
+    },
+    "key": "sub.mv_bus",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "sub",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 20.0,
+   "y": 218.0
+  },
+  {
+   "anchor": "bl",
+   "box_w": 119.0,
+   "content": {
+    "args": {
+     "id": "sub"
+    },
+    "key": "sub.caption",
+    "literal": null
+   },
+   "height": 2.5,
+   "ref": "sub",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 20.0,
+   "y": 226.0
+  },
+  {
+   "anchor": "ml",
+   "box_w": 32.5,
+   "content": {
+    "args": {
+     "kva": "40.6",
+     "pct": "25.4"
+    },
+    "key": "sub.tr.loading",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "tr1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 201.3,
+   "y": 160.4
+  },
+  {
+   "anchor": "ml",
+   "box_w": 15.7,
+   "content": {
+    "args": {
+     "kv": "34.5",
+     "v": "400"
+    },
+    "key": "sub.tr.voltage",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "tr1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 201.3,
+   "y": 164.0
+  },
+  {
+   "anchor": "ml",
+   "box_w": 29.3,
+   "content": {
+    "args": {
+     "group": "Dyn11",
+     "id": "tr1",
+     "kva": "160",
+     "uk": "4"
+    },
+    "key": "sub.tr.rating",
+    "literal": null
+   },
+   "height": 2.0,
+   "ref": "tr1",
+   "role": "label",
+   "rotation": 0,
+   "type": "text",
+   "x": 201.3,
+   "y": 167.6
+  }
+ ],
+ "sheet": {
+  "height": 297.0,
+  "title": {
+   "drawing": {
+    "args": {
+     "name": "Office substation"
+    },
+    "key": "drawing.title.substation_sld",
+    "literal": null
+   },
+   "project": {
+    "args": {},
+    "key": null,
+    "literal": "Example office with substation"
+   }
+  },
+  "width": 420.0
+ },
+ "spec_hash": "b5e803741508c02908354ebbacda307fdb99dd66f99cc542caebc09e20c44588",
+ "symbols": {},
+ "version": 1
+}

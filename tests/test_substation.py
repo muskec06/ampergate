@@ -67,3 +67,33 @@ def test_no_substation_no_transformer() -> None:
 
     apartment = EXAMPLE.parent / "apartment-block.yaml"
     assert calculate(load_spec(apartment)).transformer is None
+
+
+def test_single_line_golden_and_describe(tmp_path: Path) -> None:
+    from typer.testing import CliRunner
+
+    from ampergate.cli import app
+
+    res = CliRunner().invoke(app, ["substation-diagram", str(EXAMPLE), "--out", str(tmp_path)])
+    assert res.exit_code == 0, res.output
+    golden = EXAMPLE.parent.parent / "tests" / "golden"
+    for name in ("substation-sld.agd.json", "substation-sld.tr.svg"):
+        assert (tmp_path / name).read_bytes() == (golden / f"substation-office.{name}").read_bytes(), name
+    res = CliRunner().invoke(app, ["describe", str(tmp_path / "substation-sld.agd.json"), "--spec", str(EXAMPLE)])
+    assert "refs not in spec: none" in res.output and "text over box: none" in res.output
+    assert "inside sheet: yes" in res.output
+
+
+def test_single_line_structure() -> None:
+    from ampergate.calc import calculate
+    from ampergate.drawing.model import Circle, Rect
+    from ampergate.layout.substation_sld import layout_substation_sld
+
+    spec = load_spec(EXAMPLE)
+    drawing = layout_substation_sld(spec, calculate(spec))
+    assert drawing is not None
+    boxes = [i.ref for i in drawing.items if isinstance(i, Rect) and i.role == "device"]
+    assert boxes == ["mv-in", "mv-meter", "mv-tr", "main", "f1", "f2", "plant"]
+    assert [i.ref for i in drawing.items if isinstance(i, Circle)] == ["tr1", "tr1"]
+    apartment = load_spec(EXAMPLE.parent / "apartment-block.yaml")
+    assert layout_substation_sld(apartment, calculate(apartment)) is None

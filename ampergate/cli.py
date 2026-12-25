@@ -446,6 +446,8 @@ def describe(
             | {e.id for e in s.earthing.electrodes}
             | ({s.generator.id} if s.generator else set())
         )
+        if s.substation is not None:
+            ids |= {s.substation.id, s.substation.transformer.id, *(c.id for c in s.substation.mv_cells)}
         if s.lightning is not None:
             ids.add("lightning")
     typer.echo(describe_drawing(loaded, ids), nl=False)
@@ -640,6 +642,33 @@ def generator_diagram(
         (out / f"generator-sld.{code}.svg").write_text(render_svg(drawing, code), encoding="utf-8")
         (out / f"generator-sld.{code}.dxf").write_text(render_dxf(drawing, code, spec_json=spec_json), encoding="utf-8")
     typer.echo(t("cli.wrote", language, path=out / "generator-sld.agd.json"))
+
+
+@app.command("substation-diagram")
+def substation_diagram(
+    spec: Annotated[Path, typer.Argument(help="Spec file (YAML).")],
+    out: Annotated[Path, typer.Option("--out", help="Output folder.")] = Path("out"),
+    lang: LangOption = None,
+) -> None:
+    """MV/LV substation single-line diagram; substation-sld.agd.json, SVG and DXF (en, tr)."""
+    from ampergate.layout.substation_sld import layout_substation_sld
+
+    _check_lang(lang)
+    loaded = _load(spec, lang)
+    language = lang or loaded.project.language
+    drawing = layout_substation_sld(loaded, calculate(loaded))
+    if drawing is None:
+        typer.echo(t("cli.no_substation", language))
+        raise typer.Exit(1)
+    out.mkdir(parents=True, exist_ok=True)
+    spec_json = canonical_json(loaded)
+    write_agd(drawing, out / "substation-sld.agd.json")
+    for code in LANGUAGES:
+        (out / f"substation-sld.{code}.svg").write_text(render_svg(drawing, code), encoding="utf-8")
+        (out / f"substation-sld.{code}.dxf").write_text(
+            render_dxf(drawing, code, spec_json=spec_json), encoding="utf-8"
+        )
+    typer.echo(t("cli.wrote", language, path=out / "substation-sld.agd.json"))
 
 
 @app.command("weak-current")
